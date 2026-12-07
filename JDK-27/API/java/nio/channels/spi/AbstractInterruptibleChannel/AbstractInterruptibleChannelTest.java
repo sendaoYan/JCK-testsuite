@@ -149,9 +149,22 @@ public class AbstractInterruptibleChannelTest {
             begin();
             try {
                 in.countDown();
-                out.await(10, java.util.concurrent.TimeUnit.SECONDS);
-            } catch (InterruptedException ie) {
-                // interrupted while parked between begin and end
+                // Block until out.countDown() releases us, deliberately ignoring
+                // InterruptedException. Thread.interrupt() sets the interrupt
+                // flag (which would wake a plain await()) BEFORE it records the
+                // interrupt target on the channel; proceeding on the flag races
+                // ahead of that record and end(false) then sees no target
+                // (observed as "got null" under load). out.countDown() is only
+                // issued after interrupt() fully returns, so re-awaiting makes
+                // it the sole release signal and guarantees the target is set.
+                while (true) {
+                    try {
+                        out.await(10, java.util.concurrent.TimeUnit.SECONDS);
+                        break;
+                    } catch (InterruptedException ie) {
+                        // flag cleared by the interruptible acquire; re-wait
+                    }
+                }
             } finally {
                 try { end(false); }
                 catch (Throwable t) { err[0] = t; }
