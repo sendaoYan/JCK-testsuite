@@ -101,20 +101,12 @@ try { $FreeCommitMB = [int]((Get-CimInstance Win32_OperatingSystem -ErrorAction 
 $SlotMB = $TestHeapMB + $JavacHeapMB
 $ConcNote = ""
 
-# ---- daytime CPU cap (北京时间 10:00-21:00) ----
-# 共享机白天把 sweep 的并行度压到逻辑核的 20%（≈只用 20% CPU），夜间恢复满并行。
-# 只改 jtreg -conc（间接限核）；heap 仍按 $RequestedConc 算，保证昼夜测试条件一致。
-$bjHour = [int]([DateTime]::UtcNow.AddHours(8).Hour)   # Beijing = UTC+8
-if ($bjHour -ge 10 -and $bjHour -lt 21) {
-    $cores = 0
-    try { $cores = [int](Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).NumberOfLogicalProcessors } catch { }
-    if ($cores -le 0) { $cores = 32 }                  # HEDR03: Xeon 8358P, 32 logical cores
-    $dayConc = [math]::Max(1, [int][math]::Floor($cores * 0.20))
-    if ($Concurrency -gt $dayConc) {
-        $Concurrency = $dayConc
-        $ConcNote = " (daytime CPU cap: 20% of $cores cores -> conc $Concurrency)"
-    }
-}
+# 白天的 CPU 限制由 windows/cpu-governor.ps1 负责（后台进程按北京时间把
+# java/javac 的 ProcessorAffinity 在 10:00-21:00 限到 20% 核数、夜间放开）。
+# 这里刻意不再限 -conc：并发在配置启动时定死，若白天启动的配置带着低并发
+# 跑进夜里，会把解禁后的整段夜间浪费掉（实测 23:00 还只有 6 个 JVM、约 19%
+# CPU）。governor 的亲和性切换在 10:00/21:00 精确发生、双向都生效，与配置
+# 启动时刻无关。
 
 $Fits = New-Object System.Collections.ArrayList
 if ($MemMB -gt 0) { [void]$Fits.Add([int][math]::Floor(($MemMB * 0.6) / $SlotMB)) }
