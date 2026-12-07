@@ -32,7 +32,7 @@ try {
     # which is harmless).
 }
 
-$log = Join-Path $env:USERPROFILE "work\cpu-governor.log"
+$log = "D:\yansendao\work\cpu-governor.log"
 
 $cores = 0
 try { $cores = [int](Get-CimInstance Win32_ComputerSystem -ErrorAction Stop).NumberOfLogicalProcessors } catch { }
