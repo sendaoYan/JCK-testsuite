@@ -43,21 +43,35 @@ public class FeaturePropertyBaseTest {
 
     static Object inv(Object target, String name, Object... args) throws Exception {
         Class<?> c = (target instanceof Class) ? (Class<?>) target : target.getClass();
+        java.lang.reflect.Method best = null;
+        int bestPrimitiveCount = -1;
         for (Class<?> k = c; k != null; k = k.getSuperclass()) {
             for (java.lang.reflect.Method m : k.getDeclaredMethods()) {
                 if (!m.getName().equals(name) || m.getParameterCount() != args.length) continue;
                 boolean ok = true;
+                int primCount = 0;
                 for (int i = 0; i < args.length; i++) {
                     Class<?> p = m.getParameterTypes()[i];
                     if (args[i] == null) { if (p.isPrimitive()) { ok = false; break; } continue; }
                     Class<?> a = args[i].getClass();
-                    if (p.isPrimitive()) { if (!(a == Integer.class || a == Boolean.class)) { ok = false; break; } }
-                    else if (!p.isAssignableFrom(a)) { ok = false; break; }
+                    if (p.isPrimitive()) {
+                        // exact wrapper match only (Boolean<->boolean, Integer<->int)
+                        if (!((p == boolean.class && a == Boolean.class)
+                              || (p == int.class && a == Integer.class))) { ok = false; break; }
+                        primCount++;
+                    } else if (!p.isAssignableFrom(a)) { ok = false; break; }
                 }
-                if (ok) { m.setAccessible(true); return m.invoke(target instanceof Class ? null : target, args); }
+                if (!ok) continue;
+                // Prefer the overload with the most primitive (exact) parameters:
+                // setValue(...,boolean) must beat setValue(...,Object) for a
+                // Boolean argument, otherwise the Object overload casts the
+                // Boolean to String and throws ClassCastException (r9-nocompactstr).
+                if (primCount > bestPrimitiveCount) { bestPrimitiveCount = primCount; best = m; }
             }
         }
-        throw new NoSuchMethodException(name);
+        if (best == null) throw new NoSuchMethodException(name);
+        best.setAccessible(true);
+        return best.invoke(target instanceof Class ? null : target, args);
     }
 
     static void deep() throws Exception {
