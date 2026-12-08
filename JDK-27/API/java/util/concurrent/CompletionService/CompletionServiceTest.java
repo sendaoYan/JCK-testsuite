@@ -39,10 +39,16 @@ public class CompletionServiceTest {
         ExecutorService pool = Executors.newFixedThreadPool(2);
         CompletionService<Integer> cs = new ExecutorCompletionService<>(pool);
         try {
-            cs.submit(() -> { Thread.sleep(150); return 1; });
+            // Deterministic completion order via a latch instead of sleep():
+            // Thread.sleep(150) does NOT guarantee the first task finishes second
+            // under load — the second task's worker thread may be scheduled late
+            // (observed r9-ci1: take() returned the sleep-150 task first).
+            final java.util.concurrent.CountDownLatch hold1 = new java.util.concurrent.CountDownLatch(1);
+            cs.submit(() -> { hold1.await(); return 1; });
             cs.submit(() -> 2);
             Future<Integer> first = cs.take();
             check(first.get() == 2, "take returns first completed task");
+            hold1.countDown();
             Future<Integer> second = cs.take();
             check(second.get() == 1, "take returns second completed task");
             check(cs.poll() == null, "poll empty returns null");

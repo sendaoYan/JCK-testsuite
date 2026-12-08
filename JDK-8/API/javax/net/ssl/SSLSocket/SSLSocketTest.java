@@ -116,8 +116,8 @@ public class SSLSocketTest {
             srv.setDaemon(true); srv.start();
             SSLSocket c = (SSLSocket) ctx.getSocketFactory().createSocket(java.net.InetAddress.getLoopbackAddress(), port);
             // register the client handshake-completed listener BEFORE the first handshake
-            final int[] clientHce = new int[1];
-            c.addHandshakeCompletedListener(e -> clientHce[0]++);
+            final java.util.concurrent.atomic.AtomicInteger clientHce = new java.util.concurrent.atomic.AtomicInteger();
+            c.addHandshakeCompletedListener(e -> clientHce.incrementAndGet());
             c.startHandshake();
             check(java.util.Arrays.asList(c.getEnabledProtocols()).contains("TLSv1.3"),
                     "JDK-8u372 enables TLSv1.3 by default");
@@ -126,7 +126,14 @@ public class SSLSocketTest {
             byte[] back = new byte[5];
             int r = c.getInputStream().read(back);
             check(r == 5 && new String(back, "UTF-8").equals("hello"), "TLS echo roundtrip");
-            check(clientHce[0] >= 1, "client handshake-completed event fired");
+            // HandshakeCompletedEvent is dispatched on a separate NotifyHandshake
+            // thread, so it may not have landed when startHandshake()/echo return
+            // (r9-ci1 observed clientHce==0 under load). Wait a bounded time.
+            long hceDeadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(10);
+            while (System.nanoTime() < hceDeadline && clientHce.get() < 1) {
+                Thread.sleep(10);
+            }
+            check(clientHce.get() >= 1, "client handshake-completed event fired");
             // negatives
             check(expect(() -> { c.addHandshakeCompletedListener(null); return "ok"; }).equals("IllegalArgumentException"),
                     "addHandshakeCompletedListener(null) -> IllegalArgumentException");
