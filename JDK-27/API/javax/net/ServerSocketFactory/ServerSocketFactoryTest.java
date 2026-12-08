@@ -75,6 +75,10 @@ public class ServerSocketFactoryTest {
             long dt = System.currentTimeMillis() - t0;
             check(res.equals("SocketTimeoutException"), "accept with SO_TIMEOUT -> SocketTimeoutException, got " + res);
             check(dt >= 200 && dt < 5000, "timeout honored within bounds (" + dt + "ms)");
+            // Reset the 300ms SO_TIMEOUT before the echo pair: the client thread
+            // below may not get scheduled within 300ms under load, which would
+            // make this accept() throw SocketTimeoutException (seen r9-tiered2).
+            ss.setSoTimeout(0);
             // factory server + factory client echo pair (full round trip)
             final int port = ss.getLocalPort();
             Thread t = new Thread(() -> {
