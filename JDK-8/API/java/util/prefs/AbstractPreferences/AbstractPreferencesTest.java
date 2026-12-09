@@ -300,10 +300,17 @@ public class AbstractPreferencesTest {
         // trigger a third event to flush; assert the earlier removal produced a null-value event
         root.put("ekey2", "v2");
         check(pceLatch2.await(5, TimeUnit.SECONDS), "second listener delivered");
-        // find the remove event among recorded events
+        // find the remove event among recorded events. Preference events are
+        // dispatched asynchronously on the JDK's event thread, so (a) iterate a
+        // snapshot to avoid ConcurrentModificationException if a late event lands
+        // mid-iteration, and (b) poll a bounded time for the null-value event.
         PreferenceChangeEvent removal = null;
-        for (PreferenceChangeEvent e : pce) {
-            if ("ekey".equals(e.getKey()) && e.getNewValue() == null) removal = e;
+        long removalDeadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+        while (removal == null && System.nanoTime() < removalDeadline) {
+            for (PreferenceChangeEvent e : new ArrayList<>(pce)) {
+                if ("ekey".equals(e.getKey()) && e.getNewValue() == null) removal = e;
+            }
+            if (removal == null) Thread.sleep(20);
         }
         check(removal != null, "remove event has newValue == null");
 
