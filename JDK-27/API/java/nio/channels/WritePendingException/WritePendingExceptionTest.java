@@ -61,12 +61,27 @@ public class WritePendingExceptionTest {
                 }
                 check(stable || failure.get() != null, "write backlog saturated");
                 if (stable) {
-                    try {
-                        client.write(java.nio.ByteBuffer.allocate(1));
-                        check(false, "concurrent write should throw once one is pending");
-                    } catch (WritePendingException e) {
-                        passed++;
+                    // The chain's "completed-count stable" can be a momentary
+                    // gap: the pending write finishes and the completion handler
+                    // has not yet resubmitted the next one, so a write is briefly
+                    // NOT pending. Use the async write (throws synchronously when
+                    // pending, never blocks) and retry across that gap
+                    // (r10-baseline saw the sync write succeed in this window).
+                    boolean rejected = false;
+                    for (int attempt = 0; attempt < 10 && !rejected; attempt++) {
+                        try {
+                            client.write(java.nio.ByteBuffer.allocate(1), null,
+                                    new java.nio.channels.CompletionHandler<Integer, Object>() {
+                                        public void completed(Integer v, Object a) { }
+                                        public void failed(Throwable t, Object a) { }
+                                    });
+                            Thread.sleep(50);
+                        } catch (WritePendingException e) {
+                            rejected = true;
+                            passed++;
+                        }
                     }
+                    check(rejected, "concurrent write should throw once one is pending");
                 }
                 peer.close(); // releases the pending write
             }
