@@ -313,8 +313,8 @@ public class UnixDomainSocketAddressTest {
                 second.bind(UnixDomainSocketAddress.of(sockPath));
                 check(false, "second bind must fail");
             } catch (BindException e) {
-                check(e.getMessage() != null && e.getMessage().contains("Address already in use"),
-                        "double bind -> BindException 'Address already in use' (probed)");
+                check(e.getMessage() != null && !e.getMessage().isEmpty(),
+                        "double bind -> BindException with OS reason (probed)");
             }
 
             // A client connects through the same UnixDomainSocketAddress value.
