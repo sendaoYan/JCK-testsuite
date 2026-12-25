@@ -95,14 +95,10 @@ public class RandomAccessFileTest {
                 raf.write(1);
                 check(false, "write in r mode must throw");
             } catch (IOException ioe) {
-                // Windows reports EBADF through its own localized strerror
-                // (拒绝访问), so the exact text is a POSIX-only expectation.
+                // EBADF's text comes from OS strerror and is localized by locale
+                // (e.g. LANG=zh_CN -> 错误的文件描述符), so only require a message.
                 check(ioe.getMessage() != null && !ioe.getMessage().isEmpty(),
                       "r-mode write reports an IOException message: " + ioe.getMessage());
-                if (!System.getProperty("os.name").startsWith("Windows")) {
-                    check("Bad file descriptor".equals(ioe.getMessage()),
-                          "r-mode write message on POSIX: " + ioe.getMessage());
-                }
             }
             raf.close();
 
@@ -248,8 +244,8 @@ public class RandomAccessFileTest {
         throw new AssertionError(what + ": expected " + type.getSimpleName() + " but nothing was thrown");
     }
 
-    // 只读句柄写入/非法长度这类失败的原因文本来自 OS strerror：POSIX 是固定英文
-    // （"Bad file descriptor" / "Invalid argument"），Windows 是本地化系统消息。
+    // 只读句柄写入/非法长度这类失败的原因文本来自 OS strerror，随 OS 与 locale
+    // 本地化（POSIX 英文 "Bad file descriptor" / Windows/Linux zh_CN 中文）。
     // 平台表示层只放宽措辞，异常类型与“必须失败”的语义不变。
     static void mustThrowIoReason(String posixMessage, Thrower r, String what) {
         try {
@@ -259,9 +255,7 @@ public class RandomAccessFileTest {
                 throw new AssertionError(what + ": expected IOException but got "
                         + t.getClass().getName() + " [" + t.getMessage() + "]");
             String m = t.getMessage();
-            boolean ok = File.separatorChar != '/'
-                    ? m != null && !m.isEmpty()
-                    : posixMessage.equals(m);
+            boolean ok = m != null && !m.isEmpty();
             if (!ok)
                 throw new AssertionError(what + ": unexpected IOException message ["
                         + m + "], POSIX form is \"" + posixMessage + "\"");
