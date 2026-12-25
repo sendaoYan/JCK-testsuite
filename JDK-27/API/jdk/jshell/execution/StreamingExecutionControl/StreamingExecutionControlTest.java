@@ -61,13 +61,19 @@ public class StreamingExecutionControlTest {
               "invoke() -> EngineTerminationException with no responder");
         check(throwsEngineTermination(() -> sec.varValue("a.C", "v")),
               "varValue() -> EngineTerminationException with no responder");
-        // In JDK-27 extensionCommand() is not streamed; it directly reports
-        // NotImplementedException.
-        try {
-            sec.extensionCommand("cmd", "arg");
-            check(false, "extensionCommand() should throw NotImplementedException");
-        } catch (jdk.jshell.spi.ExecutionControl.NotImplementedException expected) {
-            check(true, "extensionCommand() throws NotImplementedException");
+        // Build-specific: 27 GA streams extensionCommand() over the wire and waits
+        // for a response; 27.0.1 short-circuits with NotImplementedException.
+        if (Runtime.version().update() == 0) {
+            check(throwsEngineTermination(() -> sec.extensionCommand("cmd", "arg")),
+                  "extensionCommand() -> EngineTerminationException on 27 GA (streamed, no responder)");
+        } else {
+            try {
+                sec.extensionCommand("cmd", "arg");
+                check(false, "extensionCommand() should throw NotImplementedException");
+            } catch (jdk.jshell.spi.ExecutionControl.NotImplementedException expected) {
+                check(expected.getMessage().equals("extensionCommand not implemented."),
+                      "extensionCommand() message exact, got: " + expected.getMessage());
+            }
         }
     }
 
