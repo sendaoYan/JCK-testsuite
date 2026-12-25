@@ -158,10 +158,13 @@ public class ConnectExceptionTest {
                 check(false, "refused connect must throw");
             } catch (ConnectException ce) {
                 refused = true;
-                // OS strerror text is localized under non-English locales
-                // (zh_CN: 拒绝连接 (connect failed)), so only require a message.
-                check(ce.getMessage() != null && !ce.getMessage().isEmpty(),
-                        "JDK-27 trigger message, got: " + ce.getMessage());
+                check(ce.getMessage() != null && ce.getMessage().startsWith("Connection refused"),
+                        "trigger message prefix, got: " + ce.getMessage());
+                // The trailing "(connect failed)" is a platform strerror detail:
+                // Linux appends it, Windows reports the bare "Connection refused".
+                String m = ce.getMessage();
+                check("Connection refused".equals(m) || "Connection refused (connect failed)".equals(m),
+                        "JDK-27 trigger message, got: " + m);
                 check(ce instanceof SocketException, "trigger is SocketException");
             } catch (java.net.SocketTimeoutException ste) {
                 // Windows may drop the SYN for a freshly released loopback port

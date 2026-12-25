@@ -175,10 +175,8 @@ public class BindExceptionTest {
                 second.close();
                 check(false, "double bind must throw");
             } catch (BindException be) {
-                // OS strerror text is localized under non-English locales
-                // (zh_CN: 地址已在使用 (Bind failed)), so only require a message.
-                check(be.getMessage() != null && !be.getMessage().isEmpty(),
-                        "trigger message, got: " + be.getMessage());
+                check(be.getMessage().startsWith("Address already in use"),
+                        "trigger message prefix, got: " + be.getMessage());
                 check(be instanceof SocketException, "trigger is SocketException");
             }
             // Binding to the same port with the wildcard address also fails.

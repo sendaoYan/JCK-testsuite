@@ -202,14 +202,14 @@ public class ServerSocketTest {
                 b2.bind(new InetSocketAddress("127.0.0.1", occ.getLocalPort()));
                 check(false, "bind occupied must fail");
             } catch (BindException e) {
-                check(e.getMessage() != null && !e.getMessage().isEmpty(),
+                check(e.getMessage() != null && e.getMessage().contains("Address already in use"),
                         "occupied bind message, got: " + e.getMessage());
             }
             try {
                 new ServerSocket(occ.getLocalPort(), 5, InetAddress.getByName("127.0.0.1"));
                 check(false, "ctor occupied must fail");
             } catch (BindException e) {
-                check(e.getMessage() != null && !e.getMessage().isEmpty(),
+                check(e.getMessage() != null && e.getMessage().contains("Address already in use"),
                         "occupied ctor message, got: " + e.getMessage());
             }
         } finally {
