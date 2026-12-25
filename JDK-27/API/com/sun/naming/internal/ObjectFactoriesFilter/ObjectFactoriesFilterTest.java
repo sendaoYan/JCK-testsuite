@@ -7,12 +7,6 @@
 public class ObjectFactoriesFilterTest {
     static int passed;
     static void check(boolean c, String m) { if (!c) throw new AssertionError(m); passed++; }
-    static boolean subset(String actual, String expected) {
-        java.util.Set<String> a = new java.util.HashSet<>();
-        for (String s : actual.split(";")) if (!s.isEmpty()) a.add(s);
-        for (String e : expected.split(";")) if (!e.isEmpty() && !a.contains(e)) return false;
-        return true;
-    }
     public static void main(String[] args) throws Exception {
         Class<?> c = Class.forName("com.sun.naming.internal.ObjectFactoriesFilter", false, ObjectFactoriesFilterTest.class.getClassLoader());
         check(c != null, "loads");
@@ -36,7 +30,11 @@ public class ObjectFactoriesFilterTest {
                 int mod = m.getModifiers();
                 if (java.lang.reflect.Modifier.isPublic(mod) || java.lang.reflect.Modifier.isProtected(mod)) s.add(m.getName());
             }
-            check(subset(String.join(";", s), "checkGlobalFilter;checkLdapFilter;checkRmiFilter"), "methods");
+                        String got = String.join(";", s);
+            // 27 GA: 3 methods; 27.0.1 adds checkURLContextFactory/ldapFactoryFilter/ldapFollowsURL.
+            check(got.equals("checkGlobalFilter;checkLdapFilter;checkRmiFilter")
+                  || got.equals("checkGlobalFilter;checkLdapFilter;checkRmiFilter;checkURLContextFactory;ldapFactoryFilter;ldapFollowsURL"),
+                  "methods: " + got);
         }
         {
             java.util.TreeSet<String> s = new java.util.TreeSet<>();

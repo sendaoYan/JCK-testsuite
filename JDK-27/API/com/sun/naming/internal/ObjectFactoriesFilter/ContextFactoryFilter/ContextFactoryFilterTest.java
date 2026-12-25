@@ -12,8 +12,10 @@ public class ContextFactoryFilterTest {
         try {
             c = Class.forName("com.sun.naming.internal.ObjectFactoriesFilter$ContextFactoryFilter", false, ContextFactoryFilterTest.class.getClassLoader());
         } catch (ClassNotFoundException e) {
-            // nested filter added in 27.0.1; absent in 27 GA
-            System.out.println("PASS (skipped: class absent in this build)");
+            // nested filter added in 27.0.1; must exist on patch builds, absent only on 27 GA.
+            check(Runtime.version().update() == 0,
+                  "ContextFactoryFilter absent only on 27 GA (update=0), got " + Runtime.version());
+            System.out.println("PASS (skipped: class absent in 27 GA)");
             return;
         }
         check(c != null, "loads");

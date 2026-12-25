@@ -78,6 +78,9 @@ public class JdkXmlFeaturesTest {
         Object EEF = e(xfC, "ENABLE_EXTENSION_FUNCTION"), UC = e(xfC, "USE_CATALOG"),
                RST = e(xfC, "RESET_SYMBOL_TABLE_FEATURE"), ODP = e(xfC, "JDK_OVERRIDE_PARSER"),
                XSP = eOpt(xfC, "JDK_XPATH_SYSTEM_PROPERTY"), TPL = eOpt(xfC, "ENABLE_TEMPLATESIMPL_DESERIALIZATION");
+        boolean patch = Runtime.version().update() >= 1;
+        check((XSP != null) == patch, "JDK_XPATH_SYSTEM_PROPERTY present iff 27.0.1 patch");
+        check((TPL != null) == patch, "ENABLE_TEMPLATESIMPL_DESERIALIZATION present iff 27.0.1 patch");
         // constructor with secureProcessing=false seeds the declared defaults
         Object f0 = ctor.newInstance(Boolean.FALSE);
         check(inv(f0, "getFeature", EEF).equals(Boolean.FALSE), "f0-EEF-false");

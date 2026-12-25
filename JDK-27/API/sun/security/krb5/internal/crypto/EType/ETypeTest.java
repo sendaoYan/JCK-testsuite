@@ -39,6 +39,8 @@ public class ETypeTest {
         check(methods.contains("initStatic"), "method:initStatic");
         check(methods.contains("isNewer"), "method:isNewer");
         check(methods.contains("isSupported"), "method:isSupported");
+        check(methods.contains("isOneOf") == (Runtime.version().update() >= 1),
+              "method:isOneOf present iff 27.0.1 patch");
         check(methods.contains("keySize"), "method:keySize");
         check(methods.contains("keyType"), "method:keyType");
         check(methods.contains("minimumPadSize"), "method:minimumPadSize");

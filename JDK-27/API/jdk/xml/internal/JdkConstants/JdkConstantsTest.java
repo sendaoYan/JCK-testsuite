@@ -30,7 +30,9 @@ public class JdkConstantsTest {
             if (java.lang.reflect.Modifier.isPublic(m.getModifiers()) || java.lang.reflect.Modifier.isProtected(m.getModifiers())) md.add(m.getName());
         }
         check(ec.size() == 0, "enum-constant-count");
-        check(fd.size() >= 64, "field-count");
+        boolean patch = Runtime.version().update() >= 1;
+        check(fd.size() == (patch ? 66 : 64),
+              "field-count: 64 (27 GA) or 66 (27.0.1), got " + fd.size());
         check(fd.contains("SECURITY_MANAGER"), "field-SECURITY_MANAGER");
         check(fd.contains("ORACLE_JAXP_PROPERTY_PREFIX"), "field-ORACLE_JAXP_PROPERTY_PREFIX");
         check(fd.contains("JDK_ENTITY_EXPANSION_LIMIT"), "field-JDK_ENTITY_EXPANSION_LIMIT");
@@ -56,7 +58,8 @@ public class JdkConstantsTest {
         check(fd.contains("XPATH_GROUP_LIMIT"), "field-XPATH_GROUP_LIMIT");
         check(fd.contains("XPATH_OP_LIMIT"), "field-XPATH_OP_LIMIT");
         check(fd.contains("XPATH_TOTALOP_LIMIT"), "field-XPATH_TOTALOP_LIMIT");
-        if (fd.contains("XPATH_ALLOW_NON_XSLT_SYS_PROPS")) check(true, "field-XPATH_ALLOW_NON_XSLT_SYS_PROPS");
+        check(fd.contains("XPATH_ALLOW_NON_XSLT_SYS_PROPS") == patch,
+              "field-XPATH_ALLOW_NON_XSLT_SYS_PROPS present iff 27.0.1 patch");
         check(fd.contains("JDK_EXTENSION_CLASSLOADER"), "field-JDK_EXTENSION_CLASSLOADER");
         check(fd.contains("JDK_EXT_CLASSLOADER"), "field-JDK_EXT_CLASSLOADER");
         check(fd.contains("ENTITY_EXPANSION_LIMIT"), "field-ENTITY_EXPANSION_LIMIT");
@@ -96,7 +99,8 @@ public class JdkConstantsTest {
         check(fd.contains("OVERRIDE_PARSER_DEFAULT"), "field-OVERRIDE_PARSER_DEFAULT");
         check(fd.contains("CDATA_CHUNK_SIZE"), "field-CDATA_CHUNK_SIZE");
         check(fd.contains("CDATA_CHUNK_SIZE_DEFAULT"), "field-CDATA_CHUNK_SIZE_DEFAULT");
-        if (fd.contains("SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION")) check(true, "field-SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION");
+        check(fd.contains("SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION") == patch,
+              "field-SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION present iff 27.0.1 patch");
         check(md.size() == 0, "method-count");
         deep();
         System.out.println("PASS (" + passed + " assertions)");
@@ -145,7 +149,11 @@ public class JdkConstantsTest {
         check(f(c, "XPATH_GROUP_LIMIT").equals("jdk.xml.xpathExprGrpLimit"), "v-XPATH_GROUP_LIMIT");
         check(f(c, "XPATH_OP_LIMIT").equals("jdk.xml.xpathExprOpLimit"), "v-XPATH_OP_LIMIT");
         check(f(c, "XPATH_TOTALOP_LIMIT").equals("jdk.xml.xpathTotalOpLimit"), "v-XPATH_TOTALOP_LIMIT");
-        if (hasField(c, "XPATH_ALLOW_NON_XSLT_SYS_PROPS")) check(f(c, "XPATH_ALLOW_NON_XSLT_SYS_PROPS").equals("jdk.xml.allowNonXSLTSysProps"), "v-XPATH_ALLOW_NON_XSLT_SYS_PROPS");
+        if (Runtime.version().update() >= 1) {
+            check(f(c, "XPATH_ALLOW_NON_XSLT_SYS_PROPS").equals("jdk.xml.allowNonXSLTSysProps"), "v-XPATH_ALLOW_NON_XSLT_SYS_PROPS");
+        } else {
+            check(!hasField(c, "XPATH_ALLOW_NON_XSLT_SYS_PROPS"), "v-XPATH_ALLOW_NON_XSLT_SYS_PROPS absent on 27 GA");
+        }
         check(f(c, "JDK_EXTENSION_CLASSLOADER").equals("jdk.xml.transform.extensionClassLoader"), "v-JDK_EXTENSION_CLASSLOADER");
         check(f(c, "JDK_EXT_CLASSLOADER").equals("jdk.xml.extensionClassLoader"), "v-JDK_EXT_CLASSLOADER");
         check(f(c, "ENTITY_EXPANSION_LIMIT").equals("entityExpansionLimit"), "v-ENTITY_EXPANSION_LIMIT");
@@ -182,7 +190,11 @@ public class JdkConstantsTest {
         check(f(c, "RESET_SYMBOL_TABLE").equals("jdk.xml.resetSymbolTable"), "v-RESET_SYMBOL_TABLE");
         check(f(c, "OVERRIDE_PARSER").equals("jdk.xml.overrideDefaultParser"), "v-OVERRIDE_PARSER");
         check(f(c, "CDATA_CHUNK_SIZE").equals("jdk.xml.cdataChunkSize"), "v-CDATA_CHUNK_SIZE");
-        if (hasField(c, "SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION")) check(f(c, "SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION").equals("jdk.xml.enableTemplatesImplDeserialization"), "v-SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION");
+        if (Runtime.version().update() >= 1) {
+            check(f(c, "SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION").equals("jdk.xml.enableTemplatesImplDeserialization"), "v-SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION");
+        } else {
+            check(!hasField(c, "SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION"), "v-SP_ENABLE_TEMPLATESIMPL_DESERIALIZATION absent on 27 GA");
+        }
         // defaults captured from System Properties at class init
         check(f(c, "RESET_SYMBOL_TABLE_DEFAULT").equals(Boolean.TRUE), "v-RESET_SYMBOL_TABLE_DEFAULT");
         check(f(c, "OVERRIDE_PARSER_DEFAULT").equals(Boolean.TRUE), "v-OVERRIDE_PARSER_DEFAULT");

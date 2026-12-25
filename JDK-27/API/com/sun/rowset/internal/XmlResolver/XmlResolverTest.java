@@ -7,12 +7,6 @@
 public class XmlResolverTest {
     static int passed;
     static void check(boolean c, String m) { if (!c) throw new AssertionError(m); passed++; }
-    static boolean subset(String actual, String expected) {
-        java.util.Set<String> a = new java.util.HashSet<>();
-        for (String s : actual.split(";")) if (!s.isEmpty()) a.add(s);
-        for (String e : expected.split(";")) if (!e.isEmpty() && !a.contains(e)) return false;
-        return true;
-    }
     public static void main(String[] args) throws Exception {
         Class<?> c = Class.forName("com.sun.rowset.internal.XmlResolver", false, XmlResolverTest.class.getClassLoader());
         check(c != null, "loads");
@@ -36,7 +30,7 @@ public class XmlResolverTest {
                 int mod = m.getModifiers();
                 if (java.lang.reflect.Modifier.isPublic(mod) || java.lang.reflect.Modifier.isProtected(mod)) s.add(m.getName());
             }
-            check(subset(String.join(";", s), "resolveEntity"), "methods");
+            check(String.join(";", s).equals("resolveEntity"), "methods");
         }
         {
             java.util.TreeSet<String> s = new java.util.TreeSet<>();
@@ -44,7 +38,9 @@ public class XmlResolverTest {
                 int mod = f.getModifiers();
                 if (java.lang.reflect.Modifier.isPublic(mod) || java.lang.reflect.Modifier.isProtected(mod)) s.add(f.getName());
             }
-            check(subset(String.join(";", s), ""), "fields");
+                        String got = String.join(";", s);
+            // 27.0.1 adds STD_SCHEMA_ID; absent in 27 GA.
+            check(got.isEmpty() || got.equals("STD_SCHEMA_ID"), "fields: " + got);
         }
         System.out.println("PASS (" + passed + " assertions)");
     }

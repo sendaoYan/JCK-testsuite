@@ -45,7 +45,10 @@ public class SplashScreenTest {
             s = java.awt.SplashScreen.getSplashScreen();
         } catch (UnsatisfiedLinkError e) {
             // Some JDK builds (e.g. riscv64 headless-only / missing splashscreen
-            // native dependencies) cannot load libsplashscreen; nothing to assert.
+            // native dependencies) cannot load libsplashscreen: verify it is indeed
+            // the splashscreen native that failed to load, then skip.
+            check(e.getMessage() != null && e.getMessage().contains("splashscreen"),
+                  "unsatisfied link must name splashscreen: " + e.getMessage());
             System.out.println("PASS (skipped: splashscreen native unavailable in this JDK build)");
             return;
         }

@@ -17,10 +17,10 @@ public class NamespaceSupportTest {
         check(hasInterface(c, "com.sun.org.apache.xerces.internal.xni.NamespaceContext"), "interface com.sun.org.apache.xerces.internal.xni.NamespaceContext");
         int mcount = 0;
         for (java.lang.reflect.Method m : c.getDeclaredMethods()) { int mm = m.getModifiers(); if (java.lang.reflect.Modifier.isPublic(mm) || java.lang.reflect.Modifier.isProtected(mm)) mcount++; }
-        check(mcount >= 13, "public/protected method count >= 13");
+        check(mcount == 13 || mcount == 15, "public/protected method count: 13 (GA) or 15 (27.0.1), got " + mcount);
         int fcount = 0;
         for (java.lang.reflect.Field f : c.getDeclaredFields()) { int fm = f.getModifiers(); if (java.lang.reflect.Modifier.isPublic(fm) || java.lang.reflect.Modifier.isProtected(fm)) fcount++; }
-        check(fcount >= 5, "public/protected field count >= 5");
+        check(fcount == 5 || fcount == 8, "public/protected field count: 5 (GA) or 8 (27.0.1), got " + fcount);
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

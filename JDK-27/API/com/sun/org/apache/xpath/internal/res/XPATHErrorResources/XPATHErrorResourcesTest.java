@@ -19,7 +19,7 @@ public class XPATHErrorResourcesTest {
         check(mcount == 1, "public/protected method count 1");
         int fcount = 0;
         for (java.lang.reflect.Field f : c.getDeclaredFields()) { int fm = f.getModifiers(); if (java.lang.reflect.Modifier.isPublic(fm) || java.lang.reflect.Modifier.isProtected(fm)) fcount++; }
-        check(fcount >= 158, "public/protected field count >= 158");
+        check(fcount == 158 || fcount == 159, "public/protected field count: 158 (GA) or 159 (27.0.1), got " + fcount);
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

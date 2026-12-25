@@ -30,7 +30,11 @@ public class ErrorMsgTest {
             if (java.lang.reflect.Modifier.isPublic(m.getModifiers()) || java.lang.reflect.Modifier.isProtected(m.getModifiers())) md.add(m.getName());
         }
         check(ec.size() == 0, "enum-constant-count");
-        check(fd.size() >= 119, "field-count");
+        boolean patch = Runtime.version().update() >= 1;
+        check(fd.size() == 119 || fd.size() == 120,
+              "field-count: 119 (27 GA) or 120 (27.0.1), got " + fd.size());
+        check(fd.contains("DESERIALIZE_TRANSLET_ERR") == patch,
+              "field-DESERIALIZE_TRANSLET_ERR present iff 27.0.1 patch");
         check(fd.contains("MULTIPLE_STYLESHEET_ERR"), "field-MULTIPLE_STYLESHEET_ERR");
         check(fd.contains("TEMPLATE_REDEF_ERR"), "field-TEMPLATE_REDEF_ERR");
         check(fd.contains("TEMPLATE_UNDEF_ERR"), "field-TEMPLATE_UNDEF_ERR");

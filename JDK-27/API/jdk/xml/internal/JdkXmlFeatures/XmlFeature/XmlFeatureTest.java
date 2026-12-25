@@ -29,7 +29,13 @@ public class XmlFeatureTest {
         for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
             if (java.lang.reflect.Modifier.isPublic(m.getModifiers()) || java.lang.reflect.Modifier.isProtected(m.getModifiers())) md.add(m.getName());
         }
-        check(ec.size() >= 4, "enum-constant-count");
+        boolean patch = Runtime.version().update() >= 1;
+        check(ec.size() == (patch ? 6 : 4),
+              "enum-constant-count: 4 (27 GA) or 6 (27.0.1), got " + ec.size());
+        check(ec.contains("JDK_XPATH_SYSTEM_PROPERTY") == patch,
+              "enum-JDK_XPATH_SYSTEM_PROPERTY present iff 27.0.1 patch");
+        check(ec.contains("ENABLE_TEMPLATESIMPL_DESERIALIZATION") == patch,
+              "enum-ENABLE_TEMPLATESIMPL_DESERIALIZATION present iff 27.0.1 patch");
         check(ec.contains("ENABLE_EXTENSION_FUNCTION"), "enum-ENABLE_EXTENSION_FUNCTION");
         check(ec.contains("USE_CATALOG"), "enum-USE_CATALOG");
         check(ec.contains("RESET_SYMBOL_TABLE_FEATURE"), "enum-RESET_SYMBOL_TABLE_FEATURE");
@@ -100,7 +106,11 @@ public class XmlFeatureTest {
         for (String n : order) present.add(n);
         if (hasXSP) present.add("JDK_XPATH_SYSTEM_PROPERTY");
         if (hasTPL) present.add("ENABLE_TEMPLATESIMPL_DESERIALIZATION");
-        check(vals.length >= 4, "values-length-at-least-4");
+        boolean patch = Runtime.version().update() >= 1;
+        check(vals.length == (patch ? 6 : 4),
+              "values-length: 4 (27 GA) or 6 (27.0.1), got " + vals.length);
+        check(hasXSP == patch && hasTPL == patch,
+              "optional enum constants present iff 27.0.1 patch");
         for (int i = 0; i < present.size() && i < vals.length; i++) {
             check(vals[i].toString().equals(present.get(i)), "order-" + present.get(i));
             check(((Enum<?>) vals[i]).ordinal() == i, "ordinal-" + present.get(i));

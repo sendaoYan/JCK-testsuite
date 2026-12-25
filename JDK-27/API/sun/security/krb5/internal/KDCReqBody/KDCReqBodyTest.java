@@ -38,6 +38,8 @@ public class KDCReqBodyTest {
         check(fields.contains("rtime"), "field:rtime");
         check(fields.contains("sname"), "field:sname");
         check(fields.contains("till"), "field:till");
+        check(fields.contains("eType") == (Runtime.version().update() >= 1),
+              "field:eType present iff 27.0.1 patch");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }
