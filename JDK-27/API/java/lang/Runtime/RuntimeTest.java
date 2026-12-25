@@ -81,8 +81,9 @@ public class RuntimeTest {
         check(v.major() == 27, "version().major() == 27 (legacy alias)");
         check(v.interim() == 0, "version().interim() == 0");
         // Build-specific: 27 GA reports update 0, 27.0.1 patch builds update 1.
-        // Assert only the major-level contract (feature 27, interim 0, patch 0).
-        check(v.update() >= 0, "version().update() >= 0 (build-specific: 0 GA / 1 patch)");
+        // Pin to the known builds instead of a vacuous >= 0 check.
+        check(v.update() == 0 || v.update() == 1,
+              "version().update() is 0 (27 GA) or 1 (27.0.1 patch), got " + v.update());
         check(v.patch() == 0, "version().patch() == 0");
         check(v.version().get(0).intValue() == 27, "version().version() list head == 27");
         check(v.toString().startsWith("27"), "version string starts with 27");
