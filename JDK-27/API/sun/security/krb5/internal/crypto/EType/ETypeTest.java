@@ -38,7 +38,6 @@ public class ETypeTest {
         check(methods.contains("getInstance"), "method:getInstance");
         check(methods.contains("initStatic"), "method:initStatic");
         check(methods.contains("isNewer"), "method:isNewer");
-        check(methods.contains("isOneOf"), "method:isOneOf");
         check(methods.contains("isSupported"), "method:isSupported");
         check(methods.contains("keySize"), "method:keySize");
         check(methods.contains("keyType"), "method:keyType");

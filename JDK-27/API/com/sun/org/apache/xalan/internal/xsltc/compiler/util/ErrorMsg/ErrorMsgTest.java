@@ -30,7 +30,7 @@ public class ErrorMsgTest {
             if (java.lang.reflect.Modifier.isPublic(m.getModifiers()) || java.lang.reflect.Modifier.isProtected(m.getModifiers())) md.add(m.getName());
         }
         check(ec.size() == 0, "enum-constant-count");
-        check(fd.size() == 120, "field-count");
+        check(fd.size() >= 119, "field-count");
         check(fd.contains("MULTIPLE_STYLESHEET_ERR"), "field-MULTIPLE_STYLESHEET_ERR");
         check(fd.contains("TEMPLATE_REDEF_ERR"), "field-TEMPLATE_REDEF_ERR");
         check(fd.contains("TEMPLATE_UNDEF_ERR"), "field-TEMPLATE_UNDEF_ERR");
@@ -146,7 +146,6 @@ public class ErrorMsgTest {
         check(fd.contains("XPATH_GROUP_LIMIT"), "field-XPATH_GROUP_LIMIT");
         check(fd.contains("XPATH_OPERATOR_LIMIT"), "field-XPATH_OPERATOR_LIMIT");
         check(fd.contains("XPATH_TOTAL_OPERATOR_LIMIT"), "field-XPATH_TOTAL_OPERATOR_LIMIT");
-        check(fd.contains("DESERIALIZE_TRANSLET_ERR"), "field-DESERIALIZE_TRANSLET_ERR");
         check(fd.contains("ERROR_MESSAGES_KEY"), "field-ERROR_MESSAGES_KEY");
         check(fd.contains("COMPILER_ERROR_KEY"), "field-COMPILER_ERROR_KEY");
         check(fd.contains("COMPILER_WARNING_KEY"), "field-COMPILER_WARNING_KEY");

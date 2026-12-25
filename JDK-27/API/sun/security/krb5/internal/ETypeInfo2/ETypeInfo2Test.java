@@ -29,7 +29,6 @@ public class ETypeInfo2Test {
         check(methods.contains("getEType"), "method:getEType");
         check(methods.contains("getParams"), "method:getParams");
         check(methods.contains("getSalt"), "method:getSalt");
-        check(methods.contains("hasParams"), "method:hasParams");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

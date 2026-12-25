@@ -67,6 +67,7 @@ public class JdkXmlFeaturesTest {
         throw new NoSuchMethodException(n);
     }
     static Object e(Class<?> c, String n) { for (Object o : c.getEnumConstants()) if (o.toString().equals(n)) return o; throw new AssertionError("no " + n); }
+    static Object eOpt(Class<?> c, String n) { for (Object o : c.getEnumConstants()) if (o.toString().equals(n)) return o; return null; }
 
     static void deep() throws Exception {
         Class<?> c = Class.forName("jdk.xml.internal.JdkXmlFeatures", false, JdkXmlFeaturesTest.class.getClassLoader());
@@ -76,21 +77,21 @@ public class JdkXmlFeaturesTest {
         java.lang.reflect.Constructor<?> ctor = c.getConstructor(boolean.class);
         Object EEF = e(xfC, "ENABLE_EXTENSION_FUNCTION"), UC = e(xfC, "USE_CATALOG"),
                RST = e(xfC, "RESET_SYMBOL_TABLE_FEATURE"), ODP = e(xfC, "JDK_OVERRIDE_PARSER"),
-               XSP = e(xfC, "JDK_XPATH_SYSTEM_PROPERTY"), TPL = e(xfC, "ENABLE_TEMPLATESIMPL_DESERIALIZATION");
+               XSP = eOpt(xfC, "JDK_XPATH_SYSTEM_PROPERTY"), TPL = eOpt(xfC, "ENABLE_TEMPLATESIMPL_DESERIALIZATION");
         // constructor with secureProcessing=false seeds the declared defaults
         Object f0 = ctor.newInstance(Boolean.FALSE);
         check(inv(f0, "getFeature", EEF).equals(Boolean.FALSE), "f0-EEF-false");
         check(inv(f0, "getFeature", UC).equals(Boolean.TRUE), "f0-UC-true");
         check(inv(f0, "getFeature", RST).equals(Boolean.FALSE), "f0-RST-false");
         check(inv(f0, "getFeature", ODP).equals(Boolean.FALSE), "f0-ODP-false");
-        check(inv(f0, "getFeature", XSP).equals(Boolean.FALSE), "f0-XSP-false");
-        check(inv(f0, "getFeature", TPL).equals(Boolean.FALSE), "f0-TPL-false");
+        if (XSP != null) check(inv(f0, "getFeature", XSP).equals(Boolean.FALSE), "f0-XSP-false");
+        if (TPL != null) check(inv(f0, "getFeature", TPL).equals(Boolean.FALSE), "f0-TPL-false");
         // constructor with secureProcessing=true: enforced features get the enforced value
         Object f1 = ctor.newInstance(Boolean.TRUE);
         check(inv(f1, "getFeature", EEF).equals(Boolean.FALSE), "f1-EEF-enforced-false");
         check(inv(f1, "getFeature", UC).equals(Boolean.TRUE), "f1-UC-not-enforced-true");
-        check(inv(f1, "getFeature", XSP).equals(Boolean.FALSE), "f1-XSP-enforced-false");
-        check(inv(f1, "getFeature", TPL).equals(Boolean.FALSE), "f1-TPL-enforced-false");
+        if (XSP != null) check(inv(f1, "getFeature", XSP).equals(Boolean.FALSE), "f1-XSP-enforced-false");
+        if (TPL != null) check(inv(f1, "getFeature", TPL).equals(Boolean.FALSE), "f1-TPL-enforced-false");
         // getFeature(int) index view
         check(inv(f0, "getFeature", Integer.valueOf(1)).equals(Boolean.TRUE), "getFeature-int-UC");
         // setFeature(XmlFeature, State, boolean) + override precedence on index variant

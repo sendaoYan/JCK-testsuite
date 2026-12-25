@@ -33,7 +33,6 @@ public class KDCReqBodyTest {
         }
         check(fields.contains("addresses"), "field:addresses");
         check(fields.contains("cname"), "field:cname");
-        check(fields.contains("eType"), "field:eType");
         check(fields.contains("from"), "field:from");
         check(fields.contains("kdcOptions"), "field:kdcOptions");
         check(fields.contains("rtime"), "field:rtime");

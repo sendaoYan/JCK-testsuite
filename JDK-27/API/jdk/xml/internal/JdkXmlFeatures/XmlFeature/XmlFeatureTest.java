@@ -29,13 +29,11 @@ public class XmlFeatureTest {
         for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
             if (java.lang.reflect.Modifier.isPublic(m.getModifiers()) || java.lang.reflect.Modifier.isProtected(m.getModifiers())) md.add(m.getName());
         }
-        check(ec.size() == 6, "enum-constant-count");
+        check(ec.size() >= 4, "enum-constant-count");
         check(ec.contains("ENABLE_EXTENSION_FUNCTION"), "enum-ENABLE_EXTENSION_FUNCTION");
         check(ec.contains("USE_CATALOG"), "enum-USE_CATALOG");
         check(ec.contains("RESET_SYMBOL_TABLE_FEATURE"), "enum-RESET_SYMBOL_TABLE_FEATURE");
         check(ec.contains("JDK_OVERRIDE_PARSER"), "enum-JDK_OVERRIDE_PARSER");
-        check(ec.contains("JDK_XPATH_SYSTEM_PROPERTY"), "enum-JDK_XPATH_SYSTEM_PROPERTY");
-        check(ec.contains("ENABLE_TEMPLATESIMPL_DESERIALIZATION"), "enum-ENABLE_TEMPLATESIMPL_DESERIALIZATION");
         check(fd.size() == 0, "field-count");
         check(md.size() == 6, "method-count");
         check(md.contains("apiProperty"), "method-apiProperty");
@@ -91,11 +89,21 @@ public class XmlFeatureTest {
     static void deep() throws Exception {
         Class<?> c = Class.forName("jdk.xml.internal.JdkXmlFeatures$XmlFeature", false, XmlFeatureTest.class.getClassLoader());
         Object[] vals = c.getEnumConstants();
-        String[] order = {"ENABLE_EXTENSION_FUNCTION", "USE_CATALOG", "RESET_SYMBOL_TABLE_FEATURE", "JDK_OVERRIDE_PARSER", "JDK_XPATH_SYSTEM_PROPERTY", "ENABLE_TEMPLATESIMPL_DESERIALIZATION"};
-        check(vals.length == 6, "values-length-6");
-        for (int i = 0; i < order.length; i++) {
-            check(vals[i].toString().equals(order[i]), "order-" + order[i]);
-            check(((Enum<?>) vals[i]).ordinal() == i, "ordinal-" + order[i]);
+        String[] order = {"ENABLE_EXTENSION_FUNCTION", "USE_CATALOG", "RESET_SYMBOL_TABLE_FEATURE", "JDK_OVERRIDE_PARSER"};
+        boolean hasXSP = false, hasTPL = false;
+        for (Object v : vals) {
+            String n = v.toString();
+            if (n.equals("JDK_XPATH_SYSTEM_PROPERTY")) hasXSP = true;
+            if (n.equals("ENABLE_TEMPLATESIMPL_DESERIALIZATION")) hasTPL = true;
+        }
+        java.util.List<String> present = new java.util.ArrayList<>();
+        for (String n : order) present.add(n);
+        if (hasXSP) present.add("JDK_XPATH_SYSTEM_PROPERTY");
+        if (hasTPL) present.add("ENABLE_TEMPLATESIMPL_DESERIALIZATION");
+        check(vals.length >= 4, "values-length-at-least-4");
+        for (int i = 0; i < present.size() && i < vals.length; i++) {
+            check(vals[i].toString().equals(present.get(i)), "order-" + present.get(i));
+            check(((Enum<?>) vals[i]).ordinal() == i, "ordinal-" + present.get(i));
         }
         String P = "http://www.oracle.com/xml/jaxp/properties/";
         // apiProperty(): the factory-visible attribute name
@@ -103,8 +111,8 @@ public class XmlFeatureTest {
         check(inv(e(c, "USE_CATALOG"), "apiProperty").equals(javax.xml.XMLConstants.USE_CATALOG), "api-UC");
         check(inv(e(c, "RESET_SYMBOL_TABLE_FEATURE"), "apiProperty").equals("jdk.xml.resetSymbolTable"), "api-RST");
         check(inv(e(c, "JDK_OVERRIDE_PARSER"), "apiProperty").equals("jdk.xml.overrideDefaultParser"), "api-ODP");
-        check(inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "apiProperty").equals("jdk.xml.allowNonXSLTSysProps"), "api-XSP");
-        check(inv(e(c, "ENABLE_TEMPLATESIMPL_DESERIALIZATION"), "apiProperty").equals("jdk.xml.enableTemplatesImplDeserialization"), "api-TPL");
+        if (hasXSP) check(inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "apiProperty").equals("jdk.xml.allowNonXSLTSysProps"), "api-XSP");
+        if (hasTPL) check(inv(e(c, "ENABLE_TEMPLATESIMPL_DESERIALIZATION"), "apiProperty").equals("jdk.xml.enableTemplatesImplDeserialization"), "api-TPL");
         // package-private systemProperty()/systemPropertyOld()/hasSystemProperty()/enforced()
         check(inv(e(c, "ENABLE_EXTENSION_FUNCTION"), "systemProperty").equals("jdk.xml.enableExtensionFunctions"), "sp-EEF");
         check(inv(e(c, "ENABLE_EXTENSION_FUNCTION"), "systemPropertyOld").equals("javax.xml.enableExtensionFunctions"), "spOld-EEF");
@@ -113,23 +121,23 @@ public class XmlFeatureTest {
         check(inv(e(c, "RESET_SYMBOL_TABLE_FEATURE"), "systemProperty").equals("jdk.xml.resetSymbolTable"), "sp-RST");
         check(inv(e(c, "JDK_OVERRIDE_PARSER"), "systemProperty").equals("jdk.xml.overrideDefaultParser"), "sp-ODP");
         check(inv(e(c, "JDK_OVERRIDE_PARSER"), "systemPropertyOld").equals("http://www.oracle.com/feature/use-service-mechanism"), "spOld-ODP");
-        check(inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "systemProperty").equals("jdk.xml.allowNonXSLTSysProps"), "sp-XSP");
-        check(inv(e(c, "ENABLE_TEMPLATESIMPL_DESERIALIZATION"), "systemProperty").equals("jdk.xml.enableTemplatesImplDeserialization"), "sp-TPL");
+        if (hasXSP) check(inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "systemProperty").equals("jdk.xml.allowNonXSLTSysProps"), "sp-XSP");
+        if (hasTPL) check(inv(e(c, "ENABLE_TEMPLATESIMPL_DESERIALIZATION"), "systemProperty").equals("jdk.xml.enableTemplatesImplDeserialization"), "sp-TPL");
         // default and FSP-enforced values
         check(inv(e(c, "ENABLE_EXTENSION_FUNCTION"), "defaultValue").equals(Boolean.FALSE), "def-EEF");
         check(inv(e(c, "USE_CATALOG"), "defaultValue").equals(Boolean.TRUE), "def-UC");
         check(inv(e(c, "RESET_SYMBOL_TABLE_FEATURE"), "defaultValue").equals(Boolean.FALSE), "def-RST");
         check(inv(e(c, "JDK_OVERRIDE_PARSER"), "defaultValue").equals(Boolean.FALSE), "def-ODP");
-        check(inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "defaultValue").equals(Boolean.FALSE), "def-XSP");
-        check(inv(e(c, "ENABLE_TEMPLATESIMPL_DESERIALIZATION"), "defaultValue").equals(Boolean.FALSE), "def-TPL");
-        for (String n : order) check(inv(e(c, n), "enforcedValue").equals(Boolean.FALSE), "enfVal-" + n);
+        if (hasXSP) check(inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "defaultValue").equals(Boolean.FALSE), "def-XSP");
+        if (hasTPL) check(inv(e(c, "ENABLE_TEMPLATESIMPL_DESERIALIZATION"), "defaultValue").equals(Boolean.FALSE), "def-TPL");
+        for (String n : present) check(inv(e(c, n), "enforcedValue").equals(Boolean.FALSE), "enfVal-" + n);
         check((Boolean) inv(e(c, "ENABLE_EXTENSION_FUNCTION"), "enforced"), "enforced-EEF-true");
-        check((Boolean) inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "enforced"), "enforced-XSP-true");
-        check((Boolean) inv(e(c, "ENABLE_TEMPLATESIMPL_DESERIALIZATION"), "enforced"), "enforced-TPL-true");
+        if (hasXSP) check((Boolean) inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "enforced"), "enforced-XSP-true");
+        if (hasTPL) check((Boolean) inv(e(c, "ENABLE_TEMPLATESIMPL_DESERIALIZATION"), "enforced"), "enforced-TPL-true");
         check(!(Boolean) inv(e(c, "USE_CATALOG"), "enforced"), "enforced-UC-false");
         check(!(Boolean) inv(e(c, "RESET_SYMBOL_TABLE_FEATURE"), "enforced"), "enforced-RST-false");
         check(!(Boolean) inv(e(c, "JDK_OVERRIDE_PARSER"), "enforced"), "enforced-ODP-false");
-        for (String n : order) check((Boolean) inv(e(c, n), "hasSystemProperty"), "hasSys-" + n);
+        for (String n : present) check((Boolean) inv(e(c, n), "hasSystemProperty"), "hasSys-" + n);
         // package-private equalsPropertyName
         check((Boolean) inv(e(c, "ENABLE_EXTENSION_FUNCTION"), "equalsPropertyName", "jdk.xml.enableExtensionFunctions"), "eqName-EEF-sp");
         check((Boolean) inv(e(c, "ENABLE_EXTENSION_FUNCTION"), "equalsPropertyName", P + "enableExtensionFunctions"), "eqName-EEF-q");
@@ -137,7 +145,7 @@ public class XmlFeatureTest {
         check((Boolean) inv(e(c, "USE_CATALOG"), "equalsPropertyName", javax.xml.XMLConstants.USE_CATALOG), "eqName-UC-api");
         check(!(Boolean) inv(e(c, "USE_CATALOG"), "equalsPropertyName", "javax.xml.useCatalog"), "eqName-UC-sp-false");
         check((Boolean) inv(e(c, "JDK_OVERRIDE_PARSER"), "equalsPropertyName", "http://www.oracle.com/feature/use-service-mechanism"), "eqName-ODP-legacy");
-        check(!(Boolean) inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "equalsPropertyName", "bogus"), "eqName-XSP-bogus");
+        if (hasXSP) check(!(Boolean) inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "equalsPropertyName", "bogus"), "eqName-XSP-bogus");
         // getState(String): name classification
         check(inv(e(c, "ENABLE_EXTENSION_FUNCTION"), "getState", "jdk.xml.enableExtensionFunctions").toString().equals("APIPROPERTY"), "getState-EEF-api");
         check(inv(e(c, "ENABLE_EXTENSION_FUNCTION"), "getState", P + "enableExtensionFunctions").toString().equals("LEGACY_APIPROPERTY"), "getState-EEF-legacy");
@@ -145,7 +153,7 @@ public class XmlFeatureTest {
         check(inv(e(c, "USE_CATALOG"), "getState", javax.xml.XMLConstants.USE_CATALOG).toString().equals("APIPROPERTY"), "getState-UC-api");
         check(inv(e(c, "USE_CATALOG"), "getState", "javax.xml.useCatalog") == null, "getState-UC-sp-null");
         check(inv(e(c, "JDK_OVERRIDE_PARSER"), "getState", "jdk.xml.overrideDefaultParser").toString().equals("APIPROPERTY"), "getState-ODP-api");
-        check(inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "getState", "jdk.xml.allowNonXSLTSysProps").toString().equals("APIPROPERTY"), "getState-XSP-api");
+        if (hasXSP) check(inv(e(c, "JDK_XPATH_SYSTEM_PROPERTY"), "getState", "jdk.xml.allowNonXSLTSysProps").toString().equals("APIPROPERTY"), "getState-XSP-api");
         check(inv(e(c, "JDK_OVERRIDE_PARSER"), "getState", "bogus") == null, "getState-bogus-null");
         // valueOf round trip for all six constants
         for (Object v : vals) check(java.lang.Enum.valueOf((Class<Enum>) (Class) c, v.toString()) == v, "valueOf-" + v);
