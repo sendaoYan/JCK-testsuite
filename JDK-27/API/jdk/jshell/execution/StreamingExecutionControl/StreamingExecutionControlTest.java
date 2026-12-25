@@ -105,12 +105,20 @@ public class StreamingExecutionControlTest {
         java.io.ObjectInput fakeIn = (java.io.ObjectInput) java.lang.reflect.Proxy.newProxyInstance(
                 StreamingExecutionControlTest.class.getClassLoader(),
                 new Class<?>[]{java.io.ObjectInput.class}, (p, m, a) -> null);
-        try {
-            new jdk.jshell.execution.StreamingExecutionControl(out, fakeIn);
-            check(false, "non-ObjectInputStream input must be rejected");
-        } catch (IllegalArgumentException expected) {
-            check(expected.getMessage().contains("must be an ObjectInputStream"),
-                  "constructor rejects non-ObjectInputStream: " + expected.getMessage());
+        // Build-specific: 27.0.1 adds an ObjectInputFilter and therefore requires an
+        // ObjectInputStream; 27 GA has no filter and accepts any ObjectInput.
+        if (Runtime.version().update() == 0) {
+            Object sec = new jdk.jshell.execution.StreamingExecutionControl(out, fakeIn);
+            check(sec instanceof jdk.jshell.execution.StreamingExecutionControl,
+                  "27 GA constructor accepts arbitrary ObjectInput");
+        } else {
+            try {
+                new jdk.jshell.execution.StreamingExecutionControl(out, fakeIn);
+                check(false, "non-ObjectInputStream input must be rejected");
+            } catch (IllegalArgumentException expected) {
+                check(expected.getMessage().equals("The 'in' parameter must be an ObjectInputStream."),
+                      "constructor rejects non-ObjectInputStream: " + expected.getMessage());
+            }
         }
     }
 
@@ -144,7 +152,12 @@ public class StreamingExecutionControlTest {
             front.extensionCommand("cmd", "arg");
             check(false, "front extensionCommand must throw NotImplementedException");
         } catch (jdk.jshell.spi.ExecutionControl.NotImplementedException expected) {
-            check(expected.getMessage().equals("extensionCommand not implemented."), "front extensionCommand message exact");
+            // 27 GA streams "cmd" to the backend, which replies NotImplementedException
+            // "Unknown command: cmd"; 27.0.1 short-circuits with "extensionCommand not implemented.".
+            String wantMsg = Runtime.version().update() == 0
+                    ? "Unknown command: cmd" : "extensionCommand not implemented.";
+            check(expected.getMessage().equals(wantMsg),
+                  "front extensionCommand message on " + Runtime.version() + " should be [" + wantMsg + "], got: " + expected.getMessage());
         }
         try {
             front.invoke(self, "nope");
