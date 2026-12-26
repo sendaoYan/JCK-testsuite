@@ -149,17 +149,23 @@ public class StructuredTaskScopeTest {
             scope.fork(() -> "win");
             check("win".equals(scope.join()), "anySuccessfulOrThrow returns the success");
         }
-        // anySuccessfulOrThrow: all fail -> ExecutionException with the first failure as cause
+        // anySuccessfulOrThrow: all fail -> ExecutionException with one failing subtask as cause.
+        // JEP 500 semantics: "the exception from the FIRST SUBTASK TO FAIL" — with two racing
+        // failing subtasks, either may fail first (Shenandoah flipped the order), so assert the
+        // cause is one of the two actual subtask exceptions by identity, not a specific fork.
         try (StructuredTaskScope<String, String, ExecutionException> scope =
                  StructuredTaskScope.open(StructuredTaskScope.Joiner.anySuccessfulOrThrow())) {
             IllegalStateException first = new IllegalStateException("any-e1");
+            IllegalStateException second = new IllegalStateException("any-e2");
             scope.fork(() -> { throw first; });
-            scope.fork(() -> { throw new IllegalStateException("any-e2"); });
+            scope.fork(() -> { throw second; });
             try {
                 scope.join();
                 check(false, "all-failed anySuccessfulOrThrow should throw");
             } catch (ExecutionException ee) {
-                check(ee.getCause() == first, "anySuccessfulOrThrow all-fail cause is a subtask exception");
+                Throwable cause = ee.getCause();
+                check(cause == first || cause == second,
+                      "anySuccessfulOrThrow all-fail cause is one of the subtask exceptions: " + cause);
             }
         }
         // awaitAllSuccessfulOrThrow: success -> null; failure -> ExecutionException
