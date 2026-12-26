@@ -176,7 +176,9 @@ public class SelectorTest {
             int n = sel.select(20); // 20 ms bound, nothing registered
             long ms = (System.nanoTime() - t0) / 1_000_000;
             check(n == 0, "select(20) with nothing ready is 0");
-            check(ms >= 15, "select(20) honored the timeout, waited " + ms + "ms");
+            // select(20) must actually block (not return instantly), but Windows
+            // timer granularity (~15.6ms) can make it return a tick early (14ms).
+            check(ms >= 10, "select(20) blocked for at least ~half the timeout, waited " + ms + "ms");
             check(ms < 5_000, "select(20) returned promptly, took " + ms + "ms");
         }
         try (Selector sel = Selector.open()) {
