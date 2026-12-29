@@ -1,0 +1,225 @@
+/*
+ * @test
+ * @summary jdk.nashorn.internal.codegen.MethodEmitter conformance: hierarchy and declared members via reflection.
+ * @run main MethodEmitterTest
+ */
+
+import java.io.File;
+import java.lang.reflect.*;
+import java.net.*;
+import java.util.*;
+
+public class MethodEmitterTest {
+    static int passed;
+    static void check(boolean c, String m) { if (!c) throw new AssertionError(m); passed++; }
+    static Class<?> load(String n) throws Exception {
+        try { return Class.forName(n, false, null); } catch (Throwable t) {}
+        try { return Class.forName(n, false, ClassLoader.getSystemClassLoader()); } catch (Throwable t) {}
+        File jdk = new File(System.getProperty("java.home")).getParentFile();
+        File sa = new File(new File(jdk, "lib"), "sa-jdi.jar");
+        return Class.forName(n, false, new URLClassLoader(new URL[]{sa.toURI().toURL()}, ClassLoader.getSystemClassLoader()));
+    }
+    static boolean hasCtor(Class<?> c, String... p) {
+        for (Constructor<?> k : c.getDeclaredConstructors()) {
+            if (k.isSynthetic()) continue;
+            Class<?>[] a = k.getParameterTypes();
+            if (a.length != p.length) continue;
+            boolean ok = true;
+            for (int i = 0; i < a.length; i++) if (!a[i].getName().equals(p[i])) { ok = false; break; }
+            if (ok) return true;
+        }
+        return false;
+    }
+    public static void main(String[] args) throws Exception {
+        Class<?> c = load("jdk.nashorn.internal.codegen.MethodEmitter");
+        check(c.getName().equals("jdk.nashorn.internal.codegen.MethodEmitter"), "binary name");
+        check(c.isInterface() == false, "is interface");
+        check(c.isEnum() == false, "is enum");
+        check(c.isAnnotation() == false, "is annotation");
+        check(Modifier.isAbstract(c.getModifiers()) == false, "is abstract");
+        check(Modifier.isPublic(c.getModifiers()) || Modifier.isProtected(c.getModifiers()), "public/protected");
+        check(c.getSuperclass() != null && c.getSuperclass().getName().equals("java.lang.Object"), "superclass java.lang.Object");
+        Set<String> ms = new HashSet<String>();
+        for (Method m : c.getDeclaredMethods()) if (!m.isSynthetic() && !m.isBridge()) ms.add(m.getName());
+        check(ms.contains("_catch"), "declares _catch");
+        check(ms.contains("_goto"), "declares _goto");
+        check(ms.contains("_instanceof"), "declares _instanceof");
+        check(ms.contains("_new"), "declares _new");
+        check(ms.contains("_return"), "declares _return");
+        check(ms.contains("_try"), "declares _try");
+        check(ms.contains("add"), "declares add");
+        check(ms.contains("adjustStackForSwitch"), "declares adjustStackForSwitch");
+        check(ms.contains("and"), "declares and");
+        check(ms.contains("arraylength"), "declares arraylength");
+        check(ms.contains("arrayload"), "declares arrayload");
+        check(ms.contains("arraystore"), "declares arraystore");
+        check(ms.contains("athrow"), "declares athrow");
+        check(ms.contains("beforeJoinPoint"), "declares beforeJoinPoint");
+        check(ms.contains("beforeTry"), "declares beforeTry");
+        check(ms.contains("begin"), "declares begin");
+        check(ms.contains("beginCatchBlock"), "declares beginCatchBlock");
+        check(ms.contains("breakLabel"), "declares breakLabel");
+        check(ms.contains("canThrow"), "declares canThrow");
+        check(ms.contains("checkcast"), "declares checkcast");
+        check(ms.contains("closeLocalVariable"), "declares closeLocalVariable");
+        check(ms.contains("cmp"), "declares cmp");
+        check(ms.contains("conditionalJump"), "declares conditionalJump");
+        check(ms.contains("convert"), "declares convert");
+        check(ms.contains("debug"), "declares debug");
+        check(ms.contains("debug_label"), "declares debug_label");
+        check(ms.contains("defineBlockLocalVariable"), "declares defineBlockLocalVariable");
+        check(ms.contains("defineTemporaryLocalVariable"), "declares defineTemporaryLocalVariable");
+        check(ms.contains("div"), "declares div");
+        check(ms.contains("doesNotContinueSequentially"), "declares doesNotContinueSequentially");
+        check(ms.contains("dup"), "declares dup");
+        check(ms.contains("dup2"), "declares dup2");
+        check(ms.contains("dynGetOperation"), "declares dynGetOperation");
+        check(ms.contains("dynSetOperation"), "declares dynSetOperation");
+        check(ms.contains("dynamicArrayPopulatorCall"), "declares dynamicArrayPopulatorCall");
+        check(ms.contains("dynamicCall"), "declares dynamicCall");
+        check(ms.contains("dynamicGet"), "declares dynamicGet");
+        check(ms.contains("dynamicGetIndex"), "declares dynamicGetIndex");
+        check(ms.contains("dynamicNew"), "declares dynamicNew");
+        check(ms.contains("dynamicSet"), "declares dynamicSet");
+        check(ms.contains("dynamicSetIndex"), "declares dynamicSetIndex");
+        check(ms.contains("emitLocalVariableConversion"), "declares emitLocalVariableConversion");
+        check(ms.contains("end"), "declares end");
+        check(ms.contains("endLocalValueDef"), "declares endLocalValueDef");
+        check(ms.contains("explicitStore"), "declares explicitStore");
+        check(ms.contains("fieldType"), "declares fieldType");
+        check(ms.contains("fixParamStack"), "declares fixParamStack");
+        check(ms.contains("get2"), "declares get2");
+        check(ms.contains("get2i"), "declares get2i");
+        check(ms.contains("get2n"), "declares get2n");
+        check(ms.contains("getCompilerConstantSymbol"), "declares getCompilerConstantSymbol");
+        check(ms.contains("getCompilerConstantType"), "declares getCompilerConstantType");
+        check(ms.contains("getDynamicSignature"), "declares getDynamicSignature");
+        check(ms.contains("getField"), "declares getField");
+        check(ms.contains("getFirstTemp"), "declares getFirstTemp");
+        check(ms.contains("getLabels"), "declares getLabels");
+        check(ms.contains("getLocalLoadsOnStack"), "declares getLocalLoadsOnStack");
+        check(ms.contains("getLocalVariableTypes"), "declares getLocalVariableTypes");
+        check(ms.contains("getProgramPoint"), "declares getProgramPoint");
+        check(ms.contains("getStackSize"), "declares getStackSize");
+        check(ms.contains("getStatic"), "declares getStatic");
+        check(ms.contains("getTypesFromStack"), "declares getTypesFromStack");
+        check(ms.contains("getUsedSlotsWithLiveTemporaries"), "declares getUsedSlotsWithLiveTemporaries");
+        check(ms.contains("getWidestLiveLocals"), "declares getWidestLiveLocals");
+        check(ms.contains("gotoLoopStart"), "declares gotoLoopStart");
+        check(ms.contains("hasScope"), "declares hasScope");
+        check(ms.contains("if_acmpeq"), "declares if_acmpeq");
+        check(ms.contains("if_acmpne"), "declares if_acmpne");
+        check(ms.contains("if_icmpeq"), "declares if_icmpeq");
+        check(ms.contains("if_icmpge"), "declares if_icmpge");
+        check(ms.contains("if_icmpgt"), "declares if_icmpgt");
+        check(ms.contains("if_icmple"), "declares if_icmple");
+        check(ms.contains("if_icmplt"), "declares if_icmplt");
+        check(ms.contains("if_icmpne"), "declares if_icmpne");
+        check(ms.contains("ifeq"), "declares ifeq");
+        check(ms.contains("ifge"), "declares ifge");
+        check(ms.contains("ifgt"), "declares ifgt");
+        check(ms.contains("ifle"), "declares ifle");
+        check(ms.contains("iflt"), "declares iflt");
+        check(ms.contains("ifne"), "declares ifne");
+        check(ms.contains("ifnonnull"), "declares ifnonnull");
+        check(ms.contains("ifnull"), "declares ifnull");
+        check(ms.contains("iinc"), "declares iinc");
+        check(ms.contains("initializeMethodParameter"), "declares initializeMethodParameter");
+        check(ms.contains("invalidateSpecialName"), "declares invalidateSpecialName");
+        check(ms.contains("invoke"), "declares invoke");
+        check(ms.contains("invokeinterface"), "declares invokeinterface");
+        check(ms.contains("invokespecial"), "declares invokespecial");
+        check(ms.contains("invokestatic"), "declares invokestatic");
+        check(ms.contains("invokevirtual"), "declares invokevirtual");
+        check(ms.contains("isOptimistic"), "declares isOptimistic");
+        check(ms.contains("isReachable"), "declares isReachable");
+        check(ms.contains("isThisSlot"), "declares isThisSlot");
+        check(ms.contains("joinTo"), "declares joinTo");
+        check(ms.contains("jump"), "declares jump");
+        check(ms.contains("label"), "declares label");
+        check(ms.contains("lineNumber"), "declares lineNumber");
+        check(ms.contains("load"), "declares load");
+        check(ms.contains("loadCompilerConstant"), "declares loadCompilerConstant");
+        check(ms.contains("loadConstants"), "declares loadConstants");
+        check(ms.contains("loadEmpty"), "declares loadEmpty");
+        check(ms.contains("loadForcedInitializer"), "declares loadForcedInitializer");
+        check(ms.contains("loadHandle"), "declares loadHandle");
+        check(ms.contains("loadKey"), "declares loadKey");
+        check(ms.contains("loadNull"), "declares loadNull");
+        check(ms.contains("loadScope"), "declares loadScope");
+        check(ms.contains("loadType"), "declares loadType");
+        check(ms.contains("loadUndefined"), "declares loadUndefined");
+        check(ms.contains("lookupswitch"), "declares lookupswitch");
+        check(ms.contains("markDeadLocalVariable"), "declares markDeadLocalVariable");
+        check(ms.contains("markDeadSlots"), "declares markDeadSlots");
+        check(ms.contains("markLabelAsOptimisticCatchHandler"), "declares markLabelAsOptimisticCatchHandler");
+        check(ms.contains("markSymbolBoundariesInLvarTypesDescriptor"), "declares markSymbolBoundariesInLvarTypesDescriptor");
+        check(ms.contains("mul"), "declares mul");
+        check(ms.contains("multinewarray"), "declares multinewarray");
+        check(ms.contains("neg"), "declares neg");
+        check(ms.contains("newInstance"), "declares newInstance");
+        check(ms.contains("newStack"), "declares newStack");
+        check(ms.contains("newStringBuilder"), "declares newStringBuilder");
+        check(ms.contains("newarray"), "declares newarray");
+        check(ms.contains("onLocalStore"), "declares onLocalStore");
+        check(ms.contains("or"), "declares or");
+        check(ms.contains("pack"), "declares pack");
+        check(ms.contains("peekType"), "declares peekType");
+        check(ms.contains("pop"), "declares pop");
+        check(ms.contains("pop2"), "declares pop2");
+        check(ms.contains("popArray"), "declares popArray");
+        check(ms.contains("popBitwise"), "declares popBitwise");
+        check(ms.contains("popInteger"), "declares popInteger");
+        check(ms.contains("popNumeric"), "declares popNumeric");
+        check(ms.contains("popType"), "declares popType");
+        check(ms.contains("print"), "declares print");
+        check(ms.contains("println"), "declares println");
+        check(ms.contains("pushType"), "declares pushType");
+        check(ms.contains("putField"), "declares putField");
+        check(ms.contains("putStatic"), "declares putStatic");
+        check(ms.contains("rem"), "declares rem");
+        check(ms.contains("returnVoid"), "declares returnVoid");
+        check(ms.contains("sar"), "declares sar");
+        check(ms.contains("setFunctionNode"), "declares setFunctionNode");
+        check(ms.contains("setPreventUndefinedLoad"), "declares setPreventUndefinedLoad");
+        check(ms.contains("setSplitState"), "declares setSplitState");
+        check(ms.contains("shl"), "declares shl");
+        check(ms.contains("shr"), "declares shr");
+        check(ms.contains("stacktrace"), "declares stacktrace");
+        check(ms.contains("store"), "declares store");
+        check(ms.contains("storeCompilerConstant"), "declares storeCompilerConstant");
+        check(ms.contains("storeHidden"), "declares storeHidden");
+        check(ms.contains("storeTemp"), "declares storeTemp");
+        check(ms.contains("stringBuilderAppend"), "declares stringBuilderAppend");
+        check(ms.contains("sub"), "declares sub");
+        check(ms.contains("swap"), "declares swap");
+        check(ms.contains("tableswitch"), "declares tableswitch");
+        check(ms.contains("toString"), "declares toString");
+        check(ms.contains("uncheckedGoto"), "declares uncheckedGoto");
+        check(ms.contains("undefineLocalVariables"), "declares undefineLocalVariables");
+        check(ms.contains("xor"), "declares xor");
+        Set<String> fs = new HashSet<String>();
+        for (Field f : c.getDeclaredFields()) if (!f.isSynthetic()) fs.add(f.getName());
+        check(fs.contains("DEBUG_TRACE_LINE"), "declares field DEBUG_TRACE_LINE");
+        check(fs.contains("ERR_STREAM"), "declares field ERR_STREAM");
+        check(fs.contains("LARGE_STRING_THRESHOLD"), "declares field LARGE_STRING_THRESHOLD");
+        check(fs.contains("LINKERBOOTSTRAP"), "declares field LINKERBOOTSTRAP");
+        check(fs.contains("POPULATE_ARRAY_BOOTSTRAP"), "declares field POPULATE_ARRAY_BOOTSTRAP");
+        check(fs.contains("PRINT"), "declares field PRINT");
+        check(fs.contains("PRINTLN"), "declares field PRINTLN");
+        check(fs.contains("PRINT_STACKTRACE"), "declares field PRINT_STACKTRACE");
+        check(fs.contains("classEmitter"), "declares field classEmitter");
+        check(fs.contains("context"), "declares field context");
+        check(fs.contains("debug"), "declares field debug");
+        check(fs.contains("functionNode"), "declares field functionNode");
+        check(fs.contains("linePrefix"), "declares field linePrefix");
+        check(fs.contains("localVariableDefs"), "declares field localVariableDefs");
+        check(fs.contains("log"), "declares field log");
+        check(fs.contains("method"), "declares field method");
+        check(fs.contains("preventUndefinedLoad"), "declares field preventUndefinedLoad");
+        check(fs.contains("stack"), "declares field stack");
+        check(hasCtor(c, "jdk.nashorn.internal.codegen.ClassEmitter", "jdk.internal.org.objectweb.asm.MethodVisitor"), "declares ctor(jdk.nashorn.internal.codegen.ClassEmitter,jdk.internal.org.objectweb.asm.MethodVisitor)");
+        check(hasCtor(c, "jdk.nashorn.internal.codegen.ClassEmitter", "jdk.internal.org.objectweb.asm.MethodVisitor", "jdk.nashorn.internal.ir.FunctionNode"), "declares ctor(jdk.nashorn.internal.codegen.ClassEmitter,jdk.internal.org.objectweb.asm.MethodVisitor,jdk.nashorn.internal.ir.FunctionNode)");
+        System.out.println("PASS (" + passed + " assertions)");
+    }
+}
