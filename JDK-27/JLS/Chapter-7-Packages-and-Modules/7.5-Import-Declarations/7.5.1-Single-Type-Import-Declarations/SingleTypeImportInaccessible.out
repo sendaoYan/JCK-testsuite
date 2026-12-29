@@ -1,0 +1,2 @@
+SingleTypeImportInaccessible.java:11:9: compiler.err.not.def.public.cant.access: q.Secret, q
+1 error

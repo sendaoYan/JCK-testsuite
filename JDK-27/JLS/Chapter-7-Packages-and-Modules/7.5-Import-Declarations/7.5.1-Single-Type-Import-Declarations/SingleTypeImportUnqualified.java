@@ -3,7 +3,7 @@
  * @summary JLS 7.5.1: the TypeName of a single-type-import
  *          declaration must be qualified; an unqualified simple name is a
  *          compile-time error ('.' expected).
- * @compile/fail SingleTypeImportUnqualified.java
+ * @compile/fail/ref=SingleTypeImportUnqualified.out -XDrawDiagnostics SingleTypeImportUnqualified.java
  */
 
 import Foo;

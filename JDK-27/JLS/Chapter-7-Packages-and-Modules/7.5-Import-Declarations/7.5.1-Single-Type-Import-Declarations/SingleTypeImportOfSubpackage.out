@@ -1,0 +1,2 @@
+SingleTypeImportOfSubpackage.java:8:12: compiler.err.cant.resolve.location: kindname.class, util, , , (compiler.misc.location: kindname.package, java, null)
+1 error

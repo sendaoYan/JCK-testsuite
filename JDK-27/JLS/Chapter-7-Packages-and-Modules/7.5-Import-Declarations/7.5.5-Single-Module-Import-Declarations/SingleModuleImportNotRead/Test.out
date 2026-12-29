@@ -1,0 +1,2 @@
+C.java:3:1: compiler.err.import.module.does.not.read: m, java.sql
+1 error

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 7.5.3: it is a compile-time error if the named class or interface
  *          has no static member of the imported name.
- * @compile/fail SingleStaticImportMissingMember.java
+ * @compile/fail/ref=SingleStaticImportMissingMember.out -XDrawDiagnostics SingleStaticImportMissingMember.java
  */
 
 import static java.lang.Math.NO_SUCH_MEMBER;

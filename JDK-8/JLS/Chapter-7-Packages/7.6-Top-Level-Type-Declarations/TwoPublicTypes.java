@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 7.6 (Java SE 8): a compilation unit may contain at most one public
  *          top-level type.
- * @compile/fail TwoPublicTypes.java
+ * @compile/fail/ref=TwoPublicTypes.out -XDrawDiagnostics TwoPublicTypes.java
  */
 
 public class TwoPublicTypes {}

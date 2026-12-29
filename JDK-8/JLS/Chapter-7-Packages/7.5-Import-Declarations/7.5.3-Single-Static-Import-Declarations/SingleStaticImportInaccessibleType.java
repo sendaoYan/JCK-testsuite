@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 7.5.3 (Java SE 8): it is a compile-time error if the named type
  *          of a single-static-import declaration is not accessible.
- * @compile/fail q/Secret.java SingleStaticImportInaccessibleType.java
+ * @compile/fail/ref=SingleStaticImportInaccessibleType.out -XDrawDiagnostics q/Secret.java SingleStaticImportInaccessibleType.java
  */
 
 package p;

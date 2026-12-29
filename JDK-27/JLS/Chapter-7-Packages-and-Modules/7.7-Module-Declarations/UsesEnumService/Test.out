@@ -1,0 +1,2 @@
+module-info.java:2:19: compiler.err.service.definition.is.enum: java.time.DayOfWeek
+1 error

@@ -1,0 +1,3 @@
+SingleStaticImportMissingMember.java:8:1: compiler.err.cant.resolve.location: kindname.static, NO_SUCH_MEMBER, null, null, (compiler.misc.location: kindname.class, java.lang.Math, null)
+SingleStaticImportMissingMember.java:12:20: compiler.err.cant.resolve.location: kindname.variable, NO_SUCH_MEMBER, , , (compiler.misc.location: kindname.class, SingleStaticImportMissingMember, null)
+2 errors

@@ -1,0 +1,2 @@
+module-info.java:3:18: compiler.err.duplicate.requires: java.sql
+1 error

@@ -1,0 +1,2 @@
+TypeDeclarationBeforeImport.java:11:1: compiler.err.class.method.or.field.expected
+1 error

@@ -1,0 +1,4 @@
+SingleTypeImportUnqualified.java:9:11: compiler.err.expected: '.'
+SingleTypeImportUnqualified.java:9:12: compiler.err.expected: ';'
+SingleTypeImportUnqualified.java:11:7: compiler.err.expected3: class, interface, enum
+3 errors

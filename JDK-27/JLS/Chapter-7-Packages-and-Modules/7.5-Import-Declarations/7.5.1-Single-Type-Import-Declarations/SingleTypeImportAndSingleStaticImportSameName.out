@@ -1,0 +1,3 @@
+SingleTypeImportAndSingleStaticImportSameName.java:16:5: compiler.err.ref.ambiguous: Entry, kindname.interface, java.util.Map.Entry, java.util.Map, kindname.class, q.Holder.Entry, q.Holder
+SingleTypeImportAndSingleStaticImportSameName.java:13:1: compiler.err.already.defined.single.import: java.util.Map.Entry
+2 errors

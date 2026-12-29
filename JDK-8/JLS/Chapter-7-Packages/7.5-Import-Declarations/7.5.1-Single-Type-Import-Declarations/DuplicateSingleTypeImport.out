@@ -1,0 +1,2 @@
+DuplicateSingleTypeImport.java:9:1: compiler.err.already.defined.single.import: java.util.List
+1 error

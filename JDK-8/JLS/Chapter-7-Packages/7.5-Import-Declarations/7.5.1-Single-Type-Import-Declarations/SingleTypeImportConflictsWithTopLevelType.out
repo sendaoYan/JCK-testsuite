@@ -1,0 +1,2 @@
+SingleTypeImportConflictsWithTopLevelType.java:9:1: compiler.err.already.defined.this.unit: Vector
+1 error

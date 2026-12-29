@@ -3,7 +3,7 @@
  * @summary JLS 7.5.4: the TypeName of a static-import-on-demand
  *          declaration must be qualified; an unqualified type name is a
  *          compile-time error.
- * @compile/fail StaticImportOnDemandUnqualified.java
+ * @compile/fail/ref=StaticImportOnDemandUnqualified.out -XDrawDiagnostics StaticImportOnDemandUnqualified.java
  */
 
 import static Math.*;

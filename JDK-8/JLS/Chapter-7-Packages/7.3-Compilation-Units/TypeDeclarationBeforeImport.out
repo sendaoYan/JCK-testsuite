@@ -1,0 +1,2 @@
+TypeDeclarationBeforeImport.java:11:1: compiler.err.expected3: class, interface, enum
+1 error

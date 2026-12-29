@@ -1,0 +1,3 @@
+DuplicateSingleTypeImport.java:10:1: compiler.err.already.defined.single.import: java.util.List
+DuplicateSingleTypeImport.java:14:9: compiler.err.ref.ambiguous: List, kindname.interface, java.util.List, java.util, kindname.class, java.awt.List, java.awt
+2 errors

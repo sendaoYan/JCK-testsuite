@@ -1,0 +1,4 @@
+module-info.java:2:24: compiler.err.not.def.public: p.P, p
+module-info.java:2:5: compiler.warn.service.provided.but.not.exported.or.used: p.S
+1 error
+1 warning

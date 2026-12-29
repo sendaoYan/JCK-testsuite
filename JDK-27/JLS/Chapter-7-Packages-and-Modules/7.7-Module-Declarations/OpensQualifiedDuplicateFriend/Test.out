@@ -1,0 +1,2 @@
+module-info.java:2:24: compiler.err.conflicting.opens.to.module: friend
+1 error

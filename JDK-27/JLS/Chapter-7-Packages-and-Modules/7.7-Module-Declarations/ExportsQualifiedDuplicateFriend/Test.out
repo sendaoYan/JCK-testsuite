@@ -1,0 +1,2 @@
+module-info.java:2:26: compiler.err.conflicting.exports.to.module: friend
+1 error

@@ -1,0 +1,4 @@
+module-info.java:2:29: compiler.err.duplicate.provides: p.S, p.P
+module-info.java:2:5: compiler.warn.service.provided.but.not.exported.or.used: p.S
+1 error
+1 warning

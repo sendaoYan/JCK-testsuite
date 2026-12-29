@@ -1,0 +1,2 @@
+TypeImportOnDemandAmbiguous.java:13:9: compiler.err.ref.ambiguous: List, kindname.class, java.awt.List, java.awt, kindname.interface, java.util.List, java.util
+1 error

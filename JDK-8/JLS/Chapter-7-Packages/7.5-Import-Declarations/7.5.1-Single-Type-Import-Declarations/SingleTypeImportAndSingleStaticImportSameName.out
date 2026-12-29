@@ -1,0 +1,2 @@
+SingleTypeImportAndSingleStaticImportSameName.java:13:1: compiler.err.already.defined.static.single.import: java.util.Map.Entry
+1 error

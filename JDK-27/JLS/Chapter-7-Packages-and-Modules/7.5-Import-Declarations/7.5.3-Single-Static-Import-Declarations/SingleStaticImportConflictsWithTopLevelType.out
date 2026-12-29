@@ -1,0 +1,2 @@
+SingleStaticImportConflictsWithTopLevelType.java:11:1: compiler.err.already.defined.this.unit: p.Entry
+1 error

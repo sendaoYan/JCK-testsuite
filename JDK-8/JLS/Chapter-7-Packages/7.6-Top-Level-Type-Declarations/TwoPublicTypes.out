@@ -1,0 +1,2 @@
+TwoPublicTypes.java:10:8: compiler.err.class.public.should.be.in.file: AlsoPublic
+1 error

@@ -1,0 +1,2 @@
+module-info.java:2:14: compiler.err.package.not.visible: java.sql, (compiler.misc.not.def.access.does.not.read: m, java.sql, java.sql)
+1 error

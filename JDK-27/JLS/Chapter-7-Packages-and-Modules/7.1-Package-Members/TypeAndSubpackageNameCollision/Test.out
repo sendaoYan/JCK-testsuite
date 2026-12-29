@@ -1,0 +1,3 @@
+sub.java:4:1: compiler.err.clash.with.pkg.of.same.name: kindname.class, p.sub
+C.java:1:1: compiler.err.pkg.clashes.with.class.of.same.name: p.sub
+2 errors

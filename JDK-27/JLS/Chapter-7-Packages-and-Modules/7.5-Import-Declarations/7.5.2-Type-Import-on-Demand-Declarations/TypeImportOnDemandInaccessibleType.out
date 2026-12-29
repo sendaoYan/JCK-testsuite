@@ -1,0 +1,3 @@
+TypeImportOnDemandInaccessibleType.java:13:5: compiler.err.cant.resolve.location: kindname.class, Inner, , , (compiler.misc.location: kindname.class, p.T, null)
+TypeImportOnDemandInaccessibleType.java:10:9: compiler.err.doesnt.exist: q.Secret
+2 errors

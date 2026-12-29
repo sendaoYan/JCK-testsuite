@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 7.5.2: a simple name that is imported on demand from two different
  *          packages is ambiguous and results in a compile-time error.
- * @compile/fail TypeImportOnDemandAmbiguous.java
+ * @compile/fail/ref=TypeImportOnDemandAmbiguous.out -XDrawDiagnostics TypeImportOnDemandAmbiguous.java
  */
 
 import java.util.*;
