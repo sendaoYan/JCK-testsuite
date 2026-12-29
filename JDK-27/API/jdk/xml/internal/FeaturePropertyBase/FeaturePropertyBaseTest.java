@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.FeaturePropertyBase conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main FeaturePropertyBaseTest
+ * @run main/othervm FeaturePropertyBaseTest
  */
 public class FeaturePropertyBaseTest {
     static int passed;

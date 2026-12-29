@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.awt.Color conformance: RGB components, constants, HSB round-trip.
- * @run main ColorTest
+ * @run main/othervm ColorTest
  */
 
 

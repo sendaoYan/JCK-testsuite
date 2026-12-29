@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.JdkProperty conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main JdkPropertyTest
+ * @run main/othervm JdkPropertyTest
  */
 public class JdkPropertyTest {
     static int passed;

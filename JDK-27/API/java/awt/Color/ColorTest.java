@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.awt.Color conformance: white-box structure + black-box behavior.
- * @run main ColorTest
+ * @run main/othervm ColorTest
  */
 
 import java.lang.reflect.*;

@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.JdkXmlFeatures conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main JdkXmlFeaturesTest
+ * @run main/othervm JdkXmlFeaturesTest
  */
 public class JdkXmlFeaturesTest {
     static int passed;

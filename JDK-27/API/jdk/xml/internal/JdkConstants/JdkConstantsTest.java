@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.JdkConstants conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main JdkConstantsTest
+ * @run main/othervm JdkConstantsTest
  */
 public class JdkConstantsTest {
     static int passed;
