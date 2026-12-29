@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.XMLSecurityManager.Limit conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main LimitTest
+ * @run main/othervm LimitTest
  */
 public class LimitTest {
     static int passed;

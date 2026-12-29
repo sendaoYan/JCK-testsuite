@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.XMLSecurityManager.Processor conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main ProcessorTest
+ * @run main/othervm ProcessorTest
  */
 public class ProcessorTest {
     static int passed;

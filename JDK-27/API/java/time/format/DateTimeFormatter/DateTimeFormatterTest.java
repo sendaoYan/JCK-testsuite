@@ -2,7 +2,7 @@
  * @test
  * @summary java.time.format.DateTimeFormatter conformance: white-box shape + black-box
  *          ofPattern/ISO formatters, format/parse round-trips, locale, and error contracts.
- * @run main DateTimeFormatterTest
+ * @run main/othervm DateTimeFormatterTest
  *
  * 设计案（黑盒）：
  * 1. 契约：DateTimeFormatter 是日期时间的格式化器，不可变、线程安全，支持 pattern 与 ISO 预定义。

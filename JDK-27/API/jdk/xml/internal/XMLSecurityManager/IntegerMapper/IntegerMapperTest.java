@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.XMLSecurityManager.IntegerMapper conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main IntegerMapperTest
+ * @run main/othervm IntegerMapperTest
  */
 public class IntegerMapperTest {
     static int passed;

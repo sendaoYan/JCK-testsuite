@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.XMLSecurityManager.StringMapper conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main StringMapperTest
+ * @run main/othervm StringMapperTest
  */
 public class StringMapperTest {
     static int passed;

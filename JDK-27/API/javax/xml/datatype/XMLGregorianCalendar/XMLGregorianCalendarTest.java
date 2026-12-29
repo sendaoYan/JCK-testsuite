@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.datatype.XMLGregorianCalendar conformance: field access/mutation, timezone, comparison, normalize, equals, toXMLFormat, add, clone.
- * @run main XMLGregorianCalendarTest
+ * @run main/othervm XMLGregorianCalendarTest
  */
 
 import javax.xml.datatype.DatatypeConstants;

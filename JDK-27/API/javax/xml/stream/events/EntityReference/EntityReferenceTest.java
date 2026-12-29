@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.stream.events.EntityReference conformance: white-box structure + black-box behavior.
- * @run main EntityReferenceTest
+ * @run main/othervm EntityReferenceTest
  */
 
 import java.lang.reflect.*;

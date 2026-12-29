@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.awt.event.KeyEvent conformance: white-box structure + black-box behavior.
- * @run main KeyEventTest
+ * @run main/othervm KeyEventTest
  */
 
 import java.awt.Component;

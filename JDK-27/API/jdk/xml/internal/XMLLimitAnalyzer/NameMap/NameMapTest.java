@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.XMLLimitAnalyzer.NameMap conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main NameMapTest
+ * @run main/othervm NameMapTest
  */
 public class NameMapTest {
     static int passed;

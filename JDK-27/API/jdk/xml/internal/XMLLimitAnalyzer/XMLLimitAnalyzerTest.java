@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.XMLLimitAnalyzer conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main XMLLimitAnalyzerTest
+ * @run main/othervm XMLLimitAnalyzerTest
  */
 public class XMLLimitAnalyzerTest {
     static int passed;

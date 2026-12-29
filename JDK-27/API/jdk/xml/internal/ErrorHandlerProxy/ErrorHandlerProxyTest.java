@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.ErrorHandlerProxy conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main ErrorHandlerProxyTest
+ * @run main/othervm ErrorHandlerProxyTest
  */
 public class ErrorHandlerProxyTest {
     static int passed;

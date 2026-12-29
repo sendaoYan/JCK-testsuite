@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.xpath.XPathExpression conformance: white-box structure + black-box behavior.
- * @run main XPathExpressionTest
+ * @run main/othervm XPathExpressionTest
  */
 
 import java.lang.reflect.*;

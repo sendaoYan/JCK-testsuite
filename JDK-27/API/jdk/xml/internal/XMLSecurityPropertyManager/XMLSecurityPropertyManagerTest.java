@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.XMLSecurityPropertyManager conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main XMLSecurityPropertyManagerTest
+ * @run main/othervm XMLSecurityPropertyManagerTest
  */
 public class XMLSecurityPropertyManagerTest {
     static int passed;

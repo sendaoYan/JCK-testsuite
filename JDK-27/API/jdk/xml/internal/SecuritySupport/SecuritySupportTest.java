@@ -2,7 +2,7 @@
  * @test
  * @summary jdk.xml.internal.SecuritySupport conformance: internal package reflection.
  * @modules java.xml/jdk.xml.internal:+open
- * @run main SecuritySupportTest
+ * @run main/othervm SecuritySupportTest
  */
 public class SecuritySupportTest {
     static int passed;

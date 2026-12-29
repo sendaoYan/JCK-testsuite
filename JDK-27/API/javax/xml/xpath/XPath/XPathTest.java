@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.xpath.XPath conformance: compile, evaluate return types (nodeset/string/number/boolean/node), namespace/variable/function resolvers, reset.
- * @run main XPathTest
+ * @run main/othervm XPathTest
  */
 
 import javax.xml.namespace.NamespaceContext;

@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.catalog.CatalogFeatures conformance: white-box structure + black-box behavior.
- * @run main CatalogFeaturesTest
+ * @run main/othervm CatalogFeaturesTest
  */
 
 import java.lang.reflect.*;

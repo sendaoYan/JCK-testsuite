@@ -3,7 +3,7 @@
  * @summary java.io.Serial conformance: white-box structure (annotation meta) + black-box
  *          behavior (annotating the canonical serialization members of a Serializable
  *          class, compiler/runtime acceptance, non-applicability elsewhere).
- * @run main SerialTest
+ * @run main/othervm SerialTest
  */
 
 import java.io.Serial;
