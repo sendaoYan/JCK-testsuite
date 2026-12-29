@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 4.12.4 / 8.1.3: a local variable that is not effectively final may
  *          not be referenced from an anonymous class.
- * @compile/fail NotEffectivelyFinalAnonymousFail.java
+ * @compile/fail/ref=NotEffectivelyFinalAnonymousFail.out -XDrawDiagnostics NotEffectivelyFinalAnonymousFail.java
  */
 
 class NotEffectivelyFinalAnonymousFail {

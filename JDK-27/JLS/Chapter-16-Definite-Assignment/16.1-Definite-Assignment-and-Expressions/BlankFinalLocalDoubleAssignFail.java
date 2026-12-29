@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 16.1.8 (definite unassignment): a blank final local variable may be
  *          assigned at most once.
- * @compile/fail BlankFinalLocalDoubleAssignFail.java
+ * @compile/fail/ref=BlankFinalLocalDoubleAssignFail.out -XDrawDiagnostics BlankFinalLocalDoubleAssignFail.java
  */
 
 class BlankFinalLocalDoubleAssignFail {

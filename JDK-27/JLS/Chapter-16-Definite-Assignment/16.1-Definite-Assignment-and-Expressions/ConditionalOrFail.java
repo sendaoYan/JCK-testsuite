@@ -3,7 +3,7 @@
  * @summary JLS 16.1.3: after a || b, a variable assigned only in b is not
  *          definitely assigned (b is skipped when a is true), so reading it is a
  *          compile-time error.
- * @compile/fail ConditionalOrFail.java
+ * @compile/fail/ref=ConditionalOrFail.out -XDrawDiagnostics ConditionalOrFail.java
  */
 
 class ConditionalOrFail {

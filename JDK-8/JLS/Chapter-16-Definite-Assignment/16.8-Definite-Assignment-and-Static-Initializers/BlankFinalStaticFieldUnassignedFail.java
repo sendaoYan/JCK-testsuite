@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 16.8 (Java SE 8): a blank final static field that is never assigned
  *          in a static initializer is a compile-time error.
- * @compile/fail BlankFinalStaticFieldUnassignedFail.java
+ * @compile/fail/ref=BlankFinalStaticFieldUnassignedFail.out -XDrawDiagnostics BlankFinalStaticFieldUnassignedFail.java
  */
 
 class BlankFinalStaticFieldUnassignedFail {

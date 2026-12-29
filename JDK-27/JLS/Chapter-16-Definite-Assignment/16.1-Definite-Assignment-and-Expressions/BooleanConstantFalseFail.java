@@ -3,7 +3,7 @@
  * @summary JLS 16.1.1: after "false && (x = 1)" the right operand is never
  *          evaluated (false is a constant), so x is not definitely assigned and a
  *          subsequent read is a compile-time error.
- * @compile/fail BooleanConstantFalseFail.java
+ * @compile/fail/ref=BooleanConstantFalseFail.out -XDrawDiagnostics BooleanConstantFalseFail.java
  */
 
 class BooleanConstantFalseFail {

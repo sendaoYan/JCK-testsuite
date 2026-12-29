@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 4.12.4 / 15.27.2 (Java SE 8): a local variable that is assigned more
  *          than once is not effectively final and may not be captured by a lambda.
- * @compile/fail NotEffectivelyFinalLambdaFail.java
+ * @compile/fail/ref=NotEffectivelyFinalLambdaFail.out -XDrawDiagnostics NotEffectivelyFinalLambdaFail.java
  */
 
 class NotEffectivelyFinalLambdaFail {

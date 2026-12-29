@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 16.9: a blank final instance field may not be assigned a second
  *          time in a constructor.
- * @compile/fail BlankFinalFieldDoubleAssignFail.java
+ * @compile/fail/ref=BlankFinalFieldDoubleAssignFail.out -XDrawDiagnostics BlankFinalFieldDoubleAssignFail.java
  */
 
 class BlankFinalFieldDoubleAssignFail {

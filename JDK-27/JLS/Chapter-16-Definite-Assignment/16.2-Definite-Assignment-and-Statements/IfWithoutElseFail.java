@@ -3,7 +3,7 @@
  * @summary JLS 16.2.7: after an if statement without an else, a variable assigned
  *          only in the then-branch is not definitely assigned (the branch may be
  *          skipped), so a subsequent read is a compile-time error.
- * @compile/fail IfWithoutElseFail.java
+ * @compile/fail/ref=IfWithoutElseFail.out -XDrawDiagnostics IfWithoutElseFail.java
  */
 
 class IfWithoutElseFail {

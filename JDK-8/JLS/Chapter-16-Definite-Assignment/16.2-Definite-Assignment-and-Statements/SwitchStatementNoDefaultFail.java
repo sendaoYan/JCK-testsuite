@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 16.2.9 (Java SE 8): after a switch statement, a variable assigned
  *          only in some case arms (with no default) is not definitely assigned.
- * @compile/fail SwitchStatementNoDefaultFail.java
+ * @compile/fail/ref=SwitchStatementNoDefaultFail.out -XDrawDiagnostics SwitchStatementNoDefaultFail.java
  */
 
 class SwitchStatementNoDefaultFail {

@@ -3,7 +3,7 @@
  * @summary JLS 16.1.7: the left-hand variable of a compound assignment must be
  *          definitely assigned before the expression (its old value is read), so
  *          "int x; x += 1;" is a compile-time error.
- * @compile/fail CompoundAssignmentUnassignedFail.java
+ * @compile/fail/ref=CompoundAssignmentUnassignedFail.out -XDrawDiagnostics CompoundAssignmentUnassignedFail.java
  */
 
 class CompoundAssignmentUnassignedFail {

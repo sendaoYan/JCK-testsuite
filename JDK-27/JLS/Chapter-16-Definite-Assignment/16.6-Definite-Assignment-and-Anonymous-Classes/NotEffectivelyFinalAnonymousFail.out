@@ -1,0 +1,2 @@
+NotEffectivelyFinalAnonymousFail.java:13:52: compiler.err.cant.ref.non.effectively.final.var: x, (compiler.misc.inner.cls)
+1 error

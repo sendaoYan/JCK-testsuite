@@ -3,7 +3,7 @@
  * @summary JLS 16.2.4: a local variable declared without an initializer is not
  *          definitely assigned until an assignment statement assigns it, so
  *          reading it before then is a compile-time error.
- * @compile/fail LocalVarDeclarationNoInitFail.java
+ * @compile/fail/ref=LocalVarDeclarationNoInitFail.out -XDrawDiagnostics LocalVarDeclarationNoInitFail.java
  */
 
 class LocalVarDeclarationNoInitFail {
