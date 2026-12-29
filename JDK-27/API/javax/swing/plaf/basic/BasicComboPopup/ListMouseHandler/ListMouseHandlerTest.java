@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicComboPopup.ListMouseHandler conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main/othervm --add-opens=java.desktop/javax.swing.plaf.basic=ALL-UNNAMED ListMouseHandlerTest
  */
 

@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicTabbedPaneUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicTabbedPaneUITest
  */
 import java.lang.reflect.Modifier;

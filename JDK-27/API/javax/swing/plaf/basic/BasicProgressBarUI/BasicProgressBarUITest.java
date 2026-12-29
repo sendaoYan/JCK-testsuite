@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicProgressBarUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicProgressBarUITest
  */
 import java.lang.reflect.Modifier;

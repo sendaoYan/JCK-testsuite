@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicRadioButtonMenuItemUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicRadioButtonMenuItemUITest
  */
 import java.lang.reflect.Modifier;

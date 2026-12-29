@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.multi.MultiProgressBarUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main MultiProgressBarUITest
  */
 

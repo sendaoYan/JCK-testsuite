@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.metal.MetalInternalFrameUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main MetalInternalFrameUITest
  */
 

@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicTreeUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicTreeUITest
  */
 import java.lang.reflect.Modifier;

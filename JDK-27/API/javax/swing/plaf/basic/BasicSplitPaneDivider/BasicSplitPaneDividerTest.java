@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicSplitPaneDivider conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicSplitPaneDividerTest
  */
 import java.lang.reflect.Modifier;

@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicOptionPaneUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicOptionPaneUITest
  */
 import java.lang.reflect.Modifier;

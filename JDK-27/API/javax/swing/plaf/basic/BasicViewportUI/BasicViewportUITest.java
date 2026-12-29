@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicViewportUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicViewportUITest
  */
 import java.lang.reflect.Modifier;

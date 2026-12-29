@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicToolBarUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicToolBarUITest
  */
 import java.lang.reflect.Modifier;

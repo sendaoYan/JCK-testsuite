@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicTableHeaderUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicTableHeaderUITest
  */
 import java.lang.reflect.Modifier;

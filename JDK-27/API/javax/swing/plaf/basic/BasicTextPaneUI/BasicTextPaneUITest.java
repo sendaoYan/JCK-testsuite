@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicTextPaneUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicTextPaneUITest
  */
 import java.lang.reflect.Modifier;

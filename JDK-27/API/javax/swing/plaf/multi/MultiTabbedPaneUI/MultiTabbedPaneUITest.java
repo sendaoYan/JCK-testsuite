@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.multi.MultiTabbedPaneUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main MultiTabbedPaneUITest
  */
 

@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.metal.MetalComboBoxUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main MetalComboBoxUITest
  */
 import java.lang.reflect.Modifier;

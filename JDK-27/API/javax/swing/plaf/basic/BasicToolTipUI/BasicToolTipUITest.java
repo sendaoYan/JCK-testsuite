@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicToolTipUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicToolTipUITest
  */
 import java.lang.reflect.Modifier;

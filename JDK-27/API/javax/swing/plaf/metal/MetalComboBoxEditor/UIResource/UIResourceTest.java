@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.metal.MetalComboBoxEditor.UIResource conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main UIResourceTest
  */
 import java.lang.reflect.Modifier;

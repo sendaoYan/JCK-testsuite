@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicSpinnerUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicSpinnerUITest
  */
 import java.lang.reflect.Modifier;

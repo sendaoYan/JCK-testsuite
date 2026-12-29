@@ -1,5 +1,6 @@
 /*
  * @test
+ * @key sound
  * @summary javax.sound.midi.Receiver conformance: interface hierarchy and methods.
  * @library /lib
  * @run main ReceiverTest

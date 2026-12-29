@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicToggleButtonUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicToggleButtonUITest
  */
 import java.lang.reflect.Modifier;

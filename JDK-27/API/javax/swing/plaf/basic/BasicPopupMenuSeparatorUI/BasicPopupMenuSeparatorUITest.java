@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicPopupMenuSeparatorUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicPopupMenuSeparatorUITest
  */
 import java.lang.reflect.Modifier;

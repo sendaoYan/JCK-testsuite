@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.metal.MetalComboBoxButton conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main MetalComboBoxButtonTest
  */
 import java.lang.reflect.Modifier;

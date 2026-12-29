@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicPasswordFieldUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicPasswordFieldUITest
  */
 import java.lang.reflect.Modifier;

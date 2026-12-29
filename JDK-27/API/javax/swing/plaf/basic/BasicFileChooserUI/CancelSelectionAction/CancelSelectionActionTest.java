@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicFileChooserUI.CancelSelectionAction conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main CancelSelectionActionTest
  */
 

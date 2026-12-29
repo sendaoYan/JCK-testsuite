@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicScrollBarUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicScrollBarUITest
  */
 import java.lang.reflect.Modifier;

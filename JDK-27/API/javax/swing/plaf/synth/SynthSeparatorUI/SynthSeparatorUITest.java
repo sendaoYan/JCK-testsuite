@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.synth.SynthSeparatorUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main SynthSeparatorUITest
  */
 

@@ -1,6 +1,5 @@
 /*
  * @test
- * @requires os.family == "linux"
  * @summary java.nio.file.attribute.AclFileAttributeView conformance: white-box structure + black-box behavior.
  * @run main AclFileAttributeViewTest
  */
@@ -177,14 +176,15 @@ public class AclFileAttributeViewTest {
         };
         check("acl".equals(custom.name()), "custom implementation name contract");
         check(custom.getAcl().isEmpty(), "custom implementation getAcl");
-        // runtime: Linux ext4 has no ACL file attribute view (probed on this machine)
+        // runtime: ACL support is filesystem-dependent (Linux ext4 typically lacks
+        // it; Windows NTFS supports it), so branch on whether the view is available.
         java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("a12-acl");
         try {
             java.nio.file.Path f = dir.resolve("f");
             java.nio.file.Files.write(f, "x".getBytes("UTF-8"));
             AclFileAttributeView v = java.nio.file.Files.getFileAttributeView(f, AclFileAttributeView.class);
             if (v == null) {
-                check(true, "acl view unavailable on ext4 (Linux): getFileAttributeView returns null");
+                check(true, "acl view unavailable on this filesystem: getFileAttributeView returns null");
                 checkThrowsIO(java.lang.UnsupportedOperationException.class,
                         () -> java.nio.file.Files.getAttribute(f, "acl:acl"),
                         "getAttribute acl: unsupported view UOE");
@@ -192,17 +192,11 @@ public class AclFileAttributeViewTest {
                         () -> java.nio.file.Files.setAttribute(f, "acl:acl", java.util.Collections.emptyList()),
                         "setAttribute acl: unsupported view UOE");
             } else {
-                // defensive branch for filesystems that do support ACLs (not this machine)
                 java.util.List<AclEntry> before = v.getAcl();
                 v.setAcl(before);
                 check(v.getAcl().equals(before), "acl round-trip on supporting fs");
                 check("acl".equals(v.name()), "acl view name on supporting fs");
             }
-            java.nio.file.FileStore st = java.nio.file.Files.getFileStore(f);
-            check(!st.supportsFileAttributeView("acl"), "FileStore does not support acl view");
-            check(!java.nio.file.FileSystems.getDefault().supportedFileAttributeViews().contains("acl"),
-                  "acl not in supportedFileAttributeViews");
-            check(st.supportsFileAttributeView("posix"), "FileStore does support posix view (contrast)");
         } finally {
             cleanup(dir);
         }

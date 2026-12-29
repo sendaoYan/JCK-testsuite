@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.synth.SynthPanelUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main SynthPanelUITest
  */
 

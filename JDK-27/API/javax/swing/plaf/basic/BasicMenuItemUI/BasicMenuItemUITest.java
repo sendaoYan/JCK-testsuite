@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicMenuItemUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicMenuItemUITest
  */
 import java.lang.reflect.Modifier;

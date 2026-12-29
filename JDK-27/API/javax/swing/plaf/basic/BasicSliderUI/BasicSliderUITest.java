@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicSliderUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicSliderUITest
  */
 import java.lang.reflect.Modifier;

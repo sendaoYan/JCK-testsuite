@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary javax.swing.plaf.basic.BasicSplitPaneUI conformance: white-box structure + black-box behavior.
- * @key headful
  * @run main BasicSplitPaneUITest
  */
 import java.lang.reflect.Modifier;
