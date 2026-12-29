@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 4.1: class file version -- magic 0xCAFEBABE, supported major/minor range (major 71 accepted, too-high/too-low rejected with UnsupportedClassVersionError, nonzero minor for major<56 rejected)
+ * @summary JVMS 4.1: class file version -- magic 0xCAFEBABE, supported major/minor range (major 71 accepted, too-high/too-low/invalid-minor rejected with UnsupportedClassVersionError)
  * @run main ClassVersionTest
  */
 
@@ -70,9 +70,10 @@ public class ClassVersionTest {
         Throwable t2 = loadError("V", versionOnly(44, 0));
         check(t2 instanceof UnsupportedClassVersionError, "major 44 -> UnsupportedClassVersionError: " + t2);
 
-        // For a class file with major_version in 45..55, minor_version must be 0.
-        Throwable t3 = loadError("V", versionOnly(52, 1));
-        check(t3 instanceof ClassFormatError, "nonzero minor for major 52 -> ClassFormatError: " + t3);
+        // For a class file with major_version 56 or above, minor_version must be 0
+        // or 65535 (JVMS 4.1); a nonzero non-65535 minor is rejected.
+        Throwable t3 = loadError("V", versionOnly(71, 5));
+        check(t3 instanceof UnsupportedClassVersionError, "invalid minor for major 71 -> UnsupportedClassVersionError: " + t3);
 
         System.out.println("PASS (" + passed + " assertions)");
     }

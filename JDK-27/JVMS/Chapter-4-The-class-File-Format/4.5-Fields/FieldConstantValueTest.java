@@ -38,7 +38,7 @@ public class FieldConstantValueTest {
         ByteArrayOutputStream o = new ByteArrayOutputStream();
         DataOutputStream d = new DataOutputStream(o);
         d.writeInt(0xCAFEBABE); u2(d, 0); u2(d, 52);
-        u2(d, 14);                                     // cp_count = 14
+        u2(d, 15);                                     // cp_count = 15 (a long occupies slots #13 and #14)
         u1(d, 7); u2(d, 2); utf8(d, "X");              // #1,#2
         u1(d, 7); u2(d, 4); utf8(d, "java/lang/Object"); // #3,#4
         utf8(d, "f");               // #5
@@ -67,6 +67,8 @@ public class FieldConstantValueTest {
     public static void main(String[] args) throws Exception {
         Throwable t = loadError("X", build());
         check(t instanceof ClassFormatError, "ConstantValue type mismatch rejected: " + t);
+        check(t.getMessage() != null && t.getMessage().toLowerCase().contains("constant value"),
+              "rejection reason is the ConstantValue type mismatch, got: " + t.getMessage());
         System.out.println("PASS (" + passed + " assertions)");
     }
 }
