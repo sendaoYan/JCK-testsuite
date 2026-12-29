@@ -4,7 +4,7 @@
  *          delimiter on the last content line makes the first three
  *          consecutive double quotes the closing delimiter, leaving a
  *          stray double quote -> compile-time error.
- * @compile/fail TextBlockStrayDelimiter.java
+ * @compile/fail/ref=TextBlockStrayDelimiter.out -XDrawDiagnostics TextBlockStrayDelimiter.java
  */
 public class TextBlockStrayDelimiter {
     public static void main(String[] args) {

@@ -1,0 +1,3 @@
+DecimalExponentMissingDigits.java:9:16: compiler.err.malformed.fp.lit
+DecimalExponentMissingDigits.java:10:16: compiler.err.malformed.fp.lit
+2 errors

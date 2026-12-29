@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 3.3 (Java SE 8): a Unicode escape must be followed by exactly
  *          four hexadecimal digits; a malformed escape is a compile-time error.
- * @compile/fail UnicodeEscapeFail.java
+ * @compile/fail/ref=UnicodeEscapeFail.out -XDrawDiagnostics UnicodeEscapeFail.java
  */
 
 class UnicodeEscapeFail {

@@ -1,0 +1,4 @@
+CharacterLiteralErrors.java:10:18: compiler.err.empty.char.lit
+CharacterLiteralErrors.java:11:21: compiler.err.unclosed.char.lit
+CharacterLiteralErrors.java:11:24: compiler.err.unclosed.char.lit
+3 errors

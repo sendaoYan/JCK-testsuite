@@ -1,0 +1,7 @@
+UnicodeEscapeFail.java:9:18: compiler.err.illegal.unicode.esc
+UnicodeEscapeFail.java:9:13: compiler.err.unclosed.char.lit
+UnicodeEscapeFail.java:9:19: compiler.err.illegal.start.of.type
+UnicodeEscapeFail.java:9:20: compiler.err.unclosed.char.lit
+UnicodeEscapeFail.java:9:22: compiler.err.expected: ';'
+UnicodeEscapeFail.java:10:2: compiler.err.premature.eof
+6 errors

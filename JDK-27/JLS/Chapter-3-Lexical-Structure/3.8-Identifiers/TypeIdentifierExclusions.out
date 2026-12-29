@@ -1,0 +1,6 @@
+TypeIdentifierExclusions.java:9:7: compiler.err.restricted.type.not.allowed: record, 14
+TypeIdentifierExclusions.java:10:7: compiler.err.restricted.type.not.allowed: var, 10
+TypeIdentifierExclusions.java:11:7: compiler.err.restricted.type.not.allowed: yield, 14
+TypeIdentifierExclusions.java:12:7: compiler.err.restricted.type.not.allowed: sealed, 15
+TypeIdentifierExclusions.java:13:7: compiler.err.restricted.type.not.allowed: permits, 15
+5 errors

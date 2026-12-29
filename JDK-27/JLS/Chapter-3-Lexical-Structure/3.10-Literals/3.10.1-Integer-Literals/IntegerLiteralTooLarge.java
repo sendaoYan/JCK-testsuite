@@ -4,7 +4,7 @@
  *          larger than 2147483648 (or 2147483648 appears other than as the
  *          operand of unary minus), if a hex/octal/binary int literal does not
  *          fit in 32 bits, or if a long literal is out of 64-bit range.
- * @compile/fail IntegerLiteralTooLarge.java
+ * @compile/fail/ref=IntegerLiteralTooLarge.out -XDrawDiagnostics IntegerLiteralTooLarge.java
  */
 
 public class IntegerLiteralTooLarge {

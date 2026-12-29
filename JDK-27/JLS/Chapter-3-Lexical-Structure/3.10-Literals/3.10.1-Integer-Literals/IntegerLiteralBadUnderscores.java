@@ -3,7 +3,7 @@
  * @summary JLS 3.10.1: underscores are not allowed immediately after 0x/0b or
  *          after the last digit of a numeral, nor before the first digit of a
  *          decimal/octal numeral.
- * @compile/fail IntegerLiteralBadUnderscores.java
+ * @compile/fail/ref=IntegerLiteralBadUnderscores.out -XDrawDiagnostics IntegerLiteralBadUnderscores.java
  */
 
 public class IntegerLiteralBadUnderscores {

@@ -1,0 +1,3 @@
+EmptyHexAndBinaryLiteral.java:9:13: compiler.err.invalid.hex.number
+EmptyHexAndBinaryLiteral.java:10:13: compiler.err.invalid.binary.number
+2 errors

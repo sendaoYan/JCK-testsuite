@@ -1,0 +1,7 @@
+FloatingPointLiteralErrors.java:10:27: compiler.err.fp.number.too.large
+FloatingPointLiteralErrors.java:11:29: compiler.err.fp.number.too.large
+FloatingPointLiteralErrors.java:12:27: compiler.err.fp.number.too.small
+FloatingPointLiteralErrors.java:13:29: compiler.err.fp.number.too.small
+FloatingPointLiteralErrors.java:14:25: compiler.err.fp.number.too.large
+FloatingPointLiteralErrors.java:15:27: compiler.err.fp.number.too.large
+6 errors

@@ -1,0 +1,3 @@
+UnicodeEscapeLineTerminator.java:10:20: compiler.err.unclosed.str.lit
+UnicodeEscapeLineTerminator.java:10:27: compiler.err.unclosed.str.lit
+2 errors

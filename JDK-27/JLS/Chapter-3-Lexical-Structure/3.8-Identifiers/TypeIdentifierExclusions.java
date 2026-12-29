@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 3.8: TypeIdentifier excludes permits, record, sealed, var, and
  *          yield, so none of those may be used as a class/interface/type name.
- * @compile/fail TypeIdentifierExclusions.java
+ * @compile/fail/ref=TypeIdentifierExclusions.out -XDrawDiagnostics TypeIdentifierExclusions.java
  */
 
 // Each of the following is a contextual keyword that is not a TypeIdentifier.

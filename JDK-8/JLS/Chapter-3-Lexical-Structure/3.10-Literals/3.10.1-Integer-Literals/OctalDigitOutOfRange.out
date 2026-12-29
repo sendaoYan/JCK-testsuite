@@ -1,0 +1,3 @@
+OctalDigitOutOfRange.java:9:13: compiler.err.int.number.too.large: 08
+OctalDigitOutOfRange.java:10:13: compiler.err.int.number.too.large: 09
+2 errors

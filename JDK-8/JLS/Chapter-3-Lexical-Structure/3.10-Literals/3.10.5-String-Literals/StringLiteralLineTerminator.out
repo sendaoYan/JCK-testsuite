@@ -1,0 +1,7 @@
+StringLiteralLineTerminator.java:9:16: compiler.err.unclosed.str.lit
+StringLiteralLineTerminator.java:9:23: compiler.err.unclosed.str.lit
+StringLiteralLineTerminator.java:10:13: compiler.err.expected: token.identifier
+StringLiteralLineTerminator.java:10:16: compiler.err.unclosed.str.lit
+StringLiteralLineTerminator.java:10:23: compiler.err.unclosed.str.lit
+StringLiteralLineTerminator.java:12:1: compiler.err.premature.eof
+6 errors

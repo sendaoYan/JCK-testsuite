@@ -1,0 +1,73 @@
+ReservedKeywordsAreNotIdentifiers.java:9:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:9:17: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:10:9: compiler.err.assert.as.identifier
+ReservedKeywordsAreNotIdentifiers.java:11:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:11:16: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:12:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:13:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:13:13: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:14:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:15:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:16:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:16:13: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:17:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:17:14: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:18:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:19:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:20:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:21:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:22:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:22:15: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:23:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:24:9: compiler.err.enum.as.identifier
+ReservedKeywordsAreNotIdentifiers.java:25:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:26:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:26:14: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:27:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:28:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:28:14: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:29:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:30:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:31:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:32:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:33:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:34:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:35:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:35:12: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:36:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:36:18: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:37:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:37:13: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:38:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:38:15: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:39:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:40:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:41:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:41:16: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:42:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:42:18: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:43:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:43:15: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:44:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:45:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:45:14: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:46:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:46:15: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:47:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:47:17: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:48:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:49:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:50:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:50:21: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:51:9: compiler.err.this.as.identifier
+ReservedKeywordsAreNotIdentifiers.java:52:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:53:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:54:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:54:18: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:55:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:56:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:56:13: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:57:8: compiler.err.expected: token.identifier
+ReservedKeywordsAreNotIdentifiers.java:57:17: compiler.err.illegal.start.of.type
+ReservedKeywordsAreNotIdentifiers.java:58:8: compiler.err.expected: token.identifier
+72 errors

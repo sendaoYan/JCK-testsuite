@@ -1,0 +1,8 @@
+IntegerLiteralBadUnderscores.java:10:14: compiler.err.illegal.underscore
+IntegerLiteralBadUnderscores.java:10:15: compiler.err.expected: ';'
+IntegerLiteralBadUnderscores.java:10:17: compiler.err.expected: token.identifier
+IntegerLiteralBadUnderscores.java:11:15: compiler.err.illegal.underscore
+IntegerLiteralBadUnderscores.java:12:14: compiler.err.illegal.underscore
+IntegerLiteralBadUnderscores.java:14:15: compiler.err.illegal.underscore
+IntegerLiteralBadUnderscores.java:15:19: compiler.err.illegal.underscore
+7 errors

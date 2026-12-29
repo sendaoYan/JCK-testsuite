@@ -5,7 +5,7 @@
  *          \u005c + u005a yields a backslash followed by u005a, so inside
  *          a string literal the content has \u as an illegal escape
  *          sequence (JLS 3.10.7). Must be a compile-time error.
- * @compile/fail IllegalEscapeFromUnicode.java
+ * @compile/fail/ref=IllegalEscapeFromUnicode.out -XDrawDiagnostics IllegalEscapeFromUnicode.java
  */
 
 public class IllegalEscapeFromUnicode {

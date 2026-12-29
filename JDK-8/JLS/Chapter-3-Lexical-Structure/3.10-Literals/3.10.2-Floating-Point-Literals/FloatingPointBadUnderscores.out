@@ -1,0 +1,6 @@
+FloatingPointBadUnderscores.java:9:17: compiler.err.illegal.underscore
+FloatingPointBadUnderscores.java:10:18: compiler.err.illegal.underscore
+FloatingPointBadUnderscores.java:11:19: compiler.err.illegal.underscore
+FloatingPointBadUnderscores.java:12:18: compiler.err.illegal.underscore
+FloatingPointBadUnderscores.java:13:19: compiler.err.illegal.underscore
+5 errors

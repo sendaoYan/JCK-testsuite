@@ -3,7 +3,7 @@
  * @summary JLS 3.10.2: a non-zero floating-point literal that rounds to an IEEE
  *          754 infinity is too large (compile-time error); a non-zero literal
  *          that rounds to zero is too small (compile-time error).
- * @compile/fail FloatingPointLiteralErrors.java
+ * @compile/fail/ref=FloatingPointLiteralErrors.out -XDrawDiagnostics FloatingPointLiteralErrors.java
  */
 
 public class FloatingPointLiteralErrors {

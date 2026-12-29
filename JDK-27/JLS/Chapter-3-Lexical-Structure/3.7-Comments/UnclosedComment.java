@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 3.7: a traditional comment must be closed before the end of the
  *          file; an unterminated comment is a compile-time error.
- * @compile/fail UnclosedComment.java
+ * @compile/fail/ref=UnclosedComment.out -XDrawDiagnostics UnclosedComment.java
  */
 public class UnclosedComment {
     public static void main(String[] args) {

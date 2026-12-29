@@ -1,0 +1,5 @@
+StringIllegalEscape.java:11:18: compiler.err.illegal.esc.char
+StringIllegalEscape.java:12:18: compiler.err.illegal.esc.char
+StringIllegalEscape.java:13:18: compiler.err.illegal.esc.char
+StringIllegalEscape.java:14:18: compiler.err.illegal.esc.char
+4 errors

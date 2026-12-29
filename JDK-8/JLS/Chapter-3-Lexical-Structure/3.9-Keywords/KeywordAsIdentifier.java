@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 3.9 (Java SE 8): keywords (class) and reserved words (goto, const)
  *          cannot be used as identifiers.
- * @compile/fail KeywordAsIdentifier.java
+ * @compile/fail/ref=KeywordAsIdentifier.out -XDrawDiagnostics KeywordAsIdentifier.java
  */
 
 class KeywordAsIdentifier {

@@ -1,0 +1,3 @@
+StringLiteralCRLineTerminator.java:10:20: compiler.err.unclosed.str.lit
+StringLiteralCRLineTerminator.java:10:28: compiler.err.unclosed.str.lit
+2 errors
