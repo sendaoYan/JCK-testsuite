@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 10.3: an array's length is a final instance variable and cannot be
  *          assigned.
- * @compile/fail ArrayLengthFinal.java
+ * @compile/fail/ref=ArrayLengthFinal.out -XDrawDiagnostics ArrayLengthFinal.java
  */
 
 class ArrayLengthFinal {

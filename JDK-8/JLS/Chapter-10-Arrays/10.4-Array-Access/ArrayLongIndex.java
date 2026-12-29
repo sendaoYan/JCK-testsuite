@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 10.4 (Java SE 8): arrays must be indexed by int values; using a
  *          long index is a compile-time error.
- * @compile/fail ArrayLongIndex.java
+ * @compile/fail/ref=ArrayLongIndex.out -XDrawDiagnostics ArrayLongIndex.java
  */
 
 class ArrayLongIndex {
