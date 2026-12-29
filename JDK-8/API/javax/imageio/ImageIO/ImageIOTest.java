@@ -353,7 +353,7 @@ public class ImageIOTest {
                     () -> ImageIO.write(img, "png", (ImageOutputStream) null),
                     "write(null ImageOutputStream)");
         // writing to a File under a missing directory: ImageIO wraps the failure (probed)
-        File badDir = new File(System.getProperty("java.io.tmpdir"), "imgio-corea-ImageIO-missing-dir/x.png");
+        File badDir = new File(System.getProperty("java.io.tmpdir"), "imgio-corea-ImageIO-" + RUN + "-missing-dir/x.png");
         expectExact(IIOException.class, () -> ImageIO.write(img, "png", badDir),
                     "write(File under missing directory)");
         // unknown format to File returns false and does not create the file
@@ -372,7 +372,7 @@ public class ImageIOTest {
         expectExact(IllegalArgumentException.class, () -> ImageIO.read((ImageInputStream) null),
                     "read((ImageInputStream) null)");
         // nonexistent file: probed -> IIOException "Can't read input file!"
-        File noSuch = new File(System.getProperty("java.io.tmpdir"), "imgio-corea-ImageIO-nosuch.png");
+        File noSuch = new File(System.getProperty("java.io.tmpdir"), "imgio-corea-ImageIO-" + RUN + "-nosuch.png");
         expectExact(IIOException.class, () -> ImageIO.read(noSuch), "read(nonexistent file)");
         // empty and junk streams return null (no exception) - probed
         check(ImageIO.read(new ByteArrayInputStream(new byte[0])) == null, "read empty stream returns null");

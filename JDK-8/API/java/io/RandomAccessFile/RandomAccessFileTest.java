@@ -136,8 +136,7 @@ public class RandomAccessFileTest {
 
     // ---- 5. missing file -> FileNotFoundException ----
     static void testMissingFile() throws Exception {
-        File missing = new File(System.getProperty("java.io.tmpdir"), "jck-raf-no-such.dat");
-        missing.delete();
+        File missing = new File(System.getProperty("java.io.tmpdir"), "jck-raf-no-such-" + java.util.UUID.randomUUID() + ".dat");
         checkThrows(FileNotFoundException.class,
                     () -> new RandomAccessFile(missing, "r"),
                     "missing file in r mode -> FileNotFoundException");

@@ -491,8 +491,8 @@ public class ProcessBuilderTest {
             passed++;
         }
         // 用 tmpdir 构造缺失目录：Windows 上没有 /tmp，且消息中的路径形态随平台变化。
-        File noDir = new File(System.getProperty("java.io.tmpdir"), "lcG-no-such-dir-xyz");
-        lcDeleteRec(noDir); // 上一轮残留的目录会掩盖失败
+        File noDir = new File(System.getProperty("java.io.tmpdir"), "lcG-no-such-dir-" + java.util.UUID.randomUUID());
+        lcDeleteRec(noDir); // defensive: remove only our own unique path
         try {
             new ProcessBuilder(LC_JAVA_BIN, "-version").directory(noDir).start();
             throw new AssertionError("start() with missing working directory: expected IOException");

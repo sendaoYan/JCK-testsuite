@@ -515,8 +515,8 @@ public class ProcessBuilderTest {
         } catch (java.io.IOException expected) {
             passed++;
         }
-        File noDir = new File(System.getProperty("java.io.tmpdir"), "lcG-no-such-dir-xyz");
-        lcDeleteRec(noDir); // a directory created by an earlier round must not mask the failure
+        File noDir = new File(System.getProperty("java.io.tmpdir"), "lcG-no-such-dir-" + java.util.UUID.randomUUID());
+        lcDeleteRec(noDir); // defensive: remove only our own unique path
         try {
             new ProcessBuilder(LC_JAVA_BIN, "-version").directory(noDir).start();
             throw new AssertionError("start() with missing working directory: expected IOException");
