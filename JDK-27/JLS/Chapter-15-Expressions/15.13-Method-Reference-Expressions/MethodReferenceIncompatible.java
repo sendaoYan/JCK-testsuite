@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 15.13: a method reference must be congruent with the function
  *          type of its target; otherwise it is a compile-time error.
- * @compile/fail MethodReferenceIncompatible.java
+ * @compile/fail/ref=MethodReferenceIncompatible.out -XDrawDiagnostics MethodReferenceIncompatible.java
  */
 
 import java.util.function.Function;

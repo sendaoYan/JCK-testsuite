@@ -1,0 +1,2 @@
+IncompatibleEquality.java:11:23: compiler.err.incomparable.types: java.lang.String, int
+1 error

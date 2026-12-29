@@ -3,7 +3,7 @@
  * @summary JLS 15.27.1: the target type of a lambda expression must be a
  *          functional interface; an interface with more than one abstract
  *          method is a compile-time error.
- * @compile/fail LambdaNotFunctionalInterface.java
+ * @compile/fail/ref=LambdaNotFunctionalInterface.out -XDrawDiagnostics LambdaNotFunctionalInterface.java
  */
 
 class LambdaNotFunctionalInterface {

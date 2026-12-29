@@ -3,7 +3,7 @@
  * @summary JLS 15.27.2: a lambda expression may only capture local variables
  *          that are effectively final; a variable reassigned after being
  *          referenced is a compile-time error.
- * @compile/fail LambdaCapturesNonEffectivelyFinal.java
+ * @compile/fail/ref=LambdaCapturesNonEffectivelyFinal.out -XDrawDiagnostics LambdaCapturesNonEffectivelyFinal.java
  */
 
 class LambdaCapturesNonEffectivelyFinal {

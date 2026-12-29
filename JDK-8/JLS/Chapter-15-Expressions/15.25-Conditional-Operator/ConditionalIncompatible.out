@@ -1,0 +1,2 @@
+ConditionalIncompatible.java:12:31: compiler.err.prob.found.req: (compiler.misc.incompatible.type.in.conditional: (compiler.misc.inconvertible.types: void, java.lang.Object))
+1 error

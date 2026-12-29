@@ -1,0 +1,2 @@
+AbstractClassInstantiation.java:11:16: compiler.err.abstract.cant.be.instantiated: AbstractClassInstantiation.Shape
+1 error

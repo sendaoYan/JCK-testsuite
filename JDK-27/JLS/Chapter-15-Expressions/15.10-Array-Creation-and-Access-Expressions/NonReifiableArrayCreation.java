@@ -3,7 +3,7 @@
  * @summary JLS 15.10.1: "It is a compile-time error if the
  *          ClassOrInterfaceType is not a reifiable type."  Creating an array of
  *          a parameterized type is forbidden.
- * @compile/fail NonReifiableArrayCreation.java
+ * @compile/fail/ref=NonReifiableArrayCreation.out -XDrawDiagnostics NonReifiableArrayCreation.java
  */
 
 import java.util.List;

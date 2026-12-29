@@ -1,0 +1,2 @@
+NoApplicableMethod.java:11:9: compiler.err.cant.apply.symbol: kindname.method, m, int, java.lang.String, kindname.class, NoApplicableMethod, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.lang.String, int))
+1 error

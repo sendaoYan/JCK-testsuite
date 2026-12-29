@@ -1,0 +1,2 @@
+GenericMethodInferenceFail.java:12:21: compiler.err.prob.found.req: (compiler.misc.incompatible.upper.bounds: T, java.lang.String,java.lang.Number)
+1 error

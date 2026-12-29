@@ -3,7 +3,7 @@
  * @summary JLS 15.27.3 (Java SE 8): the result of a lambda body must be
  *          compatible with the return type of the target functional interface's
  *          method; otherwise it is a compile-time error.
- * @compile/fail LambdaIncompatibleReturn.java
+ * @compile/fail/ref=LambdaIncompatibleReturn.out -XDrawDiagnostics LambdaIncompatibleReturn.java
  */
 
 import java.util.function.Function;

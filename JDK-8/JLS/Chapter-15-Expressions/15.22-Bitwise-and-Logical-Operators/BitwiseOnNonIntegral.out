@@ -1,0 +1,2 @@
+BitwiseOnNonIntegral.java:11:18: compiler.err.operator.cant.be.applied.1: &, double, double
+1 error

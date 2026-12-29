@@ -1,0 +1,2 @@
+InstanceofIncompatible.java:11:21: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, java.lang.Integer)
+1 error

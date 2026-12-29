@@ -1,0 +1,2 @@
+MethodReferenceIncompatible.java:12:39: compiler.err.prob.found.req: (compiler.misc.invalid.mref: kindname.method, (compiler.misc.cant.apply.symbol: kindname.method, length, compiler.misc.no.args, java.lang.Integer, kindname.class, java.lang.String, (compiler.misc.arg.length.mismatch)))
+1 error

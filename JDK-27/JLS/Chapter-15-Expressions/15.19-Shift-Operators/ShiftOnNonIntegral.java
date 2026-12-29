@@ -3,7 +3,7 @@
  * @summary JLS 15.19: each operand of a shift operator must be of an integral
  *          type after unary numeric promotion; a floating-point operand is a
  *          compile-time error.
- * @compile/fail ShiftOnNonIntegral.java
+ * @compile/fail/ref=ShiftOnNonIntegral.out -XDrawDiagnostics ShiftOnNonIntegral.java
  */
 
 class ShiftOnNonIntegral {

@@ -3,7 +3,7 @@
  * @summary JLS 15.26.1 (with 5.2): a simple assignment must undergo assignment
  *          conversion; assigning an out-of-range int constant to a byte is a
  *          compile-time error.
- * @compile/fail IncompatibleAssignment.java
+ * @compile/fail/ref=IncompatibleAssignment.out -XDrawDiagnostics IncompatibleAssignment.java
  */
 
 class IncompatibleAssignment {

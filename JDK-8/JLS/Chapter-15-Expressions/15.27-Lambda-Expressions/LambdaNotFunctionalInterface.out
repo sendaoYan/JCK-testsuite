@@ -1,0 +1,2 @@
+LambdaNotFunctionalInterface.java:12:20: compiler.err.prob.found.req: (compiler.misc.not.a.functional.intf.1: LambdaNotFunctionalInterface.NotAFI, (compiler.misc.incompatible.abstracts: kindname.interface, LambdaNotFunctionalInterface.NotAFI))
+1 error

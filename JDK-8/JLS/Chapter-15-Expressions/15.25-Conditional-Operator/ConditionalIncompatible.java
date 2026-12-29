@@ -3,7 +3,7 @@
  * @summary JLS 15.25 (Java SE 8): "It is a compile-time error if either the
  *          second or the third operand expression is an invocation of a void
  *          method."
- * @compile/fail ConditionalIncompatible.java
+ * @compile/fail/ref=ConditionalIncompatible.out -XDrawDiagnostics ConditionalIncompatible.java
  */
 
 class ConditionalIncompatible {

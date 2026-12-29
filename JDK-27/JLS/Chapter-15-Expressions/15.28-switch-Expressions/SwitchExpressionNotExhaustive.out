@@ -1,0 +1,2 @@
+SwitchExpressionNotExhaustive.java:12:16: compiler.err.not.exhaustive.details,{(compiler.misc.enum.constant.pattern: SwitchExpressionNotExhaustive.Day, TUESDAY)}
+1 error

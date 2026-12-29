@@ -3,7 +3,7 @@
  * @summary JLS 15.16: a cast expression must convert between compatible types;
  *          casting between unrelated reference and primitive types is a
  *          compile-time error.
- * @compile/fail IncompatibleCast.java
+ * @compile/fail/ref=IncompatibleCast.out -XDrawDiagnostics IncompatibleCast.java
  */
 
 class IncompatibleCast {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 15.12.2.5: "If no method is the most specific, the method
  *          invocation is ambiguous and a compile-time error occurs."
- * @compile/fail AmbiguousOverload.java
+ * @compile/fail/ref=AmbiguousOverload.out -XDrawDiagnostics AmbiguousOverload.java
  */
 
 class AmbiguousOverload {

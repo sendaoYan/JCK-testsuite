@@ -4,7 +4,7 @@
  *          search for applicable methods continues with strict/loose/built-in
  *          invocations; if no applicable method is found at all, it is a
  *          compile-time error."
- * @compile/fail NoApplicableMethod.java
+ * @compile/fail/ref=NoApplicableMethod.out -XDrawDiagnostics NoApplicableMethod.java
  */
 
 class NoApplicableMethod {

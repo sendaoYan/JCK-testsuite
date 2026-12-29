@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 15.12.2 (Java SE 8): if no applicable method is found at all, it
  *          is a compile-time error.
- * @compile/fail NoApplicableMethod.java
+ * @compile/fail/ref=NoApplicableMethod.out -XDrawDiagnostics NoApplicableMethod.java
  */
 
 class NoApplicableMethod {

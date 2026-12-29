@@ -1,0 +1,2 @@
+AmbiguousOverload.java:12:9: compiler.err.ref.ambiguous: m, kindname.method, m(int,long), AmbiguousOverload, kindname.method, m(long,int), AmbiguousOverload
+1 error

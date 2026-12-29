@@ -3,7 +3,7 @@
  * @summary JLS 15.28: a switch expression must be exhaustive; a switch over an
  *          enum that omits some constants without a default is a compile-time
  *          error.
- * @compile/fail SwitchExpressionNotExhaustive.java
+ * @compile/fail/ref=SwitchExpressionNotExhaustive.out -XDrawDiagnostics SwitchExpressionNotExhaustive.java
  */
 
 class SwitchExpressionNotExhaustive {

@@ -1,0 +1,2 @@
+LambdaIncompatibleReturn.java:13:44: compiler.err.prob.found.req: (compiler.misc.incompatible.ret.type.in.lambda: (compiler.misc.inconvertible.types: java.lang.String, java.lang.Integer))
+1 error

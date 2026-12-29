@@ -1,0 +1,2 @@
+PrivateFieldAccess.java:14:17: compiler.err.report.access: secret, private, Holder
+1 error

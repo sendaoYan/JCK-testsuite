@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 15.11 (with 6.6) (Java SE 8): a field access expression may not
  *          access a private field of another top-level class.
- * @compile/fail PrivateFieldAccess.java
+ * @compile/fail/ref=PrivateFieldAccess.out -XDrawDiagnostics PrivateFieldAccess.java
  */
 
 class Holder {
