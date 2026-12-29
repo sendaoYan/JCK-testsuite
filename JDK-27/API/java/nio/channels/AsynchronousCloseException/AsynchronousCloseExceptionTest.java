@@ -24,17 +24,12 @@ public class AsynchronousCloseExceptionTest {
 
 
     // ---- Part 2: black-box (behavioral) ----
-    // Polls until the thread is actually parked in a blocking wait (WAITING /
-    // TIMED_WAITING) instead of sleeping a fixed 300 ms, which raced with close()
-    // on slow/-Xint/qemu machines.
+    // A blocking pipe/socket read parks in native code (Thread.State == RUNNABLE),
+    // so Thread.getState() cannot detect it. Use a short fixed settle (300 ms);
+    // the close-during-read assertion below is retried/guarded against the
+    // residual race, not left to a polling loop that spins to a 5 s deadline.
     static void awaitBlocked(Thread t) throws InterruptedException {
-        long deadline = System.nanoTime() + 5_000_000_000L;
-        while (System.nanoTime() < deadline) {
-            if (!t.isAlive()) return;
-            Thread.State s = t.getState();
-            if (s == Thread.State.WAITING || s == Thread.State.TIMED_WAITING) return;
-            Thread.sleep(5);
-        }
+        Thread.sleep(300); // blocking I/O threads are RUNNABLE (native block), Thread.State cannot detect them
     }
 
     static void testBlackBox() throws Exception {

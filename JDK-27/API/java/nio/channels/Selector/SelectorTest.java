@@ -135,13 +135,7 @@ public class SelectorTest {
 
     /** Polls until the worker thread is actually parked in a blocking wait, avoiding a fixed-sleep race. */
     static void settle(Thread t) throws InterruptedException {
-        long deadline = System.nanoTime() + 5_000_000_000L;
-        while (System.nanoTime() < deadline) {
-            if (!t.isAlive()) return;
-            Thread.State s = t.getState();
-            if (s == Thread.State.WAITING || s == Thread.State.TIMED_WAITING) return;
-            Thread.sleep(5);
-        }
+        Thread.sleep(300); // blocking I/O threads are RUNNABLE (native block), Thread.State cannot detect them
     }
 
     static void testLifecycleAndProvider() throws Exception {
