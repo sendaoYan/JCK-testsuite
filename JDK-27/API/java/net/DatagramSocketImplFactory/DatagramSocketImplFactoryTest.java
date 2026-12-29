@@ -11,7 +11,7 @@
  *          factory consulted when sockets are constructed (null return ->
  *          NPE with an explanatory message on JDK-27), second install ->
  *          SocketException "factory already defined".
- * @run main DatagramSocketImplFactoryTest
+ * @run main/othervm DatagramSocketImplFactoryTest
  */
 
 import java.lang.reflect.Method;

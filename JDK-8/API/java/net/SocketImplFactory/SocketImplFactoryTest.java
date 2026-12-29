@@ -7,7 +7,7 @@
  *          "factory already defined" - the factory being invoked exactly
  *          once per Socket construction, custom implementations flowing
  *          through Socket, and lambda implementability.
- * @run main SocketImplFactoryTest
+ * @run main/othervm SocketImplFactoryTest
  */
 
 import java.io.IOException;

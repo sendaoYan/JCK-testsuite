@@ -7,7 +7,7 @@
  *          -> Error "factory already defined"), and full integration where a registered
  *          factory routes URLConnection.getContent() for a file: URL.
           (Java 8 source level.)
- * @run main ContentHandlerFactoryTest
+ * @run main/othervm ContentHandlerFactoryTest
  */
 
 import java.lang.reflect.*;

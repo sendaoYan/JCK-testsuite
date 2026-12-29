@@ -9,7 +9,7 @@
  *          scheme -> MalformedURLException, and built-in protocols still working after
  *          factory installation.
           (Java 8 source level.)
- * @run main URLStreamHandlerFactoryTest
+ * @run main/othervm URLStreamHandlerFactoryTest
  */
 
 import java.lang.reflect.*;

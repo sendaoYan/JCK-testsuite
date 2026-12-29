@@ -10,7 +10,7 @@
  *          factory, consults it when sockets are constructed (a null return
  *          makes new DatagramSocket fail with NPE), and rejects any second
  *          install with SocketException "factory already defined".
- * @run main DatagramSocketImplFactoryTest
+ * @run main/othervm DatagramSocketImplFactoryTest
  */
 
 import java.lang.reflect.Method;

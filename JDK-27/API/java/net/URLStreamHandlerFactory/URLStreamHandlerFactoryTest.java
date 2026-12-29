@@ -8,7 +8,7 @@
  *          equals/hashCode with literal-IP hosts, relative context resolution), unknown
  *          scheme -> MalformedURLException, and built-in protocols still working after
  *          factory installation.
- * @run main URLStreamHandlerFactoryTest
+ * @run main/othervm URLStreamHandlerFactoryTest
  */
 
 import java.lang.reflect.*;

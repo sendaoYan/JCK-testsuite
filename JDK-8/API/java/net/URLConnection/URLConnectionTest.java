@@ -6,7 +6,7 @@
  *          file: real connections (length/type/lastModified/stream identity/content),
  *          guessContentTypeFromName/FromStream tables, FileNameMap, ContentHandlerFactory
  *          integration and its set-once Error. (Java 8 source level.)
- * @run main URLConnectionTest
+ * @run main/othervm URLConnectionTest
  */
 
 import java.lang.reflect.*;

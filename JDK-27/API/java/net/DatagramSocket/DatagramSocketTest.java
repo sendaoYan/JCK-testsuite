@@ -14,7 +14,7 @@
  *          the one-shot DatagramSocketImplFactory ("factory already defined").
  *          All sockets loopback / wildcard-bound ephemeral; every receive
  *          bounded by SoTimeout.
- * @run main DatagramSocketTest
+ * @run main/othervm DatagramSocketTest
  */
 
 import java.lang.reflect.*;

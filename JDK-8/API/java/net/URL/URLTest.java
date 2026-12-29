@@ -11,7 +11,7 @@
  *          URLStreamHandlerFactory registration, and URLConnection state machine
  *          via a handler-provided connection. Network access is limited to
  *          localhost file: URLs only (no sockets to remote hosts).
- * @run main URLTest
+ * @run main/othervm URLTest
  */
 
 import java.io.ByteArrayInputStream;

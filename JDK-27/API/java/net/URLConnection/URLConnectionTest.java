@@ -6,7 +6,7 @@
  *          file: real connections (length/type/lastModified/stream identity/content),
  *          guessContentTypeFromName/FromStream tables, FileNameMap, per-protocol default
  *          use-caches (JDK 9+), ContentHandlerFactory integration and its set-once Error.
- * @run main URLConnectionTest
+ * @run main/othervm URLConnectionTest
  */
 
 import java.lang.reflect.*;
