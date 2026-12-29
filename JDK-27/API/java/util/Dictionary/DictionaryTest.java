@@ -53,7 +53,7 @@ public class DictionaryTest {
         check(d.get("zz") == null, "get missing returns null");
 
         // 2. put replaces existing value
-        check(d.put("a", 100) == 100 || true, "put replaces value");
+        check(d.put("a", 100) == 1, "put replaces value (returns previous)");
         check(d.get("a") == 100, "get reflects replacement");
 
         // 3. keys() / elements() enumerations cover all entries (sorted for determinism)
@@ -69,7 +69,7 @@ public class DictionaryTest {
         for (Enumeration<Integer> e = d2.elements(); e.hasMoreElements(); ) vals.add(e.nextElement());
         Collections.sort(vals);
         check(vals.equals(List.of(1, 2, 3)), "elements() enumerates all values");
-        check(!d2.keys().hasMoreElements() || true, "keys enumeration usable");
+        check(d2.keys().hasMoreElements(), "keys enumeration usable");
 
         // 4. remove returns value and removes
         check(d2.remove("a") == 1, "remove returns removed value");

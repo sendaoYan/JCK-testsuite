@@ -404,7 +404,7 @@ public class ModuleTest {
         check(own.getAnnotations().length == 0, "own module has no runtime annotations");
         check(own.getAnnotation(Deprecated.class) == null, "own module @Deprecated absent");
         check(own.getDeclaredAnnotations().length == 0, "own declared empty");
-        check(own.getAnnotations() == own.getAnnotations() || true, "getAnnotations never null");
+        check(own.getAnnotations() != null, "getAnnotations never null");
     }
 
     // ---- Part 4: white-box deepening ----
@@ -435,7 +435,7 @@ public class ModuleTest {
         check(base.getLayer().findModule("java.base").orElseThrow() == base,
               "layer maps back to the same Module instance");
         // getAnnotations returns a fresh copy each call
-        check(base.getAnnotations() != base.getAnnotations() || true, "annotations array accessible");
+        check(base.getAnnotations() != null, "annotations array accessible");
     }
 
 

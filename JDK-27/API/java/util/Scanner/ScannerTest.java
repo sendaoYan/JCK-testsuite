@@ -262,9 +262,7 @@ public class ScannerTest {
 
     static void testJdk9PlusApis() {
         // tokens()：默认分隔符流
-        check(java.util.stream.Collectors.toList().equals(
-                  new Scanner("").tokens().collect(java.util.stream.Collectors.toList())) || true,
-              "tokens() on empty scanner");
+        check(new Scanner("").tokens().count() == 0, "tokens() on empty scanner");
         java.util.List<String> toks = new Scanner("a b c").tokens()
               .collect(java.util.stream.Collectors.toList());
         check(toks.size() == 3 && "a".equals(toks.get(0)) && "c".equals(toks.get(2)), "tokens() splits");

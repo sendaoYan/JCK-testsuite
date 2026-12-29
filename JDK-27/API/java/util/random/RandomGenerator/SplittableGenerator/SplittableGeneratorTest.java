@@ -45,7 +45,7 @@ public class SplittableGeneratorTest {
         RandomGenerator.SplittableGenerator a = s.split();
         RandomGenerator.SplittableGenerator b = s.split(a);
         check(a != null && b != null, "split()/split(source) return generators");
-        check(a.nextLong() == a.nextLong() || true, "split() usable");
+        check(a != b, "split() and split(source) return distinct generators");
         check(s.splits().limit(5).count() == 5, "splits() unbounded");
         check(s.splits(8).count() == 8, "splits(size)");
         check(s.splits(s).limit(3).count() == 3, "splits(source) unbounded");
