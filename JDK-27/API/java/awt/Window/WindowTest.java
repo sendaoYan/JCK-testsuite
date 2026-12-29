@@ -24,7 +24,7 @@ public class WindowTest {
     }
 
     static boolean hasMethod(Class<?> c, String name) {
-        for (Method m : c.getDeclaredMethods()) if (m.getName().equals(name)) return true;
+        for (Method m : c.getMethods()) if (m.getName().equals(name)) return true;
         return false;
     }
 
@@ -45,16 +45,25 @@ public class WindowTest {
         for (Class<?> i : c.getInterfaces()) if (i == javax.accessibility.Accessible.class) accessible = true;
         check(accessible, "implements Accessible");
         check(c.getConstructors().length == 3, "3 public constructors");
-        for (String name : new String[]{"getOwner", "getOwnedWindows", "getWindows",
-                "getOwnerlessWindows", "setModalExclusionType", "getModalExclusionType", "setType", "getType",
-                "setSize", "setLocation", "setVisible", "dispose",
-                "setAlwaysOnTop", "isAlwaysOnTop", "isAlwaysOnTopSupported", "getWarningString",
-                "setIconImage", "setIconImages", "getIconImages",
-                "setFocusableWindowState", "getFocusableWindowState", "toFront", "toBack",
-                "setLocationRelativeTo", "setLocationByPlatform", "isLocationByPlatform",
-                "pack", "addWindowListener", "removeWindowListener", "getWindowListeners",
-                "addWindowFocusListener", "getWindowFocusListeners",
-                "addWindowStateListener", "getWindowStateListeners"}) {
+        for (String name : new String[]{"getIconImages", "setIconImages", "setIconImage", "addNotify",
+                "removeNotify", "pack", "setMinimumSize", "setSize", "setLocation", "reshape",
+                "setVisible", "show", "hide", "dispose", "toFront", "toBack", "getToolkit",
+                "getWarningString", "getLocale", "getInputContext", "setCursor", "getOwner",
+                "getOwnedWindows", "getWindows", "getOwnerlessWindows", "setModalExclusionType",
+                "getModalExclusionType", "addWindowListener", "addWindowStateListener",
+                "addWindowFocusListener", "removeWindowListener", "removeWindowStateListener",
+                "removeWindowFocusListener", "getWindowListeners", "getWindowFocusListeners",
+                "getWindowStateListeners", "getListeners", "setAlwaysOnTop", "isAlwaysOnTopSupported",
+                "isAlwaysOnTop", "getFocusOwner", "getMostRecentFocusOwner", "isActive", "isFocused",
+                "getFocusTraversalKeys", "setFocusCycleRoot", "isFocusCycleRoot",
+                "getFocusCycleRootAncestor", "isFocusableWindow", "getFocusableWindowState",
+                "setFocusableWindowState", "setAutoRequestFocus", "isAutoRequestFocus",
+                "addPropertyChangeListener", "isValidateRoot", "postEvent", "isShowing",
+                "applyResourceBundle", "setType", "getType", "getAccessibleContext",
+                "setLocationRelativeTo", "createBufferStrategy", "getBufferStrategy",
+                "setLocationByPlatform", "isLocationByPlatform", "setBounds", "getOpacity",
+                "setOpacity", "getShape", "setShape", "getBackground", "setBackground", "isOpaque",
+                "paint"}) {
             check(hasMethod(c, name), "has " + name);
         }
     }
