@@ -6,11 +6,15 @@
 
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Comparator;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.prefs.AbstractPreferences;
 import java.util.prefs.Preferences;
 import java.util.prefs.PreferencesFactory;
+import java.util.stream.Stream;
 
 public class PreferencesFactoryTest {
     static int passed;
@@ -111,9 +115,39 @@ public class PreferencesFactoryTest {
     }
 
     public static void main(String[] args) throws Exception {
-        try { testContracts(); } catch (Exception e) { throw new RuntimeException(e); }
-        testWhiteBox();
-        testBlackBox();
-        System.out.println("PASS (" + passed + " assertions)");
+        // Redirect the preferences roots to an isolated temp directory before any
+        // Preferences.userRoot()/systemRoot() call, so the default file-backed factory
+        // never writes ~/.java/.userPrefs; restore the properties and remove the
+        // directory afterwards.
+        Path prefsRoot = Files.createTempDirectory("jck-prefs-");
+        String userProp = "java.util.prefs.userRoot";
+        String sysProp = "java.util.prefs.systemRoot";
+        String oldUser = System.getProperty(userProp);
+        String oldSys = System.getProperty(sysProp);
+        try {
+            System.setProperty(userProp, prefsRoot.resolve("user").toString());
+            System.setProperty(sysProp, prefsRoot.resolve("sys").toString());
+            try { testContracts(); } catch (Exception e) { throw new RuntimeException(e); }
+            testWhiteBox();
+            testBlackBox();
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            restore(userProp, oldUser);
+            restore(sysProp, oldSys);
+            deleteRecursively(prefsRoot);
+        }
+    }
+
+    static void restore(String key, String old) {
+        if (old == null) System.clearProperty(key);
+        else System.setProperty(key, old);
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (Stream<Path> s = Files.walk(p)) {
+            s.sorted(Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }
