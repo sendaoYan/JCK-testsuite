@@ -52,9 +52,9 @@ public class SettingControlTest {
         check(abstractCount == 3, "sc exactly 3 abstract methods (combine/setValue/getValue), got " + abstractCount);
         try { SettingControl.class.getDeclaredConstructor(); check(true, "sc default ctor declared (protected)"); }
         catch (Throwable t) { check(false, "sc default ctor: " + t); }
-        // SettingControl cannot be instantiated directly
+        // SettingControl cannot be instantiated directly (abstract + protected ctor)
         try { Class.forName("jdk.jfr.SettingControl").newInstance(); check(false, "sc direct instantiation should fail"); }
-        catch (Throwable t) { check(true, "sc direct instantiation fails: " + t.getClass().getSimpleName()); }
+        catch (InstantiationException | IllegalAccessException expected) { check(true, "sc direct instantiation fails: " + expected.getClass().getSimpleName()); }
     }
 
     static void testDeepCustomControlSemantics() {
