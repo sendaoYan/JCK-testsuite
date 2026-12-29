@@ -12,7 +12,6 @@ import java.nio.channels.Selector;
 import java.nio.channels.ServerSocketChannel;
 import java.nio.channels.SocketChannel;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.locks.LockSupport;
 
 public class SelectorTest {
     static int passed;
@@ -38,9 +37,15 @@ public class SelectorTest {
         throw new AssertionError(msg + ": expected " + ex.getName() + " but nothing thrown");
     }
 
-    /** Bounded settle (poll-with-timeout, < 0.5 s) so a daemon thread reliably enters a blocking op. */
-    static void settle() {
-        LockSupport.parkNanos(300_000_000L);
+    /** Polls until the worker thread is actually parked in a blocking wait, avoiding a fixed-sleep race. */
+    static void settle(Thread t) throws InterruptedException {
+        long deadline = System.nanoTime() + 5_000_000_000L;
+        while (System.nanoTime() < deadline) {
+            if (!t.isAlive()) return;
+            Thread.State s = t.getState();
+            if (s == Thread.State.WAITING || s == Thread.State.TIMED_WAITING) return;
+            Thread.sleep(5);
+        }
     }
 
     static void testSelector() throws Exception {
@@ -288,7 +293,7 @@ public class SelectorTest {
             reader.setDaemon(true);
             reader.start();
             started.await();
-            settle(); // let the daemon enter the blocking select (bounded)
+            settle(reader); // let the daemon enter the blocking select (bounded)
             sel.close();
             reader.join(10_000);
             check(!reader.isAlive(), "blocked select thread finished after close (bounded)");
