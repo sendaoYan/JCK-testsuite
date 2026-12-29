@@ -1,0 +1,2 @@
+VarNoInitializerFail.java:10:13: compiler.err.cant.infer.local.var.type: x, (compiler.misc.local.missing.init)
+1 error

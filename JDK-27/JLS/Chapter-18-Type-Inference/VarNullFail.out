@@ -1,0 +1,2 @@
+VarNullFail.java:10:13: compiler.err.cant.infer.local.var.type: x, (compiler.misc.local.cant.infer.null)
+1 error

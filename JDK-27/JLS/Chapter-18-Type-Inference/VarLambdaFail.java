@@ -3,7 +3,7 @@
  * @summary JLS 14.4.1 / 18: a local variable declared with var cannot be
  *          initialized with a lambda (or method reference) because it needs an
  *          explicit target type.
- * @compile/fail VarLambdaFail.java
+ * @compile/fail/ref=VarLambdaFail.out -XDrawDiagnostics VarLambdaFail.java
  */
 
 class VarLambdaFail {

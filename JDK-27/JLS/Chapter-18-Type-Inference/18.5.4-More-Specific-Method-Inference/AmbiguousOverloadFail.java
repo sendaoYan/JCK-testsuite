@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 18.5.4 / 15.12.2.5: when two applicable overloads are equally
  *          specific, the invocation is ambiguous and is a compile-time error.
- * @compile/fail AmbiguousOverloadFail.java
+ * @compile/fail/ref=AmbiguousOverloadFail.out -XDrawDiagnostics AmbiguousOverloadFail.java
  */
 
 class AmbiguousOverloadFail {

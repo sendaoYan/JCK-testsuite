@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.4.1 / 18: a local variable declared with var must have an
  *          initializer so its type can be inferred.
- * @compile/fail VarNoInitializerFail.java
+ * @compile/fail/ref=VarNoInitializerFail.out -XDrawDiagnostics VarNoInitializerFail.java
  */
 
 class VarNoInitializerFail {
