@@ -1,0 +1,2 @@
+NonConstantCaseLabel.java:13:18: compiler.err.const.expr.req
+1 error
