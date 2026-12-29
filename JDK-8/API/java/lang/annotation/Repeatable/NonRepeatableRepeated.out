@@ -1,0 +1,2 @@
+NonRepeatableRepeated.java:16:1: compiler.err.duplicate.annotation.missing.container: Plain, java.lang.annotation.Repeatable
+1 error

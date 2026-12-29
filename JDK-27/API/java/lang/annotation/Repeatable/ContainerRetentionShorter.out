@@ -1,0 +1,2 @@
+ContainerRetentionShorter.java:19:1: compiler.err.invalid.repeatable.annotation.retention: Container, CLASS, Rep, RUNTIME
+1 error

@@ -3,7 +3,7 @@
  * @summary java.lang.annotation.Repeatable negative: a containing annotation type applicable to
  *          fewer targets than the repeatable annotation type is a compile-time error at the use
  *          site (javac: "containing annotation type ... applicable to more targets ...").
- * @compile/fail ContainerTargetNotApplicable.java
+ * @compile/fail/ref=ContainerTargetNotApplicable.out -XDrawDiagnostics ContainerTargetNotApplicable.java
  */
 
 import java.lang.annotation.ElementType;

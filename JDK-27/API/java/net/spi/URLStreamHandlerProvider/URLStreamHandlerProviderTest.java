@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.net.spi.URLStreamHandlerProvider conformance: white-box structure + black-box anonymous impl.
- * @run main URLStreamHandlerProviderTest
+ * @run main/othervm URLStreamHandlerProviderTest
  */
 
 import java.lang.reflect.Constructor;

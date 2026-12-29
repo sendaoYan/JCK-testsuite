@@ -1,0 +1,2 @@
+ContainerTargetNotApplicable.java:27:5: compiler.err.invalid.repeatable.annotation.incompatible.target: Container2, Rep2
+1 error

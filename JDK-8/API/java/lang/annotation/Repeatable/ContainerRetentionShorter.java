@@ -3,7 +3,7 @@
  * @summary java.lang.annotation.Repeatable negative: a containing annotation type whose retention
  *          is shorter than the repeatable annotation type is a compile-time error (javac:
  *          "retention of containing annotation type (...) is shorter than ...").
- * @compile/fail ContainerRetentionShorter.java
+ * @compile/fail/ref=ContainerRetentionShorter.out -XDrawDiagnostics ContainerRetentionShorter.java
  */
 
 import java.lang.annotation.Repeatable;

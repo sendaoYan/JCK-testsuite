@@ -1,15 +1,12 @@
 /*
  * @test
- * @summary JLS 3.9: the underscore _ is a keyword (since Java SE 9) and may not
- *          be used as a one-character identifier in any position: field, local
- *          variable, method name, or type name.
+ * @summary JLS 3.9: the underscore _ is a reserved name and may not be used as a
+ *          field name, method name, or type name. (As a local variable with an
+ *          initializer it is an unnamed variable, which is legal in this release.)
  * @compile/fail/ref=UnderscoreKeywordContexts.out -XDrawDiagnostics UnderscoreKeywordContexts.java
  */
 public class UnderscoreKeywordContexts {
-    int _ = 1;          // field
-    void _() {}         // method name
-    class _ {}          // nested type name
-    void m() {
-        int _ = 2;      // local variable
-    }
+    int _ = 1;          // field name: illegal
+    void _() {}         // method name: illegal
+    class _ {}          // nested type name: illegal
 }

@@ -263,52 +263,24 @@ public class PreferencesTest {
     }
 
     public static void main(String[] args) throws Exception {
-        // Isolate the file-backed prefs root to a per-JVM temp dir so that
-        // concurrent test JVMs (conc>1) don't contend on the shared
-        // ~/.java/.userPrefs lock file (BackingStoreException: Couldn't get file lock).
-        String userProp = "java.util.prefs.userRoot";
-        String sysProp = "java.util.prefs.systemRoot";
-        String oldUser = System.getProperty(userProp);
-        String oldSys = System.getProperty(sysProp);
-        String pfr = System.getProperty("java.io.tmpdir") + "/jck-prefs-" + java.util.UUID.randomUUID();
-        System.setProperty(userProp, pfr);
-        System.setProperty(sysProp, pfr + "-sys");
+        // The whole test runs against a custom in-memory PreferencesFactory so
+        // no real preference store is written (no ~/.java/.userPrefs lock
+        // contention across concurrent test JVMs). The factory is cached on the
+        // first userRoot()/systemRoot() call, so it MUST be installed before any
+        // Preferences access below.
+        String old = System.getProperty("java.util.prefs.PreferencesFactory");
+        System.setProperty("java.util.prefs.PreferencesFactory", "PreferencesTest$MemFactory");
         try {
-            try { testContracts(); } catch (Exception e) { throw new RuntimeException(e); }
-            String old = System.getProperty("java.util.prefs.PreferencesFactory");
-            System.setProperty("java.util.prefs.PreferencesFactory", "PreferencesTest$MemFactory");
-            try {
-                testWhiteBox();
-                testBlackBox();
-            } finally {
-                if (old == null) {
-                    System.clearProperty("java.util.prefs.PreferencesFactory");
-                } else {
-                    System.setProperty("java.util.prefs.PreferencesFactory", old);
-                }
-            }
+            testContracts();
+            testWhiteBox();
+            testBlackBox();
             System.out.println("PASS (" + passed + " assertions)");
         } finally {
-            restoreProp(userProp, oldUser);
-            restoreProp(sysProp, oldSys);
-            deletePrefsTree(pfr);
-            deletePrefsTree(pfr + "-sys");
-        }
-    }
-
-    static void restoreProp(String key, String old) {
-        if (old == null) System.clearProperty(key);
-        else System.setProperty(key, old);
-    }
-
-    static void deletePrefsTree(String path) {
-        try {
-            java.nio.file.Path p = java.nio.file.Paths.get(path);
-            if (!java.nio.file.Files.exists(p)) return;
-            try (java.util.stream.Stream<java.nio.file.Path> s = java.nio.file.Files.walk(p)) {
-                s.sorted(java.util.Comparator.reverseOrder())
-                 .forEach(x -> { try { java.nio.file.Files.deleteIfExists(x); } catch (Exception ignore) { } });
+            if (old == null) {
+                System.clearProperty("java.util.prefs.PreferencesFactory");
+            } else {
+                System.setProperty("java.util.prefs.PreferencesFactory", old);
             }
-        } catch (Exception ignore) { }
+        }
     }
 }

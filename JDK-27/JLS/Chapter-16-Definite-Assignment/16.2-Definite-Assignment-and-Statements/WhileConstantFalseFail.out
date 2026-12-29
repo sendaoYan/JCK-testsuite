@@ -1,3 +1,0 @@
-WhileConstantFalseFail.java:12:23: compiler.err.unreachable.stmt
-WhileConstantFalseFail.java:13:17: compiler.err.var.might.not.have.been.initialized: x
-2 errors
