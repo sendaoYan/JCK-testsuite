@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 9.3.1 (Java SE 8): a field initializer in an interface may not refer to
  *          a field declared later by simple name.
- * @compile/fail InterfaceFieldForwardReference.java
+ * @compile/fail/ref=InterfaceFieldForwardReference.out -XDrawDiagnostics InterfaceFieldForwardReference.java
  */
 
 interface InterfaceFieldForwardReference {

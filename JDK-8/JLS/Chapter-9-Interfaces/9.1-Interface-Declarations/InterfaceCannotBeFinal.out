@@ -1,0 +1,2 @@
+InterfaceCannotBeFinal.java:8:7: compiler.err.illegal.combination.of.modifiers: interface, final
+1 error

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 9.1.1.4: a class that is not a permitted direct subclass of a
  *          sealed interface may not implement it.
- * @compile/fail SealedInterfaceDirectSubclassNotPermitted.java
+ * @compile/fail/ref=SealedInterfaceDirectSubclassNotPermitted.out -XDrawDiagnostics SealedInterfaceDirectSubclassNotPermitted.java
  */
 
 sealed interface Shape permits Circle {}

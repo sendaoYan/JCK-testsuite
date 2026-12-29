@@ -1,0 +1,2 @@
+PrivateStaticInterfaceMethodSemicolonBody.java:9:25: compiler.err.missing.meth.body.or.decl.abstract: m(), PrivateStaticInterfaceMethodSemicolonBody
+1 error

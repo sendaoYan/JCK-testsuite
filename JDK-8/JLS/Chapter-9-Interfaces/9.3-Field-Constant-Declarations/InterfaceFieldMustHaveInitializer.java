@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 9.3 (Java SE 8): every field in an interface is implicitly final, so it
  *          must have an initializer.
- * @compile/fail InterfaceFieldMustHaveInitializer.java
+ * @compile/fail/ref=InterfaceFieldMustHaveInitializer.out -XDrawDiagnostics InterfaceFieldMustHaveInitializer.java
  */
 
 interface InterfaceFieldMustHaveInitializer {

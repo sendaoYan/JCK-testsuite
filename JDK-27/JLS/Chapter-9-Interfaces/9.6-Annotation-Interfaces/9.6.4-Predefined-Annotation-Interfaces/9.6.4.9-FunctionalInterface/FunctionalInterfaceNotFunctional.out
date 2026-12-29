@@ -1,0 +1,2 @@
+FunctionalInterfaceNotFunctional.java:8:1: compiler.err.bad.functional.intf.anno.1: (compiler.misc.not.a.functional.intf.1: FunctionalInterfaceNotFunctional, (compiler.misc.incompatible.abstracts: kindname.interface, FunctionalInterfaceNotFunctional))
+1 error

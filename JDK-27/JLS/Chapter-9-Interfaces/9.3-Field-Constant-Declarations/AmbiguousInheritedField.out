@@ -1,0 +1,2 @@
+AmbiguousInheritedField.java:19:52: compiler.err.ref.ambiguous: YELLOW, kindname.variable, YELLOW, RainbowColors, kindname.variable, YELLOW, PrintColors
+1 error

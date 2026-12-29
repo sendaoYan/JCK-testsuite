@@ -1,0 +1,2 @@
+AnnotationElementSelfReference.java:9:36: compiler.err.cyclic.annotation.element: AnnotationElementSelfReference
+1 error

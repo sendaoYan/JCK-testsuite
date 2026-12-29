@@ -1,0 +1,2 @@
+InterfaceMethodCannotBeSynchronized.java:9:23: compiler.err.mod.not.allowed.here: synchronized
+1 error

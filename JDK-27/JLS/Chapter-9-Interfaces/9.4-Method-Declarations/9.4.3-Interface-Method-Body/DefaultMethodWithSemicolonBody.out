@@ -1,0 +1,2 @@
+DefaultMethodWithSemicolonBody.java:9:18: compiler.err.missing.meth.body.or.decl.abstract: m(), DefaultMethodWithSemicolonBody
+1 error

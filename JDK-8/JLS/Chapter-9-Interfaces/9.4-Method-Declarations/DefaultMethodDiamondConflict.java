@@ -3,7 +3,7 @@
  * @summary JLS 9.4.1.3 (Java SE 8): when a class or interface inherits two default
  *          methods with override-equivalent signatures, the conflict must be
  *          resolved by an overriding declaration.
- * @compile/fail DefaultMethodDiamondConflict.java
+ * @compile/fail/ref=DefaultMethodDiamondConflict.out -XDrawDiagnostics DefaultMethodDiamondConflict.java
  */
 
 interface A { default void m() {} }

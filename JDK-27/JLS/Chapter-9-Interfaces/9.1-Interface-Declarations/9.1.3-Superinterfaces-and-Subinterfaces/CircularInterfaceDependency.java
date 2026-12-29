@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 9.1.3: it is a compile-time error if an interface depends on
  *          itself.
- * @compile/fail CircularInterfaceDependency.java
+ * @compile/fail/ref=CircularInterfaceDependency.out -XDrawDiagnostics CircularInterfaceDependency.java
  */
 
 interface CircularInterfaceDependency extends Other {}

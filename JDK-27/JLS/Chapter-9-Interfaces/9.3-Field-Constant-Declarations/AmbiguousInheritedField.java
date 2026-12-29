@@ -3,7 +3,7 @@
  * @summary JLS 9.3 (Example 9.3-1): if an interface inherits two fields with the
  *          same name, any reference to the field by simple name is ambiguous and
  *          causes a compile-time error.
- * @compile/fail AmbiguousInheritedField.java
+ * @compile/fail/ref=AmbiguousInheritedField.out -XDrawDiagnostics AmbiguousInheritedField.java
  */
 
 interface BaseColors {

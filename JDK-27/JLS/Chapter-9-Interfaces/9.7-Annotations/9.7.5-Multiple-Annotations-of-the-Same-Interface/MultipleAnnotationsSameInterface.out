@@ -1,0 +1,2 @@
+MultipleAnnotationsSameInterface.java:11:9: compiler.err.duplicate.annotation.missing.container: Single
+1 error

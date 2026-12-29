@@ -1,0 +1,3 @@
+IllFormedContainingAnnotation.java:10:1: compiler.err.invalid.repeatable.annotation.value.return: FooContainer, java.lang.Object[], Foo[]
+IllFormedContainingAnnotation.java:13:33: compiler.err.invalid.annotation.member.type
+2 errors

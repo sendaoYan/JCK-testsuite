@@ -3,7 +3,7 @@
  * @summary JLS 9.7.5: it is a compile-time error if the same annotation type
  *          appears more than once at a single declaration, unless it is
  *          repeatable.
- * @compile/fail MultipleAnnotationsSameInterface.java
+ * @compile/fail/ref=MultipleAnnotationsSameInterface.out -XDrawDiagnostics MultipleAnnotationsSameInterface.java
  */
 
 @interface Single {}

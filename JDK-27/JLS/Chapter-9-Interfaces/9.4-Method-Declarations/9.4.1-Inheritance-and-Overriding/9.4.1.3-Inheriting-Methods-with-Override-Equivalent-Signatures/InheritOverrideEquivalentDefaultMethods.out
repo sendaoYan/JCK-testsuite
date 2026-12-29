@@ -1,0 +1,2 @@
+InheritOverrideEquivalentDefaultMethods.java:11:1: compiler.err.types.incompatible: A, B, (compiler.misc.incompatible.unrelated.defaults: kindname.interface, InheritOverrideEquivalentDefaultMethods, m, , A, B)
+1 error

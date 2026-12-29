@@ -1,0 +1,2 @@
+SafeVarargsFixedArity.java:10:21: compiler.err.varargs.invalid.trustme.anno: java.lang.SafeVarargs, (compiler.misc.varargs.trustme.on.non.varargs.meth: <T>m(T))
+1 error

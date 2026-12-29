@@ -1,0 +1,2 @@
+InterfaceSameNameAsEnclosing.java:9:5: compiler.err.already.defined: kindname.class, Outer, kindname.package, compiler.misc.unnamed.package
+1 error

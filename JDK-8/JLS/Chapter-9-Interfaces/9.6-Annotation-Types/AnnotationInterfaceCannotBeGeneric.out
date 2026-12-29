@@ -1,0 +1,3 @@
+AnnotationInterfaceCannotBeGeneric.java:8:47: compiler.err.intf.annotation.cant.have.type.params
+AnnotationInterfaceCannotBeGeneric.java:9:5: compiler.err.invalid.annotation.member.type
+2 errors

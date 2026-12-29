@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 9.4 (Java SE 8): it is a compile-time error if an interface method is
  *          declared synchronized.
- * @compile/fail InterfaceMethodCannotBeSynchronized.java
+ * @compile/fail/ref=InterfaceMethodCannotBeSynchronized.out -XDrawDiagnostics InterfaceMethodCannotBeSynchronized.java
  */
 
 interface InterfaceMethodCannotBeSynchronized {

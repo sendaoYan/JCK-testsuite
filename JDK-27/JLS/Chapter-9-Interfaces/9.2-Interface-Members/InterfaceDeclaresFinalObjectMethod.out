@@ -1,0 +1,2 @@
+InterfaceDeclaresFinalObjectMethod.java:9:14: compiler.err.override.meth: (compiler.misc.cant.override: getClass(), InterfaceDeclaresFinalObjectMethod, getClass(), java.lang.Object), final
+1 error

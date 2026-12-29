@@ -1,0 +1,2 @@
+OverrideAnnotationWrong.java:9:5: compiler.err.method.does.not.override.superclass: notOverride(), OverrideAnnotationWrong
+1 error

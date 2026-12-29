@@ -1,0 +1,3 @@
+InterfaceFieldForwardReference.java:10:15: compiler.err.illegal.forward.ref
+InterfaceFieldForwardReference.java:12:13: compiler.err.illegal.self.ref
+2 errors

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 9.4 (Java SE 8): it is a compile-time error if an interface method is
  *          declared native.
- * @compile/fail InterfaceMethodCannotBeNative.java
+ * @compile/fail/ref=InterfaceMethodCannotBeNative.out -XDrawDiagnostics InterfaceMethodCannotBeNative.java
  */
 
 interface InterfaceMethodCannotBeNative {

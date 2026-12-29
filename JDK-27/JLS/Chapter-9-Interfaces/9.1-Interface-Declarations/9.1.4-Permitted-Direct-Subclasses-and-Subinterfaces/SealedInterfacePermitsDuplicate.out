@@ -1,0 +1,2 @@
+SealedInterfacePermitsDuplicate.java:8:31: compiler.err.invalid.permits.clause: (compiler.misc.is.duplicated: C)
+1 error

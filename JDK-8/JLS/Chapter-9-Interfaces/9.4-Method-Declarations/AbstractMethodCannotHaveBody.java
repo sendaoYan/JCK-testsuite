@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary JLS 9.4 (Java SE 8): an abstract interface method may not have a body.
- * @compile/fail AbstractMethodCannotHaveBody.java
+ * @compile/fail/ref=AbstractMethodCannotHaveBody.out -XDrawDiagnostics AbstractMethodCannotHaveBody.java
  */
 
 interface AbstractMethodCannotHaveBody {

@@ -1,0 +1,2 @@
+DefaultMethodOverrideEquivalentObjectMethod.java:9:20: compiler.err.default.overrides.object.member: toString, kindname.interface, DefaultMethodOverrideEquivalentObjectMethod
+1 error

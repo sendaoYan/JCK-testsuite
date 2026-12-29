@@ -1,0 +1,2 @@
+NotFunctionalInterface.java:15:24: compiler.err.prob.found.req: (compiler.misc.not.a.functional.intf.1: TwoMethods, (compiler.misc.incompatible.abstracts: kindname.interface, TwoMethods))
+1 error

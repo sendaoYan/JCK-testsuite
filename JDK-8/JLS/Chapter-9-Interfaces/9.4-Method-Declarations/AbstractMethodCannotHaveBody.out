@@ -1,0 +1,2 @@
+AbstractMethodCannotHaveBody.java:8:14: compiler.err.intf.meth.cant.have.body
+1 error

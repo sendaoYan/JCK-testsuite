@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 9.4: an abstract interface method has a semicolon body; giving it a
  *          block body is a compile-time error.
- * @compile/fail InterfaceAbstractMethodWithBody.java
+ * @compile/fail/ref=InterfaceAbstractMethodWithBody.out -XDrawDiagnostics InterfaceAbstractMethodWithBody.java
  */
 
 interface InterfaceAbstractMethodWithBody {
