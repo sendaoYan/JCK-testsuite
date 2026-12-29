@@ -1,0 +1,228 @@
+/*
+ * @test
+ * @summary com.sun.tools.javac.comp.Lower conformance: hierarchy and declared members via reflection.
+ * @run main LowerTest
+ */
+
+import java.io.File;
+import java.lang.reflect.*;
+import java.net.*;
+import java.util.*;
+
+public class LowerTest {
+    static int passed;
+    static void check(boolean c, String m) { if (!c) throw new AssertionError(m); passed++; }
+    static Class<?> load(String n) throws Exception {
+        try { return Class.forName(n, false, null); } catch (Throwable t) {}
+        try { return Class.forName(n, false, ClassLoader.getSystemClassLoader()); } catch (Throwable t) {}
+        File jdk = new File(System.getProperty("java.home")).getParentFile();
+        File sa = new File(new File(jdk, "lib"), "sa-jdi.jar");
+        return Class.forName(n, false, new URLClassLoader(new URL[]{sa.toURI().toURL()}, ClassLoader.getSystemClassLoader()));
+    }
+    static boolean hasCtor(Class<?> c, String... p) {
+        for (Constructor<?> k : c.getDeclaredConstructors()) {
+            if (k.isSynthetic()) continue;
+            Class<?>[] a = k.getParameterTypes();
+            if (a.length != p.length) continue;
+            boolean ok = true;
+            for (int i = 0; i < a.length; i++) if (!a[i].getName().equals(p[i])) { ok = false; break; }
+            if (ok) return true;
+        }
+        return false;
+    }
+    public static void main(String[] args) throws Exception {
+        Class<?> c = load("com.sun.tools.javac.comp.Lower");
+        check(c.getName().equals("com.sun.tools.javac.comp.Lower"), "binary name");
+        check(c.isInterface() == false, "is interface");
+        check(c.isEnum() == false, "is enum");
+        check(c.isAnnotation() == false, "is annotation");
+        check(Modifier.isAbstract(c.getModifiers()) == false, "is abstract");
+        check(Modifier.isPublic(c.getModifiers()) || Modifier.isProtected(c.getModifiers()), "public/protected");
+        check(c.getSuperclass() != null && c.getSuperclass().getName().equals("com.sun.tools.javac.tree.TreeTranslator"), "superclass com.sun.tools.javac.tree.TreeTranslator");
+        Set<String> ms = new HashSet<String>();
+        for (Method m : c.getDeclaredMethods()) if (!m.isSynthetic() && !m.isBridge()) ms.add(m.getName());
+        check(ms.contains("abstractLval"), "declares abstractLval");
+        check(ms.contains("abstractRval"), "declares abstractRval");
+        check(ms.contains("access"), "declares access");
+        check(ms.contains("accessBase"), "declares accessBase");
+        check(ms.contains("accessClass"), "declares accessClass");
+        check(ms.contains("accessCode"), "declares accessCode");
+        check(ms.contains("accessConstructor"), "declares accessConstructor");
+        check(ms.contains("accessConstructorDef"), "declares accessConstructorDef");
+        check(ms.contains("accessConstructorTag"), "declares accessConstructorTag");
+        check(ms.contains("accessDef"), "declares accessDef");
+        check(ms.contains("accessName"), "declares accessName");
+        check(ms.contains("accessSymbol"), "declares accessSymbol");
+        check(ms.contains("addPrunedInfo"), "declares addPrunedInfo");
+        check(ms.contains("assertFlagTest"), "declares assertFlagTest");
+        check(ms.contains("assertionsDisabledClass"), "declares assertionsDisabledClass");
+        check(ms.contains("binaryAccessOperator"), "declares binaryAccessOperator");
+        check(ms.contains("boxArgs"), "declares boxArgs");
+        check(ms.contains("boxIfNeeded"), "declares boxIfNeeded");
+        check(ms.contains("boxPrimitive"), "declares boxPrimitive");
+        check(ms.contains("cacheName"), "declares cacheName");
+        check(ms.contains("cacheSym"), "declares cacheSym");
+        check(ms.contains("checkAccessConstructorTags"), "declares checkAccessConstructorTags");
+        check(ms.contains("checkConflicts"), "declares checkConflicts");
+        check(ms.contains("classDef"), "declares classDef");
+        check(ms.contains("classDollarSym"), "declares classDollarSym");
+        check(ms.contains("classDollarSymBody"), "declares classDollarSymBody");
+        check(ms.contains("classOf"), "declares classOf");
+        check(ms.contains("classOfType"), "declares classOfType");
+        check(ms.contains("convert"), "declares convert");
+        check(ms.contains("enterSynthetic"), "declares enterSynthetic");
+        check(ms.contains("freevarDefs"), "declares freevarDefs");
+        check(ms.contains("freevars"), "declares freevars");
+        check(ms.contains("initField"), "declares initField");
+        check(ms.contains("initOuterThis"), "declares initOuterThis");
+        check(ms.contains("instance"), "declares instance");
+        check(ms.contains("isTranslatedClassAvailable"), "declares isTranslatedClassAvailable");
+        check(ms.contains("loadFreevar"), "declares loadFreevar");
+        check(ms.contains("loadFreevars"), "declares loadFreevars");
+        check(ms.contains("lookupConstructor"), "declares lookupConstructor");
+        check(ms.contains("lookupField"), "declares lookupField");
+        check(ms.contains("lookupMethod"), "declares lookupMethod");
+        check(ms.contains("lookupSynthetic"), "declares lookupSynthetic");
+        check(ms.contains("lowerBoxedPostop"), "declares lowerBoxedPostop");
+        check(ms.contains("makeAccessible"), "declares makeAccessible");
+        check(ms.contains("makeAssignop"), "declares makeAssignop");
+        check(ms.contains("makeBinary"), "declares makeBinary");
+        check(ms.contains("makeCall"), "declares makeCall");
+        check(ms.contains("makeComma"), "declares makeComma");
+        check(ms.contains("makeEmptyClass"), "declares makeEmptyClass");
+        check(ms.contains("makeLit"), "declares makeLit");
+        check(ms.contains("makeNewClass"), "declares makeNewClass");
+        check(ms.contains("makeNonNullCheck"), "declares makeNonNullCheck");
+        check(ms.contains("makeNull"), "declares makeNull");
+        check(ms.contains("makeOuterThis"), "declares makeOuterThis");
+        check(ms.contains("makeOuterThisVarDecl"), "declares makeOuterThisVarDecl");
+        check(ms.contains("makeOuterThisVarSymbol"), "declares makeOuterThisVarSymbol");
+        check(ms.contains("makeOwnerThis"), "declares makeOwnerThis");
+        check(ms.contains("makeOwnerThisN"), "declares makeOwnerThisN");
+        check(ms.contains("makeResourceCloseInvocation"), "declares makeResourceCloseInvocation");
+        check(ms.contains("makeString"), "declares makeString");
+        check(ms.contains("makeSyntheticName"), "declares makeSyntheticName");
+        check(ms.contains("makeThis"), "declares makeThis");
+        check(ms.contains("makeTranslationMap"), "declares makeTranslationMap");
+        check(ms.contains("makeTwrBlock"), "declares makeTwrBlock");
+        check(ms.contains("makeTwrFinallyClause"), "declares makeTwrFinallyClause");
+        check(ms.contains("makeTwrTry"), "declares makeTwrTry");
+        check(ms.contains("makeUnary"), "declares makeUnary");
+        check(ms.contains("make_at"), "declares make_at");
+        check(ms.contains("mapForEnum"), "declares mapForEnum");
+        check(ms.contains("mapTagToUnaryOpCode"), "declares mapTagToUnaryOpCode");
+        check(ms.contains("mapUnaryOpCodeToTag"), "declares mapUnaryOpCodeToTag");
+        check(ms.contains("needPackageInfoClass"), "declares needPackageInfoClass");
+        check(ms.contains("needsPrivateAccess"), "declares needsPrivateAccess");
+        check(ms.contains("needsProtectedAccess"), "declares needsProtectedAccess");
+        check(ms.contains("outerCacheClass"), "declares outerCacheClass");
+        check(ms.contains("outerThisDef"), "declares outerThisDef");
+        check(ms.contains("outerThisName"), "declares outerThisName");
+        check(ms.contains("ownerToCopyFreeVarsFrom"), "declares ownerToCopyFreeVarsFrom");
+        check(ms.contains("patchTargets"), "declares patchTargets");
+        check(ms.contains("proxyName"), "declares proxyName");
+        check(ms.contains("swapAccessConstructorTag"), "declares swapAccessConstructorTag");
+        check(ms.contains("translate"), "declares translate");
+        check(ms.contains("translateTopLevelClass"), "declares translateTopLevelClass");
+        check(ms.contains("treeTag"), "declares treeTag");
+        check(ms.contains("unbox"), "declares unbox");
+        check(ms.contains("useClone"), "declares useClone");
+        check(ms.contains("visitAnnotatedType"), "declares visitAnnotatedType");
+        check(ms.contains("visitAnnotation"), "declares visitAnnotation");
+        check(ms.contains("visitApply"), "declares visitApply");
+        check(ms.contains("visitArrayForeachLoop"), "declares visitArrayForeachLoop");
+        check(ms.contains("visitAssert"), "declares visitAssert");
+        check(ms.contains("visitAssign"), "declares visitAssign");
+        check(ms.contains("visitAssignop"), "declares visitAssignop");
+        check(ms.contains("visitBinary"), "declares visitBinary");
+        check(ms.contains("visitBlock"), "declares visitBlock");
+        check(ms.contains("visitClassDef"), "declares visitClassDef");
+        check(ms.contains("visitConditional"), "declares visitConditional");
+        check(ms.contains("visitDoLoop"), "declares visitDoLoop");
+        check(ms.contains("visitEnumConstantDef"), "declares visitEnumConstantDef");
+        check(ms.contains("visitEnumDef"), "declares visitEnumDef");
+        check(ms.contains("visitEnumSwitch"), "declares visitEnumSwitch");
+        check(ms.contains("visitForLoop"), "declares visitForLoop");
+        check(ms.contains("visitForeachLoop"), "declares visitForeachLoop");
+        check(ms.contains("visitIdent"), "declares visitIdent");
+        check(ms.contains("visitIf"), "declares visitIf");
+        check(ms.contains("visitIndexed"), "declares visitIndexed");
+        check(ms.contains("visitIterableForeachLoop"), "declares visitIterableForeachLoop");
+        check(ms.contains("visitLetExpr"), "declares visitLetExpr");
+        check(ms.contains("visitMethodDef"), "declares visitMethodDef");
+        check(ms.contains("visitMethodDefInternal"), "declares visitMethodDefInternal");
+        check(ms.contains("visitNewArray"), "declares visitNewArray");
+        check(ms.contains("visitNewClass"), "declares visitNewClass");
+        check(ms.contains("visitParens"), "declares visitParens");
+        check(ms.contains("visitReturn"), "declares visitReturn");
+        check(ms.contains("visitSelect"), "declares visitSelect");
+        check(ms.contains("visitStringSwitch"), "declares visitStringSwitch");
+        check(ms.contains("visitSwitch"), "declares visitSwitch");
+        check(ms.contains("visitTopLevel"), "declares visitTopLevel");
+        check(ms.contains("visitTry"), "declares visitTry");
+        check(ms.contains("visitTypeCast"), "declares visitTypeCast");
+        check(ms.contains("visitUnary"), "declares visitUnary");
+        check(ms.contains("visitVarDef"), "declares visitVarDef");
+        check(ms.contains("visitWhileLoop"), "declares visitWhileLoop");
+        Set<String> fs = new HashSet<String>();
+        for (Field f : c.getDeclaredFields()) if (!f.isSynthetic()) fs.add(f.getName());
+        check(fs.contains("ASSIGNcode"), "declares field ASSIGNcode");
+        check(fs.contains("DEREFcode"), "declares field DEREFcode");
+        check(fs.contains("FIRSTASGOPcode"), "declares field FIRSTASGOPcode");
+        check(fs.contains("NCODES"), "declares field NCODES");
+        check(fs.contains("POSTDECcode"), "declares field POSTDECcode");
+        check(fs.contains("POSTINCcode"), "declares field POSTINCcode");
+        check(fs.contains("PREDECcode"), "declares field PREDECcode");
+        check(fs.contains("PREINCcode"), "declares field PREINCcode");
+        check(fs.contains("accessConstrTags"), "declares field accessConstrTags");
+        check(fs.contains("accessConstrs"), "declares field accessConstrs");
+        check(fs.contains("accessNums"), "declares field accessNums");
+        check(fs.contains("accessSyms"), "declares field accessSyms");
+        check(fs.contains("accessed"), "declares field accessed");
+        check(fs.contains("actualSymbols"), "declares field actualSymbols");
+        check(fs.contains("allowEnums"), "declares field allowEnums");
+        check(fs.contains("assertionsDisabledClassCache"), "declares field assertionsDisabledClassCache");
+        check(fs.contains("attr"), "declares field attr");
+        check(fs.contains("attrEnv"), "declares field attrEnv");
+        check(fs.contains("cfolder"), "declares field cfolder");
+        check(fs.contains("chk"), "declares field chk");
+        check(fs.contains("classDollar"), "declares field classDollar");
+        check(fs.contains("classMap"), "declares field classMap");
+        check(fs.contains("classdefs"), "declares field classdefs");
+        check(fs.contains("conflictsChecker"), "declares field conflictsChecker");
+        check(fs.contains("currentClass"), "declares field currentClass");
+        check(fs.contains("currentMethodDef"), "declares field currentMethodDef");
+        check(fs.contains("currentMethodSym"), "declares field currentMethodSym");
+        check(fs.contains("debugLower"), "declares field debugLower");
+        check(fs.contains("dollarAssertionsDisabled"), "declares field dollarAssertionsDisabled");
+        check(fs.contains("enclOp"), "declares field enclOp");
+        check(fs.contains("endPosTable"), "declares field endPosTable");
+        check(fs.contains("enumSwitchMap"), "declares field enumSwitchMap");
+        check(fs.contains("freevarCache"), "declares field freevarCache");
+        check(fs.contains("lambdaTranslationMap"), "declares field lambdaTranslationMap");
+        check(fs.contains("log"), "declares field log");
+        check(fs.contains("lowerKey"), "declares field lowerKey");
+        check(fs.contains("make"), "declares field make");
+        check(fs.contains("make_pos"), "declares field make_pos");
+        check(fs.contains("names"), "declares field names");
+        check(fs.contains("outerThisStack"), "declares field outerThisStack");
+        check(fs.contains("outermostClassDef"), "declares field outermostClassDef");
+        check(fs.contains("outermostMemberDef"), "declares field outermostMemberDef");
+        check(fs.contains("pkginfoOpt"), "declares field pkginfoOpt");
+        check(fs.contains("proxies"), "declares field proxies");
+        check(fs.contains("prunedTree"), "declares field prunedTree");
+        check(fs.contains("reader"), "declares field reader");
+        check(fs.contains("rs"), "declares field rs");
+        check(fs.contains("source"), "declares field source");
+        check(fs.contains("syms"), "declares field syms");
+        check(fs.contains("systemArraycopyMethod"), "declares field systemArraycopyMethod");
+        check(fs.contains("target"), "declares field target");
+        check(fs.contains("translated"), "declares field translated");
+        check(fs.contains("twrVars"), "declares field twrVars");
+        check(fs.contains("typeEnvs"), "declares field typeEnvs");
+        check(fs.contains("types"), "declares field types");
+        check(fs.contains("writer"), "declares field writer");
+        check(hasCtor(c, "com.sun.tools.javac.util.Context"), "declares ctor(com.sun.tools.javac.util.Context)");
+        System.out.println("PASS (" + passed + " assertions)");
+    }
+}

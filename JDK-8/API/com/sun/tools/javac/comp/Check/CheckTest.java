@@ -1,0 +1,221 @@
+/*
+ * @test
+ * @summary com.sun.tools.javac.comp.Check conformance: hierarchy and declared members via reflection.
+ * @run main CheckTest
+ */
+
+import java.io.File;
+import java.lang.reflect.*;
+import java.net.*;
+import java.util.*;
+
+public class CheckTest {
+    static int passed;
+    static void check(boolean c, String m) { if (!c) throw new AssertionError(m); passed++; }
+    static Class<?> load(String n) throws Exception {
+        try { return Class.forName(n, false, null); } catch (Throwable t) {}
+        try { return Class.forName(n, false, ClassLoader.getSystemClassLoader()); } catch (Throwable t) {}
+        File jdk = new File(System.getProperty("java.home")).getParentFile();
+        File sa = new File(new File(jdk, "lib"), "sa-jdi.jar");
+        return Class.forName(n, false, new URLClassLoader(new URL[]{sa.toURI().toURL()}, ClassLoader.getSystemClassLoader()));
+    }
+    static boolean hasCtor(Class<?> c, String... p) {
+        for (Constructor<?> k : c.getDeclaredConstructors()) {
+            if (k.isSynthetic()) continue;
+            Class<?>[] a = k.getParameterTypes();
+            if (a.length != p.length) continue;
+            boolean ok = true;
+            for (int i = 0; i < a.length; i++) if (!a[i].getName().equals(p[i])) { ok = false; break; }
+            if (ok) return true;
+        }
+        return false;
+    }
+    public static void main(String[] args) throws Exception {
+        Class<?> c = load("com.sun.tools.javac.comp.Check");
+        check(c.getName().equals("com.sun.tools.javac.comp.Check"), "binary name");
+        check(c.isInterface() == false, "is interface");
+        check(c.isEnum() == false, "is enum");
+        check(c.isAnnotation() == false, "is annotation");
+        check(Modifier.isAbstract(c.getModifiers()) == false, "is abstract");
+        check(Modifier.isPublic(c.getModifiers()) || Modifier.isProtected(c.getModifiers()), "public/protected");
+        check(c.getSuperclass() != null && c.getSuperclass().getName().equals("java.lang.Object"), "superclass java.lang.Object");
+        Set<String> ms = new HashSet<String>();
+        for (Method m : c.getDeclaredMethods()) if (!m.isSynthetic() && !m.isBridge()) ms.add(m.getName());
+        check(ms.contains("annotationApplicable"), "declares annotationApplicable");
+        check(ms.contains("asTypeParam"), "declares asTypeParam");
+        check(ms.contains("assertConvertible"), "declares assertConvertible");
+        check(ms.contains("cannotOverride"), "declares cannotOverride");
+        check(ms.contains("castWarner"), "declares castWarner");
+        check(ms.contains("checkAllDefined"), "declares checkAllDefined");
+        check(ms.contains("checkAnnotationResType"), "declares checkAnnotationResType");
+        check(ms.contains("checkCanonical"), "declares checkCanonical");
+        check(ms.contains("checkCastable"), "declares checkCastable");
+        check(ms.contains("checkClassBounds"), "declares checkClassBounds");
+        check(ms.contains("checkClassOrArrayType"), "declares checkClassOrArrayType");
+        check(ms.contains("checkClassOverrideEqualsAndHash"), "declares checkClassOverrideEqualsAndHash");
+        check(ms.contains("checkClassOverrideEqualsAndHashIfNeeded"), "declares checkClassOverrideEqualsAndHashIfNeeded");
+        check(ms.contains("checkClassType"), "declares checkClassType");
+        check(ms.contains("checkCommonOverriderIn"), "declares checkCommonOverriderIn");
+        check(ms.contains("checkCompatibleAbstracts"), "declares checkCompatibleAbstracts");
+        check(ms.contains("checkCompatibleConcretes"), "declares checkCompatibleConcretes");
+        check(ms.contains("checkCompatibleSupertypes"), "declares checkCompatibleSupertypes");
+        check(ms.contains("checkConflicts"), "declares checkConflicts");
+        check(ms.contains("checkConstructorRefType"), "declares checkConstructorRefType");
+        check(ms.contains("checkCyclicConstructor"), "declares checkCyclicConstructor");
+        check(ms.contains("checkCyclicConstructors"), "declares checkCyclicConstructors");
+        check(ms.contains("checkDefaultMethodClashes"), "declares checkDefaultMethodClashes");
+        check(ms.contains("checkDeprecated"), "declares checkDeprecated");
+        check(ms.contains("checkDeprecatedAnnotation"), "declares checkDeprecatedAnnotation");
+        check(ms.contains("checkDiamond"), "declares checkDiamond");
+        check(ms.contains("checkDisjoint"), "declares checkDisjoint");
+        check(ms.contains("checkDivZero"), "declares checkDivZero");
+        check(ms.contains("checkElemAccessFromSerializableLambda"), "declares checkElemAccessFromSerializableLambda");
+        check(ms.contains("checkEmptyIf"), "declares checkEmptyIf");
+        check(ms.contains("checkExtends"), "declares checkExtends");
+        check(ms.contains("checkFlags"), "declares checkFlags");
+        check(ms.contains("checkForBadAuxiliaryClassAccess"), "declares checkForBadAuxiliaryClassAccess");
+        check(ms.contains("checkFunctionalInterface"), "declares checkFunctionalInterface");
+        check(ms.contains("checkHideClashes"), "declares checkHideClashes");
+        check(ms.contains("checkImplementations"), "declares checkImplementations");
+        check(ms.contains("checkMethod"), "declares checkMethod");
+        check(ms.contains("checkNameClash"), "declares checkNameClash");
+        check(ms.contains("checkNonCyclic"), "declares checkNonCyclic");
+        check(ms.contains("checkNonCyclic1"), "declares checkNonCyclic1");
+        check(ms.contains("checkNonCyclicDecl"), "declares checkNonCyclicDecl");
+        check(ms.contains("checkNonCyclicElements"), "declares checkNonCyclicElements");
+        check(ms.contains("checkNonCyclicElementsInternal"), "declares checkNonCyclicElementsInternal");
+        check(ms.contains("checkNonCyclicInternal"), "declares checkNonCyclicInternal");
+        check(ms.contains("checkNonVoid"), "declares checkNonVoid");
+        check(ms.contains("checkNotRepeated"), "declares checkNotRepeated");
+        check(ms.contains("checkNullOrRefType"), "declares checkNullOrRefType");
+        check(ms.contains("checkOperator"), "declares checkOperator");
+        check(ms.contains("checkOverride"), "declares checkOverride");
+        check(ms.contains("checkOverrideClashes"), "declares checkOverrideClashes");
+        check(ms.contains("checkPotentiallyAmbiguousOverloads"), "declares checkPotentiallyAmbiguousOverloads");
+        check(ms.contains("checkProfile"), "declares checkProfile");
+        check(ms.contains("checkRaw"), "declares checkRaw");
+        check(ms.contains("checkRedundantCast"), "declares checkRedundantCast");
+        check(ms.contains("checkRefType"), "declares checkRefType");
+        check(ms.contains("checkRefTypes"), "declares checkRefTypes");
+        check(ms.contains("checkSunAPI"), "declares checkSunAPI");
+        check(ms.contains("checkTransparentClass"), "declares checkTransparentClass");
+        check(ms.contains("checkTransparentVar"), "declares checkTransparentVar");
+        check(ms.contains("checkType"), "declares checkType");
+        check(ms.contains("checkUnique"), "declares checkUnique");
+        check(ms.contains("checkUniqueClassName"), "declares checkUniqueClassName");
+        check(ms.contains("checkUniqueImport"), "declares checkUniqueImport");
+        check(ms.contains("checkUniqueStaticImport"), "declares checkUniqueStaticImport");
+        check(ms.contains("checkValidGenericType"), "declares checkValidGenericType");
+        check(ms.contains("checkVarargsMethodDecl"), "declares checkVarargsMethodDecl");
+        check(ms.contains("closure"), "declares closure");
+        check(ms.contains("completionError"), "declares completionError");
+        check(ms.contains("convertWarner"), "declares convertWarner");
+        check(ms.contains("defaultTargetMetaInfo"), "declares defaultTargetMetaInfo");
+        check(ms.contains("diff"), "declares diff");
+        check(ms.contains("duplicateErasureError"), "declares duplicateErasureError");
+        check(ms.contains("duplicateError"), "declares duplicateError");
+        check(ms.contains("earlyRefError"), "declares earlyRefError");
+        check(ms.contains("excl"), "declares excl");
+        check(ms.contains("firstDirectIncompatibility"), "declares firstDirectIncompatibility");
+        check(ms.contains("firstIncompatibility"), "declares firstIncompatibility");
+        check(ms.contains("firstIncompatibleTypeArg"), "declares firstIncompatibleTypeArg");
+        check(ms.contains("getAttributeTargetAttribute"), "declares getAttributeTargetAttribute");
+        check(ms.contains("getDefaultTargetSet"), "declares getDefaultTargetSet");
+        check(ms.contains("implicitEnumFinalFlag"), "declares implicitEnumFinalFlag");
+        check(ms.contains("incl"), "declares incl");
+        check(ms.contains("instance"), "declares instance");
+        check(ms.contains("intersect"), "declares intersect");
+        check(ms.contains("intersects"), "declares intersects");
+        check(ms.contains("is292targetTypeCast"), "declares is292targetTypeCast");
+        check(ms.contains("isCanonical"), "declares isCanonical");
+        check(ms.contains("isDeprecatedOverrideIgnorable"), "declares isDeprecatedOverrideIgnorable");
+        check(ms.contains("isEffectivelyNonPublic"), "declares isEffectivelyNonPublic");
+        check(ms.contains("isHandled"), "declares isHandled");
+        check(ms.contains("isOverrider"), "declares isOverrider");
+        check(ms.contains("isTargetSubsetOf"), "declares isTargetSubsetOf");
+        check(ms.contains("isTrustMeAllowedOnMethod"), "declares isTrustMeAllowedOnMethod");
+        check(ms.contains("isTypeAnnotation"), "declares isTypeAnnotation");
+        check(ms.contains("isTypeArgErroneous"), "declares isTypeArgErroneous");
+        check(ms.contains("isUnchecked"), "declares isUnchecked");
+        check(ms.contains("localClassName"), "declares localClassName");
+        check(ms.contains("noteCyclic"), "declares noteCyclic");
+        check(ms.contains("protection"), "declares protection");
+        check(ms.contains("reportDeferredDiagnostics"), "declares reportDeferredDiagnostics");
+        check(ms.contains("setLint"), "declares setLint");
+        check(ms.contains("setMethod"), "declares setMethod");
+        check(ms.contains("subset"), "declares subset");
+        check(ms.contains("syntheticError"), "declares syntheticError");
+        check(ms.contains("typeTagError"), "declares typeTagError");
+        check(ms.contains("uncheckedOverrides"), "declares uncheckedOverrides");
+        check(ms.contains("unhandled"), "declares unhandled");
+        check(ms.contains("union"), "declares union");
+        check(ms.contains("validate"), "declares validate");
+        check(ms.contains("validateAnnotation"), "declares validateAnnotation");
+        check(ms.contains("validateAnnotationDeferErrors"), "declares validateAnnotationDeferErrors");
+        check(ms.contains("validateAnnotationMethod"), "declares validateAnnotationMethod");
+        check(ms.contains("validateAnnotationTree"), "declares validateAnnotationTree");
+        check(ms.contains("validateAnnotationType"), "declares validateAnnotationType");
+        check(ms.contains("validateAnnotations"), "declares validateAnnotations");
+        check(ms.contains("validateDefault"), "declares validateDefault");
+        check(ms.contains("validateDocumented"), "declares validateDocumented");
+        check(ms.contains("validateInherited"), "declares validateInherited");
+        check(ms.contains("validateRepeatable"), "declares validateRepeatable");
+        check(ms.contains("validateRetention"), "declares validateRetention");
+        check(ms.contains("validateTarget"), "declares validateTarget");
+        check(ms.contains("validateTypeAnnotation"), "declares validateTypeAnnotation");
+        check(ms.contains("validateTypeAnnotations"), "declares validateTypeAnnotations");
+        check(ms.contains("validateValue"), "declares validateValue");
+        check(ms.contains("varargsDuplicateError"), "declares varargsDuplicateError");
+        check(ms.contains("varargsOverrides"), "declares varargsOverrides");
+        check(ms.contains("warnDeprecated"), "declares warnDeprecated");
+        check(ms.contains("warnStatic"), "declares warnStatic");
+        check(ms.contains("warnSunApi"), "declares warnSunApi");
+        check(ms.contains("warnUnchecked"), "declares warnUnchecked");
+        check(ms.contains("warnUnsafeVararg"), "declares warnUnsafeVararg");
+        check(ms.contains("withinAnonConstr"), "declares withinAnonConstr");
+        Set<String> fs = new HashSet<String>();
+        for (Field f : c.getDeclaredFields()) if (!f.isSynthetic()) fs.add(f.getName());
+        check(fs.contains("allowAnnotations"), "declares field allowAnnotations");
+        check(fs.contains("allowCovariantReturns"), "declares field allowCovariantReturns");
+        check(fs.contains("allowDefaultMethods"), "declares field allowDefaultMethods");
+        check(fs.contains("allowGenerics"), "declares field allowGenerics");
+        check(fs.contains("allowSimplifiedVarargs"), "declares field allowSimplifiedVarargs");
+        check(fs.contains("allowStrictMethodClashCheck"), "declares field allowStrictMethodClashCheck");
+        check(fs.contains("allowVarargs"), "declares field allowVarargs");
+        check(fs.contains("basicHandler"), "declares field basicHandler");
+        check(fs.contains("checkKey"), "declares field checkKey");
+        check(fs.contains("compiled"), "declares field compiled");
+        check(fs.contains("complexInference"), "declares field complexInference");
+        check(fs.contains("defaultTargets"), "declares field defaultTargets");
+        check(fs.contains("deferredAttr"), "declares field deferredAttr");
+        check(fs.contains("deferredLintHandler"), "declares field deferredLintHandler");
+        check(fs.contains("deprecationHandler"), "declares field deprecationHandler");
+        check(fs.contains("dfltTargetMeta"), "declares field dfltTargetMeta");
+        check(fs.contains("diags"), "declares field diags");
+        check(fs.contains("enableSunApiLintControl"), "declares field enableSunApiLintControl");
+        check(fs.contains("enter"), "declares field enter");
+        check(fs.contains("equalsHasCodeFilter"), "declares field equalsHasCodeFilter");
+        check(fs.contains("fileManager"), "declares field fileManager");
+        check(fs.contains("ignoreAnnotatedCasts"), "declares field ignoreAnnotatedCasts");
+        check(fs.contains("infer"), "declares field infer");
+        check(fs.contains("isTypeArgErroneous"), "declares field isTypeArgErroneous");
+        check(fs.contains("lint"), "declares field lint");
+        check(fs.contains("log"), "declares field log");
+        check(fs.contains("method"), "declares field method");
+        check(fs.contains("names"), "declares field names");
+        check(fs.contains("overrideWarner"), "declares field overrideWarner");
+        check(fs.contains("profile"), "declares field profile");
+        check(fs.contains("rs"), "declares field rs");
+        check(fs.contains("sunApiHandler"), "declares field sunApiHandler");
+        check(fs.contains("suppressAbortOnBadClassFile"), "declares field suppressAbortOnBadClassFile");
+        check(fs.contains("syms"), "declares field syms");
+        check(fs.contains("syntheticNameChar"), "declares field syntheticNameChar");
+        check(fs.contains("treeinfo"), "declares field treeinfo");
+        check(fs.contains("types"), "declares field types");
+        check(fs.contains("uncheckedHandler"), "declares field uncheckedHandler");
+        check(fs.contains("warnOnAccessToSensitiveMembers"), "declares field warnOnAccessToSensitiveMembers");
+        check(fs.contains("warnOnSyntheticConflicts"), "declares field warnOnSyntheticConflicts");
+        check(hasCtor(c, "com.sun.tools.javac.util.Context"), "declares ctor(com.sun.tools.javac.util.Context)");
+        System.out.println("PASS (" + passed + " assertions)");
+    }
+}
