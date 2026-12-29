@@ -25,6 +25,7 @@ Usage:
   python3 tools/enumerate_api.py all
 """
 import argparse
+import glob
 import os
 import re
 import struct
@@ -196,13 +197,17 @@ def enumerate_module(jdk_home):
 # ---------------------------------------------------------------------------
 
 JDK8_JARS = ["jre/lib/rt.jar", "jre/lib/jce.jar", "jre/lib/jsse.jar",
-             "jre/lib/jfr.jar", "jre/lib/charsets.jar"]
+             "jre/lib/jfr.jar", "jre/lib/charsets.jar",
+             "lib/tools.jar", "lib/sa-jdi.jar"]
+JDK8_JAR_GLOBS = ["jre/lib/ext/*.jar"]
 
 
 def enumerate_jdk8(jdk_home):
     fqcns = set()
-    for rel in JDK8_JARS:
-        path = os.path.join(jdk_home, rel)
+    jars = [os.path.join(jdk_home, rel) for rel in JDK8_JARS]
+    for rel in JDK8_JAR_GLOBS:
+        jars.extend(sorted(glob.glob(os.path.join(jdk_home, rel))))
+    for path in jars:
         if not os.path.exists(path):
             continue
         with zipfile.ZipFile(path) as z:
