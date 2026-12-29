@@ -39,7 +39,16 @@ public class SSLSocketTest {
         check(!c.isInterface(), "not interface");
         check(Modifier.isAbstract(c.getModifiers()), "abstract");
         check(Class.forName("javax.net.ssl.SSLSocket").getSuperclass() == Class.forName("java.net.Socket"), "superclass java.net.Socket");
-        check(Arrays.stream(Class.forName("javax.net.ssl.SSLSocket").getMethods()).anyMatch(m -> m.getName().equals("startHandshake")), "method startHandshake");
+        String[] names = {"startHandshake", "addHandshakeCompletedListener", "removeHandshakeCompletedListener",
+                "getSession", "getHandshakeSession", "getUseClientMode", "setUseClientMode",
+                "getEnableSessionCreation", "setEnableSessionCreation", "getSupportedCipherSuites",
+                "getEnabledCipherSuites", "setEnabledCipherSuites", "getSupportedProtocols",
+                "getEnabledProtocols", "setEnabledProtocols", "getSSLParameters", "setSSLParameters"};
+        for (String n : names) {
+            boolean found = false;
+            for (Method m : c.getMethods()) if (m.getName().equals(n)) found = true;
+            check(found, "declares method " + n);
+        }
     }
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
@@ -146,8 +155,44 @@ public class SSLSocketTest {
             srv.join(8000);
         }
     }
+    // ---- Part 2b: unconnected-socket semantics (JDK-8 parity) ----
+    static void testUnconnectedSemantics() throws Exception {
+        javax.net.ssl.SSLSocket s = (javax.net.ssl.SSLSocket)
+                javax.net.ssl.SSLSocketFactory.getDefault().createSocket();
+        check(!s.isConnected(), "unconnected socket not connected");
+        check(s.getUseClientMode(), "client mode default true");
+        s.setUseClientMode(true);
+        check(s.getUseClientMode(), "client mode roundtrip");
+        check(s.getEnableSessionCreation(), "session creation default true");
+        s.setEnableSessionCreation(false);
+        check(!s.getEnableSessionCreation(), "session creation toggled");
+        s.setEnableSessionCreation(true);
+        check(s.getSupportedCipherSuites().length > 0, "supported ciphers non-empty");
+        String[] enabled = s.getEnabledCipherSuites();
+        check(enabled.length > 0, "enabled ciphers non-empty");
+        s.setEnabledCipherSuites(enabled);
+        check(java.util.Arrays.equals(s.getEnabledCipherSuites(), enabled), "enabled ciphers roundtrip");
+        check(s.getSupportedProtocols().length > 0, "supported protocols non-empty");
+        String[] protos = s.getEnabledProtocols();
+        check(protos.length > 0, "enabled protocols non-empty");
+        s.setEnabledProtocols(protos);
+        check(java.util.Arrays.equals(s.getEnabledProtocols(), protos), "enabled protocols roundtrip");
+        javax.net.ssl.SSLParameters p = s.getSSLParameters();
+        p.setNeedClientAuth(false);
+        s.setSSLParameters(p);
+        check(s.getSSLParameters() != null, "SSLParameters roundtrip non-null");
+        javax.net.ssl.HandshakeCompletedListener l = e -> {};
+        s.addHandshakeCompletedListener(l);
+        s.removeHandshakeCompletedListener(l);
+        check(s.getSession() != null, "getSession non-null on unconnected socket");
+        check(expect(() -> { s.startHandshake(); return "ok"; }).equals("SocketException"),
+                "startHandshake on unconnected socket -> SocketException");
+        s.close();
+    }
+
     public static void main(String[] args) throws Exception {
         testWhiteBox();
+        testUnconnectedSemantics();
         testBlackBox();
         testContract();
         System.out.println("PASS (" + passed + " assertions)");
