@@ -34,7 +34,7 @@ public class ComponentTest {
     }
 
     static boolean hasMethod(Class<?> c, String name) {
-        for (Method m : c.getDeclaredMethods()) if (m.getName().equals(name)) return true;
+        for (Method m : c.getMethods()) if (m.getName().equals(name)) return true;
         return false;
     }
 
@@ -57,19 +57,49 @@ public class ComponentTest {
         check(imageObserver, "implements ImageObserver");
         check(menuContainer, "implements MenuContainer");
         check(serializable, "implements Serializable");
-        for (String name : new String[]{"getName", "setName", "getParent", "setEnabled",
-                "isEnabled", "setVisible", "isShowing", "setBackground", "getBackground",
-                "setForeground", "getForeground", "setFont", "getFont", "setSize", "getSize",
-                "setBounds", "getBounds", "setLocation", "getLocation", "getPreferredSize",
-                "getMinimumSize", "getMaximumSize", "setPreferredSize", "setMinimumSize",
-                "setMaximumSize", "setCursor", "getCursor", "setIgnoreRepaint", "getIgnoreRepaint",
-                "isLightweight", "isOpaque", "setComponentOrientation", "getComponentOrientation",
-                "setFocusable", "isFocusable", "getTreeLock", "getToolkit",
+        for (String name : new String[]{
+                "getName", "setName", "getParent", "setDropTarget", "getDropTarget",
+                "getGraphicsConfiguration", "getTreeLock", "getToolkit", "isValid", "isDisplayable",
+                "isVisible", "getMousePosition", "isShowing", "isEnabled", "setEnabled", "enable",
+                "disable", "isDoubleBuffered", "enableInputMethods", "setVisible", "show", "hide",
+                "getForeground", "setForeground", "isForegroundSet", "getBackground", "setBackground",
+                "isBackgroundSet", "getFont", "setFont", "isFontSet", "getLocale", "setLocale",
+                "getColorModel", "getLocation", "getLocationOnScreen", "location", "setLocation",
+                "move", "getSize", "size", "setSize", "resize", "getBounds", "bounds", "setBounds",
+                "reshape", "getX", "getY", "getWidth", "getHeight", "isOpaque", "isLightweight",
+                "setPreferredSize", "isPreferredSizeSet", "getPreferredSize", "preferredSize",
+                "setMinimumSize", "isMinimumSizeSet", "getMinimumSize", "minimumSize",
+                "setMaximumSize", "isMaximumSizeSet", "getMaximumSize", "getAlignmentX",
+                "getAlignmentY", "getBaseline", "getBaselineResizeBehavior", "doLayout", "layout",
+                "validate", "invalidate", "revalidate", "getGraphics", "getFontMetrics", "setCursor",
+                "getCursor", "isCursorSet", "paint", "update", "paintAll", "repaint", "print",
+                "printAll", "imageUpdate", "createImage", "createVolatileImage", "prepareImage",
+                "checkImage", "setIgnoreRepaint", "getIgnoreRepaint", "contains", "inside",
+                "getComponentAt", "locate", "deliverEvent", "dispatchEvent", "postEvent",
+                "addComponentListener", "removeComponentListener", "getComponentListeners",
+                "addFocusListener", "removeFocusListener", "getFocusListeners", "addHierarchyListener",
+                "removeHierarchyListener", "getHierarchyListeners", "addHierarchyBoundsListener",
+                "removeHierarchyBoundsListener", "getHierarchyBoundsListeners", "addKeyListener",
+                "removeKeyListener", "getKeyListeners", "addMouseListener", "removeMouseListener",
+                "getMouseListeners", "addMouseMotionListener", "removeMouseMotionListener",
+                "getMouseMotionListeners", "addMouseWheelListener", "removeMouseWheelListener",
+                "getMouseWheelListeners", "addInputMethodListener", "removeInputMethodListener",
+                "getInputMethodListeners", "getListeners", "getInputMethodRequests", "getInputContext",
+                "handleEvent", "mouseDown", "mouseDrag", "mouseUp", "mouseMove", "mouseEnter",
+                "mouseExit", "keyDown", "keyUp", "action", "addNotify", "removeNotify", "gotFocus",
+                "lostFocus", "isFocusTraversable", "isFocusable", "setFocusable",
+                "setFocusTraversalKeys", "getFocusTraversalKeys", "areFocusTraversalKeysSet",
+                "setFocusTraversalKeysEnabled", "getFocusTraversalKeysEnabled", "requestFocus",
+                "requestFocusInWindow", "getFocusCycleRootAncestor", "isFocusCycleRoot",
+                "transferFocus", "nextFocus", "transferFocusBackward", "transferFocusUpCycle",
+                "hasFocus", "isFocusOwner", "add", "remove", "toString", "list",
                 "addPropertyChangeListener", "removePropertyChangeListener",
-                "getPropertyChangeListeners", "firePropertyChange",
-                "setFocusTraversalKeysEnabled", "getFocusTraversalKeysEnabled"}) {
+                "getPropertyChangeListeners", "firePropertyChange", "setComponentOrientation",
+                "getComponentOrientation", "applyComponentOrientation", "getAccessibleContext"}) {
             check(hasMethod(c, name), "has " + name);
         }
+        // JDK-9+ removed Component.getPeer(): JDK-8 有而 JDK-27 无的 API 差异。
+        check(!hasMethod(c, "getPeer"), "getPeer removed in JDK-9+");
     }
 
     // ---- Part 2: black-box (behavioral) ----
