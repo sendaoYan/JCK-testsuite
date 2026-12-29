@@ -13,6 +13,7 @@ import java.nio.file.Path;
 public class BadMagicClassFormatError {
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("badclass");
+        try {
 
         // A class file with an incorrect magic number.
         byte[] bad = new byte[64];
@@ -29,5 +30,19 @@ public class BadMagicClassFormatError {
         }
 
         System.out.println("PASS");
+
+        } finally {
+
+            deleteRecursively(dir);
+
+        }
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

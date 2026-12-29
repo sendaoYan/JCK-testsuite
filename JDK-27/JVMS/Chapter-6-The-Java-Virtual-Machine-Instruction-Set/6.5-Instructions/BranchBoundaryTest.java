@@ -136,9 +136,14 @@ public class BranchBoundaryTest {
 
     static Class<?> load(String name, byte[] b) throws Exception {
         Path dir = Files.createTempDirectory("cls");
-        Files.write(dir.resolve(name + ".class"), b);
-        URLClassLoader cl = new URLClassLoader(new URL[]{ dir.toUri().toURL() }, null);
-        return Class.forName(name, true, cl);
+        try {
+            Files.write(dir.resolve(name + ".class"), b);
+            try (URLClassLoader cl = new URLClassLoader(new URL[]{ dir.toUri().toURL() }, null)) {
+                return Class.forName(name, true, cl);
+            }
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     public static void main(String[] args) throws Exception {
@@ -152,5 +157,13 @@ public class BranchBoundaryTest {
         int back0 = (Integer) c.getMethod("farIfgtBack", int.class).invoke(null, 0);
         check(back5 == 0 && back0 == -1, "ifgt with the 2-byte-minimum offset -32768 loops back the correct number of times");
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

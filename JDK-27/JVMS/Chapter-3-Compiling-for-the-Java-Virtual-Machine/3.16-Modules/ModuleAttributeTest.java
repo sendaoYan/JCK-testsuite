@@ -23,6 +23,7 @@ public class ModuleAttributeTest {
 
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("jvms316");
+        try {
         Path src = dir.resolve("src");
         Path out = dir.resolve("out");
         Files.createDirectories(src.resolve("api"));
@@ -70,5 +71,19 @@ public class ModuleAttributeTest {
                 && p.providers().contains("api.TP")), "provides ToolProvider with api.TP");
 
         System.out.println("PASS (" + passed + " assertions)");
+
+        } finally {
+
+            deleteRecursively(dir);
+
+        }
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

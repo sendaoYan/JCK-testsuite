@@ -70,9 +70,14 @@ public class ClassVersionBoundaryTest {
     static void load(String name, int minor, int major) throws Exception {
         byte[] b = build(name, minor, major);
         Path dir = Files.createTempDirectory("cfv");
-        Files.write(dir.resolve(name + ".class"), b);
-        URLClassLoader cl = new URLClassLoader(new URL[]{ dir.toUri().toURL() }, null);
-        Class.forName(name, true, cl);
+        try {
+            Files.write(dir.resolve(name + ".class"), b);
+            try (URLClassLoader cl = new URLClassLoader(new URL[]{ dir.toUri().toURL() }, null)) {
+                Class.forName(name, true, cl);
+            }
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     // True when the class links without error.
@@ -111,5 +116,13 @@ public class ClassVersionBoundaryTest {
         check(accepts("MinCls", MIN_MINOR, MIN_MAJOR),
                 "accepts the minimum version " + MIN_MAJOR + "." + MIN_MINOR);
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

@@ -29,9 +29,14 @@ public class GotoWideOffsetTest {
 
     static Class<?> load(String name, byte[] b) throws Exception {
         Path dir = Files.createTempDirectory("cls");
-        Files.write(dir.resolve(name + ".class"), b);
-        URLClassLoader cl = new URLClassLoader(new URL[]{dir.toUri().toURL()}, null);
-        return Class.forName(name, true, cl);
+        try {
+            Files.write(dir.resolve(name + ".class"), b);
+            try (URLClassLoader cl = new URLClassLoader(new URL[]{dir.toUri().toURL()}, null)) {
+                return Class.forName(name, true, cl);
+            }
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     // CP: 1,2=this, 3,4=Object, 5=m, 6=descriptor, 7=Code, 8=StackMapTable
@@ -161,5 +166,13 @@ public class GotoWideOffsetTest {
         check(((Integer) s).intValue() == 5, "tableswitch +39999 dispatches and returns");
 
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

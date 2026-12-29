@@ -37,6 +37,7 @@ public class NoClassDefFoundErrorTest {
 
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("ncdfe");
+        try {
         write(dir, "A.java", "public class A { public static void main(String[] x) { new B(); } }");
         write(dir, "B.java", "public class B {}");
         javac(dir, "A.java", "B.java");
@@ -49,5 +50,19 @@ public class NoClassDefFoundErrorTest {
             throw new AssertionError("expected NoClassDefFoundError, got:\n" + out);
 
         System.out.println("PASS");
+
+        } finally {
+
+            deleteRecursively(dir);
+
+        }
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

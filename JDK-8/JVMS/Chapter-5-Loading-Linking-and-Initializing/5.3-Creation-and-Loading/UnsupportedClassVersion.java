@@ -21,6 +21,7 @@ public class UnsupportedClassVersion {
 
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("toonew");
+        try {
 
         // A minimal class file: valid magic, then major version 99.
         byte[] b = new byte[64];
@@ -41,5 +42,19 @@ public class UnsupportedClassVersion {
         check(threw, "too-high major version rejected with UnsupportedClassVersionError");
 
         System.out.println("PASS (" + passed + " assertions)");
+
+        } finally {
+
+            deleteRecursively(dir);
+
+        }
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

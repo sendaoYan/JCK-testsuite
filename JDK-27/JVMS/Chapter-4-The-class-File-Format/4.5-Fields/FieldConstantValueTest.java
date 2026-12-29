@@ -26,12 +26,13 @@ public class FieldConstantValueTest {
 
     static Throwable loadError(String name, byte[] b) throws Exception {
         Path dir = Files.createTempDirectory("cls");
-        Files.write(dir.resolve(name + ".class"), b);
         try {
-            URLClassLoader cl = new URLClassLoader(new URL[]{dir.toUri().toURL()}, null);
-            Class.forName(name, true, cl);
+            Files.write(dir.resolve(name + ".class"), b);
+            try (URLClassLoader cl = new URLClassLoader(new URL[]{dir.toUri().toURL()}, null)) {
+                Class.forName(name, true, cl);
+            }
             return null;
-        } catch (Throwable t) { return t; }
+        } catch (Throwable t) { return t; } finally { deleteRecursively(dir); }
     }
 
     static byte[] build() throws Exception {
@@ -70,5 +71,13 @@ public class FieldConstantValueTest {
         check(t.getMessage() != null && t.getMessage().toLowerCase().contains("constant value"),
               "rejection reason is the ConstantValue type mismatch, got: " + t.getMessage());
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

@@ -100,9 +100,14 @@ public class IcmpBranchBoundaryTest {
 
     static Class<?> load(String name, byte[] b) throws Exception {
         Path dir = Files.createTempDirectory("cls");
-        Files.write(dir.resolve(name + ".class"), b);
-        URLClassLoader cl = new URLClassLoader(new URL[]{ dir.toUri().toURL() }, null);
-        return Class.forName(name, true, cl);
+        try {
+            Files.write(dir.resolve(name + ".class"), b);
+            try (URLClassLoader cl = new URLClassLoader(new URL[]{ dir.toUri().toURL() }, null)) {
+                return Class.forName(name, true, cl);
+            }
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     static int invoke(Class<?> c, String m, int a, int b) throws Exception {
@@ -118,5 +123,13 @@ public class IcmpBranchBoundaryTest {
         check(invoke(c, "farIcmpgt", 4, 3) == 1 && invoke(c, "farIcmpgt", 4, 4) == 0, "if_icmpgt +32767");
         check(invoke(c, "farIcmple", 3, 4) == 1 && invoke(c, "farIcmple", 4, 3) == 0, "if_icmple +32767");
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }
