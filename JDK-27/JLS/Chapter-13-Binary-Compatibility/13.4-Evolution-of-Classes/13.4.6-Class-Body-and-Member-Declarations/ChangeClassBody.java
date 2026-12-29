@@ -15,6 +15,7 @@ import java.nio.file.Path;
 public class ChangeClassBody {
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("jls1346");
+        try {
         write(dir, "Hyper.java",
                 "public class Hyper { void hello() { System.out.println(\"hello from Hyper\"); } }");
         write(dir, "Super.java",
@@ -30,6 +31,9 @@ public class ChangeClassBody {
         if (!out.contains("hello from Hyper"))
             throw new AssertionError("expected 'hello from Hyper', got:\n" + out);
         System.out.println("PASS");
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
@@ -60,5 +64,13 @@ public class ChangeClassBody {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + out;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

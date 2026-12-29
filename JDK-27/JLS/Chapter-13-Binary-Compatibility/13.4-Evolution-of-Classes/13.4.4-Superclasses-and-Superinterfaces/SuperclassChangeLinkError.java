@@ -16,6 +16,7 @@ public class SuperclassChangeLinkError {
 
     public static void main(String[] args) throws Exception {
         Path d = Files.createTempDirectory("jls1344-scle");
+        try {
         write(d, "A.java", "class A { int m(){ return 1; } }");
         write(d, "C.java", "class C extends A { }");
         write(d, "Client.java", "public class Client { public static void main(String[] a){ System.out.println(new C().m()); } }");
@@ -26,6 +27,9 @@ public class SuperclassChangeLinkError {
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.contains("NoSuchMethodError"), "output contains NoSuchMethodError");
         System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteRecursively(d);
+        }
     }
 
     static String jdkHome() {
@@ -56,5 +60,13 @@ public class SuperclassChangeLinkError {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + sb;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

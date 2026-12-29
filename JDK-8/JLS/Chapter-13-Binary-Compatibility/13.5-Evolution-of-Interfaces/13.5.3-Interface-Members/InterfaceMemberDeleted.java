@@ -16,6 +16,7 @@ public class InterfaceMemberDeleted {
 
     public static void main(String[] args) throws Exception {
         Path d = Files.createTempDirectory("jls1353-imd");
+        try {
         write(d, "I.java", "interface I { int m(); int n(); }");
         write(d, "C.java", "class C implements I { public int m(){ return 1; } public int n(){ return 2; } }");
         write(d, "Client.java", "public class Client { public static void main(String[] a){ I i = new C(); System.out.println(i.n()); } }");
@@ -25,6 +26,9 @@ public class InterfaceMemberDeleted {
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.contains("NoSuchMethodError"), "output contains NoSuchMethodError");
         System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteRecursively(d);
+        }
     }
 
     static String jdkHome() {
@@ -55,5 +59,13 @@ public class InterfaceMemberDeleted {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + sb;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

@@ -15,6 +15,7 @@ import java.nio.file.Path;
 public class FinalFieldChange {
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("jls1349");
+        try {
         write(dir, "Super.java", "public class Super { public char s; }");
         write(dir, "Client.java",
                 "public class Client { public static void main(String[] a) { Super x = new Super(); x.s = 'a'; System.out.println(x.s); } }");
@@ -27,6 +28,9 @@ public class FinalFieldChange {
         if (!out.contains("IllegalAccessError"))
             throw new AssertionError("expected IllegalAccessError, got:\n" + out);
         System.out.println("PASS");
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
@@ -57,5 +61,13 @@ public class FinalFieldChange {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + out;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

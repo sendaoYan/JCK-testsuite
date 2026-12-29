@@ -14,6 +14,7 @@ import java.nio.file.Path;
 public class AbstractClassChange {
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("jls1341");
+        try {
         write(dir, "Super.java", "public class Super { public void m() {} }");
         write(dir, "Client.java",
                 "public class Client { public static void main(String[] a) { new Super(); System.out.println(\"ok\"); } }");
@@ -26,6 +27,9 @@ public class AbstractClassChange {
         if (!out.contains("InstantiationError"))
             throw new AssertionError("expected InstantiationError, got:\n" + out);
         System.out.println("PASS");
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
@@ -56,5 +60,13 @@ public class AbstractClassChange {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + out;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

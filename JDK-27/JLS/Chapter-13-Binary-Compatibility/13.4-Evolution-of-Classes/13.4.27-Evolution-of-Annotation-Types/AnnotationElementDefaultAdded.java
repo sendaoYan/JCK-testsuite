@@ -16,6 +16,7 @@ public class AnnotationElementDefaultAdded {
 
     public static void main(String[] args) throws Exception {
         Path d = Files.createTempDirectory("jls13427-aeda");
+        try {
         write(d, "A.java", "import java.lang.annotation.Retention; import java.lang.annotation.RetentionPolicy; @Retention(RetentionPolicy.RUNTIME) @interface A { String value(); }");
         write(d, "Use.java", "@A(\"x\") class Use { }");
         write(d, "Client.java", "public class Client { public static void main(String[] a){ System.out.println(Use.class.getAnnotation(A.class).value()); } }");
@@ -26,6 +27,9 @@ public class AnnotationElementDefaultAdded {
         check(out.startsWith("exit=0"), "client exits normally");
         check(out.contains("x"), "output contains x");
         System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteRecursively(d);
+        }
     }
 
     static String jdkHome() {
@@ -56,5 +60,13 @@ public class AnnotationElementDefaultAdded {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + sb;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

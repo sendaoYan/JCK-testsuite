@@ -15,6 +15,7 @@ import java.nio.file.Path;
 public class PublicClassChange {
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("jls1343");
+        try {
         write(dir, "q/C.java", "package q; public class C { public static void m() {} }");
         write(dir, "p/Client.java",
                 "package p; public class Client { public static void main(String[] a) { q.C.m(); } }");
@@ -27,6 +28,9 @@ public class PublicClassChange {
         if (!out.contains("IllegalAccessError"))
             throw new AssertionError("expected IllegalAccessError, got:\n" + out);
         System.out.println("PASS");
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
@@ -57,5 +61,13 @@ public class PublicClassChange {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + out;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

@@ -16,6 +16,7 @@ public class ConstantValueInlined {
 
     public static void main(String[] args) throws Exception {
         Path d = Files.createTempDirectory("jls1349-cvi");
+        try {
         write(d, "C.java", "public class C { public static final int X = 1; public static final String S = \"old\"; }");
         write(d, "Client.java", "public class Client { public static void main(String[] a){ System.out.println(C.X + \":\" + C.S); } }");
         javac(d, "C.java", "Client.java");
@@ -25,6 +26,9 @@ public class ConstantValueInlined {
         check(out.startsWith("exit=0"), "client exits normally");
         check(out.contains("1:old"), "output contains 1:old");
         System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteRecursively(d);
+        }
     }
 
     static String jdkHome() {
@@ -55,5 +59,13 @@ public class ConstantValueInlined {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + sb;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

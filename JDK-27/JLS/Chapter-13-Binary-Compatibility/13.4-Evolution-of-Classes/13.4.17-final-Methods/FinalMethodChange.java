@@ -15,6 +15,7 @@ import java.nio.file.Path;
 public class FinalMethodChange {
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("jls13417");
+        try {
         write(dir, "Base.java", "public class Base { public void m() {} }");
         write(dir, "Sub.java", "public class Sub extends Base { public void m() {} }");
         write(dir, "Client.java",
@@ -28,6 +29,9 @@ public class FinalMethodChange {
         if (!out.contains("IncompatibleClassChangeError"))
             throw new AssertionError("expected IncompatibleClassChangeError, got:\n" + out);
         System.out.println("PASS");
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
@@ -58,5 +62,13 @@ public class FinalMethodChange {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + out;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

@@ -14,6 +14,7 @@ import java.nio.file.Path;
 public class InterfaceMethodChange {
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("jls1357");
+        try {
         write(dir, "I.java", "public interface I { void m(); }");
         write(dir, "C.java", "public class C implements I { public void m() {} }");
         write(dir, "Client.java",
@@ -27,6 +28,9 @@ public class InterfaceMethodChange {
         if (!out.contains("NoSuchMethodError"))
             throw new AssertionError("expected NoSuchMethodError, got:\n" + out);
         System.out.println("PASS");
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
@@ -57,5 +61,13 @@ public class InterfaceMethodChange {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + out;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

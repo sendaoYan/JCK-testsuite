@@ -16,6 +16,7 @@ public class EnumConstantAdded {
 
     public static void main(String[] args) throws Exception {
         Path d = Files.createTempDirectory("jls13426-eca");
+        try {
         write(d, "E.java", "enum E { A, B }");
         write(d, "Client.java", "public class Client { public static void main(String[] a){ System.out.println(E.valueOf(\"A\")); } }");
         javac(d, "E.java", "Client.java");
@@ -25,6 +26,9 @@ public class EnumConstantAdded {
         check(out.startsWith("exit=0"), "client exits normally");
         check(out.contains("A"), "output contains A");
         System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteRecursively(d);
+        }
     }
 
     static String jdkHome() {
@@ -55,5 +59,13 @@ public class EnumConstantAdded {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + sb;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

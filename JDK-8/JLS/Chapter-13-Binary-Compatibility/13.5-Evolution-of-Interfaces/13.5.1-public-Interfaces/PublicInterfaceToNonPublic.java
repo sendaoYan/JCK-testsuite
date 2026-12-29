@@ -16,6 +16,7 @@ public class PublicInterfaceToNonPublic {
 
     public static void main(String[] args) throws Exception {
         Path d = Files.createTempDirectory("jls1351-pitnp");
+        try {
         write(d, "q/I.java", "package q; public interface I { int m(); }");
         write(d, "q/C.java", "package q; public class C implements I { public int m(){ return 1; } }");
         write(d, "p/Client.java", "package p; public class Client { public static void main(String[] a){ q.I i = new q.C(); System.out.println(i.m()); } }");
@@ -25,6 +26,9 @@ public class PublicInterfaceToNonPublic {
         String out = run(d, javaBin(), "-cp", ".", "p.Client");
         check(out.contains("IllegalAccessError"), "output contains IllegalAccessError");
         System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteRecursively(d);
+        }
     }
 
     static String jdkHome() {
@@ -55,5 +59,13 @@ public class PublicInterfaceToNonPublic {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + sb;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

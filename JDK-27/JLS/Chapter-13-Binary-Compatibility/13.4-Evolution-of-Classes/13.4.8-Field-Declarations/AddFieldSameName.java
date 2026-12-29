@@ -15,6 +15,7 @@ import java.nio.file.Path;
 public class AddFieldSameName {
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("jls1348add");
+        try {
         write(dir, "Hyper.java", "public class Hyper { String h = \"hyper\"; }");
         write(dir, "Super.java", "public class Super extends Hyper { String s = \"super\"; }");
         write(dir, "Test.java",
@@ -29,6 +30,9 @@ public class AddFieldSameName {
         if (!out.contains("hyper"))
             throw new AssertionError("expected 'hyper', got:\n" + out);
         System.out.println("PASS");
+        } finally {
+            deleteRecursively(dir);
+        }
     }
 
     static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
@@ -59,5 +63,13 @@ public class AddFieldSameName {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + out;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

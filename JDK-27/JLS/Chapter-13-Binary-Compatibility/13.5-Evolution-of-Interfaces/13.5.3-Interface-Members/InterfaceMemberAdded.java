@@ -16,6 +16,7 @@ public class InterfaceMemberAdded {
 
     public static void main(String[] args) throws Exception {
         Path d = Files.createTempDirectory("jls1353-ima");
+        try {
         write(d, "I.java", "interface I { int m(); }");
         write(d, "C.java", "class C implements I { public int m(){ return 1; } }");
         write(d, "Client.java", "public class Client { public static void main(String[] a){ System.out.println(new C().m()); } }");
@@ -26,6 +27,9 @@ public class InterfaceMemberAdded {
         check(out.startsWith("exit=0"), "client exits normally");
         check(out.contains("1"), "output contains 1");
         System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteRecursively(d);
+        }
     }
 
     static String jdkHome() {
@@ -56,5 +60,13 @@ public class InterfaceMemberAdded {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + sb;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

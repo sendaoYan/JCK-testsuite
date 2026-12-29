@@ -16,6 +16,7 @@ public class RenameParameter {
 
     public static void main(String[] args) throws Exception {
         Path d = Files.createTempDirectory("jls13414-rp");
+        try {
         write(d, "C.java", "class C { int m(int x){ return x; } }");
         write(d, "Client.java", "public class Client { public static void main(String[] a){ System.out.println(new C().m(7)); } }");
         javac(d, "C.java", "Client.java");
@@ -25,6 +26,9 @@ public class RenameParameter {
         check(out.startsWith("exit=0"), "client exits normally");
         check(out.contains("7"), "output contains 7");
         System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteRecursively(d);
+        }
     }
 
     static String jdkHome() {
@@ -55,5 +59,13 @@ public class RenameParameter {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + sb;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }

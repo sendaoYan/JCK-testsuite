@@ -16,6 +16,7 @@ public class InstanceFieldToStatic {
 
     public static void main(String[] args) throws Exception {
         Path d = Files.createTempDirectory("jls13410-ifts");
+        try {
         write(d, "C.java", "class C { int f = 1; }");
         write(d, "Client.java", "public class Client { public static void main(String[] a){ System.out.println(new C().f); } }");
         javac(d, "C.java", "Client.java");
@@ -24,6 +25,9 @@ public class InstanceFieldToStatic {
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.contains("IncompatibleClassChangeError"), "output contains IncompatibleClassChangeError");
         System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteRecursively(d);
+        }
     }
 
     static String jdkHome() {
@@ -54,5 +58,13 @@ public class InstanceFieldToStatic {
         }
         int exit = p.waitFor();
         return "exit=" + exit + "\n" + sb;
+    }
+
+    static void deleteRecursively(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder())
+             .forEach(x -> { try { Files.deleteIfExists(x); } catch (Exception ignore) { } });
+        } catch (Exception ignore) { }
     }
 }
