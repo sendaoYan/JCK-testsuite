@@ -121,9 +121,11 @@ public class SemaphoreTest {
         // negative bulk acquire/release rejected; zero is a legal no-op
         expectThrows(IllegalArgumentException.class, () -> new Semaphore(1).acquire(-1), "acquire(-1) rejected");
         expectThrows(IllegalArgumentException.class, () -> new Semaphore(1).release(-1), "release(-1) rejected");
-        new Semaphore(1).acquire(0);
-        new Semaphore(1).release(0);
-        passed += 2; // acquire(0)/release(0) are legal no-ops
+        Semaphore zero = new Semaphore(1);
+        zero.acquire(0);
+        check(zero.availablePermits() == 1, "acquire(0) is a no-op preserving permits");
+        zero.release(0);
+        check(zero.availablePermits() == 1, "release(0) is a no-op preserving permits");
     }
 
     @SuppressWarnings("unchecked")
