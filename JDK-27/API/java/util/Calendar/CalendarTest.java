@@ -282,7 +282,49 @@ public class CalendarTest {
     public static void main(String[] args) throws Exception {
         testWhiteBox();
         testBlackBox();
+        testJdk8Parity();
         testCalendarContracts();
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    // ---- JDK-8 parity: 3/5/6-arg set, isSet/clear, equals/hashCode, setTimeZone, toString ----
+    static void testJdk8Parity() {
+        Calendar cal = utc();
+
+        cal.clear();
+        cal.set(2020, Calendar.MAY, 15);
+        check(cal.get(Calendar.YEAR) == 2020 && cal.get(Calendar.MONTH) == Calendar.MAY
+              && cal.get(Calendar.DAY_OF_MONTH) == 15, "set(y,m,d)");
+
+        cal.clear();
+        cal.set(2020, Calendar.MAY, 15, 6, 30);
+        check(cal.get(Calendar.HOUR_OF_DAY) == 6 && cal.get(Calendar.MINUTE) == 30,
+              "set(y,m,d,h,m)");
+
+        cal.clear();
+        cal.set(2020, Calendar.MAY, 15, 6, 30, 45);
+        check(cal.get(Calendar.SECOND) == 45, "set(y,m,d,h,m,s)");
+
+        cal.clear();
+        cal.set(2020, Calendar.MAY, 15);
+        check(cal.isSet(Calendar.YEAR) && cal.isSet(Calendar.MONTH) && cal.isSet(Calendar.DAY_OF_MONTH),
+              "isSet after set");
+        cal.clear();
+        check(!cal.isSet(Calendar.YEAR), "clear() unsets YEAR");
+        cal.clear(Calendar.MONTH);
+        check(!cal.isSet(Calendar.MONTH), "clear(int) unsets MONTH");
+
+        Calendar a = utc(); a.setTimeInMillis(1000L);
+        Calendar b = utc(); b.setTimeInMillis(2000L);
+        Calendar c = utc(); c.setTimeInMillis(1000L);
+        check(a.equals(c) && a.hashCode() == c.hashCode(), "equals/hashCode");
+        check(!a.equals(b), "!equals different");
+        check(!a.equals(null) && !a.equals("x"), "equals non-null/non-Calendar false");
+
+        Calendar tz = utc();
+        tz.setTimeZone(TimeZone.getTimeZone("GMT+02:00"));
+        check(tz.getTimeZone().getRawOffset() == 7200000, "setTimeZone/getTimeZone");
+
+        check(cal.toString() != null, "toString non-null");
     }
 }
