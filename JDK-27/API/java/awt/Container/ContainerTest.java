@@ -33,7 +33,7 @@ public class ContainerTest {
     }
 
     static boolean hasMethod(Class<?> c, String name) {
-        for (Method m : c.getDeclaredMethods()) if (m.getName().equals(name)) return true;
+        for (Method m : c.getMethods()) if (m.getName().equals(name)) return true;
         return false;
     }
 
@@ -52,12 +52,19 @@ public class ContainerTest {
         check(Modifier.isPublic(m), "public");
         check(!Modifier.isAbstract(m), "not abstract");
         check(c.getSuperclass() == Component.class, "extends Component");
-        for (String name : new String[]{"getComponentCount", "getComponent", "getComponents",
-                "add", "remove", "removeAll", "setLayout", "getLayout", "getInsets",
-                "doLayout", "validate", "invalidate", "isAncestorOf", "getComponentAt",
-                "findComponentAt", "setFocusTraversalPolicy", "getFocusTraversalPolicy",
-                "getComponentZOrder", "setComponentZOrder", "countComponents",
-                "addContainerListener", "removeContainerListener", "getContainerListeners"}) {
+        for (String name : new String[]{"getComponentCount", "countComponents", "getComponent",
+                "getComponents", "getInsets", "insets", "add", "setComponentZOrder", "getComponentZOrder",
+                "remove", "removeAll", "getLayout", "setLayout", "doLayout", "layout", "isValidateRoot",
+                "invalidate", "validate", "setFont", "getPreferredSize", "preferredSize",
+                "getMinimumSize", "minimumSize", "getMaximumSize", "getAlignmentX", "getAlignmentY",
+                "paint", "update", "print", "paintComponents", "printComponents", "addContainerListener",
+                "removeContainerListener", "getContainerListeners", "getListeners", "deliverEvent",
+                "getComponentAt", "locate", "getMousePosition", "findComponentAt", "addNotify",
+                "removeNotify", "isAncestorOf", "list", "setFocusTraversalKeys", "getFocusTraversalKeys",
+                "areFocusTraversalKeysSet", "isFocusCycleRoot", "setFocusTraversalPolicy",
+                "getFocusTraversalPolicy", "isFocusTraversalPolicySet", "setFocusCycleRoot",
+                "setFocusTraversalPolicyProvider", "isFocusTraversalPolicyProvider",
+                "transferFocusDownCycle", "applyComponentOrientation", "addPropertyChangeListener"}) {
             check(hasMethod(c, name), "has " + name);
         }
     }
