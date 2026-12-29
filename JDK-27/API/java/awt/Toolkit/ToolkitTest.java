@@ -33,12 +33,23 @@ public class ToolkitTest {
         check(Modifier.isStatic(c.getMethod("getDefaultToolkit").getModifiers()),
               "getDefaultToolkit is static");
 
-        for (String name : new String[] {"getScreenSize", "getScreenResolution", "getColorModel",
-                "getFontList", "getFontMetrics", "sync", "getImage", "createImage", "beep",
-                "getSystemClipboard", "getSystemEventQueue", "getSystemSelection",
-                "getMenuShortcutKeyMaskEx", "isAlwaysOnTopSupported"})
+        for (String name : new String[] {"setDynamicLayout", "isDynamicLayoutActive", "getScreenSize",
+                "getScreenResolution", "getScreenInsets", "getColorModel", "getFontList",
+                "getFontMetrics", "sync", "getDefaultToolkit", "getImage", "createImage",
+                "prepareImage", "checkImage", "getPrintJob", "beep", "getSystemClipboard",
+                "getSystemSelection", "getMenuShortcutKeyMask", "getMenuShortcutKeyMaskEx",
+                "getLockingKeyState", "setLockingKeyState", "createCustomCursor", "getBestCursorSize",
+                "getMaximumCursorColors", "isFrameStateSupported", "getProperty",
+                "getSystemEventQueue", "createDragGestureRecognizer", "getDesktopProperty",
+                "addPropertyChangeListener", "removePropertyChangeListener",
+                "getPropertyChangeListeners", "isAlwaysOnTopSupported", "isModalityTypeSupported",
+                "isModalExclusionTypeSupported", "addAWTEventListener", "removeAWTEventListener",
+                "getAWTEventListeners", "mapInputMethodHighlight", "areExtraMouseButtonsEnabled"})
             check(Arrays.stream(c.getMethods()).anyMatch(mm -> mm.getName().equals(name)),
                   "method present: " + name);
+        // JDK-8 的 Toolkit.createDragSourceContextPeer 已在 JDK-27 移除。
+        check(Arrays.stream(c.getMethods()).noneMatch(mm -> mm.getName().equals("createDragSourceContextPeer")),
+              "createDragSourceContextPeer removed in JDK-27");
     }
 
     // ---- Part 2: black-box (behavioral) ----
