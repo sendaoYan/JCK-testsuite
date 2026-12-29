@@ -159,8 +159,67 @@ public class DateTimeFormatterTest {
         java.util.Locale.setDefault(java.util.Locale.ENGLISH);
         testWhiteBox();
         testBlackBox();
+        testJdk8Parity();
         testDeepFormatter();
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    // ---- JDK-8 parity: methods the JDK-27 twin had dropped (toFormat, with*,
+    //      parsed* queries, parseBest/parseUnresolved, full ISO constants) ----
+    static void testJdk8Parity() {
+        // full ISO constant family (exact strings)
+        check(DateTimeFormatter.ISO_LOCAL_TIME.format(LocalTime.of(13, 45)).equals("13:45:00"),
+              "ISO_LOCAL_TIME");
+        check(DateTimeFormatter.ISO_LOCAL_DATE_TIME.format(LocalDateTime.of(2024, 3, 1, 13, 45))
+                .equals("2024-03-01T13:45:00"), "ISO_LOCAL_DATE_TIME");
+        check(DateTimeFormatter.ISO_ZONED_DATE_TIME
+                .format(ZonedDateTime.of(2024, 3, 1, 13, 45, 0, 0, ZoneOffset.ofHours(1)))
+                .equals("2024-03-01T13:45:00+01:00"), "ISO_ZONED_DATE_TIME");
+        check(DateTimeFormatter.ISO_ORDINAL_DATE.format(LocalDate.of(2024, 3, 1)).equals("2024-061"),
+              "ISO_ORDINAL_DATE");
+        check(DateTimeFormatter.ISO_WEEK_DATE.format(LocalDate.of(2024, 3, 1)).equals("2024-W09-5"),
+              "ISO_WEEK_DATE");
+        check(DateTimeFormatter.RFC_1123_DATE_TIME != null, "RFC_1123_DATE_TIME");
+        check(DateTimeFormatter.ISO_DATE != null && DateTimeFormatter.ISO_TIME != null
+                && DateTimeFormatter.ISO_OFFSET_DATE != null && DateTimeFormatter.ISO_OFFSET_TIME != null
+                && DateTimeFormatter.ISO_OFFSET_DATE_TIME != null && DateTimeFormatter.ISO_DATE_TIME != null,
+                "remaining ISO constants");
+
+        // with* customization methods
+        DateTimeFormatter base = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        check(base.withResolverStyle(ResolverStyle.STRICT).getResolverStyle() == ResolverStyle.STRICT,
+              "withResolverStyle");
+        check(base.getResolverStyle() == ResolverStyle.SMART, "default resolver SMART");
+        check(base.withChronology(IsoChronology.INSTANCE).getChronology() == IsoChronology.INSTANCE,
+              "withChronology");
+        check(base.withDecimalStyle(DecimalStyle.STANDARD).getDecimalStyle() == DecimalStyle.STANDARD,
+              "withDecimalStyle");
+        check(base.withResolverFields(ChronoField.YEAR, ChronoField.MONTH_OF_YEAR).getResolverFields() != null,
+              "withResolverFields varargs");
+
+        // toFormat() + toFormat(query)
+        DateTimeFormatter f = DateTimeFormatter.ISO_LOCAL_DATE;
+        java.text.Format jf = f.toFormat();
+        check(jf.format(LocalDate.of(2024, 3, 1)).equals("2024-03-01"), "toFormat format");
+        java.text.Format jfq = f.toFormat(LocalDate::from);
+        check(jfq.format(LocalDate.of(2024, 3, 1)).equals("2024-03-01"), "toFormat query format");
+
+        // parsedExcessDays / parsedLeapSecond queries
+        check(DateTimeFormatter.parsedExcessDays() != null, "parsedExcessDays");
+        check(DateTimeFormatter.parsedLeapSecond() != null, "parsedLeapSecond");
+
+        // parseBest / parseUnresolved / TemporalQuery overloads
+        TemporalAccessor best = f.parseBest("2024-03-01", LocalDate::from, LocalDateTime::from);
+        check(LocalDate.from(best).equals(LocalDate.of(2024, 3, 1)), "parseBest");
+        check(f.parseUnresolved("2024-03-01", new ParsePosition(0)) != null, "parseUnresolved");
+        check(f.parse("2024-03-01", java.time.temporal.TemporalQueries.localDate())
+                .equals(LocalDate.of(2024, 3, 1)), "parse TemporalQuery");
+
+        // localized factory non-null
+        check(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT) != null, "ofLocalizedTime");
+        check(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM) != null, "ofLocalizedDateTime");
+        check(DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT, FormatStyle.MEDIUM) != null,
+              "ofLocalizedDateTime 2 styles");
     }
 
     // ==== contract deepening harness (appended) ====
