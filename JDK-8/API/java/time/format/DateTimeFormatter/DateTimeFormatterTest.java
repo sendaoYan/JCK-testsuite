@@ -7,7 +7,7 @@
  *          ParsePosition / TemporalQuery / parseBest / parseUnresolved),
  *          toFormat, parsedExcessDays/parsedLeapSecond, toString, and exact
  *          exception matrix (DateTimeParseException / DateTimeException / NPE).
- * @run main DateTimeFormatterTest
+ * @run main/othervm DateTimeFormatterTest
  */
 
 import java.time.DateTimeException;

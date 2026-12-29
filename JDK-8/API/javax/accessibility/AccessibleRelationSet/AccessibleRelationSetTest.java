@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.accessibility.AccessibleRelationSet conformance: class reflection.
- * @run main AccessibleRelationSetTest
+ * @run main/othervm AccessibleRelationSetTest
  */
 
 import java.util.Locale;

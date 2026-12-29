@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.parsers.DocumentBuilder conformance: parse overloads, null semantics, malformed XML exception, reset, DOM tree production.
- * @run main DocumentBuilderTest
+ * @run main/othervm DocumentBuilderTest
  */
 
 import javax.xml.parsers.DocumentBuilder;

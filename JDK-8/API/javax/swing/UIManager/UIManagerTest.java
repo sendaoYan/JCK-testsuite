@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.swing.UIManager conformance: type shape + look-and-feel switching + typed defaults (headless-safe).
- * @run main UIManagerTest
+ * @run main/othervm UIManagerTest
  */
 
 import java.beans.PropertyChangeEvent;

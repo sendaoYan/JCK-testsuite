@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.bind.ValidationEvent conformance: severity constants, method signatures and real event channel.
- * @run main ValidationEventTest
+ * @run main/othervm ValidationEventTest
  */
 
 import java.lang.reflect.Method;

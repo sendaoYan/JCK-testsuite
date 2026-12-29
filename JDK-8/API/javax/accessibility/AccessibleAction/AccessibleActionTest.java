@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.accessibility.AccessibleAction conformance: interface reflection.
- * @run main AccessibleActionTest
+ * @run main/othervm AccessibleActionTest
  */
 
 import java.util.Locale;

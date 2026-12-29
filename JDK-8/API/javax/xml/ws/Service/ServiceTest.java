@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.ws.Service conformance: WSDL service discovery closure, port proxies, dispatch, handler resolver, creation matrix.
- * @run main ServiceTest
+ * @run main/othervm ServiceTest
  */
 
 import java.lang.reflect.Method;

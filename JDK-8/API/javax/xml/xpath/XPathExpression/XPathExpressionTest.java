@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.xpath.XPathExpression conformance: interface hierarchy and methods.
- * @run main XPathExpressionTest
+ * @run main/othervm XPathExpressionTest
  */
 
 import java.lang.reflect.Method;

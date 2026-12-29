@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.accessibility.AccessibleStateSet conformance: class reflection.
- * @run main AccessibleStateSetTest
+ * @run main/othervm AccessibleStateSetTest
  */
 
 import java.util.Locale;

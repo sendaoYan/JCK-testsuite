@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.accessibility.AccessibleBundle conformance: abstract class reflection.
- * @run main AccessibleBundleTest
+ * @run main/othervm AccessibleBundleTest
  */
 
 import java.util.Locale;

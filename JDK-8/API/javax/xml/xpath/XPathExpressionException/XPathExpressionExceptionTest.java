@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.xpath.XPathExpressionException conformance: exception hierarchy and constructors.
- * @run main XPathExpressionExceptionTest
+ * @run main/othervm XPathExpressionExceptionTest
  */
 
 import java.util.Locale;

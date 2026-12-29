@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.ws.wsaddressing.W3CEndpointReferenceBuilder conformance: fluent chain contract (every setter returns this), full build surface (address, serviceName, endpointName, referenceParameter, metadata, element, attribute), exact negatives, and a WSDL-backed build from a locally served document.
- * @run main W3CEndpointReferenceBuilderTest
+ * @run main/othervm W3CEndpointReferenceBuilderTest
  */
 
 import java.io.ByteArrayInputStream;

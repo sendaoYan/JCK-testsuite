@@ -3,7 +3,7 @@
  * @summary javax.swing.text.rtf.RTFEditorKit conformance: 8-bit write contract,
  *          round-trip with trailing newline, escape decoding, lenient reads
  *          and negative cases (headless-safe).
- * @run main RTFEditorKitTest
+ * @run main/othervm RTFEditorKitTest
  */
 
 import java.io.ByteArrayInputStream;

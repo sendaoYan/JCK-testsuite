@@ -3,7 +3,7 @@
  * @summary javax.swing.text.html.HTMLEditorKit conformance: action table,
  *          constants, cursors, lifecycle, read/write/insertHTML contracts and
  *          negative cases (headless-safe).
- * @run main HTMLEditorKitTest
+ * @run main/othervm HTMLEditorKitTest
  */
 
 import java.io.ByteArrayInputStream;

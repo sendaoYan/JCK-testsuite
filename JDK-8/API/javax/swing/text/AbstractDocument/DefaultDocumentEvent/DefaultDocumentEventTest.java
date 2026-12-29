@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.swing.text.AbstractDocument.DefaultDocumentEvent conformance: event payload (offset/length/type/document), presentation names, undo/redo through the event, element changes (headless-safe).
- * @run main DefaultDocumentEventTest
+ * @run main/othervm DefaultDocumentEventTest
  */
 
 import java.lang.reflect.Method;

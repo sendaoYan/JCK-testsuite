@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.bind.util.ValidationEventCollector conformance: record/reset lifecycle and real unmarshal handler channel.
- * @run main ValidationEventCollectorTest
+ * @run main/othervm ValidationEventCollectorTest
  */
 
 import java.util.Locale;

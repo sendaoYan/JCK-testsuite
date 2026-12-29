@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.ws.spi.Provider conformance: static provider lookup, full factory method face with overload counts, service delegate creation matrix, endpoint creation and W3C EPR factory over a locally served WSDL.
- * @run main ProviderTest
+ * @run main/othervm ProviderTest
  */
 
 import java.io.OutputStream;

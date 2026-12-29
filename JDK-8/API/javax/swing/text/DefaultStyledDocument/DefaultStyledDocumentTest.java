@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.swing.text.DefaultStyledDocument conformance: section/paragraph/content element tree, character/paragraph/logical style application, change events, undoable style edits, style registry (headless-safe).
- * @run main DefaultStyledDocumentTest
+ * @run main/othervm DefaultStyledDocumentTest
  */
 
 import java.lang.reflect.Method;

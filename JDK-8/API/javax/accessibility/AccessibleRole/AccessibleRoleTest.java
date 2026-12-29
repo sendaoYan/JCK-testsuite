@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.accessibility.AccessibleRole conformance: class reflection.
- * @run main AccessibleRoleTest
+ * @run main/othervm AccessibleRoleTest
  */
 
 import java.util.Locale;

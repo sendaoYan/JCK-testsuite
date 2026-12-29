@@ -6,7 +6,7 @@
  *          applyPattern/applyLocalizedPattern/toPattern/toLocalizedPattern,
  *          formatToCharacterIterator, setDateFormatSymbols, equals/hashCode/clone,
  *          lenient strict mode, ParsePosition advancement, and serialization round-trip.
- * @run main SimpleDateFormatTest
+ * @run main/othervm SimpleDateFormatTest
  */
 
 import java.io.ByteArrayInputStream;

@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.xml.stream.events.EntityReference conformance: interface hierarchy and methods.
- * @run main EntityReferenceTest
+ * @run main/othervm EntityReferenceTest
  */
 
 import java.lang.reflect.Method;

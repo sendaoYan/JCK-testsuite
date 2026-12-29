@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.swing.text.AbstractDocument conformance: properties/roots/filter/lock/render/undoable events/listener isolation (headless-safe).
- * @run main AbstractDocumentTest
+ * @run main/othervm AbstractDocumentTest
  */
 
 import java.io.ByteArrayOutputStream;
