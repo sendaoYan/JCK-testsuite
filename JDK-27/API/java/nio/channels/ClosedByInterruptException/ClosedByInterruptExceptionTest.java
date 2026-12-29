@@ -24,6 +24,18 @@ public class ClosedByInterruptExceptionTest {
 
 
     // ---- Part 2: black-box (behavioral) ----
+    // Polls until the thread is actually parked in a blocking wait (WAITING /
+    // TIMED_WAITING) instead of sleeping a fixed 300 ms.
+    static void awaitBlocked(Thread t) throws InterruptedException {
+        long deadline = System.nanoTime() + 5_000_000_000L;
+        while (System.nanoTime() < deadline) {
+            if (!t.isAlive()) return;
+            Thread.State s = t.getState();
+            if (s == Thread.State.WAITING || s == Thread.State.TIMED_WAITING) return;
+            Thread.sleep(5);
+        }
+    }
+
     static void testBlackBox() throws Exception {
         // interrupting a thread blocked on a channel read
         final java.nio.channels.Pipe pipe = java.nio.channels.Pipe.open();
@@ -37,7 +49,7 @@ public class ClosedByInterruptExceptionTest {
         }, "interrupt-reader");
         reader.setDaemon(true);
         reader.start();
-        Thread.sleep(300); // let the reader block
+        awaitBlocked(reader); // wait until the reader is blocked in read()
         reader.interrupt();
         reader.join(10_000);
         check(!reader.isAlive(), "reader finished after interrupt");

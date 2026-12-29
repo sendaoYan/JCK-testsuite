@@ -24,6 +24,19 @@ public class AsynchronousCloseExceptionTest {
 
 
     // ---- Part 2: black-box (behavioral) ----
+    // Polls until the thread is actually parked in a blocking wait (WAITING /
+    // TIMED_WAITING) instead of sleeping a fixed 300 ms, which raced with close()
+    // on slow/-Xint/qemu machines.
+    static void awaitBlocked(Thread t) throws InterruptedException {
+        long deadline = System.nanoTime() + 5_000_000_000L;
+        while (System.nanoTime() < deadline) {
+            if (!t.isAlive()) return;
+            Thread.State s = t.getState();
+            if (s == Thread.State.WAITING || s == Thread.State.TIMED_WAITING) return;
+            Thread.sleep(5);
+        }
+    }
+
     static void testBlackBox() throws Exception {
         // closing a pipe source while another thread is blocked reading it
         final java.nio.channels.Pipe pipe = java.nio.channels.Pipe.open();
@@ -37,7 +50,7 @@ public class AsynchronousCloseExceptionTest {
         }, "async-close-reader");
         reader.setDaemon(true);
         reader.start();
-        Thread.sleep(300); // let the reader block
+        awaitBlocked(reader); // wait until the reader is blocked in read()
         pipe.source().close();
         reader.join(10_000);
         check(!reader.isAlive(), "reader finished");

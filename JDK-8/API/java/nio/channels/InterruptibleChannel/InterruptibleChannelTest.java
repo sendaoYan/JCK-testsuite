@@ -17,7 +17,6 @@ import java.lang.reflect.Method;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.locks.LockSupport;
 
 public class InterruptibleChannelTest {
     static int passed;
@@ -40,9 +39,15 @@ public class InterruptibleChannelTest {
 
     static final InetAddress LO = InetAddress.getLoopbackAddress();
 
-    /** Bounded settle (poll-with-timeout, < 0.5 s) so a daemon thread reliably enters a blocking op. */
-    static void settle() {
-        LockSupport.parkNanos(300_000_000L);
+    /** Polls until the worker thread is actually parked in a blocking wait, avoiding a fixed-sleep race. */
+    static void settle(Thread t) throws InterruptedException {
+        long deadline = System.nanoTime() + 5_000_000_000L;
+        while (System.nanoTime() < deadline) {
+            if (!t.isAlive()) return;
+            Thread.State s = t.getState();
+            if (s == Thread.State.WAITING || s == Thread.State.TIMED_WAITING) return;
+            Thread.sleep(5);
+        }
     }
 
     static void testImplementors() throws Exception {
@@ -95,7 +100,7 @@ public class InterruptibleChannelTest {
                 t.setDaemon(true);
                 t.start();
                 started.await();
-                settle(); // reader is inside the blocking read now
+                settle(t); // reader is inside the blocking read now
                 t.interrupt();
                 t.join(10_000);
                 check(!t.isAlive(), "reader finished after interrupt (bounded)");
@@ -128,7 +133,7 @@ public class InterruptibleChannelTest {
                 t.setDaemon(true);
                 t.start();
                 started.await();
-                settle();
+                settle(t);
                 reader.close(); // asynchronous close from another thread
                 t.join(10_000);
                 check(!t.isAlive(), "reader finished after close (bounded)");
@@ -160,7 +165,7 @@ public class InterruptibleChannelTest {
             t.setDaemon(true);
             t.start();
             started.await();
-            settle();
+            settle(t);
             t.interrupt();
             t.join(10_000);
             check(!t.isAlive(), "acceptor finished after interrupt (bounded)");
@@ -190,7 +195,7 @@ public class InterruptibleChannelTest {
             t.setDaemon(true);
             t.start();
             started.await();
-            settle();
+            settle(t);
             ssc.close();
             t.join(10_000);
             check(!t.isAlive(), "acceptor finished after close (bounded)");
@@ -219,7 +224,7 @@ public class InterruptibleChannelTest {
             t.setDaemon(true);
             t.start();
             started.await();
-            settle();
+            settle(t);
             t.interrupt();
             t.join(10_000);
             check(!t.isAlive(), "receiver finished after interrupt (bounded)");
@@ -247,7 +252,7 @@ public class InterruptibleChannelTest {
             t.setDaemon(true);
             t.start();
             started.await();
-            settle();
+            settle(t);
             t.interrupt();
             t.join(10_000);
             check(!t.isAlive(), "pipe reader finished after interrupt (bounded)");
