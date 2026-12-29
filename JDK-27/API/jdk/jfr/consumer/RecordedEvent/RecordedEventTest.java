@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedEvent conformance: white-box structure + black-box field read.
  * @run main RecordedEventTest
  */
@@ -92,7 +93,7 @@ public class RecordedEventTest {
     }
 
     static void testBlackBox() throws Exception {
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         recordFixture();
         try {
             RecordedEvent ev = find("test.RecordedEvent.E");
@@ -140,7 +141,7 @@ public class RecordedEventTest {
 
     public static void main(String[] args) throws Exception {
         testWhiteBox();
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         else {
             testBlackBoxOriginal();
             testBlackBox();

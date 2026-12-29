@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.EventSettings conformance: white-box structure + black-box chainable settings.
  * @run main EventSettingsTest
  */
@@ -24,7 +25,7 @@ public class EventSettingsTest {
     }
 
     static void testBlackBox() {
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         try (Recording r = new Recording()) {
             EventSettings es = r.enable("jdk.FileRead");
             check(es != null, "enable returns settings");

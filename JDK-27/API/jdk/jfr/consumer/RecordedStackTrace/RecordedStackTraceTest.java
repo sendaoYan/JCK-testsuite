@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedStackTrace conformance: white-box structure + black-box frames.
  * @run main RecordedStackTraceTest
  */
@@ -33,7 +34,7 @@ public class RecordedStackTraceTest {
     }
 
     static void testBlackBox() throws Exception {
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         Path p = Files.createTempFile("rst", ".jfr");
         try (Recording r = new Recording()) {
             r.enable(ConsumerEvent.class);

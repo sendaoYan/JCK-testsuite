@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordingFile conformance: white-box structure + black-box read back.
  * @run main RecordingFileTest
  */
@@ -168,7 +169,7 @@ public class RecordingFileTest {
     }
 
     static void testBlackBox() throws Exception {
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         recordFixture();
         check(Files.size(file) > 0, "dump non-empty");
         try {
@@ -183,7 +184,7 @@ public class RecordingFileTest {
 
     public static void main(String[] args) throws Exception {
         testWhiteBox();
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         else {
             testBlackBoxOriginal();
             testBlackBox();

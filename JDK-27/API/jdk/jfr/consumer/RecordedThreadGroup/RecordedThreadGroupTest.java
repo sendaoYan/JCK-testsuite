@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedThreadGroup conformance: white-box structure + black-box name.
  * @run main RecordedThreadGroupTest
  */
@@ -28,7 +29,7 @@ public class RecordedThreadGroupTest {
     }
 
     static void testBlackBox() throws Exception {
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         Path p = Files.createTempFile("rtg", ".jfr");
         try (Recording r = new Recording()) {
             r.enable(ConsumerEvent.class);

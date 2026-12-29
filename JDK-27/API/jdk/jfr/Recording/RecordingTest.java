@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.Recording conformance: white-box structure + black-box create/start/stop/dump.
  * @run main RecordingTest
  */
@@ -30,7 +31,7 @@ public class RecordingTest {
     }
 
     static void testBlackBox() throws Exception {
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         Path p = Files.createTempFile("jfr-rec", ".jfr");
         try (Recording r = new Recording()) {
             check(r.getId() >= 0, "id non-negative");

@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedEvent conformance: structure + metadata/time/thread/stack contract.
  * @run main RecordedEventTest
  */
@@ -50,7 +51,7 @@ public class RecordedEventTest {
         check(hasMethod(c, "getStartTime"), "declares getStartTime");
         check(hasMethod(c, "getThread"), "declares getThread");
 
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); System.out.println("PASS (" + passed + " assertions)"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
 
         Path file = Files.createTempFile("re8", ".jfr");
         try {

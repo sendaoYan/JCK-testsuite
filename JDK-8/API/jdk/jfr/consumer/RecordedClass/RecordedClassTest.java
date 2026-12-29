@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedClass conformance: structure + Class field round-trip.
  * @run main RecordedClassTest
  */
@@ -57,7 +58,7 @@ public class RecordedClassTest {
         check(hasMethod(c, "getModifiers"), "declares getModifiers");
         check(hasMethod(c, "getName"), "declares getName");
 
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); System.out.println("PASS (" + passed + " assertions)"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
 
         RecordedEvent ev = recordOne();
         check(ev != null, "fixture event");

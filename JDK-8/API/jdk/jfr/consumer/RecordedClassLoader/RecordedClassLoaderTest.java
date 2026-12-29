@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedClassLoader conformance: structure + loader attribute round-trip.
  * @run main RecordedClassLoaderTest
  */
@@ -55,7 +56,7 @@ public class RecordedClassLoaderTest {
         check(hasMethod(c, "getName"), "declares getName");
         check(hasMethod(c, "getType"), "declares getType");
 
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); System.out.println("PASS (" + passed + " assertions)"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
 
         RecordedEvent ev = recordOne();
         check(ev != null, "fixture event");

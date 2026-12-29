@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedFrame conformance: white-box structure + black-box frame fields.
  * @run main RecordedFrameTest
  */
@@ -52,7 +53,7 @@ public class RecordedFrameTest {
     }
 
     static void testBlackBox() throws Exception {
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         RecordedEvent ev = recordOne();
         check(ev != null, "found event");
         RecordedFrame fr = ev.getStackTrace().getFrames().get(0);

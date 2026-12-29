@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedMethod conformance: structure + method identity from stack frames.
  * @run main RecordedMethodTest
  */
@@ -58,7 +59,7 @@ public class RecordedMethodTest {
         check(hasMethod(c, "getType"), "declares getType");
         check(hasMethod(c, "isHidden"), "declares isHidden");
 
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); System.out.println("PASS (" + passed + " assertions)"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
 
         RecordedEvent ev = recordOne();
         check(ev != null, "fixture event");

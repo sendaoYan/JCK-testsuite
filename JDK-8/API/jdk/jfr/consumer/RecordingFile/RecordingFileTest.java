@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordingFile conformance: structure + full two-channel read-back contract.
  * @run main RecordingFileTest
  */
@@ -70,7 +71,7 @@ public class RecordingFileTest {
         // JDK-8 does not expose write(Path, Predicate) (added in JDK 21)
         check(!hasMethod(c, "write"), "no write() on JDK-8");
 
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); System.out.println("PASS (" + passed + " assertions)"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
 
         recordFixture();
         try {

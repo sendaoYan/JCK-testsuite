@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedThread conformance: structure + recorded thread attribute contract.
  * @run main RecordedThreadTest
  */
@@ -44,7 +45,7 @@ public class RecordedThreadTest {
         check(hasMethod(c, "getThreadGroup"), "declares getThreadGroup");
         check(!hasMethod(c, "isVirtual"), "no isVirtual() on JDK-8 (added in JDK 21)");
 
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); System.out.println("PASS (" + passed + " assertions)"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
 
         Path file = Files.createTempFile("rt8", ".jfr");
         try {

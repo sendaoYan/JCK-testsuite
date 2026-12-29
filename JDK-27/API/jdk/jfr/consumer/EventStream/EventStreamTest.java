@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.EventStream conformance: white-box structure + black-box openRepository.
  * @run main EventStreamTest
  */
@@ -42,7 +43,7 @@ public class EventStreamTest {
     }
 
     static void testBlackBox() throws Exception {
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         try (EventStream es = EventStream.openRepository()) {
             check(es != null, "openRepository");
             es.onEvent(e -> {});

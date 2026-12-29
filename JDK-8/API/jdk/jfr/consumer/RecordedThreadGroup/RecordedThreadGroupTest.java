@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedThreadGroup conformance: structure + group hierarchy via jdk.ThreadStart.
  * @run main RecordedThreadGroupTest
  */
@@ -38,7 +39,7 @@ public class RecordedThreadGroupTest {
         check(hasMethod(c, "getName"), "declares getName");
         check(hasMethod(c, "getParent"), "declares getParent");
 
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); System.out.println("PASS (" + passed + " assertions)"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
 
         String creatorGroup = Thread.currentThread().getThreadGroup().getName();
         Path p = Files.createTempFile("rtg8", ".jfr");

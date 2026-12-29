@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedObject conformance: structure + typed getters + type-mismatch matrix.
  * @run main RecordedObjectTest
  */
@@ -66,7 +67,7 @@ public class RecordedObjectTest {
         check(hasMethod(c, "getFields"), "declares getFields");
         check(hasMethod(c, "getFloat"), "declares getFloat");
 
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); System.out.println("PASS (" + passed + " assertions)"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
 
         Path p = Files.createTempFile("ro8", ".jfr");
         try {

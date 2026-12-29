@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordingStream conformance: white-box structure + black-box configure.
  * @run main RecordingStreamTest
  */
@@ -42,7 +43,7 @@ public class RecordingStreamTest {
     }
 
     static void testBlackBox() throws Exception {
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         try (RecordingStream rs = new RecordingStream()) {
             check(rs != null, "construct");
             rs.enable("jdk.FileRead");

@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedClass conformance: white-box structure + black-box class fields.
  * @run main RecordedClassTest
  */
@@ -37,7 +38,7 @@ public class RecordedClassTest {
     }
 
     static void testBlackBox() throws Exception {
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         Path p = Files.createTempFile("rcl", ".jfr");
         try (Recording r = new Recording()) {
             r.enable(ConsumerEvent.class);

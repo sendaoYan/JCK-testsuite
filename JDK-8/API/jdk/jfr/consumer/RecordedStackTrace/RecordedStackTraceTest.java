@@ -1,5 +1,6 @@
 /*
  * @test
+ * @library /lib
  * @summary jdk.jfr.consumer.RecordedStackTrace conformance: structure + with/without stack settings matrix.
  * @run main RecordedStackTraceTest
  */
@@ -44,7 +45,7 @@ public class RecordedStackTraceTest {
         check(hasMethod(c, "getFrames"), "declares getFrames");
         check(hasMethod(c, "isTruncated"), "declares isTruncated");
 
-        if (!FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); System.out.println("PASS (" + passed + " assertions)"); return; }
+        if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
 
         Path p = Files.createTempFile("rs8", ".jfr");
         try {
