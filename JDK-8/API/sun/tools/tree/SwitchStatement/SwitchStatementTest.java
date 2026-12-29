@@ -1,0 +1,57 @@
+/*
+ * @test
+ * @summary sun.tools.tree.SwitchStatement conformance: hierarchy and declared members via reflection.
+ * @run main SwitchStatementTest
+ */
+
+import java.io.File;
+import java.lang.reflect.*;
+import java.net.*;
+import java.util.*;
+
+public class SwitchStatementTest {
+    static int passed;
+    static void check(boolean c, String m) { if (!c) throw new AssertionError(m); passed++; }
+    static Class<?> load(String n) throws Exception {
+        try { return Class.forName(n, false, null); } catch (Throwable t) {}
+        try { return Class.forName(n, false, ClassLoader.getSystemClassLoader()); } catch (Throwable t) {}
+        File jdk = new File(System.getProperty("java.home")).getParentFile();
+        File sa = new File(new File(jdk, "lib"), "sa-jdi.jar");
+        return Class.forName(n, false, new URLClassLoader(new URL[]{sa.toURI().toURL()}, ClassLoader.getSystemClassLoader()));
+    }
+    static boolean hasCtor(Class<?> c, String... p) {
+        for (Constructor<?> k : c.getDeclaredConstructors()) {
+            if (k.isSynthetic()) continue;
+            Class<?>[] a = k.getParameterTypes();
+            if (a.length != p.length) continue;
+            boolean ok = true;
+            for (int i = 0; i < a.length; i++) if (!a[i].getName().equals(p[i])) { ok = false; break; }
+            if (ok) return true;
+        }
+        return false;
+    }
+    public static void main(String[] args) throws Exception {
+        Class<?> c = load("sun.tools.tree.SwitchStatement");
+        check(c.getName().equals("sun.tools.tree.SwitchStatement"), "binary name");
+        check(c.isInterface() == false, "is interface");
+        check(c.isEnum() == false, "is enum");
+        check(c.isAnnotation() == false, "is annotation");
+        check(Modifier.isAbstract(c.getModifiers()) == false, "is abstract");
+        check(Modifier.isPublic(c.getModifiers()) || Modifier.isProtected(c.getModifiers()), "public/protected");
+        check(c.getSuperclass() != null && c.getSuperclass().getName().equals("sun.tools.tree.Statement"), "superclass sun.tools.tree.Statement");
+        Set<String> ms = new HashSet<String>();
+        for (Method m : c.getDeclaredMethods()) if (!m.isSynthetic() && !m.isBridge()) ms.add(m.getName());
+        check(ms.contains("check"), "declares check");
+        check(ms.contains("code"), "declares code");
+        check(ms.contains("copyInline"), "declares copyInline");
+        check(ms.contains("costInline"), "declares costInline");
+        check(ms.contains("inline"), "declares inline");
+        check(ms.contains("print"), "declares print");
+        Set<String> fs = new HashSet<String>();
+        for (Field f : c.getDeclaredFields()) if (!f.isSynthetic()) fs.add(f.getName());
+        check(fs.contains("args"), "declares field args");
+        check(fs.contains("expr"), "declares field expr");
+        check(hasCtor(c, "long", "sun.tools.tree.Expression", "[Lsun.tools.tree.Statement;"), "declares ctor(long,sun.tools.tree.Expression,[Lsun.tools.tree.Statement;)");
+        System.out.println("PASS (" + passed + " assertions)");
+    }
+}
