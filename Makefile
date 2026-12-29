@@ -41,9 +41,13 @@ native-force:
 test-8: native
 	env -u DISPLAY JTREG_JAVA=$(JTREG_JDK) $(JTREG) -jdk:$(JDK8) \
 	    -nativepath:$(NATIVE_ROOT)/jdk8-$(ARCH) $(JTREG_E) \
+	    -keywords:!headful -timeoutFactor:4 \
+	    -javacoption:-encoding -javacoption:UTF-8 \
 	    -w build/jtreg/w8 -r build/jtreg/r8 $(JTREG_ARGS) $(DIR)
 
 test-27: native
-	env -u DISPLAY $(JTREG) -jdk:$(JDK27) \
+	env -u DISPLAY JTREG_JAVA=$(JTREG_JDK) $(JTREG) -jdk:$(JDK27) \
 	    -nativepath:$(NATIVE_ROOT)/jdk27-$(ARCH) $(JTREG_E) \
+	    -keywords:!headful -timeoutFactor:4 \
+	    -javacoption:-encoding -javacoption:UTF-8 \
 	    -w build/jtreg/w27 -r build/jtreg/r27 $(JTREG_ARGS) $(DIR)

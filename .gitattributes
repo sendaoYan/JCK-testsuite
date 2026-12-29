@@ -9,3 +9,12 @@
 # lines.  Pin CRLF so the Windows scripts always parse.
 *.ps1 text eol=crlf
 *.bat text eol=crlf
+# CR-only / CRLF line-terminator fixtures are test data, not line-ending
+# conventions to normalize. Pin them as binary so `git core.autocrlf` (and any
+# future renormalization) cannot silently rewrite the CR/CRLF bytes the test
+# is compiled against.
+JDK-8/JLS/Chapter-3-Lexical-Structure/3.4-Line-Terminators/CROnlyLineTerminator.java -text
+JDK-8/JLS/Chapter-3-Lexical-Structure/3.4-Line-Terminators/CRLFLineTerminator.java -text
+JDK-27/JLS/Chapter-3-Lexical-Structure/3.4-Line-Terminators/CROnlyLineTerminator.java -text
+JDK-27/JLS/Chapter-3-Lexical-Structure/3.4-Line-Terminators/CRLFLineTerminator.java -text
+JDK-27/JLS/Chapter-3-Lexical-Structure/3.10-Literals/3.10.6-Text-Blocks/TextBlockCRLFNormalization.java -text

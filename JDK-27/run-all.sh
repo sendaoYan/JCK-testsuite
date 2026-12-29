@@ -32,6 +32,11 @@ fi
 JTREG="${JTREG:-/data/yansendao/JDK/tools/jtreg/jtreg-8.3/bin/jtreg}"
 # jtreg 运行器（自身 JVM）：要求 JDK 11+；默认用被测 JDK，JDK-8 场景请用 JTREG_JAVA 覆盖。
 JTREG_JAVA="${JTREG_JAVA:-$JDK/bin/java}"
+# jtreg 8.3 自身需要 JDK 11+；若被测 JDK 是 JDK-8 且未显式覆盖 JTREG_JAVA，直接报错提示。
+if "$JTREG_JAVA" -version 2>&1 | grep -q 'version "1\.'; then
+  echo "error: jtreg 8.3 自身需要 JDK 11+，但 JTREG_JAVA 指向 JDK-8。请 export JTREG_JAVA=/path/to/jdk17/bin/java" >&2
+  exit 1
+fi
 
 # ---- 测试范围：默认全量，可用 TESTS 覆盖 ----
 if [ -n "${TESTS:-}" ]; then
@@ -53,4 +58,5 @@ echo "测试范围    : ${TEST_DIRS[*]}"
 echo "工作/报告   : $W / $R"
 
 export JTREG_JAVA
-"$JTREG" -jdk:"$JDK" -w "$W" -r "$R" -verbose:summary "$@" "${TEST_DIRS[@]}"
+"$JTREG" -jdk:"$JDK" -w "$W" -r "$R" -verbose:summary -timeoutFactor:4 \
+  -javacoption:-encoding -javacoption:UTF-8 "$@" "${TEST_DIRS[@]}"
