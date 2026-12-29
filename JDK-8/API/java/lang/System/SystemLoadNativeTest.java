@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary java.lang.System native library lifecycle (behavioural): a real
  *          shared library compiled at run time with gcc -shared -fPIC is
  *          loaded with System.load, the second load of the same absolute path

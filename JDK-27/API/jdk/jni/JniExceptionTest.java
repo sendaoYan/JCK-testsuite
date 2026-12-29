@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JNI function matrix - exceptions: ExceptionOccurred (NULL when
  *          clean, the pending throwable otherwise), Throw (delivers an existing
  *          throwable, and ExceptionOccurred returns that exact object), ThrowNew

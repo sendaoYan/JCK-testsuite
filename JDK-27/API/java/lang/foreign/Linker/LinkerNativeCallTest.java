@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary java.lang.foreign.Linker real downcall behavior: libc functions invoked
  *          through nativeLinker().downcallHandle() with exact return-value
  *          assertions, carrier matrix via a self-compiled C library, variadic

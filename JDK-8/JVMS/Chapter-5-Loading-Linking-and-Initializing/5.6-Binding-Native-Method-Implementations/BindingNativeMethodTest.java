@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JVMS 5.6: a native method declared in a class file has no Java
  *          implementation and is bound to a native library implementation at
  *          first invocation.  Before any library is loaded the invocation

@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JNI function matrix - class lookup and reflection: FindClass (binary
  *          name and array descriptors; a missing class yields NULL plus a
  *          pending exception), GetMethodID (a missing method yields NULL plus a

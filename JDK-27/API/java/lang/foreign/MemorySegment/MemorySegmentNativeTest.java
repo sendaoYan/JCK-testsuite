@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary java.lang.foreign.MemorySegment behavior in native interop: segments
  *          passed to and produced by real C calls, slicing/offset semantics as
  *          seen from C, read-only and NULL segments, string interop, and the

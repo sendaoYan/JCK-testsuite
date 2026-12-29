@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JNI function matrix - objects and references: NewObject (constructor
  *          invocation), AllocObject (uninitialized, default field values),
  *          NewLocalRef/DeleteLocalRef, EnsureLocalCapacity, and

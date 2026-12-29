@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary java.lang.foreign.SymbolLookup behavior around real symbol
  *          resolution: defaultLookup vs libraryLookup for libc symbols,
  *          loaderLookup of a self-compiled library, symbol stability,

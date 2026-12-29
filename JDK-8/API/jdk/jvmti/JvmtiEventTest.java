@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JVMTI event callback contract: build a native agent from embedded C
  *          with gcc (or load the prebuilt libjvmtievents.so via -nativepath),
  *          launch a child JVM with -agentpath, and assert ClassLoad,

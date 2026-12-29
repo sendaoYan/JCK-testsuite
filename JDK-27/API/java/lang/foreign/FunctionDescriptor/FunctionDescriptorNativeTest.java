@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary java.lang.foreign.FunctionDescriptor behavior against a real native
  *          linker: descriptor/handle type correspondence, derived descriptors
  *          (append/insert/change/drop) driving genuinely invoked downcalls,

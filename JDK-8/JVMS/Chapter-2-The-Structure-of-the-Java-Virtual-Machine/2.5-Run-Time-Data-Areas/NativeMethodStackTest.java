@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JVMS 2.5.6: the Java Virtual Machine keeps a native method stack
  *          per thread, used for native (JNI) frames.  A native method may
  *          call back into the JVM and interleave native and Java frames to

@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary --enable-native-access warning semantics (JEP 472): without the flag
  *          both System.load and Linker::downcallHandle print the restricted-
  *          method warning block to stderr; with --enable-native-access=ALL-UNNAMED

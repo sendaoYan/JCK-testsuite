@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JNI function matrix - monitor operations (MonitorEnter/MonitorExit
  *          re-entrancy and same-lock identity with Java synchronized), NIO
  *          direct-buffer access (GetDirectBufferCapacity/GetDirectBufferAddress

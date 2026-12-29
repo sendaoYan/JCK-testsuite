@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JNI function matrix - strings: NewString (from UTF-16 code units),
  *          GetStringChars/ReleaseStringChars round trip, GetStringRegion,
  *          GetStringUTFRegion (modified UTF-8 bytes, including the surrogate

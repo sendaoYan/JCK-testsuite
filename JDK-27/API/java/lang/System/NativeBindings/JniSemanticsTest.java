@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JNI environment semantics: a dedicated native library, compiled at
  *          run time from an embedded C source, exercises the JNIEnv function
  *          table mainline - primitive round trips, modified UTF-8 strings,

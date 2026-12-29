@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary java.lang.Runtime native library lifecycle (behavioural): a real
  *          shared library compiled at run time is loaded through
  *          Runtime.load with the same semantics as System.load - success and

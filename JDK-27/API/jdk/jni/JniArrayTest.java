@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JNI function matrix - primitive arrays: NewLongArray / NewDoubleArray
  *          / NewByteArray, Get/SetLongArrayRegion and Get/SetDoubleArrayRegion,
  *          GetLongArrayElements/ReleaseLongArrayElements (copy-back) and

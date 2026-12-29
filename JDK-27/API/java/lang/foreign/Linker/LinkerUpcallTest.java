@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary java.lang.foreign.Linker real upcall behavior: Java MethodHandles
  *          passed to C as function pointers (qsort comparator via a
  *          self-written callback-driven C function), stub lifecycle and

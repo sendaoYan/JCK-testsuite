@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary java.lang.foreign.Arena lifecycle in native-call context: segments
  *          flowing into real C functions, cross-language data exchange, death
  *          semantics after close, cross-thread access rules and the

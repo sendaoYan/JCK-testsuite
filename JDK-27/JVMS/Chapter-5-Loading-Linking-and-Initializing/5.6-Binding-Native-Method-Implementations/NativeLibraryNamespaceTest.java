@@ -1,5 +1,6 @@
 /*
  * @test
+ * @requires os.family == "linux"
  * @summary JVMS 5.6 / System.load javadoc: a native library is loaded into
  *          the name space of the class loader on whose behalf the load was
  *          initiated.  A library path already loaded on behalf of one loader
