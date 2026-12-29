@@ -1,0 +1,2 @@
+ExtendFinalClass.java:11:32: compiler.err.cant.inherit.from.final: Base
+1 error

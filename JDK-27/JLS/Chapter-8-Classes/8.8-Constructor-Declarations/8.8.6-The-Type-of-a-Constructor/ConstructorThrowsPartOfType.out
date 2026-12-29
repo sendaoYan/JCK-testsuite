@@ -1,0 +1,2 @@
+ConstructorThrowsPartOfType.java:17:25: compiler.err.incompatible.thrown.types.in.mref: java.io.IOException
+1 error

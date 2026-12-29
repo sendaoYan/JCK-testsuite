@@ -1,0 +1,2 @@
+PermittedSubclassNotDirectSubclass.java:8:24: compiler.err.invalid.permits.clause: (compiler.misc.doesnt.extend.sealed: B)
+1 error

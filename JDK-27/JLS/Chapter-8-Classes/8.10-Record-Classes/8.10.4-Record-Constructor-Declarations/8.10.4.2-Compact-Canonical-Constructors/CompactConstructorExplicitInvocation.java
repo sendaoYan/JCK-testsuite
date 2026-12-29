@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.10.4.2: the body of a compact constructor must not contain an
  *          explicit constructor invocation.
- * @compile/fail CompactConstructorExplicitInvocation.java
+ * @compile/fail/ref=CompactConstructorExplicitInvocation.out -XDrawDiagnostics CompactConstructorExplicitInvocation.java
  */
 
 record Point(int x) {

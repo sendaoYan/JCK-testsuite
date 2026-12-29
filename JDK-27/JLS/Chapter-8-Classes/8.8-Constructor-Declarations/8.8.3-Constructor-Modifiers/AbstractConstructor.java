@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary JLS 8.8.3: a constructor cannot be abstract.
- * @compile/fail AbstractConstructor.java
+ * @compile/fail/ref=AbstractConstructor.out -XDrawDiagnostics AbstractConstructor.java
  */
 
 class AbstractConstructor {

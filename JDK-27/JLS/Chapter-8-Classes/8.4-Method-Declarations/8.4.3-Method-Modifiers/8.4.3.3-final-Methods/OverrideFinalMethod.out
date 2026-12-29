@@ -1,0 +1,2 @@
+OverrideFinalMethod.java:13:10: compiler.err.override.meth: (compiler.misc.cant.override: move(int,int), OverrideFinalMethod, move(int,int), Point), final
+1 error

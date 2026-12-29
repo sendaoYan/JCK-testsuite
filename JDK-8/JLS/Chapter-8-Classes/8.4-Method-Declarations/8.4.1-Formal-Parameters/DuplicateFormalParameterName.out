@@ -1,0 +1,2 @@
+DuplicateFormalParameterName.java:9:23: compiler.err.already.defined: kindname.variable, x, kindname.method, m
+1 error

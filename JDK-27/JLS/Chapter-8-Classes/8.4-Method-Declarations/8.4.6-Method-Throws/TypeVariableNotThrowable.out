@@ -1,0 +1,2 @@
+TypeVariableNotThrowable.java:8:25: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: E, java.lang.Throwable)
+1 error

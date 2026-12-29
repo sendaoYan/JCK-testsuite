@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.3.1.4: it is a compile-time error if a final variable is also
  *          declared volatile.
- * @compile/fail FinalVolatileField.java
+ * @compile/fail/ref=FinalVolatileField.out -XDrawDiagnostics FinalVolatileField.java
  */
 
 class FinalVolatileField {

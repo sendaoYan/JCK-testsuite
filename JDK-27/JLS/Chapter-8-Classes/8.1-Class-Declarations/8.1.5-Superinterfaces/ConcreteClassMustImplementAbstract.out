@@ -1,0 +1,2 @@
+ConcreteClassMustImplementAbstract.java:13:1: compiler.err.does.not.override.abstract: ConcreteClassMustImplementAbstract, getColor(), Colorable
+1 error

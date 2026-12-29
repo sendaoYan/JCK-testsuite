@@ -1,0 +1,2 @@
+OverridePackageAccessWithPrivate.java:10:18: compiler.err.override.weaker.access: (compiler.misc.cant.override: m(), OverridePackageAccessWithPrivate, m(), Base), package
+1 error

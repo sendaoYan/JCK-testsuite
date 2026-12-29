@@ -1,0 +1,2 @@
+AbstractClassProhibitsSubclass.java:10:25: compiler.err.override.incompatible.ret: (compiler.misc.cant.implement: setColor(int), AbstractClassProhibitsSubclass, setColor(int), Colorable), int, void
+1 error

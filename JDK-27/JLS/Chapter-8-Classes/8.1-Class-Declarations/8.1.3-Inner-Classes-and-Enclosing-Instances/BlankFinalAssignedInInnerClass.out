@@ -1,0 +1,2 @@
+BlankFinalAssignedInInnerClass.java:11:20: compiler.err.cant.assign.val.to.var: final, x
+1 error

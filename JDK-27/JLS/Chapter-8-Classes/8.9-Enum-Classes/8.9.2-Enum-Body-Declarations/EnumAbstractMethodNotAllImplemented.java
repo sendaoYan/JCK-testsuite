@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.9.2: it is a compile-time error if an enum class has an abstract
  *          method but some enum constant lacks a concrete implementation.
- * @compile/fail EnumAbstractMethodNotAllImplemented.java
+ * @compile/fail/ref=EnumAbstractMethodNotAllImplemented.out -XDrawDiagnostics EnumAbstractMethodNotAllImplemented.java
  */
 
 enum Operation {

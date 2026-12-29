@@ -1,0 +1,3 @@
+CompactConstructorExplicitInvocation.java:9:5: compiler.err.invalid.canonical.constructor.in.record: (compiler.misc.canonical), Point, (compiler.misc.canonical.must.not.contain.explicit.constructor.invocation)
+CompactConstructorExplicitInvocation.java:10:9: compiler.err.recursive.ctor.invocation
+2 errors

@@ -1,0 +1,2 @@
+AbstractMethodWithBody.java:9:19: compiler.err.abstract.meth.cant.have.body
+1 error

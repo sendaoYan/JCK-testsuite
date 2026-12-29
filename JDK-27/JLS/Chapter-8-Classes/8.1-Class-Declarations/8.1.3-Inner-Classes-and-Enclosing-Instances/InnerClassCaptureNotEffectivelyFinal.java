@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.1.3: a local variable used but not declared in an inner class
  *          must be final or effectively final.
- * @compile/fail InnerClassCaptureNotEffectivelyFinal.java
+ * @compile/fail/ref=InnerClassCaptureNotEffectivelyFinal.out -XDrawDiagnostics InnerClassCaptureNotEffectivelyFinal.java
  */
 
 class Outer {

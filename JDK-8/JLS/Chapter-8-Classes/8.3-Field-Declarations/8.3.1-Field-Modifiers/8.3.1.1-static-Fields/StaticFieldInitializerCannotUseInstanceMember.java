@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.3.2 (Java SE 8): a class variable initializer may not refer by simple name
  *          to an instance variable.
- * @compile/fail StaticFieldInitializerCannotUseInstanceMember.java
+ * @compile/fail/ref=StaticFieldInitializerCannotUseInstanceMember.out -XDrawDiagnostics StaticFieldInitializerCannotUseInstanceMember.java
  */
 class StaticFieldInitializerCannotUseInstanceMember {
     int x;

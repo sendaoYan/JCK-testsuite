@@ -1,0 +1,2 @@
+DuplicateConstructorParameterName.java:9:50: compiler.err.already.defined: kindname.variable, x, kindname.constructor, DuplicateConstructorParameterName
+1 error

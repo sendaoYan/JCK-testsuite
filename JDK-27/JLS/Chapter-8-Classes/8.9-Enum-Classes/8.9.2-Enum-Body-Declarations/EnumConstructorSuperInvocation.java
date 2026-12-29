@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.9.2: it is a compile-time error if a constructor declaration in
  *          an enum declaration contains a superclass constructor invocation.
- * @compile/fail EnumConstructorSuperInvocation.java
+ * @compile/fail/ref=EnumConstructorSuperInvocation.out -XDrawDiagnostics EnumConstructorSuperInvocation.java
  */
 
 enum Coin {

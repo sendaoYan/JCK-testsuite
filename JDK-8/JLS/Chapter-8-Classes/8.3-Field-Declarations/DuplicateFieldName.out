@@ -1,0 +1,2 @@
+DuplicateFieldName.java:10:9: compiler.err.already.defined: kindname.variable, x, kindname.class, DuplicateFieldName
+1 error

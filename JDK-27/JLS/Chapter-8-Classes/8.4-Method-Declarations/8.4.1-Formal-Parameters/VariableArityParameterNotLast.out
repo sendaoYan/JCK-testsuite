@@ -1,0 +1,2 @@
+VariableArityParameterNotLast.java:9:19: compiler.err.varargs.must.be.last
+1 error

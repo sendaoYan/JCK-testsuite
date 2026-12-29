@@ -1,0 +1,2 @@
+PrimitiveReturnTypeMustMatch.java:11:11: compiler.err.override.incompatible.ret: (compiler.misc.cant.override: getX(), PrimitiveReturnTypeMustMatch, getX(), Point), float, int
+1 error

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.3.3: it is a compile-time error to attempt to override or
  *          hide a final method.
- * @compile/fail OverrideFinalMethod.java
+ * @compile/fail/ref=OverrideFinalMethod.out -XDrawDiagnostics OverrideFinalMethod.java
  */
 
 class Point {

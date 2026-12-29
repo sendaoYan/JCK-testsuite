@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.2: it is a compile-time error to declare two methods with
  *          override-equivalent signatures in a class.
- * @compile/fail OverrideEquivalentSignatures.java
+ * @compile/fail/ref=OverrideEquivalentSignatures.out -XDrawDiagnostics OverrideEquivalentSignatures.java
  */
 
 class OverrideEquivalentSignatures {

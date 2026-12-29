@@ -1,0 +1,2 @@
+OverrideThrowsMoreChecked.java:15:10: compiler.err.override.meth.doesnt.throw: (compiler.misc.cant.override: move(int,int), CheckedPoint, move(int,int), Point), BadPointException
+1 error

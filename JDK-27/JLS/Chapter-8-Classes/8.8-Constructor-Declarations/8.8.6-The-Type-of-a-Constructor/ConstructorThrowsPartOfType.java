@@ -4,7 +4,7 @@
  *          part of the constructor's type, so a constructor that throws a checked
  *          exception is not compatible with a functional interface whose method
  *          does not.
- * @compile/fail ConstructorThrowsPartOfType.java
+ * @compile/fail/ref=ConstructorThrowsPartOfType.out -XDrawDiagnostics ConstructorThrowsPartOfType.java
  */
 
 import java.util.function.Supplier;

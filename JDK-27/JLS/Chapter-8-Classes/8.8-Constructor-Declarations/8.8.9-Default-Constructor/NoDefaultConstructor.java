@@ -3,7 +3,7 @@
  * @summary JLS 8.8.9: it is a compile-time error if a default constructor is
  *          implicitly declared but the superclass has no accessible no-arg
  *          constructor.
- * @compile/fail NoDefaultConstructor.java
+ * @compile/fail/ref=NoDefaultConstructor.out -XDrawDiagnostics NoDefaultConstructor.java
  */
 
 class Base {

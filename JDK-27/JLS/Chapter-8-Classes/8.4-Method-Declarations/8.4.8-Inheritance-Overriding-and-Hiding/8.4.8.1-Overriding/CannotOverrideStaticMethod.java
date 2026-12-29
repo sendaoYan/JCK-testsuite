@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary JLS 8.4.8.1: an instance method cannot override a static method.
- * @compile/fail CannotOverrideStaticMethod.java
+ * @compile/fail/ref=CannotOverrideStaticMethod.out -XDrawDiagnostics CannotOverrideStaticMethod.java
  */
 
 class Super {

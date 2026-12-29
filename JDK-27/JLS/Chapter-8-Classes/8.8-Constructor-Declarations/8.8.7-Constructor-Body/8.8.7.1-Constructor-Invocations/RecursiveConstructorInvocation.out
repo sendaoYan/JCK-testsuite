@@ -1,0 +1,2 @@
+RecursiveConstructorInvocation.java:10:9: compiler.err.recursive.ctor.invocation
+1 error

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.8.8: a class instance creation expression may be ambiguous when
  *          multiple constructors are applicable by method invocation conversion.
- * @compile/fail ConstructorOverloadingAmbiguous.java
+ * @compile/fail/ref=ConstructorOverloadingAmbiguous.out -XDrawDiagnostics ConstructorOverloadingAmbiguous.java
  */
 
 class ConstructorOverloadingAmbiguous {

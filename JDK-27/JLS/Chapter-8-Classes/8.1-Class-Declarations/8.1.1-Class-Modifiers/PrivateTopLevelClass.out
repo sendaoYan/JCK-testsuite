@@ -1,0 +1,2 @@
+PrivateTopLevelClass.java:7:9: compiler.err.mod.not.allowed.here: private
+1 error

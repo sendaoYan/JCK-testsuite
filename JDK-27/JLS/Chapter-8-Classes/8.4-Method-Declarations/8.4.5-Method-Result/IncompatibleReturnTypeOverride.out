@@ -1,0 +1,2 @@
+IncompatibleReturnTypeOverride.java:15:11: compiler.err.override.incompatible.ret: (compiler.misc.cant.override: getX(), RealPoint, getX(), Point), float, int
+1 error

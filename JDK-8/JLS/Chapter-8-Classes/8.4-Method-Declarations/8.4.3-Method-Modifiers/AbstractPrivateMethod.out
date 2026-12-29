@@ -1,0 +1,2 @@
+AbstractPrivateMethod.java:8:27: compiler.err.illegal.combination.of.modifiers: abstract, private
+1 error

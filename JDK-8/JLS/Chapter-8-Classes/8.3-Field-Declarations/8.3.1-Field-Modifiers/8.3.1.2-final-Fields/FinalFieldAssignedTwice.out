@@ -1,0 +1,2 @@
+FinalFieldAssignedTwice.java:9:33: compiler.err.cant.assign.val.to.final.var: x
+1 error

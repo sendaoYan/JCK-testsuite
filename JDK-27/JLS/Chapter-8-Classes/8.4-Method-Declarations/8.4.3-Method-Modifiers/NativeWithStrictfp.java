@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.3: a method declaration that contains native may not also
  *          contain strictfp.
- * @compile/fail NativeWithStrictfp.java
+ * @compile/fail/ref=NativeWithStrictfp.out -XDrawDiagnostics NativeWithStrictfp.java
  */
 
 class NativeWithStrictfp {

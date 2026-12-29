@@ -1,0 +1,2 @@
+MultipleAccessModifiers.java:8:20: compiler.err.illegal.combination.of.modifiers: public, private
+1 error

@@ -1,0 +1,2 @@
+RecordCannotHaveInstanceInitializer.java:9:5: compiler.err.instance.initializer.not.allowed.in.records
+1 error

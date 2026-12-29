@@ -1,0 +1,2 @@
+InnerClassStaticMemberNotConstantVariable.java:10:20: compiler.err.icls.cant.have.static.decl: Outer.Inner
+1 error

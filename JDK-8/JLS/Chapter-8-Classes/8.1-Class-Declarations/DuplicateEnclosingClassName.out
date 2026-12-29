@@ -1,0 +1,2 @@
+DuplicateEnclosingClassName.java:9:9: compiler.err.already.defined: kindname.class, DuplicateEnclosingClassName.Inner, kindname.class, DuplicateEnclosingClassName
+1 error

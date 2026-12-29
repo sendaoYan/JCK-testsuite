@@ -1,0 +1,2 @@
+OverrideEquivalentConstructors.java:10:5: compiler.err.already.defined: kindname.constructor, OverrideEquivalentConstructors(int), kindname.class, OverrideEquivalentConstructors
+1 error

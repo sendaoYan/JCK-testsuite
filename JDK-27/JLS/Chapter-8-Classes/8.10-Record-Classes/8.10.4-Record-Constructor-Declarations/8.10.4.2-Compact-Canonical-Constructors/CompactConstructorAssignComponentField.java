@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.10.4.2: the body of a compact constructor must not assign to a
  *          component field of the record class.
- * @compile/fail CompactConstructorAssignComponentField.java
+ * @compile/fail/ref=CompactConstructorAssignComponentField.out -XDrawDiagnostics CompactConstructorAssignComponentField.java
  */
 
 record Point(int x) {

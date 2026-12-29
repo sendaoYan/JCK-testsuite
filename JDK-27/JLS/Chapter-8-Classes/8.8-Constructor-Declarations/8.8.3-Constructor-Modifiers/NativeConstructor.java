@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary JLS 8.8.3: a constructor cannot be native.
- * @compile/fail NativeConstructor.java
+ * @compile/fail/ref=NativeConstructor.out -XDrawDiagnostics NativeConstructor.java
  */
 
 class NativeConstructor {

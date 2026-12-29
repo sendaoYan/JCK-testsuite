@@ -1,0 +1,2 @@
+StaticNestedAccessInstance.java:14:20: compiler.err.non-static.cant.be.ref: kindname.variable, instanceVar
+1 error

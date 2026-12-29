@@ -1,0 +1,2 @@
+ErasureAffectsOverriding.java:16:12: compiler.err.name.clash.same.erasure.no.override: id, java.lang.Object, ErasureAffectsOverriding, id, java.lang.String, C
+1 error

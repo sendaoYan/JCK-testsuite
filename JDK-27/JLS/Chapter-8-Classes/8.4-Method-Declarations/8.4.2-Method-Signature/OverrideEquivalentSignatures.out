@@ -1,0 +1,3 @@
+OverrideEquivalentSignatures.java:11:10: compiler.err.already.defined: kindname.method, move(int,int), kindname.class, OverrideEquivalentSignatures
+OverrideEquivalentSignatures.java:8:1: compiler.err.does.not.override.abstract: OverrideEquivalentSignatures, move(int,int), OverrideEquivalentSignatures
+2 errors

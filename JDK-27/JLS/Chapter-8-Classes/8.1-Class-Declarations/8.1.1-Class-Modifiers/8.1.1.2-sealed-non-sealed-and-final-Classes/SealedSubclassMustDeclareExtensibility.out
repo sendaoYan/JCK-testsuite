@@ -1,0 +1,2 @@
+SealedSubclassMustDeclareExtensibility.java:13:1: compiler.err.cant.inherit.from.sealed: Base
+1 error

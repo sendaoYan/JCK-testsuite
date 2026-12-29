@@ -1,0 +1,4 @@
+NativeWithStrictfp.java:9:26: compiler.err.illegal.combination.of.modifiers: native, strictfp
+NativeWithStrictfp.java:9:26: compiler.warn.strictfp
+1 error
+1 warning

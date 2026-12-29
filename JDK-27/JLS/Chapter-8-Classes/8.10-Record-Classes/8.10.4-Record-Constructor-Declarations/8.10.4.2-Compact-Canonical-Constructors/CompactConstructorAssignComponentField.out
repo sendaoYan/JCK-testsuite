@@ -1,0 +1,2 @@
+CompactConstructorAssignComponentField.java:10:13: compiler.err.cant.assign.val.to.var: final, x
+1 error

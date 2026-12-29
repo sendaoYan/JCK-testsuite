@@ -1,0 +1,2 @@
+DefaultConstructorThrows.java:13:12: compiler.err.unreported.exception.default.constructor: java.io.IOException
+1 error

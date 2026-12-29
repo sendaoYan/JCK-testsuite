@@ -3,7 +3,7 @@
  * @summary JLS 8.5 (Java SE 8): an inner class is associated with an instance of
  *          its enclosing class; creating one without an enclosing instance is a
  *          compile-time error.
- * @compile/fail InnerClassRequiresEnclosingInstance.java
+ * @compile/fail/ref=InnerClassRequiresEnclosingInstance.out -XDrawDiagnostics InnerClassRequiresEnclosingInstance.java
  */
 
 class Outer {

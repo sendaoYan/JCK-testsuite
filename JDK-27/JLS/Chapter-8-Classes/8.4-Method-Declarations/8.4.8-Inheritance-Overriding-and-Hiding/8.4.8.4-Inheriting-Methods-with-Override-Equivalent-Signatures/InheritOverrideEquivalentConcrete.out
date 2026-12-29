@@ -1,0 +1,2 @@
+InheritOverrideEquivalentConcrete.java:14:1: compiler.err.concrete.inheritance.conflict: m(T), A<java.lang.String>, m(java.lang.String), A<java.lang.String>, A<java.lang.String>
+1 error

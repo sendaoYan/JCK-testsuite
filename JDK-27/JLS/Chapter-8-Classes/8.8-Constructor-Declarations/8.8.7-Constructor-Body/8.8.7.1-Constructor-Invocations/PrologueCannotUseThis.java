@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.8.7.1: a prologue preceding a constructor invocation occurs in
  *          an early construction context, so the keyword this is prohibited.
- * @compile/fail PrologueCannotUseThis.java
+ * @compile/fail/ref=PrologueCannotUseThis.out -XDrawDiagnostics PrologueCannotUseThis.java
  */
 
 class Super {

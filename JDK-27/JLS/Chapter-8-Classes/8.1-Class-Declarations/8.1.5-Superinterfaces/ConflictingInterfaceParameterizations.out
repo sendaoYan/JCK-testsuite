@@ -1,0 +1,2 @@
+ConflictingInterfaceParameterizations.java:12:1: compiler.err.cant.inherit.diff.arg: I, java.lang.String, java.lang.Integer
+1 error

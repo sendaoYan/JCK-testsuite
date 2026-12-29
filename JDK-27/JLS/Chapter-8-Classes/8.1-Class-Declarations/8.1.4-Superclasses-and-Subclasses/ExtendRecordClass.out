@@ -1,0 +1,2 @@
+ExtendRecordClass.java:8:1: compiler.err.invalid.supertype.record: java.lang.Record
+1 error

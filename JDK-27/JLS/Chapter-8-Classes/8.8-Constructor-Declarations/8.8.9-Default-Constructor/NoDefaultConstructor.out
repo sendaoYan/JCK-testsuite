@@ -1,0 +1,2 @@
+NoDefaultConstructor.java:13:1: compiler.err.cant.apply.symbol: kindname.constructor, Base, int, compiler.misc.no.args, kindname.class, Base, (compiler.misc.arg.length.mismatch)
+1 error

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.3.1: it is a compile-time error if the same keyword appears
  *          more than once as a modifier for a field declaration.
- * @compile/fail DuplicateFieldModifier.java
+ * @compile/fail/ref=DuplicateFieldModifier.out -XDrawDiagnostics DuplicateFieldModifier.java
  */
 class DuplicateFieldModifier {
     public public int f;   // error: repeated modifier

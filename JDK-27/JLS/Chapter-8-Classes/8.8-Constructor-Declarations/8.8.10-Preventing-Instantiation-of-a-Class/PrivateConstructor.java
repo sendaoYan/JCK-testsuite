@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.8.10: a private constructor prevents instantiation of a class
  *          from outside the class declaration.
- * @compile/fail PrivateConstructor.java
+ * @compile/fail/ref=PrivateConstructor.out -XDrawDiagnostics PrivateConstructor.java
  */
 
 class ClassOnly {

@@ -1,0 +1,2 @@
+AbstractClassCannotInstantiate.java:12:15: compiler.err.abstract.cant.be.instantiated: A
+1 error

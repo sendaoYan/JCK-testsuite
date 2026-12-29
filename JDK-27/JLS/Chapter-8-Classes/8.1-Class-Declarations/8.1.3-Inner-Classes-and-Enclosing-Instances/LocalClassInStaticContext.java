@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.1.3: instance variables of an enclosing class are not available
  *          inside a local class declared in a static context.
- * @compile/fail LocalClassInStaticContext.java
+ * @compile/fail/ref=LocalClassInStaticContext.out -XDrawDiagnostics LocalClassInStaticContext.java
  */
 
 class Outer {

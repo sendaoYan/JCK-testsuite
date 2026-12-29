@@ -1,0 +1,2 @@
+MultiplyInheritedFieldAmbiguous.java:13:40: compiler.err.ref.ambiguous: v, kindname.variable, v, SuperTest, kindname.variable, v, Frob
+1 error

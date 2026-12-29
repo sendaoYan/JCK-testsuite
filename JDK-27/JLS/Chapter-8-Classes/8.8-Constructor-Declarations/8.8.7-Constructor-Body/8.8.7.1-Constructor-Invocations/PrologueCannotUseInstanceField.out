@@ -1,0 +1,2 @@
+PrologueCannotUseInstanceField.java:16:17: compiler.err.cant.ref.before.ctor.called: field
+1 error

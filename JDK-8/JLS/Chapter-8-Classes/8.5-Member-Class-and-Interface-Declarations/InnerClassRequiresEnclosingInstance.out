@@ -1,0 +1,2 @@
+InnerClassRequiresEnclosingInstance.java:14:23: compiler.err.encl.class.required: Outer.Inner
+1 error

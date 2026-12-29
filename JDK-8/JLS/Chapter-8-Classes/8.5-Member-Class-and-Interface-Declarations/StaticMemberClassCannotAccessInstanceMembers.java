@@ -3,7 +3,7 @@
  * @summary JLS 8.5.1 (Java SE 8): a static member class has no enclosing instance,
  *          so it cannot refer to an instance member of its enclosing class by
  *          simple name.
- * @compile/fail StaticMemberClassCannotAccessInstanceMembers.java
+ * @compile/fail/ref=StaticMemberClassCannotAccessInstanceMembers.out -XDrawDiagnostics StaticMemberClassCannotAccessInstanceMembers.java
  */
 
 class Outer {

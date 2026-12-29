@@ -1,0 +1,2 @@
+ThisAndSuperCannotBothAppear.java:16:14: compiler.err.call.must.be.first.stmt.in.ctor: super
+1 error

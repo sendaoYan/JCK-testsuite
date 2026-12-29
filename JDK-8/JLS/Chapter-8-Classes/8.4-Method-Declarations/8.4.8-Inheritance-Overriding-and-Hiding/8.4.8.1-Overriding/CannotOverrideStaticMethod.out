@@ -1,0 +1,2 @@
+CannotOverrideStaticMethod.java:12:10: compiler.err.override.meth: (compiler.misc.cant.override: m(), CannotOverrideStaticMethod, m(), Super), static
+1 error

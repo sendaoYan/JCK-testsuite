@@ -1,0 +1,2 @@
+AbstractFinalMethod.java:8:25: compiler.err.illegal.combination.of.modifiers: abstract, final
+1 error

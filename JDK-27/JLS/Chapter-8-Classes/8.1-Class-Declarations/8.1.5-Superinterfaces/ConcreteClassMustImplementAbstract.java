@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.1.5: a non-abstract class must implement all abstract member
  *          methods of each direct superinterface.
- * @compile/fail ConcreteClassMustImplementAbstract.java
+ * @compile/fail/ref=ConcreteClassMustImplementAbstract.out -XDrawDiagnostics ConcreteClassMustImplementAbstract.java
  */
 
 interface Colorable {

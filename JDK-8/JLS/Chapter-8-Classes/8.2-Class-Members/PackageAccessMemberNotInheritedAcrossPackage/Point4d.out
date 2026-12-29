@@ -1,0 +1,4 @@
+Point4d.java:15:9: compiler.err.not.def.public.cant.access: x, points.Point
+Point4d.java:15:18: compiler.err.not.def.public.cant.access: y, points.Point
+Point4d.java:15:27: compiler.err.not.def.public.cant.access: z, points.Point3d
+3 errors

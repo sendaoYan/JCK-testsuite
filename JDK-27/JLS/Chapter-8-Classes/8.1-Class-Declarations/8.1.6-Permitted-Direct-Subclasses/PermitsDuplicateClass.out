@@ -1,0 +1,2 @@
+PermitsDuplicateClass.java:10:51: compiler.err.invalid.permits.clause: (compiler.misc.is.duplicated: p.B)
+1 error

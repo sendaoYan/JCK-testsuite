@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.9 / 8.4.2: the return type is not part of a method signature,
  *          so two methods that differ only in return type are not distinct.
- * @compile/fail OverloadingReturnTypeNotSignature.java
+ * @compile/fail/ref=OverloadingReturnTypeNotSignature.out -XDrawDiagnostics OverloadingReturnTypeNotSignature.java
  */
 class OverloadingReturnTypeNotSignature {
     int m() { return 1; }

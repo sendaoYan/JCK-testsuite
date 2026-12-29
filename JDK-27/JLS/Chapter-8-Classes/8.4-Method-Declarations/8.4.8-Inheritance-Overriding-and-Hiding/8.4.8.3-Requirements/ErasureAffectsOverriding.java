@@ -3,7 +3,7 @@
  * @summary JLS 8.4.8.3 (Example 8.4.8.3-4): a class cannot have two member
  *          methods with the same name and type erasure; D.id(Object) clashes
  *          with the inherited C<String>.id(String).
- * @compile/fail ErasureAffectsOverriding.java
+ * @compile/fail/ref=ErasureAffectsOverriding.out -XDrawDiagnostics ErasureAffectsOverriding.java
  */
 
 class C<T> {

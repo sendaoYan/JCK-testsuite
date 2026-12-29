@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.7: it is a compile-time error for a static initializer to be able
  *          to complete abruptly with a checked exception.
- * @compile/fail StaticInitializerCheckedException.java
+ * @compile/fail/ref=StaticInitializerCheckedException.out -XDrawDiagnostics StaticInitializerCheckedException.java
  */
 
 class StaticInitializerCheckedException {

@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary JLS 8.1.1.2 (Java SE 8): a final class cannot be extended.
- * @compile/fail FinalClassSubclass.java
+ * @compile/fail/ref=FinalClassSubclass.out -XDrawDiagnostics FinalClassSubclass.java
  */
 
 final class Base {}

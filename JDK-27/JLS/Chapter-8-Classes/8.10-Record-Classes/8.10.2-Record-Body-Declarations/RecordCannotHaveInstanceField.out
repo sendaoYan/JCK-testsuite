@@ -1,0 +1,2 @@
+RecordCannotHaveInstanceField.java:9:9: compiler.err.record.cannot.declare.instance.fields
+1 error

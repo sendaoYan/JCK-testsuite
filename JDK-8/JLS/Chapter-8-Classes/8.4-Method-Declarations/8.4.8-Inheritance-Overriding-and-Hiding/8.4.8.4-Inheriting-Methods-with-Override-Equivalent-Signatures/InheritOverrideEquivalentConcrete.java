@@ -3,7 +3,7 @@
  * @summary JLS 8.4.8.4 (Example 8.4.8.4-1): a class cannot inherit a concrete
  *          method whose signature is override-equivalent with another inherited
  *          method; C extends A<String> inherits two m(String) methods.
- * @compile/fail InheritOverrideEquivalentConcrete.java
+ * @compile/fail/ref=InheritOverrideEquivalentConcrete.out -XDrawDiagnostics InheritOverrideEquivalentConcrete.java
  */
 
 class A<T> {

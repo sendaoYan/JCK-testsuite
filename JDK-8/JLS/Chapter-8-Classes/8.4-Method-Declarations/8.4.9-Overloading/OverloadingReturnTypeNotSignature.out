@@ -1,0 +1,2 @@
+OverloadingReturnTypeNotSignature.java:9:10: compiler.err.already.defined: kindname.method, m(), kindname.class, OverloadingReturnTypeNotSignature
+1 error

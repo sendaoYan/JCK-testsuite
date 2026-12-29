@@ -1,0 +1,2 @@
+StaticForwardReferenceViaSimpleName.java:9:20: compiler.err.illegal.forward.ref
+1 error

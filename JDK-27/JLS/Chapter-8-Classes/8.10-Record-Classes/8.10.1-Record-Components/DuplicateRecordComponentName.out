@@ -1,0 +1,3 @@
+DuplicateRecordComponentName.java:8:48: compiler.err.already.defined: kindname.record.component, x, kindname.record, DuplicateRecordComponentName
+DuplicateRecordComponentName.java:8:37: compiler.err.already.defined: kindname.method, x(), kindname.record, DuplicateRecordComponentName
+2 errors

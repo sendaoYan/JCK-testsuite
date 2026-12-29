@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.7: an abstract method declaration has a body consisting only
  *          of a semicolon; giving it a block body is a compile-time error.
- * @compile/fail AbstractMethodWithBody.java
+ * @compile/fail/ref=AbstractMethodWithBody.out -XDrawDiagnostics AbstractMethodWithBody.java
  */
 
 abstract class AbstractMethodWithBody {

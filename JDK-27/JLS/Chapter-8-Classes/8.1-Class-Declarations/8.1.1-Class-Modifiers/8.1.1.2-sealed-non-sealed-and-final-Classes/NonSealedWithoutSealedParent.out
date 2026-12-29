@@ -1,0 +1,2 @@
+NonSealedWithoutSealedParent.java:9:12: compiler.err.non.sealed.with.no.sealed.supertype: NonSealedWithoutSealedParent
+1 error

@@ -1,0 +1,2 @@
+LocalClassInStaticContext.java:14:21: compiler.err.non-static.cant.be.ref: kindname.variable, i
+1 error

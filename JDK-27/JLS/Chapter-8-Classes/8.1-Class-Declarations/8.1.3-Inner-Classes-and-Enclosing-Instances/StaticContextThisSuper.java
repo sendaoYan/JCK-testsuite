@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.1.3: a static context prohibits unqualified this and super;
  *          instance members of the enclosing class are not available there.
- * @compile/fail StaticContextThisSuper.java
+ * @compile/fail/ref=StaticContextThisSuper.out -XDrawDiagnostics StaticContextThisSuper.java
  */
 class StaticContextThisSuper {
     int x = 1;

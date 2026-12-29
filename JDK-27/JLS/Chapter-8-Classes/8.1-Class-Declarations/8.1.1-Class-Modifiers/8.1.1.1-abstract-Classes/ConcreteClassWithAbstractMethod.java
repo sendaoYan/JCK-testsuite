@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.1.1.1: a normal class may have abstract methods only if it is
  *          abstract; it is a compile-time error otherwise.
- * @compile/fail ConcreteClassWithAbstractMethod.java
+ * @compile/fail/ref=ConcreteClassWithAbstractMethod.out -XDrawDiagnostics ConcreteClassWithAbstractMethod.java
  */
 
 class ConcreteClassWithAbstractMethod {

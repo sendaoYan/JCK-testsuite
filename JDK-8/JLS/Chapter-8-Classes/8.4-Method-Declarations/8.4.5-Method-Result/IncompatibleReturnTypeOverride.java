@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.5 (Java SE 8): if a method overrides a superclass method, the return
  *          type must be return-type-substitutable for the overridden method.
- * @compile/fail IncompatibleReturnTypeOverride.java
+ * @compile/fail/ref=IncompatibleReturnTypeOverride.out -XDrawDiagnostics IncompatibleReturnTypeOverride.java
  */
 
 class Point {

@@ -1,0 +1,2 @@
+ThisAndSuperCannotBothAppear.java:16:14: compiler.err.redundant.superclass.init
+1 error

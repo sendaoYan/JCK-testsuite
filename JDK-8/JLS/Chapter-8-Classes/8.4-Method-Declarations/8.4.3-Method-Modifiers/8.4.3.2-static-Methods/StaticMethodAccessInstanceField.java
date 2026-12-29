@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.3.2 (Java SE 8): unqualified references to instance variables from a
  *          static context are disallowed.
- * @compile/fail StaticMethodAccessInstanceField.java
+ * @compile/fail/ref=StaticMethodAccessInstanceField.out -XDrawDiagnostics StaticMethodAccessInstanceField.java
  */
 
 class StaticMethodAccessInstanceField {

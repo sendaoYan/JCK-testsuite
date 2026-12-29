@@ -1,0 +1,2 @@
+StaticMethodHidesInstanceMethod.java:9:17: compiler.err.override.static: (compiler.misc.cant.override: m(), StaticMethodHidesInstanceMethod, m(), A)
+1 error

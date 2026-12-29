@@ -1,0 +1,2 @@
+CircularClassDependency.java:8:1: compiler.err.cyclic.inheritance: Point
+1 error

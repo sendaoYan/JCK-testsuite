@@ -1,0 +1,2 @@
+ImplementsWithWildcardTypeArgument.java:8:53: compiler.err.type.found.req: ?, (compiler.misc.type.req.exact)
+1 error

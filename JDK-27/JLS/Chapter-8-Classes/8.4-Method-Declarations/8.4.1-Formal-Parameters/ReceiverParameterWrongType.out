@@ -1,0 +1,2 @@
+ReceiverParameterWrongType.java:8:12: compiler.err.incorrect.receiver.type: ReceiverParameterWrongType, java.lang.Object
+1 error

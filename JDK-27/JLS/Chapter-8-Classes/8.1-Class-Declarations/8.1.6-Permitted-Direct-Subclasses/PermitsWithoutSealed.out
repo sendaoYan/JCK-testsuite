@@ -1,0 +1,2 @@
+PermitsWithoutSealed.java:8:28: compiler.err.invalid.permits.clause: (compiler.misc.class.is.not.sealed: class)
+1 error

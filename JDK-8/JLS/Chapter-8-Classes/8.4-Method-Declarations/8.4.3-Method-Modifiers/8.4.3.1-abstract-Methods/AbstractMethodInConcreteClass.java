@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.3.1 (Java SE 8): the declaration of an abstract method must appear
  *          directly within an abstract class (unless it occurs in an enum).
- * @compile/fail AbstractMethodInConcreteClass.java
+ * @compile/fail/ref=AbstractMethodInConcreteClass.out -XDrawDiagnostics AbstractMethodInConcreteClass.java
  */
 
 class AbstractMethodInConcreteClass {

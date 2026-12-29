@@ -1,0 +1,2 @@
+InnerClassCaptureNotEffectivelyFinal.java:13:21: compiler.err.cant.ref.non.effectively.final.var: v, (compiler.misc.inner.cls)
+1 error

@@ -1,0 +1,2 @@
+BlankFinalClassVariableUnassigned.java:9:22: compiler.err.var.not.initialized.in.default.constructor: x
+1 error

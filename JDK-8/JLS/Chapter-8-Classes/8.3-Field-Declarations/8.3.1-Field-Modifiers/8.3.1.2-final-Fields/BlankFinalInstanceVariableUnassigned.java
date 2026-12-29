@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.3.1.2 (Java SE 8): a blank final instance variable must be definitely
  *          assigned at the end of every constructor of the class.
- * @compile/fail BlankFinalInstanceVariableUnassigned.java
+ * @compile/fail/ref=BlankFinalInstanceVariableUnassigned.out -XDrawDiagnostics BlankFinalInstanceVariableUnassigned.java
  */
 
 class BlankFinalInstanceVariableUnassigned {

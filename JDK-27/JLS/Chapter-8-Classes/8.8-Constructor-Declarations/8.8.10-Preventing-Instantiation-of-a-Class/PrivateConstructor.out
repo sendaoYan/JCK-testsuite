@@ -1,0 +1,2 @@
+PrivateConstructor.java:14:9: compiler.err.report.access: ClassOnly(), private, ClassOnly
+1 error

@@ -1,0 +1,2 @@
+AbstractMethodInConcreteClass.java:8:1: compiler.err.does.not.override.abstract: AbstractMethodInConcreteClass, m(), AbstractMethodInConcreteClass
+1 error

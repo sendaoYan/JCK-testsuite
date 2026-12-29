@@ -1,0 +1,2 @@
+FinalClassSubclass.java:9:34: compiler.err.cant.inherit.from.final: Base
+1 error

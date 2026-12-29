@@ -1,0 +1,2 @@
+AbstractSynchronizedMethod.java:8:32: compiler.err.illegal.combination.of.modifiers: abstract, synchronized
+1 error

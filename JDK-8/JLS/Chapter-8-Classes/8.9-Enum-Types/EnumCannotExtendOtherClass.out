@@ -1,0 +1,4 @@
+EnumCannotExtendOtherClass.java:10:32: compiler.err.expected: '{'
+EnumCannotExtendOtherClass.java:10:41: compiler.err.expected3: ',', '}', ';'
+EnumCannotExtendOtherClass.java:10:47: compiler.err.expected: '}'
+3 errors

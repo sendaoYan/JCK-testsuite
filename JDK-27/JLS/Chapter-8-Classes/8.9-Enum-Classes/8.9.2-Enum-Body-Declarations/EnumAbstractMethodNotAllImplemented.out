@@ -1,0 +1,2 @@
+EnumAbstractMethodNotAllImplemented.java:10:5: compiler.err.abstract.cant.be.instantiated: Operation
+1 error

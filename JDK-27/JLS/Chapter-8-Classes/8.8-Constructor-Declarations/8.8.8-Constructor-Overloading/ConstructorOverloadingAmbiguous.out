@@ -1,0 +1,2 @@
+ConstructorOverloadingAmbiguous.java:12:41: compiler.err.ref.ambiguous: ConstructorOverloadingAmbiguous, kindname.constructor, ConstructorOverloadingAmbiguous(int,long), ConstructorOverloadingAmbiguous, kindname.constructor, ConstructorOverloadingAmbiguous(long,int), ConstructorOverloadingAmbiguous
+1 error

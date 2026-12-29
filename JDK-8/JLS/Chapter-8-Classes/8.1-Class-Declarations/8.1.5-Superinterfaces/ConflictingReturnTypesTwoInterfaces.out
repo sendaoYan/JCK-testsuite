@@ -1,0 +1,3 @@
+ConflictingReturnTypesTwoInterfaces.java:9:1: compiler.err.does.not.override.abstract: ConflictingReturnTypesTwoInterfaces, getNumberOfScales(), StringBass
+ConflictingReturnTypesTwoInterfaces.java:10:16: compiler.err.override.incompatible.ret: (compiler.misc.cant.implement: getNumberOfScales(), ConflictingReturnTypesTwoInterfaces, getNumberOfScales(), StringBass), int, double
+2 errors

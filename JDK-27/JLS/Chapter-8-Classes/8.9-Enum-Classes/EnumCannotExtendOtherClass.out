@@ -1,0 +1,5 @@
+EnumCannotExtendOtherClass.java:10:32: compiler.err.expected: '{'
+EnumCannotExtendOtherClass.java:10:33: compiler.err.enum.constant.expected
+EnumCannotExtendOtherClass.java:11:6: compiler.err.expected: token.identifier
+EnumCannotExtendOtherClass.java:12:2: compiler.err.premature.eof
+4 errors

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.1.3 (Java SE 8): a blank final field of a lexically enclosing class may not
  *          be assigned within an inner class.
- * @compile/fail BlankFinalAssignedInInnerClass.java
+ * @compile/fail/ref=BlankFinalAssignedInInnerClass.out -XDrawDiagnostics BlankFinalAssignedInInnerClass.java
  */
 class BlankFinalAssignedInInnerClass {
     final int x;
