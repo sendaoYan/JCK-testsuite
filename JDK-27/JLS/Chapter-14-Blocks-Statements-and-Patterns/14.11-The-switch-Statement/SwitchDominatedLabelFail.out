@@ -1,0 +1,3 @@
+SwitchDominatedLabelFail.java:13:13: compiler.err.unconditional.pattern.and.default
+SwitchDominatedLabelFail.java:12:18: compiler.err.pattern.dominated
+2 errors

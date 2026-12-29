@@ -1,0 +1,2 @@
+EnhancedForNonIterableFail.java:10:25: compiler.err.foreach.not.applicable.to.type: java.lang.Object, (compiler.misc.type.req.array.or.iterable)
+1 error

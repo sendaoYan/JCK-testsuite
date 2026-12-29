@@ -1,0 +1,4 @@
+MultiCatchFinalFail.java:14:13: compiler.err.multicatch.parameter.may.not.be.assigned: e
+MultiCatchFinalFail.java:13:18: compiler.err.except.never.thrown.in.try: java.io.FileNotFoundException
+MultiCatchFinalFail.java:13:42: compiler.err.except.never.thrown.in.try: java.lang.IllegalAccessException
+3 errors

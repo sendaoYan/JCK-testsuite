@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.20: an exception parameter of a multi-catch clause is
  *          implicitly declared final, so it cannot be assigned.
- * @compile/fail MultiCatchFinalFail.java
+ * @compile/fail/ref=MultiCatchFinalFail.out -XDrawDiagnostics MultiCatchFinalFail.java
  */
 
 import java.io.FileNotFoundException;

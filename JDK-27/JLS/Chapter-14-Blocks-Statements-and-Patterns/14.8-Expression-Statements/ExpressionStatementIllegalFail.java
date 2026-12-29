@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.8: a parenthesized expression is not a statement expression and
  *          so may not be used as an expression statement.
- * @compile/fail ExpressionStatementIllegalFail.java
+ * @compile/fail/ref=ExpressionStatementIllegalFail.out -XDrawDiagnostics ExpressionStatementIllegalFail.java
  */
 
 class ExpressionStatementIllegalFail {

@@ -1,0 +1,2 @@
+VarSelfReferenceFail.java:10:13: compiler.err.cant.infer.local.var.type: g, (compiler.misc.local.self.ref)
+1 error

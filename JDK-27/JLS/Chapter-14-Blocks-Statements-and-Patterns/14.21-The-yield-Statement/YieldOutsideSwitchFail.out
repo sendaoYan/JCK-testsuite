@@ -1,0 +1,2 @@
+YieldOutsideSwitchFail.java:10:9: compiler.err.no.switch.expression
+1 error

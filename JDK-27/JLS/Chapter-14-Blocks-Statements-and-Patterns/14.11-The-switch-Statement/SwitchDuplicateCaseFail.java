@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.11.1: no two case constants associated with a switch block may
  *          have the same value.
- * @compile/fail SwitchDuplicateCaseFail.java
+ * @compile/fail/ref=SwitchDuplicateCaseFail.out -XDrawDiagnostics SwitchDuplicateCaseFail.java
  */
 
 class SwitchDuplicateCaseFail {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.22: a statement is unreachable if it cannot be executed; a
  *          statement following a return statement is a compile-time error.
- * @compile/fail UnreachableAfterReturnFail.java
+ * @compile/fail/ref=UnreachableAfterReturnFail.out -XDrawDiagnostics UnreachableAfterReturnFail.java
  */
 
 class UnreachableAfterReturnFail {

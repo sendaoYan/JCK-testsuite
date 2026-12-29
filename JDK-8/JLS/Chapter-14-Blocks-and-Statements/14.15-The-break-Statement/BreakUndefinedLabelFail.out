@@ -1,0 +1,2 @@
+BreakUndefinedLabelFail.java:11:13: compiler.err.undef.label: missing
+1 error

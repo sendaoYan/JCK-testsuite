@@ -1,0 +1,2 @@
+SwitchDuplicateDefaultFail.java:12:13: compiler.err.duplicate.default.label
+1 error

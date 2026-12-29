@@ -1,0 +1,2 @@
+ContinueLabelNotLoopFail.java:13:17: compiler.err.not.loop.label: block
+1 error

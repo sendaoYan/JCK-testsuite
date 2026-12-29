@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.3: a local class or interface declaration may not have the
  *          modifier static.
- * @compile/fail LocalClassStaticModifierFail.java
+ * @compile/fail/ref=LocalClassStaticModifierFail.out -XDrawDiagnostics LocalClassStaticModifierFail.java
  */
 
 class LocalClassStaticModifierFail {

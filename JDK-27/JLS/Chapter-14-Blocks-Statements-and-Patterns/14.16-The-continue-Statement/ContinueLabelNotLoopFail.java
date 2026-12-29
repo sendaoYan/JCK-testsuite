@@ -3,7 +3,7 @@
  * @summary JLS 14.16: the target of a labeled continue statement must be a
  *          while, do, or for statement; a label naming an enclosing block is a
  *          compile-time error.
- * @compile/fail ContinueLabelNotLoopFail.java
+ * @compile/fail/ref=ContinueLabelNotLoopFail.out -XDrawDiagnostics ContinueLabelNotLoopFail.java
  */
 
 class ContinueLabelNotLoopFail {

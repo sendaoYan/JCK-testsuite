@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.4: the initializer of a var declaration may not reference the
  *          variable being declared.
- * @compile/fail VarSelfReferenceFail.java
+ * @compile/fail/ref=VarSelfReferenceFail.out -XDrawDiagnostics VarSelfReferenceFail.java
  */
 
 class VarSelfReferenceFail {

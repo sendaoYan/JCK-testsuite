@@ -1,0 +1,2 @@
+UnreachableWhileFail.java:10:23: compiler.err.unreachable.stmt
+1 error

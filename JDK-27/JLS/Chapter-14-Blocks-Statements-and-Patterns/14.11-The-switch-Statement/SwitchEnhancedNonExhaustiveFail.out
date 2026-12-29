@@ -1,0 +1,2 @@
+SwitchEnhancedNonExhaustiveFail.java:9:9: compiler.err.not.exhaustive.statement.details,{(compiler.misc.binding.pattern: java.lang.Object)}
+1 error

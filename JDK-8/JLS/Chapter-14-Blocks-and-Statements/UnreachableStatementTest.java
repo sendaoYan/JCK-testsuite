@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.21 (Java SE 8): a statement that cannot be reached is a
  *          compile-time error.
- * @compile/fail UnreachableStatementTest.java
+ * @compile/fail/ref=UnreachableStatementTest.out -XDrawDiagnostics UnreachableStatementTest.java
  */
 
 class UnreachableStatementTest {

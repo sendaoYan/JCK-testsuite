@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary JLS 14.11.2: an enhanced switch statement must be exhaustive.
- * @compile/fail SwitchEnhancedNonExhaustiveFail.java
+ * @compile/fail/ref=SwitchEnhancedNonExhaustiveFail.out -XDrawDiagnostics SwitchEnhancedNonExhaustiveFail.java
  */
 
 class SwitchEnhancedNonExhaustiveFail {

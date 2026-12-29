@@ -1,0 +1,2 @@
+SwitchMultipleCasePatternsFail.java:11:29: compiler.err.flows.through.from.pattern
+1 error
