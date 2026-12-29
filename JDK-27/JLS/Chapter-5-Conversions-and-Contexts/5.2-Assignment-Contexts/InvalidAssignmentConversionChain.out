@@ -1,0 +1,2 @@
+InvalidAssignmentConversionChain.java:15:32: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Integer, java.lang.Comparable<java.lang.String>)
+1 error

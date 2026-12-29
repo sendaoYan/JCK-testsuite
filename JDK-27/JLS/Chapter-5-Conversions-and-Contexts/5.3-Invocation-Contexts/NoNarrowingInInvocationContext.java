@@ -4,7 +4,7 @@
  *          of integer constant expressions allowed in assignment contexts.
  *          m(12, 2) is a compile-time error because the literals have type int
  *          and neither m(byte,int) nor m(short,short) matches (Example 5.3).
- * @compile/fail NoNarrowingInInvocationContext.java
+ * @compile/fail/ref=NoNarrowingInInvocationContext.out -XDrawDiagnostics NoNarrowingInInvocationContext.java
  */
 
 class NoNarrowingInInvocationContext {

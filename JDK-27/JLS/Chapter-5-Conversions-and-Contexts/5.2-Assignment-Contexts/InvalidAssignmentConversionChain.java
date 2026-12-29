@@ -6,7 +6,7 @@
  *          Integer -> Comparable<Integer> -> Comparable -> Comparable<String>,
  *          which is illegal because Comparable<Integer> and Comparable<String>
  *          are not subtypes.
- * @compile/fail InvalidAssignmentConversionChain.java
+ * @compile/fail/ref=InvalidAssignmentConversionChain.out -XDrawDiagnostics InvalidAssignmentConversionChain.java
  */
 
 class InvalidAssignmentConversionChain {

@@ -4,7 +4,7 @@
  *          not permit narrowing reference conversions that are unchecked. An
  *          instanceof pattern whose type requires an unchecked narrowing
  *          reference conversion (Object -> List<String>) is a compile-time error.
- * @compile/fail UncheckedNarrowingForbidden.java
+ * @compile/fail/ref=UncheckedNarrowingForbidden.out -XDrawDiagnostics UncheckedNarrowingForbidden.java
  */
 
 import java.util.List;

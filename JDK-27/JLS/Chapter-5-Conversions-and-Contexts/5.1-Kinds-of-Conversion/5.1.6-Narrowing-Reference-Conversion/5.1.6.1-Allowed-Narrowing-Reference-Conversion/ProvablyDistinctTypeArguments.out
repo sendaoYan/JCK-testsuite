@@ -1,0 +1,2 @@
+ProvablyDistinctTypeArguments.java:14:52: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.ArrayList<java.lang.String>, java.util.ArrayList<java.lang.Object>)
+1 error

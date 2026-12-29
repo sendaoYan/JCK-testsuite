@@ -4,7 +4,7 @@
  *          conversions contains two parameterized types that are not in the
  *          subtype relation." (e.g. Comparable<Integer> -> Comparable ->
  *          Comparable<String> is not a valid assignment conversion.)
- * @compile/fail InvalidChainTwoParameterizedTypes.java
+ * @compile/fail/ref=InvalidChainTwoParameterizedTypes.out -XDrawDiagnostics InvalidChainTwoParameterizedTypes.java
  */
 
 class InvalidChainTwoParameterizedTypes {

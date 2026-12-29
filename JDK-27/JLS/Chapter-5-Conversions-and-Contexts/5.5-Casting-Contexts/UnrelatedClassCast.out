@@ -1,0 +1,2 @@
+UnrelatedClassCast.java:12:25: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: Point, java.lang.Long)
+1 error

@@ -1,0 +1,2 @@
+FinalClassCastToInterface.java:15:35: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: EndPoint, Colorable)
+1 error

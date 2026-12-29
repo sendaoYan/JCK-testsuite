@@ -1,0 +1,2 @@
+UnrelatedClassCast.java:13:29: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Thread, java.lang.String)
+1 error

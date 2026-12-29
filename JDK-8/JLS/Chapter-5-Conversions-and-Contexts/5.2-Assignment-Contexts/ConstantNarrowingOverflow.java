@@ -4,7 +4,7 @@
  *          is allowed only if the constant value is representable in the target
  *          type. 128 is not representable in byte, so assigning int constant 128
  *          to byte is a compile-time error.
- * @compile/fail ConstantNarrowingOverflow.java
+ * @compile/fail/ref=ConstantNarrowingOverflow.out -XDrawDiagnostics ConstantNarrowingOverflow.java
  */
 
 class ConstantNarrowingOverflow {

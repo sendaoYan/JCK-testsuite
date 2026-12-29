@@ -1,0 +1,2 @@
+NumericChoiceContextOverflow.java:13:62: compiler.err.prob.found.req: (compiler.misc.incompatible.type.in.switch.expression: (compiler.misc.possible.loss.of.precision: int, byte))
+1 error

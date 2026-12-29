@@ -1,0 +1,2 @@
+InvalidChainTwoParameterizedTypes.java:13:33: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Comparable<java.lang.Integer>, java.lang.Comparable<java.lang.String>)
+1 error

@@ -1,0 +1,2 @@
+ConstantNarrowingOverflow.java:12:18: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: int, byte)
+1 error

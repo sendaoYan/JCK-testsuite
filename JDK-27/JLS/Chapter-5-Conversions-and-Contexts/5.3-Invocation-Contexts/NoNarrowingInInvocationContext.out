@@ -1,0 +1,2 @@
+NoNarrowingInInvocationContext.java:15:28: compiler.err.cant.apply.symbols: kindname.method, m, int,int,{(compiler.misc.inapplicable.method: kindname.method, NoNarrowingInInvocationContext, m(byte,int), (compiler.misc.no.conforming.assignment.exists: (compiler.misc.possible.loss.of.precision: int, byte))),(compiler.misc.inapplicable.method: kindname.method, NoNarrowingInInvocationContext, m(short,short), (compiler.misc.no.conforming.assignment.exists: (compiler.misc.possible.loss.of.precision: int, short)))}
+1 error

@@ -1,0 +1,2 @@
+ForbiddenConversions.java:10:23: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: boolean, int)
+1 error
