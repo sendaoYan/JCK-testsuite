@@ -40,13 +40,22 @@ public class HttpsURLConnectionTest {
         check(!c.isInterface(), "not interface");
         check(Modifier.isAbstract(c.getModifiers()), "abstract");
         check(Class.forName("javax.net.ssl.HttpsURLConnection").getSuperclass() == Class.forName("java.net.HttpURLConnection"), "superclass java.net.HttpURLConnection");
-        check(Arrays.stream(Class.forName("javax.net.ssl.HttpsURLConnection").getMethods()).anyMatch(m -> m.getName().equals("getCipherSuite")), "method getCipherSuite");
+        String[] names = {"getCipherSuite", "getLocalCertificates", "getServerCertificates",
+                "getPeerPrincipal", "getLocalPrincipal", "setHostnameVerifier", "getHostnameVerifier",
+                "setSSLSocketFactory", "getSSLSocketFactory", "setDefaultHostnameVerifier",
+                "getDefaultHostnameVerifier", "setDefaultSSLSocketFactory", "getDefaultSSLSocketFactory"};
+        for (String n : names) {
+            boolean found = false;
+            for (Method m : c.getMethods()) if (m.getName().equals(n)) found = true;
+            check(found, "declares method " + n);
+        }
     }
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
         javax.net.ssl.HostnameVerifier prevV = javax.net.ssl.HttpsURLConnection.getDefaultHostnameVerifier();
         check(prevV != null, "default hostname verifier non-null");
         javax.net.ssl.SSLSocketFactory prevF = javax.net.ssl.HttpsURLConnection.getDefaultSSLSocketFactory();
+        check(prevF != null, "default SSLSocketFactory non-null");
         javax.net.ssl.SSLContext ctx = newContext();
         javax.net.ssl.SSLSocketFactory sf = ctx.getSocketFactory();
         javax.net.ssl.HttpsURLConnection.setDefaultSSLSocketFactory(sf);
@@ -73,6 +82,7 @@ public class HttpsURLConnectionTest {
             check(con.getCipherSuite() != null && con.getCipherSuite().startsWith("TLS"), "cipher suite");
             check(con.getServerCertificates() != null && con.getServerCertificates().length >= 1, "server certs");
             check(con.getPeerPrincipal() != null, "peer principal");
+            check(con.getPeerPrincipal().getName().contains("CN=localhost"), "peer principal CN=localhost");
             check(con.getSSLSession() != null && con.getSSLSession().isPresent(), "SSL session present");
             try (java.io.InputStream in = con.getInputStream()) {
                 check(new String(in.readAllBytes(), "UTF-8").equals("hi-https"), "response body");
@@ -106,6 +116,7 @@ public class HttpsURLConnectionTest {
             javax.net.ssl.SSLSocketFactory ctxFactory = ctx.getSocketFactory();
             con.setSSLSocketFactory(ctxFactory);
             con.setHostnameVerifier((h, s) -> true);
+            check(con.getSSLSocketFactory() == ctxFactory, "per-connection socket factory roundtrip");
             check(expect(() -> { con.getCipherSuite(); return "ok"; }).equals("IllegalStateException"),
                     "getCipherSuite before connect -> IllegalStateException");
             check(expect(() -> { con.getServerCertificates(); return "ok"; }).equals("IllegalStateException"),
