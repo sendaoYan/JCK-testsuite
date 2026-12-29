@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary java.nio.file.spi.FileTypeDetector conformance: white-box structure + black-box behavior.
+ * @library /lib
  * @run main FileTypeDetectorTest
  */
 

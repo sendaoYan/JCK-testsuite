@@ -13,6 +13,7 @@
  *          deprecated send(pkt, ttl) unicast round-trip that leaves the socket
  *          TTL untouched, inherited DatagramSocket behavior, and closed-socket
  *          SocketExceptions. All real traffic stays on the local host.
+ * @library /lib
  * @run main MulticastSocketTest
  */
 

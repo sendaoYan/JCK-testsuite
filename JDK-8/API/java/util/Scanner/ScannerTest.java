@@ -123,11 +123,10 @@ public class ScannerTest {
     }
 
     static void testHasNextVariants() {
-        Scanner s = new Scanner("1 2.5 true 10");
+        Scanner s = new Scanner("1 2.5 true 10").useLocale(Locale.US);
         check(s.hasNextInt(), "hasNextInt true");
         check(s.nextInt() == 1, "nextInt");
         check(s.hasNextDouble(), "hasNextDouble true");
-        s.useLocale(Locale.US);
         check(s.nextDouble() == 2.5, "nextDouble");
         check(s.hasNextBoolean(), "hasNextBoolean true");
         check(s.nextBoolean(), "nextBoolean");

@@ -12,6 +12,7 @@
  *          receive exact bytes; after leave -> timeout), inherited
  *          DatagramSocket behavior, and closed-socket SocketExceptions. All
  *          real traffic stays on the local host.
+ * @library /lib
  * @run main MulticastSocketTest
  */
 
