@@ -3,7 +3,7 @@
  * @summary JLS 4.5.2: "it is impossible to use a wildcard after the keyword new
  *          in a class instance creation expression." Creating an instance with
  *          a wildcard type argument must be a compile-time error.
- * @compile/fail WildcardAfterNew.java
+ * @compile/fail/ref=WildcardAfterNew.out -XDrawDiagnostics WildcardAfterNew.java
  */
 
 import java.util.ArrayList;

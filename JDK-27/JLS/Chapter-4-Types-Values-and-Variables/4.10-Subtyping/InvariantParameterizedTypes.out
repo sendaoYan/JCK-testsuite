@@ -1,0 +1,2 @@
+InvariantParameterizedTypes.java:15:27: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.List<java.lang.String>, java.util.List<java.lang.Object>)
+1 error

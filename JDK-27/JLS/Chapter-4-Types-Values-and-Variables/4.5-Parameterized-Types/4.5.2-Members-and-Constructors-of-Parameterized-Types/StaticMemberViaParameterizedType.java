@@ -4,7 +4,7 @@
  *          interface must be referred to using the name of the generic class
  *          or interface, or a compile-time error occurs." Referring to a
  *          static member through a parameterized type is a compile-time error.
- * @compile/fail StaticMemberViaParameterizedType.java
+ * @compile/fail/ref=StaticMemberViaParameterizedType.out -XDrawDiagnostics StaticMemberViaParameterizedType.java
  */
 
 class Generic<T> {

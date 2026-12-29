@@ -3,7 +3,7 @@
  * @summary JLS 4.4: "It is a compile-time error if any of the types I1, ..., In
  *          is a class type or type variable." An additional bound in a type
  *          parameter bound must be an interface, not a class.
- * @compile/fail ClassTypeInAdditionalBound.java
+ * @compile/fail/ref=ClassTypeInAdditionalBound.out -XDrawDiagnostics ClassTypeInAdditionalBound.java
  */
 
 class C1 {}

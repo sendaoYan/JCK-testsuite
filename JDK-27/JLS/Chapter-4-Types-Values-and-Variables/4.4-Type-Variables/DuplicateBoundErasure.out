@@ -1,0 +1,3 @@
+DuplicateBoundErasure.java:13:29: compiler.err.repeated.interface
+DuplicateBoundErasure.java:13:6: compiler.err.cant.inherit.diff.arg: G, java.lang.String, java.lang.Integer
+2 errors

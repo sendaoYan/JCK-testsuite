@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 4.4 (Java SE 27): "The erasures of all constituent types of a
  *          bound must be pairwise different, or a compile-time error occurs."
- * @compile/fail DuplicateBoundErasure.java
+ * @compile/fail/ref=DuplicateBoundErasure.out -XDrawDiagnostics DuplicateBoundErasure.java
  */
 
 interface G<T> {}

@@ -3,7 +3,7 @@
  * @summary JLS 4.4 (Java SE 27): "A type variable must not at the same time be a
  *          subtype of two interface types which are different parameterizations
  *          of the same generic interface, or a compile-time error occurs."
- * @compile/fail TwoParameterizationsOfSameInterface.java
+ * @compile/fail/ref=TwoParameterizationsOfSameInterface.out -XDrawDiagnostics TwoParameterizationsOfSameInterface.java
  */
 
 interface Box<T> {}

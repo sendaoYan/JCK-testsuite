@@ -3,7 +3,7 @@
  * @summary JLS 4.5: "Pair<String> is illegal, as there are not enough type
  *          arguments." The number of type arguments must match the number of
  *          type parameters.
- * @compile/fail TooFewTypeArguments.java
+ * @compile/fail/ref=TooFewTypeArguments.out -XDrawDiagnostics TooFewTypeArguments.java
  */
 
 class Pair<X, Y> {}

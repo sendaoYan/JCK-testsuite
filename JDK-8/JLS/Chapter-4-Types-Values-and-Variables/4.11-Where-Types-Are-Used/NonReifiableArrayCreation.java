@@ -4,7 +4,7 @@
  *          array creation expression only if it is reifiable. Creating an array
  *          whose component type is a parameterized type is a compile-time error
  *          (generic array creation).
- * @compile/fail NonReifiableArrayCreation.java
+ * @compile/fail/ref=NonReifiableArrayCreation.out -XDrawDiagnostics NonReifiableArrayCreation.java
  */
 
 import java.util.List;

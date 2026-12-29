@@ -1,0 +1,2 @@
+BooleanToIntCast.java:11:22: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: boolean, int)
+1 error

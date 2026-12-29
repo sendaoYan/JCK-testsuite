@@ -3,7 +3,7 @@
  * @summary JLS 4.2.5 (Java SE 8): "There are no casts between integral types and
  *          the type boolean." A cast of an int to boolean is a compile-time
  *          error (inconvertible types).
- * @compile/fail NoIntegerBooleanCast.java
+ * @compile/fail/ref=NoIntegerBooleanCast.out -XDrawDiagnostics NoIntegerBooleanCast.java
  */
 
 class NoIntegerBooleanCast {

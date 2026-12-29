@@ -1,0 +1,6 @@
+ParameterizedTypeInThrows.java:13:25: compiler.err.expected: ';'
+ParameterizedTypeInThrows.java:13:44: compiler.err.illegal.start.of.type
+ParameterizedTypeInThrows.java:14:9: compiler.err.expected: '('
+ParameterizedTypeInThrows.java:14:15: compiler.err.illegal.start.of.type
+ParameterizedTypeInThrows.java:16:1: compiler.err.expected3: class, interface, enum
+5 errors

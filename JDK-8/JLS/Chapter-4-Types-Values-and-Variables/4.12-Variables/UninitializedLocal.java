@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 4.12.5 (Java SE 8): unlike fields, a local variable is not given
  *          a default value and must be definitely assigned before use.
- * @compile/fail UninitializedLocal.java
+ * @compile/fail/ref=UninitializedLocal.out -XDrawDiagnostics UninitializedLocal.java
  */
 
 class UninitializedLocal {

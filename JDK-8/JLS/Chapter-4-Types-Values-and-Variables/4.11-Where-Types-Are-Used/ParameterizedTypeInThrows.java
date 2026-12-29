@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 4.11 (Java SE 8): exception types are non-generic; a type that is
  *          a parameterized reference type may not be used in a throws clause.
- * @compile/fail ParameterizedTypeInThrows.java
+ * @compile/fail/ref=ParameterizedTypeInThrows.out -XDrawDiagnostics ParameterizedTypeInThrows.java
  */
 
 import java.util.List;

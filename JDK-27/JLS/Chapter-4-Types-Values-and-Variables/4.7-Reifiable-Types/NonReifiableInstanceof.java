@@ -3,7 +3,7 @@
  * @summary JLS 4.7: a parameterized type that is not reifiable (a concrete
  *          type argument) may not follow the instanceof operator. This is a
  *          compile-time error.
- * @compile/fail NonReifiableInstanceof.java
+ * @compile/fail/ref=NonReifiableInstanceof.out -XDrawDiagnostics NonReifiableInstanceof.java
  */
 
 import java.util.List;

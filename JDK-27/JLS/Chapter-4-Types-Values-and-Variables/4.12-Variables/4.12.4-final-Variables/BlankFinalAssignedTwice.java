@@ -4,7 +4,7 @@
  *          initializer) may be assigned only once; assigning it a second time
  *          is a compile-time error because it is no longer definitely
  *          unassigned immediately prior to the second assignment.
- * @compile/fail BlankFinalAssignedTwice.java
+ * @compile/fail/ref=BlankFinalAssignedTwice.out -XDrawDiagnostics BlankFinalAssignedTwice.java
  */
 
 class BlankFinalAssignedTwice {
