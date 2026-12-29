@@ -145,6 +145,117 @@ public class TimerTest {
     public static void main(String[] args) throws Exception {
         testWhiteBox();
         testBlackBox();
+        testConstructors();
+        testArgumentContracts();
+        testCancelBeforeFire();
+        testSchedulePeriodic();
+        testCancelIdempotentAndPurge();
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    // ---- JDK-8 parity: constructors, argument contracts, cancel-before-fire,
+    //      schedule with period, and cancel idempotence ----
+    static void testConstructors() {
+        Timer t1 = new Timer();
+        t1.cancel();
+        Timer t2 = new Timer(true);
+        t2.cancel();
+        Timer t3 = new Timer("name");
+        t3.cancel();
+        Timer t4 = new Timer("name", true);
+        t4.cancel();
+        passed++;
+    }
+
+    static void testArgumentContracts() {
+        TimerTask noop = new TimerTask() { public void run() {} };
+        Timer t = new Timer(true);
+        try {
+            t.schedule(noop, -1L);
+            check(false, "negative delay should throw");
+        } catch (IllegalArgumentException e) {
+            check(e.getMessage() != null && e.getMessage().startsWith("Negative delay"),
+                  "negative delay message");
+        }
+        try {
+            t.schedule(noop, 0L, -1L);
+            check(false, "negative period should throw");
+        } catch (IllegalArgumentException e) {
+            check(e.getMessage() != null && e.getMessage().startsWith("Non-positive period"),
+                  "negative period message");
+        }
+        try {
+            t.schedule(noop, 0L, 0L);
+            check(false, "zero period should throw");
+        } catch (IllegalArgumentException e) {
+            check(e.getMessage() != null, "zero period message");
+        }
+        try {
+            t.schedule(null, 0L);
+            check(false, "null task NPE");
+        } catch (NullPointerException npe) {
+            check(true, "null task NPE");
+        }
+        try {
+            t.scheduleAtFixedRate(null, 0L, 1000L);
+            check(false, "scheduleAtFixedRate null task NPE");
+        } catch (NullPointerException npe) {
+            check(true, "scheduleAtFixedRate null task NPE");
+        }
+        // 已取消的任务不能再次调度
+        TimerTask done = new TimerTask() { public void run() {} };
+        t.schedule(done, 50000L);
+        done.cancel();
+        try {
+            t.schedule(done, 50000L);
+            check(false, "rescheduling cancelled task should throw");
+        } catch (IllegalStateException ise) {
+            check(true, "reschedule cancelled task ISE");
+        }
+        // 已执行过的任务同样不能再调度
+        final CountDownLatch ran = new CountDownLatch(1);
+        TimerTask once = new TimerTask() { public void run() { ran.countDown(); } };
+        t.schedule(once, 0L);
+        try { ran.await(5, TimeUnit.SECONDS); } catch (InterruptedException ie) { }
+        try {
+            t.schedule(once, 50000L);
+            check(false, "rescheduling executed task should throw");
+        } catch (IllegalStateException ise) {
+            check(true, "reschedule executed task ISE");
+        }
+        t.cancel();
+        try {
+            new Timer(null, true);
+            check(false, "Timer(null, daemon) NPE");
+        } catch (NullPointerException npe) {
+            check(true, "Timer(null, daemon) NPE");
+        }
+    }
+
+    static void testCancelBeforeFire() throws Exception {
+        AtomicBoolean ran = new AtomicBoolean();
+        Timer timer = new Timer(true);
+        timer.schedule(new TimerTask() {
+            public void run() { ran.set(true); }
+        }, 60_000L); // far future
+        timer.cancel();
+        check(!ran.get(), "task cancelled before due time did not run");
+    }
+
+    static void testSchedulePeriodic() throws Exception {
+        CountDownLatch ran = new CountDownLatch(1);
+        Timer timer = new Timer(true);
+        timer.schedule(new TimerTask() {
+            public void run() { ran.countDown(); }
+        }, 0, 10);
+        check(ran.await(5, TimeUnit.SECONDS), "periodic task ran at least once");
+        timer.cancel();
+    }
+
+    static void testCancelIdempotentAndPurge() {
+        Timer timer = new Timer(true);
+        timer.cancel();
+        timer.cancel(); // idempotent
+        check(timer.purge() >= 0, "purge returns non-negative");
     }
 }
