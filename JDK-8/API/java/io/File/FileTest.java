@@ -21,6 +21,11 @@ public class FileTest {
         passed++;
     }
 
+    // root 忽略 POSIX 权限位：撤销读写/执行后 can*() 仍为 true，权限收回断言须跳过。
+    static boolean isRoot() {
+        return "root".equals(System.getProperty("user.name"));
+    }
+
     static void deleteRecursively(File f) {
         File[] kids = f.listFiles();
         if (kids != null) for (File k : kids) deleteRecursively(k);
@@ -305,26 +310,27 @@ public class FileTest {
                 check(!f.setExecutable(false), "Windows: setExecutable(false) returns false");
                 check(f.canExecute(), "Windows: setExecutable(false) does not revoke execute (no-op)");
             }
+            boolean root = isRoot();
             check(f.setReadOnly(), "setReadOnly true");
-            check(!f.canWrite(), "after setReadOnly canWrite false");
+            if (!root) check(!f.canWrite(), "after setReadOnly canWrite false");
             check(f.canRead(), "after setReadOnly still readable");
             check(f.setWritable(true), "setWritable(true)");
             check(f.canWrite(), "writable again");
             check(f.setWritable(false), "setWritable(false)");
-            check(!f.canWrite(), "not writable");
+            if (!root) check(!f.canWrite(), "not writable");
             check(f.setWritable(true), "restore writable");
             if (File.separatorChar == '/') {           // 读/执行位只有 POSIX 后端真正生效
                 check(f.setReadable(false), "setReadable(false)");
-                check(!f.canRead(), "unreadable");
+                if (!root) check(!f.canRead(), "unreadable");
                 check(f.setReadable(true, true), "setReadable(true, ownerOnly=true)");
                 check(f.canRead(), "owner readable");
                 check(f.setReadable(false, false), "setReadable(false, ownerOnly=false)");
-                check(!f.canRead(), "ownerOnly=false clears every read bit");
+                if (!root) check(!f.canRead(), "ownerOnly=false clears every read bit");
                 check(f.setReadable(true), "restore readable");
                 check(f.setExecutable(true), "setExecutable(true)");
                 check(f.canExecute(), "executable");
                 check(f.setExecutable(false, true), "setExecutable(false, ownerOnly=true)");
-                check(!f.canExecute(), "owner bit cleared");
+                if (!root) check(!f.canExecute(), "owner bit cleared");
                 check(f.setExecutable(true, false), "setExecutable(true, ownerOnly=false)");
                 check(f.canExecute(), "all bits set");
                 check(f.setExecutable(false), "clear executable");

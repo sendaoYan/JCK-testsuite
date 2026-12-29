@@ -31,6 +31,20 @@ public class MulticastSocketTest {
         throw new AssertionError(m + " no exception");
     }
 
+    // Real multicast requires at least one up interface that supports multicast
+    // (loopback TTL-0 datagrams still depend on it). Skip instead of failing in
+    // containers / IPv6-only / restricted-network environments.
+    static void requireMulticast() {
+        try {
+            java.util.Enumeration<NetworkInterface> e = NetworkInterface.getNetworkInterfaces();
+            while (e.hasMoreElements()) {
+                NetworkInterface ni = e.nextElement();
+                if (ni.isUp() && ni.supportsMulticast()) return;
+            }
+        } catch (SocketException ignore) { }
+        throw new jtreg.SkippedException("no network interface supports multicast");
+    }
+
     static void testWhiteBox() throws Exception {
         Class<?> c = Class.forName("java.net.MulticastSocket");
         check(Modifier.isPublic(c.getModifiers()), "public");
@@ -225,6 +239,7 @@ public class MulticastSocketTest {
 
     // joinGroup/leaveGroup validation matrix.
     static void testJoinLeaveValidationDeep() throws Exception {
+        requireMulticast();
         MulticastSocket m = new MulticastSocket(0);
         try {
             fails(NullPointerException.class, "joinGroup(null)", () -> m.joinGroup(null));
@@ -250,6 +265,7 @@ public class MulticastSocketTest {
     // Live group data path with TTL 0 (probed working in this environment:
     // wildcard-bound receiver; membership resolves on a non-loopback iface).
     static void testGroupDataPathDeep() throws Exception {
+        requireMulticast();
         InetAddress group = InetAddress.getByName("239.254.4.11");
         MulticastSocket receiver = new MulticastSocket(0);
         MulticastSocket sender = new MulticastSocket(0);
@@ -331,6 +347,7 @@ public class MulticastSocketTest {
 
     // Two members of the same group each receive the datagram (same host).
     static void testTwoReceiverGroup() throws Exception {
+        requireMulticast();
         InetAddress group = InetAddress.getByName("239.254.6.23");
         MulticastSocket r1 = new MulticastSocket(0);
         MulticastSocket r2 = new MulticastSocket(0);
@@ -364,6 +381,7 @@ public class MulticastSocketTest {
     // Misc extras: well-known group join/leave, local endpoint form, and the
     // inherited SocketOption-based API on a MulticastSocket.
     static void testMiscExtras27() throws Exception {
+        requireMulticast();
         MulticastSocket m = new MulticastSocket(0);
         try {
             m.joinGroup(InetAddress.getByName("224.0.0.1"));

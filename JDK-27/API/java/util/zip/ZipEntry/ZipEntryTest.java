@@ -118,12 +118,14 @@ public class ZipEntryTest {
         check(t.equals(e.getTimeLocal()), "setTimeLocal exact round-trip incl. odd second");
         long expectedMillis = t.atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli();
         check(e.getTime() == expectedMillis, "setTimeLocal epoch millis in system-default-zone semantics");
-        // setTime 也反映到 getTimeLocal（epoch 0 -> 1970-01-01，时区相关的具体时不断言）
+        // setTime 也反映到 getTimeLocal：epoch 0 的本地日期按系统默认时区换算（负偏移
+        // 时区如 America/Los_Angeles 会是 1969-12-31，不能硬编码 1970-01-01）。
         e.setTime(0L);
         check(e.getTime() == 0L, "setTime(0) passthrough");
         java.time.LocalDateTime zero = e.getTimeLocal();
-        check(zero.getYear() == 1970 && zero.getMonthValue() == 1 && zero.getDayOfMonth() == 1,
-              "epoch 0 local date is 1970-01-01");
+        java.time.LocalDateTime expected = java.time.LocalDateTime.ofInstant(
+                java.time.Instant.ofEpochMilli(0L), java.time.ZoneId.systemDefault());
+        check(zero.equals(expected), "epoch 0 local date matches system default zone, got " + zero);
         // setTimeLocal 返回 void（无链式）
         try {
             java.lang.reflect.Method m = ZipEntry.class.getMethod("setTimeLocal", java.time.LocalDateTime.class);

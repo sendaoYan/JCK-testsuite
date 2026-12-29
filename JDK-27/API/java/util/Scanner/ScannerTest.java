@@ -250,7 +250,7 @@ public class ScannerTest {
     }
 
     static void testBigNumbers() {
-        Scanner t = new Scanner("123456789012345678901234567890 3.14159265358979323846");
+        Scanner t = new Scanner("123456789012345678901234567890 3.14159265358979323846").useLocale(Locale.US);
         check(t.nextBigInteger().toString().equals("123456789012345678901234567890"), "nextBigInteger huge");
         check(t.nextBigDecimal().toString().startsWith("3.1415926535897932384"), "nextBigDecimal precision");
         Scanner u = new Scanner("1.5e3").useLocale(Locale.US);
@@ -310,7 +310,7 @@ public class ScannerTest {
         check(new Scanner("-42").hasNextInt() && new Scanner("-42").nextInt() == -42,
               "negative int token");
         check(new Scanner("1234567890123").nextLong() == 1234567890123L, "nextLong");
-        check(new Scanner("3.5").nextDouble() == 3.5, "nextDouble");
+        check(new Scanner("3.5").useLocale(Locale.US).nextDouble() == 3.5, "nextDouble");
         check(!new Scanner("").hasNext(), "empty hasNext false");
         assertThrows(IllegalArgumentException.class, () -> new Scanner("1").useRadix(1), "useRadix(1) IAE");
         assertThrows(IllegalArgumentException.class, () -> new Scanner("1").useRadix(37), "useRadix(37) IAE");

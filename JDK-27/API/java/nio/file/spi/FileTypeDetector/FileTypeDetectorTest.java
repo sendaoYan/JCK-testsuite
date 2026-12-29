@@ -115,6 +115,12 @@ public class FileTypeDetectorTest {
     static void testPlatformDelegation() throws Exception {
         Path dir = Files.createTempDirectory("jck");
         try {
+            // Host MIME tables vary and may be entirely absent (minimal container,
+            // Windows registry, macOS UTType). Only assert the specific platform
+            // mappings when the host actually resolves .txt to something.
+            if (Files.probeContentType(dir.resolve("x.txt")) == null) {
+                throw new jtreg.SkippedException("host has no MIME type table for .txt");
+            }
             check("text/plain".equals(Files.probeContentType(dir.resolve("x.txt"))),
                   ".txt -> text/plain (measured)");
             check("application/pdf".equals(Files.probeContentType(dir.resolve("x.pdf"))),

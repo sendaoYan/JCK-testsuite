@@ -3,16 +3,16 @@
  * @summary JVMS 6.3: OutOfMemoryError is thrown when insufficient memory is
  *          available to satisfy an allocation, and the VM remains usable after
  *          the error is thrown.
- * @run main OutOfMemoryErrorTest
+ * @run main/othervm -Xmx64m OutOfMemoryErrorTest
  */
 
 public class OutOfMemoryErrorTest {
     public static void main(String[] args) {
         // JVMS 6.3 "Virtual Machine Errors": "OutOfMemoryError is thrown if
         // insufficient memory is available to satisfy an allocation request."
-        // The oversized array (Integer.MAX_VALUE/2 longs ~ 8 GB) exceeds every
-        // test JVM heap cap used by the harness (<= 4096m), so the allocation
-        // must fail with OutOfMemoryError regardless of the box's RAM.
+        // The oversized array (Integer.MAX_VALUE/2 longs ~ 8 GB) exceeds the
+        // -Xmx64m cap set in the @run line, so the allocation must fail with
+        // OutOfMemoryError regardless of the box's RAM.
         boolean oom = false;
         try {
             long[] huge = new long[Integer.MAX_VALUE / 2];

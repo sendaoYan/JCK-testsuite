@@ -48,6 +48,20 @@ public class MulticastSocketTest {
 
     static final InetAddress LO = InetAddress.getLoopbackAddress();
 
+    // Real multicast requires at least one up interface that supports multicast
+    // (loopback TTL-0 datagrams still depend on it). Skip instead of failing in
+    // containers / IPv6-only / restricted-network environments.
+    static void requireMulticast() {
+        try {
+            java.util.Enumeration<NetworkInterface> e = NetworkInterface.getNetworkInterfaces();
+            while (e.hasMoreElements()) {
+                NetworkInterface ni = e.nextElement();
+                if (ni.isUp() && ni.supportsMulticast()) return;
+            }
+        } catch (SocketException ignore) { }
+        throw new jtreg.SkippedException("no network interface supports multicast");
+    }
+
     // ---- preserved original smoke assertions, kept verbatim ----
     static void testLegacySmoke() throws Exception {
         java.net.MulticastSocket ms = new java.net.MulticastSocket();
@@ -216,6 +230,7 @@ public class MulticastSocketTest {
 
     // joinGroup/leaveGroup validation matrix.
     static void testJoinLeaveValidation() throws Exception {
+        requireMulticast();
         MulticastSocket m = new MulticastSocket(0);
         try {
             fails(NullPointerException.class, "joinGroup(null)", () -> m.joinGroup(null));
@@ -247,6 +262,7 @@ public class MulticastSocketTest {
     // is wildcard-bound (group membership is on a non-loopback interface in
     // this environment, probed 2026-11-05). After leaveGroup no more delivery.
     static void testGroupDataPath() throws Exception {
+        requireMulticast();
         InetAddress group = InetAddress.getByName("239.254.4.11");
         MulticastSocket receiver = new MulticastSocket(0);
         MulticastSocket sender = new MulticastSocket(0);
@@ -351,6 +367,7 @@ public class MulticastSocketTest {
 
     // Two members of the same group each receive the datagram (same host).
     static void testTwoReceiverGroup() throws Exception {
+        requireMulticast();
         InetAddress group = InetAddress.getByName("239.254.6.23");
         MulticastSocket r1 = new MulticastSocket(0);
         MulticastSocket r2 = new MulticastSocket(0);

@@ -379,7 +379,7 @@ public class ScannerTest {
     }
 
     static void testBigNumbers() {
-        Scanner t = new Scanner("123456789012345678901234567890 3.14159265358979323846");
+        Scanner t = new Scanner("123456789012345678901234567890 3.14159265358979323846").useLocale(Locale.US);
         check(t.nextBigInteger().toString().equals("123456789012345678901234567890"), "nextBigInteger huge");
         check(t.nextBigDecimal().toString().startsWith("3.1415926535897932384"), "nextBigDecimal precision");
         Scanner u = new Scanner("1.5e3").useLocale(Locale.US);
