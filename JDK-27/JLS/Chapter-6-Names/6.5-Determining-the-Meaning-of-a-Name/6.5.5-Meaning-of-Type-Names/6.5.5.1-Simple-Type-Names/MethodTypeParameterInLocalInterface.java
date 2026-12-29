@@ -3,7 +3,7 @@
  * @summary JLS 6.5.5.1 Example 6.5.5.1-1: a method type parameter must not appear
  *          in a static context, e.g. in the body of an implicitly static local
  *          interface declared in the method.
- * @compile/fail MethodTypeParameterInLocalInterface.java
+ * @compile/fail/ref=MethodTypeParameterInLocalInterface.out -XDrawDiagnostics MethodTypeParameterInLocalInterface.java
  */
 
 class MethodTypeParameterInLocalInterface<T> {

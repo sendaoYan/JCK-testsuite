@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.5.7.1: a reference to an instance method from a static context
  *          is a compile-time error.
- * @compile/fail InstanceMethodInStaticContext.java
+ * @compile/fail/ref=InstanceMethodInStaticContext.out -XDrawDiagnostics InstanceMethodInStaticContext.java
  */
 
 class InstanceMethodInStaticContext {

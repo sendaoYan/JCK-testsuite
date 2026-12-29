@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.4 Example 6.4-1 Test1: a local variable may not be redeclared
  *          within its own scope (int i; for (int i = 0; ...) is an error).
- * @compile/fail ShadowLocalVariable.java
+ * @compile/fail/ref=ShadowLocalVariable.out -XDrawDiagnostics ShadowLocalVariable.java
  */
 
 class ShadowLocalVariable {

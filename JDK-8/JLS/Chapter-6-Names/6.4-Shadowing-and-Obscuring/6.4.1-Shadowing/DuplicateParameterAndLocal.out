@@ -1,0 +1,2 @@
+DuplicateParameterAndLocal.java:10:13: compiler.err.already.defined: kindname.variable, x, kindname.method, m(int)
+1 error

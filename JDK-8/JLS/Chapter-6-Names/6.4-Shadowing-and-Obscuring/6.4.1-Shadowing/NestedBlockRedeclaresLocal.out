@@ -1,0 +1,2 @@
+NestedBlockRedeclaresLocal.java:13:17: compiler.err.already.defined: kindname.variable, x, kindname.method, m()
+1 error

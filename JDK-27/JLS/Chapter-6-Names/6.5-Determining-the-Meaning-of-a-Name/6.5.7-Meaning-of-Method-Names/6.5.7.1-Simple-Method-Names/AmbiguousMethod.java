@@ -3,7 +3,7 @@
  * @summary JLS 6.5.7.1 / 15.12.2.5 (Java SE 27): an invocation is a compile-time
  *          error if no applicable method is the most specific (e.g. two
  *          overloads that are equally specific for the argument type).
- * @compile/fail AmbiguousMethod.java
+ * @compile/fail/ref=AmbiguousMethod.out -XDrawDiagnostics AmbiguousMethod.java
  */
 
 class AmbiguousMethod {

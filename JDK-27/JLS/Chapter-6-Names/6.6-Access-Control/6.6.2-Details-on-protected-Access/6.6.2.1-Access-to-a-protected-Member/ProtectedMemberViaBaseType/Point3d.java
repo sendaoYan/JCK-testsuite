@@ -4,7 +4,7 @@
  *          a reference whose type is the base class (not the subclass), because
  *          the subclass is not involved in the implementation of a Point.
  * @compile Point.java
- * @compile/fail Point3d.java
+ * @compile/fail/ref=Point3d.out -XDrawDiagnostics Point3d.java
  */
 package threePoint;
 

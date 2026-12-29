@@ -3,7 +3,7 @@
  * @summary JLS 6.6.1: a private member is accessible only within the body of the
  *          top level class that encloses its declaration.
  * @compile Base.java
- * @compile/fail Bad.java
+ * @compile/fail/ref=Bad.out -XDrawDiagnostics Bad.java
  */
 package p2;
 

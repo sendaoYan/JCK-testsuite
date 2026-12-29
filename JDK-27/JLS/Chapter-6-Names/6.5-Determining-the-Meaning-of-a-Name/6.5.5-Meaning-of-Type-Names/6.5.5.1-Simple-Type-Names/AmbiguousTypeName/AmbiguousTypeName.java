@@ -4,7 +4,7 @@
  *          name is in the scope of more than one visible declaration of a type
  *          with that name (here two single-type imports).
  * @compile amb1/T.java amb2/T.java
- * @compile/fail AmbiguousTypeName.java
+ * @compile/fail/ref=AmbiguousTypeName.out -XDrawDiagnostics AmbiguousTypeName.java
  */
 
 import amb1.T;

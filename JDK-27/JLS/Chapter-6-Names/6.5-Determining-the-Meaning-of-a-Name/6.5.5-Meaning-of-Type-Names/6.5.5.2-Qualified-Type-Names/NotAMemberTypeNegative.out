@@ -1,0 +1,2 @@
+NotAMemberTypeNegative.java:10:19: compiler.err.cant.resolve.location: kindname.class, NoSuchMember, , , (compiler.misc.location: kindname.class, java.util.Date, null)
+1 error

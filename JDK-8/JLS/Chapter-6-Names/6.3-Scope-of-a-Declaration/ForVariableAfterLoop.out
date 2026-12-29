@@ -1,0 +1,2 @@
+ForVariableAfterLoop.java:11:17: compiler.err.cant.resolve.location: kindname.variable, i, , , (compiler.misc.location: kindname.class, ForVariableAfterLoop, null)
+1 error

@@ -1,0 +1,2 @@
+PrimitiveHasNoMembers.java:12:18: compiler.err.cant.deref: int
+1 error

@@ -3,7 +3,7 @@
  * @summary JLS 6.3 (Java SE 8): a class type parameter is not in scope for
  *          static members, so using it as the type of a static field is a
  *          compile-time error.
- * @compile/fail StaticFieldOfTypeParameter.java
+ * @compile/fail/ref=StaticFieldOfTypeParameter.out -XDrawDiagnostics StaticFieldOfTypeParameter.java
  */
 
 class StaticFieldOfTypeParameter<T> {

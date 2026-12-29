@@ -1,0 +1,2 @@
+IfElseNegative.java:13:32: compiler.err.cant.resolve.location: kindname.variable, s, , , (compiler.misc.location: kindname.class, IfElseNegative, null)
+1 error

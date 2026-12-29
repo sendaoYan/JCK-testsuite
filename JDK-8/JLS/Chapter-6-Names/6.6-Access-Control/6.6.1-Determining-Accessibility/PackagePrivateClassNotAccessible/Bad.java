@@ -3,7 +3,7 @@
  * @summary JLS 6.6.1 (Java SE 8): a package-private class (no access modifier)
  *          is accessible only from within the package in which it is declared.
  * @compile Hidden.java
- * @compile/fail Bad.java
+ * @compile/fail/ref=Bad.out -XDrawDiagnostics Bad.java
  */
 package ppc2;
 

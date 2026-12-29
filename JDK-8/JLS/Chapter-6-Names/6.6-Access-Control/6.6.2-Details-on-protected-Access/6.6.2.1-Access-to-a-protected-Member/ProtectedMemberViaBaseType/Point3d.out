@@ -1,0 +1,3 @@
+Point3d.java:17:10: compiler.err.report.access: x, protected, pbt1.Point
+Point3d.java:18:10: compiler.err.report.access: y, protected, pbt1.Point
+2 errors

@@ -1,0 +1,8 @@
+KeywordsNotIdentifiers.java:10:9: compiler.err.not.stmt
+KeywordsNotIdentifiers.java:10:12: compiler.err.expected: ';'
+KeywordsNotIdentifiers.java:10:18: compiler.err.expected: token.identifier
+KeywordsNotIdentifiers.java:10:21: compiler.err.illegal.start.of.type
+KeywordsNotIdentifiers.java:10:22: compiler.err.expected: token.identifier
+KeywordsNotIdentifiers.java:10:23: compiler.err.expected: ';'
+KeywordsNotIdentifiers.java:12:2: compiler.err.premature.eof
+7 errors

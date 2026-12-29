@@ -1,0 +1,2 @@
+FinalFieldNotAssignable.java:11:9: compiler.err.cant.assign.val.to.var: static final, f
+1 error

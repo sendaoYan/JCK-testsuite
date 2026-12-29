@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.3.1.2: it is a compile-time error if both operands of || declare
  *          a pattern variable of the same name.
- * @compile/fail ConditionalOrDuplicate.java
+ * @compile/fail/ref=ConditionalOrDuplicate.out -XDrawDiagnostics ConditionalOrDuplicate.java
  */
 
 class ConditionalOrDuplicate {

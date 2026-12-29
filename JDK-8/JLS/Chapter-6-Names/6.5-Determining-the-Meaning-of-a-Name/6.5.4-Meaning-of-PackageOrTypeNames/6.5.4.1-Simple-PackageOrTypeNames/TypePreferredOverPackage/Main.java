@@ -5,7 +5,7 @@
  *          package p.q.T exists, because p is the type p and q is its member
  *          type (which has no member T).
  * @compile T.java p.java
- * @compile/fail Main.java
+ * @compile/fail/ref=Main.out -XDrawDiagnostics Main.java
  */
 
 class Main {

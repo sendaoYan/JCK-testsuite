@@ -1,0 +1,2 @@
+TypeNameObscuresPackageNegative.java:12:9: compiler.err.cant.resolve.location: kindname.class, lang, , , (compiler.misc.location: kindname.class, java, null)
+1 error

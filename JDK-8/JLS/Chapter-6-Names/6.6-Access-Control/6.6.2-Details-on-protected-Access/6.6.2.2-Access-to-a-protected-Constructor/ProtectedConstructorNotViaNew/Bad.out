@@ -1,0 +1,2 @@
+Bad.java:15:18: compiler.err.report.access: pcn1.Base(), protected, pcn1.Base
+1 error

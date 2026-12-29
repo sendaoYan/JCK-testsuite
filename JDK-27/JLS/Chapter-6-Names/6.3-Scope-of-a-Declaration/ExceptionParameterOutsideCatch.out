@@ -1,0 +1,2 @@
+ExceptionParameterOutsideCatch.java:16:9: compiler.err.cant.resolve.location: kindname.variable, e, , , (compiler.misc.location: kindname.class, ExceptionParameterOutsideCatch, null)
+1 error

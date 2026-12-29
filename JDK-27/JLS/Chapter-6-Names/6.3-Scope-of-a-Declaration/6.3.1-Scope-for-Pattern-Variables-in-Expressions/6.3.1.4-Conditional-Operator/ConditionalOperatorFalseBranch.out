@@ -1,0 +1,2 @@
+ConditionalOperatorFalseBranch.java:10:56: compiler.err.cant.resolve.location: kindname.variable, s, , , (compiler.misc.location: kindname.class, ConditionalOperatorFalseBranch, null)
+1 error

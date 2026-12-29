@@ -1,0 +1,4 @@
+Bad.java:10:12: compiler.err.not.def.public.cant.access: pkg1.Hidden, pkg1
+Bad.java:14:9: compiler.err.not.def.public.cant.access: pkg1.Hidden, pkg1
+Bad.java:14:24: compiler.err.not.def.public.cant.access: pkg1.Hidden, pkg1
+3 errors

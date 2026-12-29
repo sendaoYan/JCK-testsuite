@@ -1,0 +1,2 @@
+LocalVariableBeforeDeclaration.java:11:17: compiler.err.cant.resolve.location: kindname.variable, x, , , (compiler.misc.location: kindname.class, LocalVariableBeforeDeclaration, null)
+1 error

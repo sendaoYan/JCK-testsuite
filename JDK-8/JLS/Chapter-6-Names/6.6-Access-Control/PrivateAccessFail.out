@@ -1,0 +1,2 @@
+PrivateAccessFail.java:15:18: compiler.err.report.access: priv, private, Holder
+1 error

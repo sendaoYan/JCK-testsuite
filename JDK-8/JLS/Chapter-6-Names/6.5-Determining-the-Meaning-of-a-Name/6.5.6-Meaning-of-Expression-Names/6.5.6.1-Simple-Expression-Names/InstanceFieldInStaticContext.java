@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.5.6.1 (Java SE 8): a simple expression name that refers to an
  *          instance field may not be used in a static context.
- * @compile/fail InstanceFieldInStaticContext.java
+ * @compile/fail/ref=InstanceFieldInStaticContext.out -XDrawDiagnostics InstanceFieldInStaticContext.java
  */
 
 class InstanceFieldInStaticContext {

@@ -1,0 +1,2 @@
+NotASubpackageNegative.java:10:24: compiler.err.doesnt.exist: java.util.nosuchsub
+1 error

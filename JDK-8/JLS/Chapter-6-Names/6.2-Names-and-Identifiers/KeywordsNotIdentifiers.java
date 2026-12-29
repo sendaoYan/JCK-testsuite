@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.2 (Java SE 8): keywords are not identifiers, so they cannot be
  *          used as the name of a variable, field, method, class, or label.
- * @compile/fail KeywordsNotIdentifiers.java
+ * @compile/fail/ref=KeywordsNotIdentifiers.out -XDrawDiagnostics KeywordsNotIdentifiers.java
  */
 
 class KeywordsNotIdentifiers {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.3 (Java SE 8): a local class is not in scope before its
  *          declaration, so a forward reference is a compile-time error.
- * @compile/fail LocalClassBeforeDeclaration.java
+ * @compile/fail/ref=LocalClassBeforeDeclaration.out -XDrawDiagnostics LocalClassBeforeDeclaration.java
  */
 
 class LocalClassBeforeDeclaration {

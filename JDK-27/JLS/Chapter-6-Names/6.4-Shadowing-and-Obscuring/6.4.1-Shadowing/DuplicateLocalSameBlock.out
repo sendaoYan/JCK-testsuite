@@ -1,0 +1,2 @@
+DuplicateLocalSameBlock.java:12:13: compiler.err.already.defined: kindname.variable, x, kindname.method, m()
+1 error

@@ -1,0 +1,2 @@
+Main.java:12:8: compiler.err.cant.resolve.location: kindname.class, T, , , (compiler.misc.location: kindname.class, p.q, null)
+1 error

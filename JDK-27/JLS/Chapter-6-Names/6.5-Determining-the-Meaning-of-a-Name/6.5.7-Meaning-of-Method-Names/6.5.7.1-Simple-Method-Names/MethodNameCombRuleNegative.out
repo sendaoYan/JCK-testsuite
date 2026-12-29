@@ -1,0 +1,2 @@
+MethodNameCombRuleNegative.java:17:15: compiler.err.cant.apply.symbol: kindname.method, f2, java.lang.String, int, kindname.class, Super, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: int, java.lang.String))
+1 error

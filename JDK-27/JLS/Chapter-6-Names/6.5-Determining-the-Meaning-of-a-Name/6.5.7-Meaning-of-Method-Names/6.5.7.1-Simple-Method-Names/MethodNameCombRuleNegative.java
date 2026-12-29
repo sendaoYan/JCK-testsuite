@@ -3,7 +3,7 @@
  * @summary JLS 6.5.7.1 Example 6.5.7.1-1: f2(0) is a compile-time error because
  *          Super.f2(String) shadows the search and is not applicable, and class
  *          Test is not searched.
- * @compile/fail MethodNameCombRuleNegative.java
+ * @compile/fail/ref=MethodNameCombRuleNegative.out -XDrawDiagnostics MethodNameCombRuleNegative.java
  */
 
 class Super {

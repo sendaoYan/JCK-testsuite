@@ -1,0 +1,2 @@
+ConditionalOrDuplicate.java:10:45: compiler.err.match.binding.exists
+1 error

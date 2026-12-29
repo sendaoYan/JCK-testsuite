@@ -1,0 +1,2 @@
+InstanceMethodInStaticContext.java:11:9: compiler.err.non-static.cant.be.ref: kindname.method, instanceMethod()
+1 error

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.3.1.4: a pattern variable introduced by a when true is not in
  *          scope in the false branch c of a ? b : c.
- * @compile/fail ConditionalOperatorFalseBranch.java
+ * @compile/fail/ref=ConditionalOperatorFalseBranch.out -XDrawDiagnostics ConditionalOperatorFalseBranch.java
  */
 
 class ConditionalOperatorFalseBranch {

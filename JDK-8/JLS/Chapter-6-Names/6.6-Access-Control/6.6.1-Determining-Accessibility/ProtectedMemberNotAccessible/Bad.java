@@ -4,7 +4,7 @@
  *          package only to subclasses, so a non-subclass in another package
  *          cannot access it.
  * @compile Base.java
- * @compile/fail Bad.java
+ * @compile/fail/ref=Bad.out -XDrawDiagnostics Bad.java
  */
 package pr2;
 

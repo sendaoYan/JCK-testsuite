@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.3.1.1: it is a compile-time error if both operands of && declare
  *          a pattern variable of the same name (both introduced when true).
- * @compile/fail ConditionalAndDuplicate.java
+ * @compile/fail/ref=ConditionalAndDuplicate.out -XDrawDiagnostics ConditionalAndDuplicate.java
  */
 
 class ConditionalAndDuplicate {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.4 (Java SE 8): a formal parameter may not be redeclared as a
  *          local variable of the method body.
- * @compile/fail DuplicateParameterAndLocal.java
+ * @compile/fail/ref=DuplicateParameterAndLocal.out -XDrawDiagnostics DuplicateParameterAndLocal.java
  */
 
 class DuplicateParameterAndLocal {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.5.6.1 (Java SE 8): a final field is a value, not a variable, so
  *          it cannot be assigned to.
- * @compile/fail FinalFieldNotAssignable.java
+ * @compile/fail/ref=FinalFieldNotAssignable.out -XDrawDiagnostics FinalFieldNotAssignable.java
  */
 
 class FinalFieldNotAssignable {

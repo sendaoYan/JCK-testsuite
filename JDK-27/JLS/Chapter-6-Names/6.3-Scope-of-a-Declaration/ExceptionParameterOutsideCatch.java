@@ -3,7 +3,7 @@
  * @summary JLS 6.3 (Java SE 27): an exception parameter is only in scope within
  *          its catch clause, so using it after the clause is a compile-time
  *          error.
- * @compile/fail ExceptionParameterOutsideCatch.java
+ * @compile/fail/ref=ExceptionParameterOutsideCatch.out -XDrawDiagnostics ExceptionParameterOutsideCatch.java
  */
 
 class ExceptionParameterOutsideCatch {

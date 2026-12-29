@@ -1,0 +1,4 @@
+KeywordsNotIdentifiers.java:10:9: compiler.err.not.stmt
+KeywordsNotIdentifiers.java:10:12: compiler.err.expected: ';'
+KeywordsNotIdentifiers.java:10:18: compiler.err.expected: token.identifier
+3 errors

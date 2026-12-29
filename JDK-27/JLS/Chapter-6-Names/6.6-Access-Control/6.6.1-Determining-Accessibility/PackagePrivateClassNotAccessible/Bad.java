@@ -3,7 +3,7 @@
  * @summary JLS 6.6.1: a top level class with package access may be accessed only
  *          from within the package in which it is declared.
  * @compile Hidden.java
- * @compile/fail Bad.java
+ * @compile/fail/ref=Bad.out -XDrawDiagnostics Bad.java
  */
 package pkg2;
 

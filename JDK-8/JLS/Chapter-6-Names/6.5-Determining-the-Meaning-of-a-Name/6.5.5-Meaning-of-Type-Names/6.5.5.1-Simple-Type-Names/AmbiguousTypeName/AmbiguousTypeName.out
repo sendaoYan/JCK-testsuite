@@ -1,0 +1,2 @@
+AmbiguousTypeName.java:11:1: compiler.err.already.defined.single.import: amb1.T
+1 error

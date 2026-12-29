@@ -4,7 +4,7 @@
  *          an unrelated class in another package via a class instance creation
  *          expression (new).
  * @compile Base.java
- * @compile/fail Bad.java
+ * @compile/fail/ref=Bad.out -XDrawDiagnostics Bad.java
  */
 package pcn2;
 
