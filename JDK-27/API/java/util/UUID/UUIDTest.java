@@ -147,7 +147,35 @@ public class UUIDTest {
         UUID c = UUID.randomUUID();
         check(a.equals(b), "equals");
         check(!a.equals(c), "!equals different");
+        check(!a.equals(null) && !a.equals("x"), "equals null/other-type false");
         check(a.hashCode() == b.hashCode(), "equal UUIDs equal hashCode");
+    }
+
+    // ---- JDK-8 parity: version-1 accessors + Serializable round-trip ----
+    static void testVersion1Accessors() {
+        UUID v1 = UUID.fromString("123e4567-e89b-12d3-a456-426655440000");
+        check(v1.version() == 1, "version 1");
+        check(v1.timestamp() > 0, "timestamp for version 1 positive");
+        check(v1.clockSequence() >= 0, "clockSequence non-negative");
+        check(v1.node() == 0x426655440000L, "node == low 48 bits of least bits");
+        UUID v4 = UUID.randomUUID();
+        assertThrows(UnsupportedOperationException.class, () -> v4.timestamp(), "timestamp on v4 UOE");
+        assertThrows(UnsupportedOperationException.class, () -> v4.clockSequence(), "clockSequence on v4 UOE");
+        assertThrows(UnsupportedOperationException.class, () -> v4.node(), "node on v4 UOE");
+    }
+
+    static void testSerialization() throws Exception {
+        UUID original = UUID.fromString("123e4567-e89b-12d3-a456-426655440000");
+        java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+        java.io.ObjectOutputStream oos = new java.io.ObjectOutputStream(bos);
+        oos.writeObject(original);
+        oos.close();
+        java.io.ObjectInputStream ois = new java.io.ObjectInputStream(
+                new java.io.ByteArrayInputStream(bos.toByteArray()));
+        UUID revived = (UUID) ois.readObject();
+        ois.close();
+        check(revived.equals(original), "Serializable round-trip equals");
+        check(revived.toString().equals(original.toString()), "Serializable round-trip toString");
     }
 
     static void testCompareTo() {
@@ -197,6 +225,8 @@ public class UUIDTest {
     public static void main(String[] args) throws Exception {
         testWhiteBox();
         testBlackBox();
+        testVersion1Accessors();
+        testSerialization();
         System.out.println("PASS (" + passed + " assertions)");
     }
 }
