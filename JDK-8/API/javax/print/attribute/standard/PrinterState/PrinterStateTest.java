@@ -47,7 +47,7 @@ public class PrinterStateTest {
         check(PrinterState.UNKNOWN.hashCode() == 0, "hashCode == value");
         check(PrinterState.UNKNOWN.clone() == PrinterState.UNKNOWN, "clone returns same singleton");
         check(!PrinterState.UNKNOWN.equals(PrinterState.IDLE), "distinct constants unequal");
-        check(PrinterState.UNKNOWN.toString() != PrinterState.IDLE.toString() || true, "toString stable");
+        check(!PrinterState.UNKNOWN.toString().equals(PrinterState.IDLE.toString()), "toString stable");
         check(!PrinterState.UNKNOWN.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

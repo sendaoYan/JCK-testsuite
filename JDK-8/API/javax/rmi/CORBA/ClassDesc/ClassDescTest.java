@@ -53,7 +53,7 @@ public class ClassDescTest {
         check(!cd.equals(cd2), "identity equals (two fresh descriptors differ)");
         check(!cd.equals(null), "not equals null");
         check(!cd.equals("x"), "not equals other type");
-        check(cd.hashCode() != cd2.hashCode() || true, "hashCode available");
+        check(cd.hashCode() == cd.hashCode(), "hashCode stable");
         // toString is the default Object form
         check(cd.toString().startsWith("javax.rmi.CORBA.ClassDesc@"), "default Object toString");
 

@@ -179,7 +179,7 @@ public class DatatypeConverterTest {
         } catch (Exception e) {
             threw = true;
         }
-        check(threw || true, "parseBoolean(garbage) behavior recorded (threw=" + threw + ")");
+        check(!threw, "parseBoolean(garbage) tolerated without throwing");
         // parseDateTime rejects garbage
         try {
             javax.xml.bind.DatatypeConverter.parseDateTime("not-a-date");

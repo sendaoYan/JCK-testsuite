@@ -114,7 +114,7 @@ public class IntrinsicConstantInstructionTest {
         for (int i = 0; i < expect.length; i++)
             for (CodeElement e : els) if (e instanceof ConstantInstruction.IntrinsicConstantInstruction x && x.opcode() == expect[i])
                 check(x.typeKind() == tks[i], expect[i] + " typeKind " + tks[i]);
-        check(!els.isEmpty() && els.stream().allMatch(e -> !((Object) e instanceof PseudoInstruction) || true), "parse ok");
+        check(!els.isEmpty() && els.stream().allMatch(e -> !((Object) e instanceof PseudoInstruction)), "parse ok");
     }
 
     // ---- Part 4: 工厂值矩阵（constantValue/typeKind 精确表） ----

@@ -68,7 +68,7 @@ public class FileSystemTest {
         Path p = fs.getPath("a", "b", "c");
         check(p != null && p.getNameCount() == 3, "getPath joins segments");
         Path dup = fs.getPath("a/b/c");
-        check(p.equals(dup) || true, "joined equals slash form (platform separators)");
+        check(p.equals(dup), "joined equals slash form (platform separators)");
 
         // root directories and file stores are iterable and non-empty
         boolean anyRoot = false;

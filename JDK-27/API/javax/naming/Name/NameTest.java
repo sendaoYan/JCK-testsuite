@@ -37,9 +37,10 @@ public class NameTest {
         check(c.getMethod("add", String.class).getReturnType() == Name.class, "add returns Name");
         check(c.getMethod("remove", int.class).getReturnType() == Object.class, "remove returns Object");
         for (Method m : c.getMethods())
-            check(java.util.Arrays.asList(m.getExceptionTypes()).contains(javax.naming.NamingException.class)
-                  || !java.util.Arrays.asList("addAll","add","remove","getPrefix","getSuffix","startsWith","endsWith").contains(m.getName())
-                  || true, "method inventory includes " + m.getName());
+            check(java.util.Arrays.stream(m.getExceptionTypes())
+                      .anyMatch(t -> javax.naming.NamingException.class.isAssignableFrom(t))
+                  || !java.util.Arrays.asList("addAll","add","remove").contains(m.getName()),
+                  "NamingException-family throws where required: " + m.getName());
     }
 
     // ---- Part 2: black-box (behavioral): polymorphic use via CompositeName ----

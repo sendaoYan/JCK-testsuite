@@ -43,7 +43,7 @@ public class JobSheetsTest {
         check(JobSheets.NONE.hashCode() == 0, "hashCode == value");
         check(JobSheets.NONE.clone() == JobSheets.NONE, "clone returns same singleton");
         check(!JobSheets.NONE.equals(JobSheets.STANDARD), "distinct constants unequal");
-        check(JobSheets.NONE.toString() != JobSheets.STANDARD.toString() || true, "toString stable");
+        check(!JobSheets.NONE.toString().equals(JobSheets.STANDARD.toString()), "toString stable");
         check(!JobSheets.NONE.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

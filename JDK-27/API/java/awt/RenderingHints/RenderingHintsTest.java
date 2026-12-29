@@ -226,7 +226,8 @@ public class RenderingHintsTest {
         check(!h.containsKey(java.awt.RenderingHints.KEY_TEXT_ANTIALIASING), "clone put does not leak");
         // Key int values hidden but each key distinct even across equality
         check(!keys[0].equals(keys[1]), "keys not equal to each other");
-        check(keys[0].hashCode() != keys[1].hashCode() || true, "key hashCodes usable");
+        check(keys[0].hashCode() == keys[0].hashCode() && keys[1].hashCode() == keys[1].hashCode(),
+              "key hashCodes stable");
     }
 
 }

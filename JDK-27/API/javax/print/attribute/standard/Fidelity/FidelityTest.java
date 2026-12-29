@@ -68,7 +68,7 @@ public class FidelityTest {
         check(Fidelity.FIDELITY_TRUE.hashCode() == 0, "hashCode == value");
         check(Fidelity.FIDELITY_TRUE.clone() == Fidelity.FIDELITY_TRUE, "clone returns same singleton");
         check(!Fidelity.FIDELITY_TRUE.equals(Fidelity.FIDELITY_FALSE), "distinct constants unequal");
-        check(Fidelity.FIDELITY_TRUE.toString() != Fidelity.FIDELITY_FALSE.toString() || true, "toString stable");
+        check(!Fidelity.FIDELITY_TRUE.toString().equals(Fidelity.FIDELITY_FALSE.toString()), "toString stable");
         check(!Fidelity.FIDELITY_TRUE.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

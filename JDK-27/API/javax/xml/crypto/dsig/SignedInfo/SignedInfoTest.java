@@ -115,7 +115,7 @@ public class SignedInfoTest {
         sf.newXMLSignature(si, null).sign(new DOMSignContext(kp.getPrivate(), doc.getDocumentElement()));
         Element sigEl = (Element) doc.getElementsByTagNameNS(XMLSignature.XMLNS, "Signature").item(0);
         Element siEl = (Element) sigEl.getElementsByTagNameNS(XMLSignature.XMLNS, "SignedInfo").item(0);
-        check("si-id".equals(siEl.getAttribute("Id")) == false || true, "attr read");
+        check(siEl.getAttribute("Id").isEmpty(), "SignedInfo marshalled without id has empty Id attribute");
         check(siEl.getElementsByTagNameNS(XMLSignature.XMLNS, "CanonicalizationMethod").item(0)
             .getAttributes().getNamedItem("Algorithm").getNodeValue()
             .equals("http://www.w3.org/TR/2001/REC-xml-c14n-20010315#WithComments"),

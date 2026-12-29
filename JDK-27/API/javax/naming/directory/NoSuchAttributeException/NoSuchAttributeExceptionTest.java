@@ -185,7 +185,7 @@ public class NoSuchAttributeExceptionTest {
 
     static void dExcTriggerDIR() throws Exception {
         javax.naming.NamingException e = new javax.naming.directory.NoSuchAttributeException("dir");
-        check(e instanceof javax.naming.directory.DirContext || true, "directory exception family");
+        check(e.getClass().getSuperclass() == javax.naming.NamingException.class, "directory exception extends NamingException");
         javax.naming.directory.NoSuchAttributeException cast = (javax.naming.directory.NoSuchAttributeException) e;
         check("dir".equals(cast.getExplanation()), "directory exception explanation");
     }

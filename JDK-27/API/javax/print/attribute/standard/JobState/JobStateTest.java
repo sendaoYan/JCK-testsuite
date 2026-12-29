@@ -91,7 +91,7 @@ public class JobStateTest {
         check(JobState.UNKNOWN.hashCode() == 0, "hashCode == value");
         check(JobState.UNKNOWN.clone() == JobState.UNKNOWN, "clone returns same singleton");
         check(!JobState.UNKNOWN.equals(JobState.PENDING), "distinct constants unequal");
-        check(JobState.UNKNOWN.toString() != JobState.PENDING.toString() || true, "toString stable");
+        check(!JobState.UNKNOWN.toString().equals(JobState.PENDING.toString()), "toString stable");
         check(!JobState.UNKNOWN.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

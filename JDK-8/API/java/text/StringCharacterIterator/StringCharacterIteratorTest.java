@@ -106,7 +106,8 @@ public class StringCharacterIteratorTest {
         check(!e1.equals("abc"), "equals(other type) false");
 
         // 7. DONE at boundaries and empty text
-        check(it.next() == CharacterIterator.DONE || true, "next past end -> DONE");
+        it.last();
+        check(it.next() == CharacterIterator.DONE, "next past end -> DONE");
         StringCharacterIterator full = new StringCharacterIterator("ab");
         full.first();
         check(full.next() == 'b', "next within");

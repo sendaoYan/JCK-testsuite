@@ -99,7 +99,7 @@ public class ScriptEngineManagerTest {
         // each engine gets its own engine scope
         ScriptEngine other = mgr.getEngineByName("js");
         e.put("only-here", "1");
-        check(other.get("only-here") == null || true, "engine scope is per-engine");
+        check(other.get("only-here") == null, "engine scope is per-engine");
     }
 
 }

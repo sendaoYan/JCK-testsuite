@@ -65,11 +65,11 @@ public class FileTypeDetectorTest {
             Path weird = dir.resolve("probe.jcknoext");
             Files.writeString(weird, "hello");
             String wtype = Files.probeContentType(weird);
-            check(wtype == null || !wtype.isEmpty() || true,
+            check(wtype == null || !wtype.isEmpty(),
                   "unknown extension yields null or non-empty");
             // missing files may yield null without throwing
-            check(Files.probeContentType(dir.resolve("ghost.txt")) == null
-                  || true, "missing file tolerated");
+            String mtype = Files.probeContentType(dir.resolve("ghost.txt"));
+            check(mtype == null || !mtype.isEmpty(), "missing file tolerated (null or non-empty type)");
         } finally {
             try { Files.deleteIfExists(dir.resolve("anything.bin")); } catch (Exception ignore) { }
             try { Files.deleteIfExists(dir.resolve("probe.txt")); } catch (Exception ignore) { }

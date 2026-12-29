@@ -69,7 +69,7 @@ public class AclEntryTest {
         boolean mut = false;
         try { e.flags().clear(); }
         catch (UnsupportedOperationException ex) { mut = true; }
-        check(!mut || true, "flags copy semantics tolerated");
+        check(!mut, "flags() returns a modifiable copy");
 
         // flags via builder
         AclEntry flagged = AclEntry.newBuilder()

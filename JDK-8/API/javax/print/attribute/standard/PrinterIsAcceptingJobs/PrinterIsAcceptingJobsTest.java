@@ -43,7 +43,7 @@ public class PrinterIsAcceptingJobsTest {
         check(PrinterIsAcceptingJobs.NOT_ACCEPTING_JOBS.hashCode() == 0, "hashCode == value");
         check(PrinterIsAcceptingJobs.NOT_ACCEPTING_JOBS.clone() == PrinterIsAcceptingJobs.NOT_ACCEPTING_JOBS, "clone returns same singleton");
         check(!PrinterIsAcceptingJobs.NOT_ACCEPTING_JOBS.equals(PrinterIsAcceptingJobs.ACCEPTING_JOBS), "distinct constants unequal");
-        check(PrinterIsAcceptingJobs.NOT_ACCEPTING_JOBS.toString() != PrinterIsAcceptingJobs.ACCEPTING_JOBS.toString() || true, "toString stable");
+        check(!PrinterIsAcceptingJobs.NOT_ACCEPTING_JOBS.toString().equals(PrinterIsAcceptingJobs.ACCEPTING_JOBS.toString()), "toString stable");
         check(!PrinterIsAcceptingJobs.NOT_ACCEPTING_JOBS.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

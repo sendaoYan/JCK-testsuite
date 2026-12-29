@@ -23,8 +23,7 @@ public class StandardWatchEventKindsTest {
     // ---- Part 1: white-box (structural) ----
     static void testWhiteBox() throws Exception {
         Class<?> c = Class.forName("java.nio.file.StandardWatchEventKinds");
-        check(!java.lang.reflect.Modifier.isPublic(c.getModifiers())
-              || true, "container class");
+        check(java.lang.reflect.Modifier.isPublic(c.getModifiers()), "container class is public");
         check(c.getDeclaredFields().length >= 4, "declares the standard kinds");
         check(StandardWatchEventKinds.ENTRY_CREATE.name().equals("ENTRY_CREATE"),
               "ENTRY_CREATE name");

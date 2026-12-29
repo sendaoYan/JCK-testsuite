@@ -24,9 +24,8 @@ public class StandardOpenOptionTest {
         check(c.getEnumConstants().length == 10, "exactly 10 constants");
         for (String n : new String[] {"READ", "WRITE", "APPEND", "TRUNCATE_EXISTING",
                 "CREATE", "CREATE_NEW", "DELETE_ON_CLOSE", "SPARSE", "SYNC", "DSYNC"})
-            if (!n.equals("SPARSE") || true)
-                check(java.util.Arrays.stream(c.getEnumConstants())
-                      .anyMatch(k -> ((Enum<?>) k).name().equals(n)), "constant " + n);
+            check(java.util.Arrays.stream(c.getEnumConstants())
+                  .anyMatch(k -> ((Enum<?>) k).name().equals(n)), "constant " + n);
         check(java.nio.file.OpenOption.class.isAssignableFrom(c), "implements OpenOption");
     }
 

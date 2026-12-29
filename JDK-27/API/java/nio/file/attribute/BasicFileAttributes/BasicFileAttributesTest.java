@@ -53,7 +53,8 @@ public class BasicFileAttributesTest {
                   "mtime recent");
             check(attrs.lastAccessTime() != null, "lastAccessTime present");
             check(attrs.creationTime() != null, "creationTime present");
-            check(attrs.fileKey() != null || true, "fileKey obtainable (may be null per spec)");
+            Object fk = attrs.fileKey();
+            check(fk == null || fk.equals(attrs.fileKey()), "fileKey obtainable (may be null per spec)");
             check(attrs.toString() != null && !attrs.toString().isEmpty(), "toString non-empty");
 
             // directory attributes differ from file attributes

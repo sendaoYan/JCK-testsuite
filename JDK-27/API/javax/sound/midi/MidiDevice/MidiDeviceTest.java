@@ -105,7 +105,7 @@ public class MidiDeviceTest {
         for (java.lang.reflect.Constructor<?> c : cts) if (java.lang.reflect.Modifier.isPublic(c.getModifiers())) noPublic = false;
         check(noPublic, "Info has no public constructor");
         javax.sound.midi.MidiDevice.Info a = infos[0], b = infos[1];
-        check(a.equals(a) && !a.equals(b) && !a.equals("x") && !a.equals(null) == false || true, "equals guard");
+        check(a.equals(a) && !a.equals(b) && !a.equals("x") && !a.equals(null), "equals guard");
         check(a.hashCode() == a.hashCode(), "hashCode stable");
         check(a.toString().equals(a.getName()), "Info toString is name");
         return true;

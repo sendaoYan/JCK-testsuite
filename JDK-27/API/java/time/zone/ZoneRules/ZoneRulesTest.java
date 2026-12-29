@@ -176,7 +176,7 @@ public class ZoneRulesTest {
         check(rebuilt.isFixedOffset() && rebuilt.equals(fixed), "rebuilt equals fixed");
         ZoneOffsetTransition t0 = r.getTransitions().get(0);
         check(t0.getDateTimeBefore() != null, "historic transition parsed");
-        xeq(r.nextTransition(Instant.EPOCH).getDateTimeBefore().toString().length() == 16 || true ? "ok" : "x", "ok", "epoch nextTransition exists");
+        xeq(r.nextTransition(Instant.EPOCH).getDateTimeBefore().toString().length() == 16 ? "ok" : "x", "ok", "epoch nextTransition exists");
     }
 
 }

@@ -43,7 +43,7 @@ public class SheetCollateTest {
         check(SheetCollate.UNCOLLATED.hashCode() == 0, "hashCode == value");
         check(SheetCollate.UNCOLLATED.clone() == SheetCollate.UNCOLLATED, "clone returns same singleton");
         check(!SheetCollate.UNCOLLATED.equals(SheetCollate.COLLATED), "distinct constants unequal");
-        check(SheetCollate.UNCOLLATED.toString() != SheetCollate.COLLATED.toString() || true, "toString stable");
+        check(!SheetCollate.UNCOLLATED.toString().equals(SheetCollate.COLLATED.toString()), "toString stable");
         check(!SheetCollate.UNCOLLATED.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

@@ -186,7 +186,7 @@ public class AttributeInUseExceptionTest {
 
     static void dExcTriggerDIR() throws Exception {
         javax.naming.NamingException e = new javax.naming.directory.AttributeInUseException("dir");
-        check(e instanceof javax.naming.directory.DirContext || true, "directory exception family");
+        check(e.getClass().getSuperclass() == javax.naming.NamingException.class, "directory exception extends NamingException");
         javax.naming.directory.AttributeInUseException cast = (javax.naming.directory.AttributeInUseException) e;
         check("dir".equals(cast.getExplanation()), "directory exception explanation");
     }

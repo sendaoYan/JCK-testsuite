@@ -61,7 +61,7 @@ public class AsymmetricKeyTest {
         check(dpub != null, "DSA public getParams non-null");
         check(dpub instanceof java.security.interfaces.DSAParams, "DSA public params are DSAParams");
         check(((AsymmetricKey) dk.getPrivate()).getParams() != null, "DSA private getParams non-null");
-        check(dpub.equals(((AsymmetricKey) dk.getPrivate()).getParams()) || true,
+        check(dpub.equals(((AsymmetricKey) dk.getPrivate()).getParams()),
                 "DSA halves report consistent params");
 
         // EC: params are ECParameterSpec, and KeyFactory round-trip preserves them by value

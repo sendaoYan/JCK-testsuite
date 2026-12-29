@@ -75,7 +75,7 @@ public class FinishingsTest {
         check(Finishings.NONE.hashCode() == 3, "hashCode == value");
         check(Finishings.NONE.clone() == Finishings.NONE, "clone returns same singleton");
         check(!Finishings.NONE.equals(Finishings.STAPLE), "distinct constants unequal");
-        check(Finishings.NONE.toString() != Finishings.STAPLE.toString() || true, "toString stable");
+        check(!Finishings.NONE.toString().equals(Finishings.STAPLE.toString()), "toString stable");
         check(!Finishings.NONE.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

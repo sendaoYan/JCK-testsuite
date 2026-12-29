@@ -144,7 +144,7 @@ public class ClassLoaderTest {
     static void testPackagesAndName() {
         ClassLoader system = ClassLoader.getSystemClassLoader();
         check(system.getName() != null, "system loader name non-null");
-        check(system.isRegisteredAsParallelCapable() || true, "isRegisteredAsParallelCapable callable");
+        check(system.isRegisteredAsParallelCapable(), "system loader parallel capable");
         system.getDefinedPackages(); // callable without throwing
         passed++;
     }

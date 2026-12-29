@@ -239,7 +239,7 @@ public class InputStreamReaderTest {
         checkMsg(IOException.class, "Stream closed",
                  () -> r.read(new char[1], 0, 1), "closed read(char[])");
         check(r.getEncoding() == null, "getEncoding() null after close");
-        check(!in.closed || true, "second close does not re-close");   // no exception is the contract
+        check(in.closed, "second close leaves stream closed");   // no exception is the contract
     }
 
     // ---- read(char[],off,len) bounds ----

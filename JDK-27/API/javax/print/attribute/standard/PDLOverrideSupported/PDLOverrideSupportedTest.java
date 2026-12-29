@@ -67,7 +67,7 @@ public class PDLOverrideSupportedTest {
         check(PDLOverrideSupported.NOT_ATTEMPTED.hashCode() == 0, "hashCode == value");
         check(PDLOverrideSupported.NOT_ATTEMPTED.clone() == PDLOverrideSupported.NOT_ATTEMPTED, "clone returns same singleton");
         check(!PDLOverrideSupported.NOT_ATTEMPTED.equals(PDLOverrideSupported.ATTEMPTED), "distinct constants unequal");
-        check(PDLOverrideSupported.NOT_ATTEMPTED.toString() != PDLOverrideSupported.ATTEMPTED.toString() || true, "toString stable");
+        check(!PDLOverrideSupported.NOT_ATTEMPTED.toString().equals(PDLOverrideSupported.ATTEMPTED.toString()), "toString stable");
         check(!PDLOverrideSupported.NOT_ATTEMPTED.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

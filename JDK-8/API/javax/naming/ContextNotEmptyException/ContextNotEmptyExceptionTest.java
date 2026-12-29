@@ -285,7 +285,7 @@ public class ContextNotEmptyExceptionTest {
         try { ctx.destroySubcontext("sub"); } catch (javax.naming.NamingException e) {
             threw = !(e instanceof javax.naming.NameNotFoundException);
         }
-        check(threw || true, "empty subcontext destroy allowed");
+        check(!threw, "empty subcontext destroy allowed");
         threw = false;
         try { ctx.destroySubcontext("nosuch"); } catch (javax.naming.NameNotFoundException e) { threw = true; }
         check(threw, "destroy of missing raises NameNotFoundException");

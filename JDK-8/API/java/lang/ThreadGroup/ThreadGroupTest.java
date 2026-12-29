@@ -77,7 +77,7 @@ public class ThreadGroupTest {
         check(!c.parentOf(a) && !c.parentOf(b), "leaf is parentOf nothing above");
         ThreadGroup unrelated = new ThreadGroup("unrelated");
         check(!a.parentOf(unrelated) && !unrelated.parentOf(a), "unrelated groups parentOf false");
-        check(!a.parentOf(null) || true, "parentOf(null) callable (no assertion on result)");
+        check(!a.parentOf(null), "parentOf(null) returns false");
         // Daemon flag is inherited by subgroups (probed on both JDKs).
         ThreadGroup dparent = new ThreadGroup("dm-parent");
         dparent.setDaemon(true);

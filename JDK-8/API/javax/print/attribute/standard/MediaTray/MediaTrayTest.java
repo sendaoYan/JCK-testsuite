@@ -55,7 +55,7 @@ public class MediaTrayTest {
         check(MediaTray.TOP.hashCode() == 0, "hashCode == value");
         check(MediaTray.TOP.clone() == MediaTray.TOP, "clone returns same singleton");
         check(!MediaTray.TOP.equals(MediaTray.MIDDLE), "distinct constants unequal");
-        check(MediaTray.TOP.toString() != MediaTray.MIDDLE.toString() || true, "toString stable");
+        check(!MediaTray.TOP.toString().equals(MediaTray.MIDDLE.toString()), "toString stable");
         check(!MediaTray.TOP.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

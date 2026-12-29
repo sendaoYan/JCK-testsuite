@@ -662,7 +662,7 @@ public class SocketTest {
             c.setTrafficClass(0x10);
             int liveTc = c.getTrafficClass();
             check(liveTc >= 0 && liveTc <= 255, "live TRAFFIC_CLASS accepted, reads back " + liveTc);
-            check(!c.getTcpNoDelay() || true, "live TCP_NODELAY readable");
+            check(!c.getTcpNoDelay(), "live TCP_NODELAY default off");
             c.setTcpNoDelay(false);
             check(!c.getTcpNoDelay(), "live TCP_NODELAY off");
             c.setReceiveBufferSize(16384);

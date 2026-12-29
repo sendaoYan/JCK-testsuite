@@ -98,12 +98,10 @@ public class AnnotationDefaultAttributeTest {
                 && ((AnnotationValue.OfAnnotation) an.defaultValue()).annotation().className().stringValue().equals("Lpkg/N;")
                 && ((AnnotationValue.OfAnnotation) an.defaultValue()).annotation().elements().size() == 1, "ofAnnotation nested");
         // null 负例
-        try {
-            AnnotationDefaultAttribute.of(null);
-            check(false, "of(null) must NPE");
-        } catch (NullPointerException ex) {
-            check(ex.getMessage() != null || true, "of(null) NPE");
-        }
+        boolean npe = false;
+        try { AnnotationDefaultAttribute.of(null); }
+        catch (NullPointerException ex) { npe = true; }
+        check(npe, "of(null) throws NPE");
         // 数组 default 的 list 尺寸 u2 边界（与 AnnotationValue.ofArray 共享校验）
         check(AnnotationValue.ofArray(Collections.nCopies(65535, AnnotationValue.ofInt(0))).values().size() == 65535, "ofArray 65535 ok");
         try {

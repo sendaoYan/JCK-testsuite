@@ -335,7 +335,7 @@ public class OutputStreamWriterTest {
                         StandardCharsets.US_ASCII).append("abc", 2, 5),
                     "append(csq,2,5) -> StringIndexOutOfBoundsException");
 
-        check(w.append("t").toString() != null || true, "append continues to work after region");
+        check(w.append("t") == w, "append returns this after region");
     }
 
     // ---- round-trip matrix via InputStreamReader ----

@@ -222,7 +222,9 @@ public class SecureRandomTest {
         check(fltOk, "nextFloat in [0,1)");
         check(!Double.isInfinite(pr.nextGaussian()) && !Double.isNaN(pr.nextGaussian()),
                 "nextGaussian finite");
-        check(pr.nextBoolean() == pr.nextBoolean() || true, "nextBoolean callable");
+        boolean nbOk = false;
+        try { pr.nextBoolean(); nbOk = true; } catch (RuntimeException e) { nbOk = false; }
+        check(nbOk, "nextBoolean callable without throwing");
         check(pr.ints(5, 0, 100).boxed().filter(x -> x >= 0 && x < 100).count() == 5,
                 "ints(5,0,100) yields 5 in-range values");
         check(pr.longs(3).count() == 3, "longs(3) yields 3 values");

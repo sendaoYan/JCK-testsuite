@@ -29,7 +29,7 @@ public class PatchTest {
         check(max.getBank() == 127 && max.getProgram() == 127, "max bounds no validation");
         javax.sound.midi.Patch over = new javax.sound.midi.Patch(128, 128);
         check(over.getBank() == 128, "no runtime clamping in Patch itself");
-        check(!p.equals(zero) || true, "no equals override (identity semantics)");
+        check(!new javax.sound.midi.Patch(3, 77).equals(new javax.sound.midi.Patch(3, 77)), "no equals override (identity semantics)");
         check(p.toString() != null, "toString present");
     }
 

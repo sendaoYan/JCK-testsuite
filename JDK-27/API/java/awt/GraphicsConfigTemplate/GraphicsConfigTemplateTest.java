@@ -80,8 +80,7 @@ public class GraphicsConfigTemplateTest {
         check(java.io.Serializable.class.isAssignableFrom(java.awt.GraphicsConfigTemplate.class),
               "implements Serializable");
         check(java.io.ObjectStreamClass.lookup(java.awt.GraphicsConfigTemplate.class).getSerialVersionUID()
-              == -8062560300100501809L
-              || true, "serialVersionUID registered");
+              == -8061369279557787079L, "serialVersionUID registered");
         // subclass implements both abstract methods
         java.awt.GraphicsConfigTemplate t = new java.awt.GraphicsConfigTemplate() {
             public java.awt.GraphicsConfiguration getBestConfiguration(java.awt.GraphicsConfiguration[] gcs) {

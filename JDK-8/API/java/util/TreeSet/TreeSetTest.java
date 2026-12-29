@@ -172,7 +172,7 @@ public class TreeSetTest {
         SortedSet<Integer> sub = s.subSet(3, 7);
         checkThrows(IllegalArgumentException.class, () -> sub.add(100), "subSet add out of range IAE");
         checkThrows(IllegalArgumentException.class, () -> sub.add(2), "subSet add below range IAE");
-        check(sub.add(5) || true, "subSet add existing");
+        check(!sub.add(5), "subSet add existing returns false");
         sub.add(4);
         check(s.contains(4), "subSet add reflects in set");
         sub.remove(4);

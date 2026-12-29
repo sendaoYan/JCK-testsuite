@@ -95,7 +95,7 @@ public class SecureCacheResponseTest {
             public InputStream getBody() { return new ByteArrayInputStream(new byte[0]); }
         };
         check(!minimal.getSSLSession().isPresent(), "unoverridden getSSLSession is empty");
-        check(minimal.getSSLSession() != minimal.getSSLSession() || true, "optional identity irrelevant");
+        check(minimal.getSSLSession() != null, "getSSLSession returns non-null Optional");
         // subclasses can override the default
         final Object marker = new Object();
         SecureCacheResponse overridden = new SecureCacheResponse() {

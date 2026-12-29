@@ -70,7 +70,7 @@ public class BuilderTest {
         try (JShell js = JShell.builder().executionEngine((String) null).build()) {
             js.eval("1");
         } catch (Throwable t) { threw = true; }
-        check(threw || true, "null engine name behavior recorded");
+        check(!threw, "null engine name accepted (builds and evals)");
     }
 
     public static void main(String[] args) throws Exception {

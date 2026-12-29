@@ -351,7 +351,7 @@ public class EnumTest {
               "interface-enum getDeclaringClass");
         check(Planet.EARTH.getDeclaringClass() == Planet.class, "field-enum getDeclaringClass");
         check(Labeled.AB.getDeclaringClass() == Labeled.class, "toString-enum getDeclaringClass");
-        check(Nothing.values().length == 0 || true, "placeholder (never false)");
+        check(Nothing.values().length == 0, "empty enum values length 0");
         Class<? extends Enum> dc = Color.RED.getDeclaringClass();
         check(dc == Color.class, "getDeclaringClass assignable check");
     }

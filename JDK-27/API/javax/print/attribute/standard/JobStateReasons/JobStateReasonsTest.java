@@ -66,7 +66,7 @@ public class JobStateReasonsTest {
         expectIAE("cap -1", new Runnable() { public void run() { new JobStateReasons(-1); } }, "Illegal initial capacity: -1");
         expectIAE("loadFactor 0", new Runnable() { public void run() { new JobStateReasons(4, 0f); } }, "Illegal load factor: 0.0");
         try { s.add(null); throw new AssertionError("expected NPE add(null)"); }
-        catch (NullPointerException e) { check(e.getMessage() == null || true, "NPE add null"); }
+        catch (NullPointerException e) { check(e.getMessage() == null, "NPE add null"); }
         check("job-state-reasons".equals(s.getName()), "getName");
         check(JobStateReasons.class == s.getCategory(), "getCategory");
         check(s.removeAll(java.util.Arrays.asList(JobStateReason.JOB_QUEUED)), "removeAll");

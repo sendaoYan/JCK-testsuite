@@ -191,7 +191,7 @@ public class PrinterStateReasonTest {
         check(PrinterStateReason.OTHER.hashCode() == 0, "hashCode == value");
         check(PrinterStateReason.OTHER.clone() == PrinterStateReason.OTHER, "clone returns same singleton");
         check(!PrinterStateReason.OTHER.equals(PrinterStateReason.MEDIA_NEEDED), "distinct constants unequal");
-        check(PrinterStateReason.OTHER.toString() != PrinterStateReason.MEDIA_NEEDED.toString() || true, "toString stable");
+        check(!PrinterStateReason.OTHER.toString().equals(PrinterStateReason.MEDIA_NEEDED.toString()), "toString stable");
         check(!PrinterStateReason.OTHER.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

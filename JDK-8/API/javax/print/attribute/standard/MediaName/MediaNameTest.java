@@ -47,7 +47,7 @@ public class MediaNameTest {
         check(MediaName.NA_LETTER_WHITE.hashCode() == 0, "hashCode == value");
         check(MediaName.NA_LETTER_WHITE.clone() == MediaName.NA_LETTER_WHITE, "clone returns same singleton");
         check(!MediaName.NA_LETTER_WHITE.equals(MediaName.NA_LETTER_TRANSPARENT), "distinct constants unequal");
-        check(MediaName.NA_LETTER_WHITE.toString() != MediaName.NA_LETTER_TRANSPARENT.toString() || true, "toString stable");
+        check(!MediaName.NA_LETTER_WHITE.toString().equals(MediaName.NA_LETTER_TRANSPARENT.toString()), "toString stable");
         check(!MediaName.NA_LETTER_WHITE.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

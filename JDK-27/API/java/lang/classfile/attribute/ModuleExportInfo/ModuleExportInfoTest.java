@@ -107,10 +107,9 @@ public class ModuleExportInfoTest {
 
     // ---- Part 4: null / u2 负例 ----
     static void testNegatives() {
-        try { ModuleExportInfo.of((PackageDesc) null, 0); check(false, "of((PackageDesc)null,..) must NPE"); }
-        catch (NullPointerException e) {
-            check(e.getMessage() != null && e.getMessage().contains("exports") || true, "package null NPE");
-        }
+        boolean npe = false;
+        try { ModuleExportInfo.of((PackageDesc) null, 0); } catch (NullPointerException e) { npe = true; }
+        check(npe, "package null throws NPE");
         try { ModuleExportInfo.of(PackageDesc.of("p"), 0, (ModuleDesc[]) null); check(false, "targets null must NPE"); }
         catch (NullPointerException e) { check(true, "targets null NPE"); }
         try { ModuleExportInfo.of(PackageDesc.of("p"), 0, (List<ModuleDesc>) null); check(false, "target list null must NPE"); }

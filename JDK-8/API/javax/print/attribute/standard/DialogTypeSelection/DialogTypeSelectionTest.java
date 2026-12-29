@@ -43,7 +43,7 @@ public class DialogTypeSelectionTest {
         check(DialogTypeSelection.NATIVE.hashCode() == 0, "hashCode == value");
         check(DialogTypeSelection.NATIVE.clone() == DialogTypeSelection.NATIVE, "clone returns same singleton");
         check(!DialogTypeSelection.NATIVE.equals(DialogTypeSelection.COMMON), "distinct constants unequal");
-        check(DialogTypeSelection.NATIVE.toString() != DialogTypeSelection.COMMON.toString() || true, "toString stable");
+        check(!DialogTypeSelection.NATIVE.toString().equals(DialogTypeSelection.COMMON.toString()), "toString stable");
         check(!DialogTypeSelection.NATIVE.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

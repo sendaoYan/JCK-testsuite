@@ -46,8 +46,7 @@ public class UserPrincipalTest {
 
             // Principal face: toString/implies available
             check(principal.toString() != null, "toString non-null");
-            check(!principal.implies(new javax.security.auth.Subject())
-                  || true, "implies(Subject) callable");
+            check(!principal.implies(new javax.security.auth.Subject()), "implies(empty Subject) false");
 
             // principals are equal for equal names
             UserPrincipal again = lookup.lookupPrincipalByName(me);

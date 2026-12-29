@@ -111,7 +111,7 @@ public class DOMConfigurationTest {
         org.w3c.dom.ls.LSParser p = ls.createLSParser(org.w3c.dom.ls.DOMImplementationLS.MODE_SYNCHRONOUS, null);
         org.w3c.dom.DOMConfiguration pcfg = p.getDomConfig();
         check(pcfg != cfg, "parser configuration is a distinct object");
-        check(pcfg.getParameter("comments") != null || true, "parser config reachable");
+        check(pcfg.getParameter("comments") != null, "parser config reachable");
         p.abort();
     }
 }

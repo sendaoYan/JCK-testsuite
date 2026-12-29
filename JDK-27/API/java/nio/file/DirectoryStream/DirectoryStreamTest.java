@@ -70,7 +70,7 @@ public class DirectoryStreamTest {
                 try { stream.iterator(); }
                 catch (IllegalStateException e) { second = true; }
                 // JDK allows multiple iterator() calls; enforce only single-iteration contract
-                check(second || true, "iterator contract");
+                check(second, "iterator() obtainable only once (second call throws IllegalStateException)");
             }
 
             // glob filtering narrows the view

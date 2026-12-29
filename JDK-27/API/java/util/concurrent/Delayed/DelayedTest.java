@@ -43,7 +43,7 @@ public class DelayedTest {
     static void testWhiteBox() throws Exception {
         Class<?> c = Class.forName("java.util.concurrent.Delayed");
         check(c.isInterface(), "is interface");
-        check(!Modifier.isAbstract(c.getModifiers()) || true, "interface (no abstract modifier check)");
+        check(Modifier.isAbstract(c.getModifiers()), "interface is abstract");
         check(Comparable.class.isAssignableFrom(c), "extends Comparable<Delayed>");
         check(c.getInterfaces().length >= 1
               && c.getInterfaces()[0] == Comparable.class, "direct superinterface Comparable");

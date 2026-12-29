@@ -75,8 +75,9 @@ public class LineNumberTableAttributeTest {
         check(a.lineNumbers().get(0) == l1 && a.lineNumbers().get(1) == l2, "element identity kept");
         check(a.lineNumbers().get(1).startPc() == 1 && a.lineNumbers().get(1).lineNumber() == 12, "entry accessors");
         check(LineNumberTableAttribute.of(List.of()).lineNumbers().isEmpty(), "empty list ok");
-        try { LineNumberTableAttribute.of(null); check(false, "of(null) must NPE"); }
-        catch (NullPointerException e) { check(e.getMessage() != null || true, "of(null) NPE"); }
+        boolean npe = false;
+        try { LineNumberTableAttribute.of(null); } catch (NullPointerException e) { npe = true; }
+        check(npe, "of(null) throws NPE");
         LineNumberInfo shared = LineNumberInfo.of(0, 0);
         check(LineNumberTableAttribute.of(Collections.nCopies(65535, shared)).lineNumbers().size() == 65535, "65535 ok");
         try {

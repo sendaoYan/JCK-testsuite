@@ -136,7 +136,7 @@ public class ScriptEngineTest {
         check(se, "engine failure -> ScriptException");
         check(e.getFactory() instanceof ScriptEngineFactory, "factory reported");
         check(e.getContext() instanceof SimpleScriptContext, "default context");
-        check(e.get("probe") == null || true, "get is impl-defined");
+        check("PV".equals(e.get("probe")), "get returns the value stored via put");
     }
 
     static void dSeConstants() {

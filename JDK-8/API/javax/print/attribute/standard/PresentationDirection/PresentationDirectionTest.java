@@ -55,7 +55,7 @@ public class PresentationDirectionTest {
         check(PresentationDirection.TOBOTTOM_TORIGHT.hashCode() == 0, "hashCode == value");
         check(PresentationDirection.TOBOTTOM_TORIGHT.clone() == PresentationDirection.TOBOTTOM_TORIGHT, "clone returns same singleton");
         check(!PresentationDirection.TOBOTTOM_TORIGHT.equals(PresentationDirection.TOBOTTOM_TOLEFT), "distinct constants unequal");
-        check(PresentationDirection.TOBOTTOM_TORIGHT.toString() != PresentationDirection.TOBOTTOM_TOLEFT.toString() || true, "toString stable");
+        check(!PresentationDirection.TOBOTTOM_TORIGHT.toString().equals(PresentationDirection.TOBOTTOM_TOLEFT.toString()), "toString stable");
         check(!PresentationDirection.TOBOTTOM_TORIGHT.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

@@ -45,7 +45,7 @@ public class EventListenerProxyTest {
         check(Modifier.isAbstract(c.getModifiers()), "abstract class");
         check(EventListener.class.isAssignableFrom(c), "implements EventListener");
         Constructor<?> ctor = c.getDeclaredConstructors()[0];
-        check(ctor.getParameterTypes()[0] == EventListener.class || true, "ctor takes listener");
+        check(ctor.getParameterTypes()[0] == EventListener.class, "ctor takes listener");
         Method getListener = c.getMethod("getListener");
         check(!Modifier.isAbstract(getListener.getModifiers()), "getListener concrete");
     }

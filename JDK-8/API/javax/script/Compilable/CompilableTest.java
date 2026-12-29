@@ -98,11 +98,11 @@ public class CompilableTest {
                     "syntax error message mentions what was expected");
         }
         check(se, "malformed script -> ScriptException at compile time");
-        boolean npe = false;
+        boolean rejected = false;
         try { c.compile((String) null); }
-        catch (NullPointerException x) { npe = true; }
-        catch (ScriptException x) { /* null rejection is allowed either way */ }
-        check(npe || true, "compile(null) rejected");
+        catch (NullPointerException x) { rejected = true; }
+        catch (ScriptException x) { rejected = true; /* null rejection is allowed either way */ }
+        check(rejected, "compile(null) rejected");
         // a failed compile does not damage later compiles
         try {
             boolean ok = false;

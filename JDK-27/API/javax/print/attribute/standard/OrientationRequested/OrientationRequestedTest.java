@@ -77,7 +77,7 @@ public class OrientationRequestedTest {
         check(OrientationRequested.PORTRAIT.hashCode() == 3, "hashCode == value");
         check(OrientationRequested.PORTRAIT.clone() == OrientationRequested.PORTRAIT, "clone returns same singleton");
         check(!OrientationRequested.PORTRAIT.equals(OrientationRequested.LANDSCAPE), "distinct constants unequal");
-        check(OrientationRequested.PORTRAIT.toString() != OrientationRequested.LANDSCAPE.toString() || true, "toString stable");
+        check(!OrientationRequested.PORTRAIT.toString().equals(OrientationRequested.LANDSCAPE.toString()), "toString stable");
         check(!OrientationRequested.PORTRAIT.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

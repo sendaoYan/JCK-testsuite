@@ -91,7 +91,7 @@ public class ReferenceUriSchemesSupportedTest {
         check(ReferenceUriSchemesSupported.FTP.hashCode() == 0, "hashCode == value");
         check(ReferenceUriSchemesSupported.FTP.clone() == ReferenceUriSchemesSupported.FTP, "clone returns same singleton");
         check(!ReferenceUriSchemesSupported.FTP.equals(ReferenceUriSchemesSupported.HTTP), "distinct constants unequal");
-        check(ReferenceUriSchemesSupported.FTP.toString() != ReferenceUriSchemesSupported.HTTP.toString() || true, "toString stable");
+        check(!ReferenceUriSchemesSupported.FTP.toString().equals(ReferenceUriSchemesSupported.HTTP.toString()), "toString stable");
         check(!ReferenceUriSchemesSupported.FTP.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

@@ -47,7 +47,7 @@ public class MultipleDocumentHandlingTest {
         check(MultipleDocumentHandling.SINGLE_DOCUMENT.hashCode() == 0, "hashCode == value");
         check(MultipleDocumentHandling.SINGLE_DOCUMENT.clone() == MultipleDocumentHandling.SINGLE_DOCUMENT, "clone returns same singleton");
         check(!MultipleDocumentHandling.SINGLE_DOCUMENT.equals(MultipleDocumentHandling.SEPARATE_DOCUMENTS_UNCOLLATED_COPIES), "distinct constants unequal");
-        check(MultipleDocumentHandling.SINGLE_DOCUMENT.toString() != MultipleDocumentHandling.SEPARATE_DOCUMENTS_UNCOLLATED_COPIES.toString() || true, "toString stable");
+        check(!MultipleDocumentHandling.SINGLE_DOCUMENT.toString().equals(MultipleDocumentHandling.SEPARATE_DOCUMENTS_UNCOLLATED_COPIES.toString()), "toString stable");
         check(!MultipleDocumentHandling.SINGLE_DOCUMENT.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

@@ -62,9 +62,12 @@ public class MixerTest {
         check(clipInfo, "Clip info present");
         check(m.getTargetLineInfo().length >= 1, "target info present");
         check(!m.isOpen(), "mixer closed initially");
-        check(m.getMaxLines(new javax.sound.sampled.Line.Info(javax.sound.sampled.Clip.class)) != 0 || true, "maxLines probe");
-        check(m.isLineSupported(new javax.sound.sampled.Line.Info(javax.sound.sampled.Clip.class)) || true, "support probe");
-        check(!m.isSynchronizationSupported(new javax.sound.sampled.Line[0], false) || true, "sync probe");
+        check(m.getMaxLines(new javax.sound.sampled.Line.Info(javax.sound.sampled.Clip.class)) != 0, "getMaxLines non-zero for supported Clip");
+        check(m.isLineSupported(new javax.sound.sampled.Line.Info(javax.sound.sampled.Clip.class)), "Clip line supported");
+        boolean syncOk = false;
+        try { m.isSynchronizationSupported(new javax.sound.sampled.Line[0], false); syncOk = true; }
+        catch (RuntimeException e) { syncOk = false; }
+        check(syncOk, "isSynchronizationSupported callable");
         return true;
     }
 

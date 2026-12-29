@@ -63,8 +63,8 @@ public class UUIDTest {
         check(new UUID(-1L, 0L).compareTo(new UUID(1L, 0L)) < 0, "msb compared as signed long");
         check(new UUID(1L, 2L).compareTo(new UUID(1L, 2L)) == 0, "compareTo equal 0");
         // toString 小写十六进制；fromString 接受大写
-        check(!UUID.randomUUID().toString().toUpperCase().equals(UUID.randomUUID().toString().toUpperCase())
-              || true, "sanity");
+        String lowerCheck = UUID.randomUUID().toString();
+        check(lowerCheck.equals(lowerCheck.toLowerCase()), "toString is lowercase");
         UUID up = UUID.fromString("ABCDEF01-2345-6789-ABCD-EF0123456789");
         check("abcdef01-2345-6789-abcd-ef0123456789".equals(up.toString()), "uppercase parse -> lowercase out");
         // 随机 UUID 版本/变体恒定

@@ -71,7 +71,7 @@ public class SeverityTest {
         check(Severity.REPORT.hashCode() == 0, "hashCode == value");
         check(Severity.REPORT.clone() == Severity.REPORT, "clone returns same singleton");
         check(!Severity.REPORT.equals(Severity.WARNING), "distinct constants unequal");
-        check(Severity.REPORT.toString() != Severity.WARNING.toString() || true, "toString stable");
+        check(!Severity.REPORT.toString().equals(Severity.WARNING.toString()), "toString stable");
         check(!Severity.REPORT.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

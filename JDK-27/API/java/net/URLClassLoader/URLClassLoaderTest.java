@@ -373,7 +373,7 @@ public class URLClassLoaderTest {
             sub.add(null);
             check(sub.getURLs().length == 2, "addURL ignores null");
             // the newly added url is immediately usable for lookup
-            check(sub.findResource("a") == null || true, "no crash probing new url");
+            check(sub.findResource("a") == null, "no crash probing new url");
         } finally {
             sub.close();
         }

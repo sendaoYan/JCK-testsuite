@@ -97,7 +97,7 @@ public class JobStateReasonTest {
         check(JobStateReason.JOB_INCOMING.hashCode() == 0, "hashCode == value");
         check(JobStateReason.JOB_INCOMING.clone() == JobStateReason.JOB_INCOMING, "clone returns same singleton");
         check(!JobStateReason.JOB_INCOMING.equals(JobStateReason.JOB_DATA_INSUFFICIENT), "distinct constants unequal");
-        check(JobStateReason.JOB_INCOMING.toString() != JobStateReason.JOB_DATA_INSUFFICIENT.toString() || true, "toString stable");
+        check(!JobStateReason.JOB_INCOMING.toString().equals(JobStateReason.JOB_DATA_INSUFFICIENT.toString()), "toString stable");
         check(!JobStateReason.JOB_INCOMING.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

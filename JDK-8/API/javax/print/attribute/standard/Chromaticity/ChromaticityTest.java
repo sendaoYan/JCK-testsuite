@@ -43,7 +43,7 @@ public class ChromaticityTest {
         check(Chromaticity.MONOCHROME.hashCode() == 0, "hashCode == value");
         check(Chromaticity.MONOCHROME.clone() == Chromaticity.MONOCHROME, "clone returns same singleton");
         check(!Chromaticity.MONOCHROME.equals(Chromaticity.COLOR), "distinct constants unequal");
-        check(Chromaticity.MONOCHROME.toString() != Chromaticity.COLOR.toString() || true, "toString stable");
+        check(!Chromaticity.MONOCHROME.toString().equals(Chromaticity.COLOR.toString()), "toString stable");
         check(!Chromaticity.MONOCHROME.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

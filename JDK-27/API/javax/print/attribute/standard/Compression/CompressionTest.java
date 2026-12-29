@@ -75,7 +75,7 @@ public class CompressionTest {
         check(Compression.NONE.hashCode() == 0, "hashCode == value");
         check(Compression.NONE.clone() == Compression.NONE, "clone returns same singleton");
         check(!Compression.NONE.equals(Compression.DEFLATE), "distinct constants unequal");
-        check(Compression.NONE.toString() != Compression.DEFLATE.toString() || true, "toString stable");
+        check(!Compression.NONE.toString().equals(Compression.DEFLATE.toString()), "toString stable");
         check(!Compression.NONE.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

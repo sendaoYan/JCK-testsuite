@@ -45,7 +45,7 @@ public class PrintQualityTest {
         check(PrintQuality.DRAFT.hashCode() == 3, "hashCode == value");
         check(PrintQuality.DRAFT.clone() == PrintQuality.DRAFT, "clone returns same singleton");
         check(!PrintQuality.DRAFT.equals(PrintQuality.NORMAL), "distinct constants unequal");
-        check(PrintQuality.DRAFT.toString() != PrintQuality.NORMAL.toString() || true, "toString stable");
+        check(!PrintQuality.DRAFT.toString().equals(PrintQuality.NORMAL.toString()), "toString stable");
         check(!PrintQuality.DRAFT.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

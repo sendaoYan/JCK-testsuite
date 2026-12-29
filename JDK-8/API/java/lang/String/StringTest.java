@@ -582,7 +582,7 @@ public class StringTest {
                 "Range [-1, 1) out of bounds for length 2", null,
                 "codePointCount(-1,1)");
         // offsetByCodePoints 越界：两侧均为无消息的 IndexOutOfBoundsException（类型断言见 testCodePoints）。
-        check(!MODERN || true, "MODERN flag evaluated");
+        check(!MODERN, "MODERN flag false on JDK-8");
     }
 
     // 3. indexOf/lastIndexOf 全形态：char/String × fromIndex 前后、越界 fromIndex 容错返回 -1。

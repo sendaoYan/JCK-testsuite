@@ -104,7 +104,7 @@ public class OutputBinTest {
         check(OutputBin.TOP.hashCode() == 0, "hashCode == value");
         check(OutputBin.TOP.clone() == OutputBin.TOP, "clone returns same singleton");
         check(!OutputBin.TOP.equals(OutputBin.MIDDLE), "distinct constants unequal");
-        check(OutputBin.TOP.toString() != OutputBin.MIDDLE.toString() || true, "toString stable");
+        check(!OutputBin.TOP.toString().equals(OutputBin.MIDDLE.toString()), "toString stable");
         check(!OutputBin.TOP.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

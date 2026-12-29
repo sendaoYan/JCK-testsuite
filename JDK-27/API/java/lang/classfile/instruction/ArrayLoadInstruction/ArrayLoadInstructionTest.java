@@ -132,8 +132,9 @@ public class ArrayLoadInstructionTest {
 
     // ---- Part 4: 负例矩阵 ----
     static void testNegative() {
-        try { ArrayLoadInstruction.of(null); check(false, "of(null) must throw"); }
-        catch (NullPointerException e) { check(e.getMessage() != null || true, "of(null) NPE"); }
+        boolean npe = false;
+        try { ArrayLoadInstruction.of(null); } catch (NullPointerException e) { npe = true; }
+        check(npe, "of(null) throws NPE");
         try { ArrayLoadInstruction.of(Opcode.NOP); check(false, "of(NOP) must throw"); }
         catch (IllegalArgumentException e) { check(e.getMessage() != null, "of(NOP) IAE message non-null"); }
         try { ArrayLoadInstruction.of(Opcode.IADD); check(false, "of(IADD) must throw"); }

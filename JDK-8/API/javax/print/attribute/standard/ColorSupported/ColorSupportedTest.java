@@ -43,7 +43,7 @@ public class ColorSupportedTest {
         check(ColorSupported.NOT_SUPPORTED.hashCode() == 0, "hashCode == value");
         check(ColorSupported.NOT_SUPPORTED.clone() == ColorSupported.NOT_SUPPORTED, "clone returns same singleton");
         check(!ColorSupported.NOT_SUPPORTED.equals(ColorSupported.SUPPORTED), "distinct constants unequal");
-        check(ColorSupported.NOT_SUPPORTED.toString() != ColorSupported.SUPPORTED.toString() || true, "toString stable");
+        check(!ColorSupported.NOT_SUPPORTED.toString().equals(ColorSupported.SUPPORTED.toString()), "toString stable");
         check(!ColorSupported.NOT_SUPPORTED.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

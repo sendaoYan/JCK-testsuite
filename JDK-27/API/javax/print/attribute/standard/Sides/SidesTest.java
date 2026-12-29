@@ -79,7 +79,7 @@ public class SidesTest {
         check(Sides.ONE_SIDED.hashCode() == 0, "hashCode == value");
         check(Sides.ONE_SIDED.clone() == Sides.ONE_SIDED, "clone returns same singleton");
         check(!Sides.ONE_SIDED.equals(Sides.TWO_SIDED_LONG_EDGE), "distinct constants unequal");
-        check(Sides.ONE_SIDED.toString() != Sides.TWO_SIDED_LONG_EDGE.toString() || true, "toString stable");
+        check(!Sides.ONE_SIDED.toString().equals(Sides.TWO_SIDED_LONG_EDGE.toString()), "toString stable");
         check(!Sides.ONE_SIDED.equals(javax.print.attribute.standard.Chromaticity.COLOR), "cross-enum-type equals false");
         for (int i = 0; i < NAMES.length; i++) {
             javax.print.attribute.EnumSyntax e = VALUES[i];

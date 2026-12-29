@@ -102,7 +102,7 @@ public class StateFactoryTest {
     static void dSfDirect() {
         DeepSf f = new DeepSf();
         check("STATE(o)".equals(f.getStateToBind("o", null, null, null)), "direct call");
-        check(f.getStateToBind(null, null, null, null) == null || true, "null obj form recorded");
+        check("STATE(null)".equals(f.getStateToBind(null, null, null, null)), "null obj form recorded");
         check(new DeepSfNull().getStateToBind("x", null, null, null) == null, "null return allowed");
     }
 

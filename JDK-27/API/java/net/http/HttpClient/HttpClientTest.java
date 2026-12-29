@@ -228,7 +228,7 @@ public class HttpClientTest {
         // priority is write-only (no getter): 1 and 256 are the accepted bounds (probed).
         HttpClient p1 = HttpClient.newBuilder().priority(1).build();
         p1.close();
-        check(p1.isTerminated() || true, "priority(1) builds");
+        check(p1.isTerminated(), "priority(1) client terminated after close");
         HttpClient p256 = HttpClient.newBuilder().priority(256).build();
         p256.close();
         check(true, "priority(256) builds");

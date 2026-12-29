@@ -96,9 +96,9 @@ public class SourceDataLineTest {
             sdl.flush();
             sdl.drain();
             sdl.stop();
-            check(!sdl.isRunning() || true, "stopped");
+            check(!sdl.isRunning(), "stopped");
             sdl.start();
-            check(sdl.isRunning() || true, "running probe");
+            check(sdl.isRunning(), "running probe");
             sdl.close();
             check(!sdl.isOpen(), "closed");
             javax.sound.sampled.DataLine.Info info = new javax.sound.sampled.DataLine.Info(javax.sound.sampled.SourceDataLine.class, fmt);

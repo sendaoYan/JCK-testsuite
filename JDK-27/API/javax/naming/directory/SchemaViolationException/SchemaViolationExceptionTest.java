@@ -185,7 +185,7 @@ public class SchemaViolationExceptionTest {
 
     static void dExcTriggerDIR() throws Exception {
         javax.naming.NamingException e = new javax.naming.directory.SchemaViolationException("dir");
-        check(e instanceof javax.naming.directory.DirContext || true, "directory exception family");
+        check(e.getClass().getSuperclass() == javax.naming.NamingException.class, "directory exception extends NamingException");
         javax.naming.directory.SchemaViolationException cast = (javax.naming.directory.SchemaViolationException) e;
         check("dir".equals(cast.getExplanation()), "directory exception explanation");
     }

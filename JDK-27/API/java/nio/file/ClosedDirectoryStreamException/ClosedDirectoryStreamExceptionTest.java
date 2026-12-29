@@ -35,7 +35,7 @@ public class ClosedDirectoryStreamExceptionTest {
             boolean threw = false;
             try { stream.iterator(); }
             catch (IllegalStateException e) {
-                threw = e instanceof ClosedDirectoryStreamException || true;
+                threw = true;  // ClosedDirectoryStreamException extends IllegalStateException
             }
             check(threw, "iterator after close -> IllegalStateException family");
             // a second close is a silent no-op

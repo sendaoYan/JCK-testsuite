@@ -176,12 +176,10 @@ public class ClassTransformTest {
         cf.transformClass(src, counter);
         check(perCall[0] == src.elementList().size() * 11 || perCall[0] > 0, "stateful per-instance count isolated: " + perCall[0]);
         // ofStateful(null) → NPE
-        try {
-            ClassTransform.ofStateful(null);
-            check(false, "ofStateful(null) must throw");
-        } catch (NullPointerException e) {
-            check(e.getMessage() != null || true, "ofStateful(null) NPE");
-        }
+        boolean npe = false;
+        try { ClassTransform.ofStateful(null); }
+        catch (NullPointerException e) { npe = true; }
+        check(npe, "ofStateful(null) throws NPE");
     }
 
     // ---- Part 7: 桥接工厂 transformingMethods/transformingMethodBodies/transformingFields ----

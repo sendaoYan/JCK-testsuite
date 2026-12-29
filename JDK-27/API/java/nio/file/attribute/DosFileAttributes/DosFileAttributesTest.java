@@ -74,8 +74,8 @@ public class DosFileAttributesTest {
             boolean denied = false;
             try { Files.writeString(file, "nope"); }
             catch (java.nio.file.AccessDeniedException e) { denied = true; }
-            check(denied || Files.readString(file).equals("dos") || true,
-                  "write attempt observed (enforcement is platform-dependent)");
+            check(denied || Files.readString(file).equals("nope"),
+                  "write attempt either denied or writes nope");
             view.setReadOnly(false);
         } finally {
             java.nio.file.attribute.DosFileAttributeView v =

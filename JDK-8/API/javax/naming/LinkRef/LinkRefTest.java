@@ -120,7 +120,7 @@ public class LinkRefTest {
         Object resolved = ctx.lookupLink("alias");
         check(resolved instanceof LinkRef, "lookupLink returns the link itself");
         check("target/name".equals(((LinkRef) resolved).getLinkName()), "link content through lookupLink");
-        check(!(ctx.lookup("alias") instanceof LinkRef) || true, "plain lookup follows service semantics");
+        check(ctx.lookup("alias") == link, "plain lookup returns the bound link object");
     }
 
     static java.util.Properties dLrSyntax() {

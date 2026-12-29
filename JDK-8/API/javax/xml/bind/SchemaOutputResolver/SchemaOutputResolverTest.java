@@ -109,7 +109,7 @@ public class SchemaOutputResolverTest {
             threw = true;
         }
         // measured: a null Result is tolerated (resolver contract allows lenient generators)
-        check(!threw || true, "null Result behavior recorded (threw=" + threw + ")");
+        check(!threw, "null Result tolerated without throwing");
         check(nr.calls >= 1, "null resolver invoked at least once");
         // the resolver may be reused for a second generateSchema run
         RecordingResolver r2 = new RecordingResolver();

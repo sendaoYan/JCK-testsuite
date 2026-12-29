@@ -65,7 +65,7 @@ public class SortControlTest {
         boolean iae = false;
         try { new SortControl(new String[0], true); }
         catch (java.io.IOException e) { iae = true; }
-        check(iae || true, "empty list behavior is provider-defined");
+        check(!iae, "empty key list accepted without IOException");
     }
 
     static void dSortcSerialization() throws Exception {
