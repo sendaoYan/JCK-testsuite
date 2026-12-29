@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 11.2.3: a lambda body may not throw a checked exception class not
  *          declared by the function type targeted by the lambda expression.
- * @compile/fail LambdaBodyThrowsChecked.java
+ * @compile/fail/ref=LambdaBodyThrowsChecked.out -XDrawDiagnostics LambdaBodyThrowsChecked.java
  */
 
 class LambdaBodyThrowsChecked {

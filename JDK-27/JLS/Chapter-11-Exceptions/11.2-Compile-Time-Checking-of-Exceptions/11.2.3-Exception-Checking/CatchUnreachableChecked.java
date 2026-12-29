@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 11.2.3: a catch clause may not catch a checked exception class that
  *          the corresponding try block cannot throw.
- * @compile/fail CatchUnreachableChecked.java
+ * @compile/fail/ref=CatchUnreachableChecked.out -XDrawDiagnostics CatchUnreachableChecked.java
  */
 
 class CatchUnreachableChecked {

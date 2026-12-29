@@ -3,7 +3,7 @@
  * @summary JLS 11.2.3: each alternative of a multi-catch clause must be able to
  *          catch an exception class thrown by the try block and not already caught
  *          by a preceding catch clause.
- * @compile/fail MultiCatchAlreadyCaught.java
+ * @compile/fail/ref=MultiCatchAlreadyCaught.out -XDrawDiagnostics MultiCatchAlreadyCaught.java
  */
 
 class MultiCatchAlreadyCaught {

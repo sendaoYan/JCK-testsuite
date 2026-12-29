@@ -1,0 +1,2 @@
+ThrowableCannotBeGeneric.java:7:43: compiler.err.generic.throwable
+1 error

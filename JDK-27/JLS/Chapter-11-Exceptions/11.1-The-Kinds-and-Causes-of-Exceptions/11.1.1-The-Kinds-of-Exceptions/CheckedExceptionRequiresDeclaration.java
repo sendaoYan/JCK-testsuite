@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 11.1.1: a checked exception class cannot be thrown from a method or
  *          constructor that does not declare it.
- * @compile/fail CheckedExceptionRequiresDeclaration.java
+ * @compile/fail/ref=CheckedExceptionRequiresDeclaration.out -XDrawDiagnostics CheckedExceptionRequiresDeclaration.java
  */
 
 class CheckedExceptionRequiresDeclaration {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 11.2.1: a class instance creation expression can throw the checked
  *          exception classes of the chosen constructor's throws clause.
- * @compile/fail ClassInstanceCreationThrowsChecked.java
+ * @compile/fail/ref=ClassInstanceCreationThrowsChecked.out -XDrawDiagnostics ClassInstanceCreationThrowsChecked.java
  */
 
 import java.io.IOException;

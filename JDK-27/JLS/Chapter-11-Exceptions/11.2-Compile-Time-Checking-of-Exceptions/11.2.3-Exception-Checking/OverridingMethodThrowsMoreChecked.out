@@ -1,0 +1,2 @@
+OverridingMethodThrowsMoreChecked.java:15:10: compiler.err.override.meth.doesnt.throw: (compiler.misc.cant.override: m(), OverridingMethodThrowsMoreChecked, m(), Base), java.io.IOException
+1 error

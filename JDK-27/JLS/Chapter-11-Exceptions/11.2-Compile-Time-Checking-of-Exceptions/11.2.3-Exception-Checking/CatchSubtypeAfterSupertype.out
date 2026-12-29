@@ -1,0 +1,2 @@
+CatchSubtypeAfterSupertype.java:16:11: compiler.err.except.already.caught: java.io.FileNotFoundException
+1 error

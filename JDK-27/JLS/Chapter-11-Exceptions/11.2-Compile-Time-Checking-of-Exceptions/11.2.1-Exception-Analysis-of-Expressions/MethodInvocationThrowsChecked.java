@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 11.2.1: a method invocation expression can throw the checked
  *          exception classes of the invoked method's throws clause.
- * @compile/fail MethodInvocationThrowsChecked.java
+ * @compile/fail/ref=MethodInvocationThrowsChecked.out -XDrawDiagnostics MethodInvocationThrowsChecked.java
  */
 
 import java.io.IOException;

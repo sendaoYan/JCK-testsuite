@@ -3,7 +3,7 @@
  * @summary JLS 11.2.2: precise rethrow applies only to a final or effectively
  *          final catch parameter; assigning to the parameter disables it and the
  *          rethrow then can throw the parameter's static type.
- * @compile/fail PreciseRethrowRequiresEffectivelyFinal.java
+ * @compile/fail/ref=PreciseRethrowRequiresEffectivelyFinal.out -XDrawDiagnostics PreciseRethrowRequiresEffectivelyFinal.java
  */
 
 import java.io.FileNotFoundException;

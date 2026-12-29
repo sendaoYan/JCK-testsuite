@@ -3,7 +3,7 @@
  * @summary JLS 11.2.1 (Java SE 8): a method reference expression of the form
  *          Primary::Identifier can throw an exception class if the Primary
  *          subexpression can throw it.
- * @compile/fail MethodReferencePrimaryThrowsChecked.java
+ * @compile/fail/ref=MethodReferencePrimaryThrowsChecked.out -XDrawDiagnostics MethodReferencePrimaryThrowsChecked.java
  */
 
 import java.io.IOException;

@@ -1,0 +1,3 @@
+StaticInitializerThrowsChecked.java:9:5: compiler.err.initializer.must.be.able.to.complete.normally
+StaticInitializerThrowsChecked.java:10:9: compiler.err.unreported.exception.need.to.catch.or.throw: java.lang.Exception
+2 errors

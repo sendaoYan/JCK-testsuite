@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 11.2.3 (Java SE 8): a class variable initializer may not throw a
  *          checked exception class.
- * @compile/fail ClassVariableInitializerThrowsChecked.java
+ * @compile/fail/ref=ClassVariableInitializerThrowsChecked.out -XDrawDiagnostics ClassVariableInitializerThrowsChecked.java
  */
 
 import java.io.IOException;

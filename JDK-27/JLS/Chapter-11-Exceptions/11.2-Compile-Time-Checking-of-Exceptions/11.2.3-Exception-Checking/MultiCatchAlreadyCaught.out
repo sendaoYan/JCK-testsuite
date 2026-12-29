@@ -1,0 +1,2 @@
+MultiCatchAlreadyCaught.java:18:24: compiler.err.except.already.caught: MultiCatchAlreadyCaught.Foo
+1 error

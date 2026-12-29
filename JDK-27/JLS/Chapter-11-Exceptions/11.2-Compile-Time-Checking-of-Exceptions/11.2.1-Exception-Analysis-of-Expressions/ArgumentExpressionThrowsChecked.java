@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 11.2.1: a method invocation expression can throw an exception class
  *          that some expression in its argument list can throw.
- * @compile/fail ArgumentExpressionThrowsChecked.java
+ * @compile/fail/ref=ArgumentExpressionThrowsChecked.out -XDrawDiagnostics ArgumentExpressionThrowsChecked.java
  */
 
 import java.io.IOException;
