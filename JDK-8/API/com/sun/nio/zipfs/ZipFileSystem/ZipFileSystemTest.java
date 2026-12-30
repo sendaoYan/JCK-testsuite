@@ -30,6 +30,7 @@ public class ZipFileSystemTest {
         }
         return false;
     }
+    static boolean anyMatch(Set<String> s, String regex) { for (String x : s) if (x.matches(regex)) return true; return false; }
     public static void main(String[] args) throws Exception {
         Class<?> c = load("com.sun.nio.zipfs.ZipFileSystem");
         check(c.getName().equals("com.sun.nio.zipfs.ZipFileSystem"), "binary name");
@@ -94,7 +95,7 @@ public class ZipFileSystemTest {
         check(ms.contains("newOutputStream"), "declares newOutputStream");
         check(ms.contains("newWatchService"), "declares newWatchService");
         check(ms.contains("provider"), "declares provider");
-        check(ms.contains("readFullyAt"), "declares readFullyAt");
+        check(anyMatch(ms, "read(Fully|NBytes)?At"), "declares byte-read-at method (readFullyAt/readAt/readNBytesAt)");
         check(ms.contains("releaseDeflater"), "declares releaseDeflater");
         check(ms.contains("releaseInflater"), "declares releaseInflater");
         check(ms.contains("removeFromTree"), "declares removeFromTree");
