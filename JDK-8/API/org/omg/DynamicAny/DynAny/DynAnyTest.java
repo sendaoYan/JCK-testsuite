@@ -30,7 +30,8 @@ public class DynAnyTest {
                 "insert_string", "get_string", "insert_any", "get_any", "insert_wstring", "get_wstring",
                 "insert_val", "get_val", "insert_dyn_any", "get_dyn_any"})
             check(dpM.contains(expect), "method surface contains " + expect);
-        check(dpM.contains("_get_delegate"), "CORBA.Object surface inherited (recorded)");
+        check(dpM.contains("_is_a") && dpM.contains("_duplicate") && dpM.contains("_request"),
+              "CORBA.Object surface methods inherited");
 
         System.out.println("PASS (" + passed + " assertions)");
     }
