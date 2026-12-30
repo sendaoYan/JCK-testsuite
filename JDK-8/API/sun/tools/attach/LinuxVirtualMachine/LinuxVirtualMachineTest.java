@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary sun.tools.attach.LinuxVirtualMachine conformance: hierarchy and declared members via reflection.
+ * @requires os.family == "linux"
  * @run main LinuxVirtualMachineTest
  */
 
