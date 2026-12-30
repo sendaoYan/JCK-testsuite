@@ -23,3 +23,10 @@ tools/pit-pilot/pit-out/
 build/
 *.so
 *.o
+
+# generated review reports + analysis work (not source)
+docs/
+work/
+
+# Oracle javadoc-derived PDFs (281MB, re-downloadable, no license header)
+spec-docs/pdf/
