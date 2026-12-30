@@ -60,8 +60,9 @@ $Concurrency = $RequestedConc
 # ---- heap sizing from physical memory (standing rule) ----
 # Each jtreg slot can have ONE test VM and ONE javac alive at the same time, so
 # a slot commits TestHeap + JavacHeap.  Give the test VM ~1/4 of the per-slot
-# physical share and javac ~1/8.  -Xms = -Xmx and AlwaysPreTouch on the test VM
-# keep GC/JIT timing stable (the sweep exists to compare configs).
+# physical share and javac ~1/8.  -Xmx and AlwaysPreTouch on the test VM cap
+# the heap (no -Xms: a forced minimum heap breaks tests that set their own
+# smaller -Xmx, e.g. JVMS OutOfMemoryErrorTest's @run -Xmx64m).
 #
 # On this box the JVMs' Windows default max heap is physical/4 = 16 GB each;
 # 16 slots of that exhausts the commit limit (RAM + pagefile) and kills the
@@ -348,7 +349,6 @@ function Parse-Failures([string[]]$lines) {
 function Get-HeapTokens([int]$testMB, [int]$javacMB, [string]$tag) {
     $errFile = Join-Path $env:TEMP ("hs_err_{0}_%p.log" -f $tag)
     return @(
-        "-javaoption:-Xms${testMB}m",
         "-javaoption:-Xmx${testMB}m",
         "-javaoption:-XX:+AlwaysPreTouch",
         "-javaoption:-XX:ErrorFile=$errFile",
@@ -527,7 +527,7 @@ Log "suite : $SUITE"
 Log "JDK-8 : $JDK8"
 Log "JDK-27: $JDK27"
 Log ("memory: ${MemMB} MB RAM; commit free ${FreeCommitMB} MB")
-Log ("heap  : test VM -Xms/-Xmx ${TestHeapMB}m +AlwaysPreTouch; javac ${JavacHeapMB}m; conc=$Concurrency$ConcNote")
+Log ("heap  : test VM -Xmx ${TestHeapMB}m +AlwaysPreTouch; javac ${JavacHeapMB}m; conc=$Concurrency$ConcNote")
 
 # asmtools needs LF in .jasm/.jcod (see Repair-JasmEol); fix a stale clone.
 $eolFixed = Repair-JasmEol $SUITE
