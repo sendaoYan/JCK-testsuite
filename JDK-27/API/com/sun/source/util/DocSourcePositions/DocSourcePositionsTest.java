@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.source.util.DocSourcePositions conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main DocSourcePositionsTest
  */
 

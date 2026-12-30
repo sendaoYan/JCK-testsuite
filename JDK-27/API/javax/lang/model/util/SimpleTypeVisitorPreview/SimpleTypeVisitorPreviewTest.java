@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.lang.model.util.SimpleTypeVisitorPreview conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main/othervm --add-opens java.compiler/javax.lang.model.util=ALL-UNNAMED SimpleTypeVisitorPreviewTest
  * @enablePreview
  */

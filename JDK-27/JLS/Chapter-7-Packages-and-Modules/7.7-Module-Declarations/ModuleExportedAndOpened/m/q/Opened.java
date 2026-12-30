@@ -1,5 +1,5 @@
 package q;
 
 public class Opened {
-    private int secret = 42;
+    private static int secret = 42;
 }

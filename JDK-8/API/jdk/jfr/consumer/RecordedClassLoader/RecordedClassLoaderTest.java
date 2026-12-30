@@ -26,19 +26,22 @@ public class RecordedClassLoaderTest {
     }
 
     static RecordedEvent recordOne() throws Exception {
-        Path p = Files.createTempFile("rcl8", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(E.class).withStackTrace();
-            r.start();
-            E e = new E(); e.cls = RecordedClassLoaderTest.class; e.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        for (RecordedEvent x : RecordingFile.readAllEvents(p)) {
-            if ("test.RecordedClassLoader.E".equals(x.getEventType().getName())) { ev = x; break; }
+        Path p = Files.createTempFile("rcl8", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(E.class).withStackTrace();
+                r.start();
+                E e = new E(); e.cls = RecordedClassLoaderTest.class; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            for (RecordedEvent x : RecordingFile.readAllEvents(p)) {
+                if ("test.RecordedClassLoader.E".equals(x.getEventType().getName())) { ev = x; break; }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         return ev;
     }
 

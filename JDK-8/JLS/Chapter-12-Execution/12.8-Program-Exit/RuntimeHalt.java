@@ -28,7 +28,12 @@ public class RuntimeHalt {
                 "HaltChild", started.getAbsolutePath(), hookRan.getAbsolutePath())
                 .redirectErrorStream(true)
                 .start();
-        int exit = p.waitFor();
+        if (!p.waitFor(30, java.util.concurrent.TimeUnit.SECONDS)) {
+            p.destroyForcibly();
+            p.waitFor(10, java.util.concurrent.TimeUnit.SECONDS);
+            throw new AssertionError("child process timed out after 30s");
+        }
+        int exit = p.exitValue();
         check(exit == 0, "child exit code 0 (was " + exit + ")");
         check(started.exists(), "child started");
         check(!hookRan.exists(), "shutdown hook did NOT run under Runtime.halt");

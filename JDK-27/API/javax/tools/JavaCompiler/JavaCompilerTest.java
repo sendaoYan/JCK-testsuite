@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.tools.JavaCompiler conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main JavaCompilerTest
  */
 

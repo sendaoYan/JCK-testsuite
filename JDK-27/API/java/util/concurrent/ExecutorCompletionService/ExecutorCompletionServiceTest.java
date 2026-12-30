@@ -57,9 +57,15 @@ public class ExecutorCompletionServiceTest {
             cs.submit(() -> 9);
             check(cs.take().get() == 9, "take returns completed task");
             check(cs.poll() == null, "poll empty returns null");
-            cs.submit(() -> { Thread.sleep(150); return 1; });
+            // Deterministic completion order via a latch instead of sleep():
+            // Thread.sleep(150) does NOT guarantee task 2 finishes first under
+            // load (low compiler thread count delays the second worker past the
+            // 150ms window), so block task 1 until task 2 has been taken.
+            final CountDownLatch hold1 = new CountDownLatch(1);
+            cs.submit(() -> { hold1.await(); return 1; });
             cs.submit(() -> 2);
             check(cs.take().get() == 2, "take returns first completed (order by completion)");
+            hold1.countDown();
             check(cs.take().get() == 1, "take returns remaining completed");
             cs.submit(() -> { }, 42);
             check(cs.take().get() == 42, "submit(Runnable, result) returns result");

@@ -51,7 +51,7 @@ public class VirtualMachineManagerTest {
         check(vmm.listeningConnectors().size() > 0, "listeningConnectors non-empty");
         check(vmm.defaultConnector() != null, "defaultConnector");
         check(vmm.defaultConnector().name().equals("com.sun.jdi.CommandLineLaunch"), "defaultConnector name");
-        check(vmm.connectedVirtualMachines().size() >= 0, "connectedVirtualMachines callable");
+        check(vmm.connectedVirtualMachines() != null, "connectedVirtualMachines returns non-null list");
 
     }
 

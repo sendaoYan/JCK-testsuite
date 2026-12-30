@@ -2,6 +2,7 @@
  * @test
  * @summary JVMS 5.3: when a class needed at run time cannot be found during
  *          linking, the JVM throws NoClassDefFoundError.
+ * @modules jdk.compiler
  * @run main NoClassDefFoundErrorTest
  */
 

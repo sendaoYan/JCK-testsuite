@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.lang.model.util.TypeKindVisitor8 conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main TypeKindVisitor8Test
  */
 

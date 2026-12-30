@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.ThreadGroupReference conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ThreadGroupReferenceTest
  */
 
@@ -122,7 +123,9 @@ public class ThreadGroupReferenceTest {
     }
 
     static void deleteRecursive(java.nio.file.Path p) throws Exception {
-        java.nio.file.Files.walk(p).sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(p)) {
+            walk.sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        }
     }
 
     // ---- Part 1: white-box (structural) ----
@@ -156,8 +159,8 @@ public class ThreadGroupReferenceTest {
             check(groups.size() > 0, "topLevelThreadGroups non-empty");
             ThreadGroupReference g = groups.get(0);
             check(g.name() != null && g.name().length() > 0, "name");
-            check(g.threads().size() >= 0, "threads callable");
-            check(g.threadGroups().size() >= 0, "threadGroups callable");
+            check(g.threads() != null, "threads returns non-null list");
+            check(g.threadGroups() != null, "threadGroups returns non-null list");
             check(g.uniqueID() > 0, "uniqueID");
             g.suspend();
             g.resume();

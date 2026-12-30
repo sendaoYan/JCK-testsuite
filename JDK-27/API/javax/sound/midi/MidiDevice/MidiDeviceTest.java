@@ -88,7 +88,7 @@ public class MidiDeviceTest {
         check(!sqr.isOpen(), "closed");
         sqr.open();
         check(sqr.isOpen(), "open flag");
-        check(sqr.getReceivers().isEmpty() == false || sqr.getReceivers().size() >= 0, "receivers list access");
+        check(sqr.getReceivers() != null, "getReceivers returns non-null list");
         javax.sound.midi.Transmitter tx = sqr.getTransmitter();
         check(sqr.getTransmitters().contains(tx), "transmitter registered");
         tx.close();

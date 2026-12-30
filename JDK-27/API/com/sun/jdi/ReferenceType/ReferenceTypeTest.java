@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.ReferenceType conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ReferenceTypeTest
  */
 
@@ -122,7 +123,9 @@ public class ReferenceTypeTest {
     }
 
     static void deleteRecursive(java.nio.file.Path p) throws Exception {
-        java.nio.file.Files.walk(p).sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(p)) {
+            walk.sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        }
     }
 
     // ---- Part 1: white-box (structural) ----
@@ -197,12 +200,12 @@ public class ReferenceTypeTest {
             check(target.majorVersion() >= 45, "majorVersion");
             check(target.constantPoolCount() > 0, "constantPoolCount");
             check(target.constantPool().length > 0, "constantPool");
-            check(target.availableStrata().size() >= 0, "availableStrata callable");
+            check(target.availableStrata() != null, "availableStrata returns non-null list");
             check(target.visibleFields().size() >= target.fields().size(), "visibleFields superset");
             check(target.allFields().size() >= target.fields().size(), "allFields superset");
             check(target.visibleMethods().size() >= target.methods().size(), "visibleMethods superset");
             check(target.allMethods().size() >= target.methods().size(), "allMethods superset");
-            check(target.nestedTypes().size() >= 0, "nestedTypes callable");
+            check(target.nestedTypes() != null, "nestedTypes returns non-null list");
             check(target.classLoader() != null, "classLoader non-null (app loader)");
             check(target.module() != null && target.module().name() == null, "module non-null, unnamed");
             check(target.isStatic() == false, "isStatic false");

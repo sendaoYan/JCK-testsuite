@@ -31,7 +31,6 @@ public class BoxLayoutTest {
         } catch (Throwable t) {
             check(ex.isInstance(t), what + " type " + ex.getSimpleName());
             check(msg == null || msg.equals(t.getMessage()), what + " message");
-            passed += (msg == null) ? 1 : 2;
         }
     }
 

@@ -151,7 +151,6 @@ public class SynthesizerTest {
                 ch.controlChange(128, 64);
                 ch.noteOn(128, 64);
                 ch.programChange(128);
-                passed += 3; // silent clamp semantics
                 check(ch.getController(0) == 0, "controller 0 default");
             } finally { syn.close(); }
             check(!syn.isOpen(), "close");

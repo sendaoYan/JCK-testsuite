@@ -5,6 +5,7 @@
  *          (command/env/directory/redirect get-set round-trips, inheritIO,
  *          redirectErrorStream, Redirect type/file/round-trip, and one trivial
  *          real process via sh -c echo).
+ * @modules jdk.compiler
  * @run main ProcessBuilderTest
  */
 
@@ -53,9 +54,12 @@ public class ProcessBuilderTest {
         Class<?> c = Class.forName("java.lang.ProcessBuilder");
         check(Modifier.isFinal(c.getModifiers()), "ProcessBuilder is final");
         check(!c.isInterface(), "ProcessBuilder is a class");
-        c.getConstructor(List.class);
-        c.getConstructor(String[].class);
-        passed += 2;
+        java.lang.reflect.Constructor<?> ctorList = c.getConstructor(List.class);
+        check(java.util.Arrays.equals(ctorList.getParameterTypes(), new Class<?>[]{List.class}),
+              "List ctor parameter type");
+        java.lang.reflect.Constructor<?> ctorArr = c.getConstructor(String[].class);
+        check(java.util.Arrays.equals(ctorArr.getParameterTypes(), new Class<?>[]{String[].class}),
+              "String[] ctor parameter type");
         try {
             c.getMethod("startPipeline", List.class);
             throw new AssertionError("startPipeline should be absent in JDK-8");
@@ -220,7 +224,11 @@ public class ProcessBuilderTest {
                 new File(lcDir, "Env.java").getAbsolutePath())
             .redirectErrorStream(true).start();
         String cjo = new String(readAll(cj.getInputStream()), "UTF-8");
-        check(cj.waitFor() == 0, "javac compiles helper sources: " + cjo.trim());
+        if (!cj.waitFor(120, java.util.concurrent.TimeUnit.SECONDS)) {
+            cj.destroyForcibly();
+            throw new AssertionError("javac compile helper did not exit within 120s");
+        }
+        check(cj.exitValue() == 0, "javac compiles helper sources: " + cjo.trim());
         check(new File(lcDir, "Out.class").exists(), "Out.class produced");
     }
 

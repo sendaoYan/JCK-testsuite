@@ -146,19 +146,22 @@ public class TimestampTest {
         check(st != null && "TICKS".equals(st.value()), "implicit startTime @Timestamp(TICKS)");
         check("bogus".equals(vdOf(et, "bogus").getAnnotation(Timestamp.class).value()), "bogus value retained raw, no exception");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Timestamp.E");
-            r.start();
-            StampEvent e = new StampEvent(); e.t = 1234567890L; e.epoch = 5; e.bogus = 6; e.plain = 1; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Timestamp.E");
+                r.start();
+                StampEvent e = new StampEvent(); e.t = 1234567890L; e.epoch = 5; e.bogus = 6; e.plain = 1; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Timestamp.E", 1);
+            RecordedEvent re = firstIn(p, "test.Timestamp.E");
+            check(re != null && re.getLong("t") == 1234567890L, "value round-trip");
+            check(re != null && "TICKS".equals(vdOf(re.getEventType(), "t").getAnnotation(Timestamp.class).value()), "Timestamp survives round-trip");
+            check(re != null && re.getStartTime() != null && !re.getStartTime().isBefore(java.time.Instant.EPOCH.minusSeconds(1)), "startTime sane");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Timestamp.E", 1);
-        RecordedEvent re = firstIn(p, "test.Timestamp.E");
-        check(re != null && re.getLong("t") == 1234567890L, "value round-trip");
-        check(re != null && "TICKS".equals(vdOf(re.getEventType(), "t").getAnnotation(Timestamp.class).value()), "Timestamp survives round-trip");
-        check(re != null && re.getStartTime() != null && !re.getStartTime().isBefore(java.time.Instant.EPOCH.minusSeconds(1)), "startTime sane");
-        Files.delete(p);
     }
 
 }

@@ -137,7 +137,6 @@ public class SequencerTest {
                 javax.sound.midi.Track recTrack = seq.createTrack();
                 sqr.recordEnable(recTrack, 0);
                 sqr.recordDisable(recTrack);
-                passed += 2; // record enable/disable accepted
                 check(sqr.getMasterSyncModes().length > 0, "master sync modes present");
                 check(sqr.getSlaveSyncModes().length > 0, "slave sync modes present");
                 // meta listener recording

@@ -25,6 +25,7 @@ import java.util.concurrent.TimeUnit;
  */
 public class JniArrayTest {
     static int passed;
+    static Path scratch;
 
     static void check(boolean cond, String msg) {
         if (!cond) throw new AssertionError(msg);
@@ -175,7 +176,8 @@ public class JniArrayTest {
             }
             throw new AssertionError("test.nativepath set but no prebuilt JNI library found (run: make native)");
         }
-        Path dir = Paths.get(System.getProperty("user.dir"));
+        Path dir = Files.createTempDirectory("jck-native");
+        scratch = dir;
         Path cFile = dir.resolve("jniarray.c");
         Path so = dir.resolve("libjniarray.so");
         Files.write(cFile, C_SRC.getBytes("UTF-8"));
@@ -206,14 +208,18 @@ public class JniArrayTest {
 
     // ------------------------------------------------------------------
     public static void main(String[] args) throws Exception {
-        if (System.getProperty("test.nativepath") == null && !gccAvailable()) {
-            throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
+        try {
+            if (System.getProperty("test.nativepath") == null && !gccAvailable()) {
+                throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
+            }
+            compileAndLoad();
+
+            testArrays();
+
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(scratch);
         }
-        compileAndLoad();
-
-        testArrays();
-
-        System.out.println("PASS (" + passed + " assertions)");
     }
 
     static void testArrays() {
@@ -250,5 +256,12 @@ public class JniArrayTest {
         criticalBump(cb);
         check(cb[0] == 2 && cb[1] == 3 && cb[2] == 4,
                 "ReleasePrimitiveArrayCritical(0) copies back");
+    }
+
+    static void deleteTree(Path root) throws java.io.IOException {
+        if (root == null || !Files.exists(root)) return;
+        Files.walk(root).sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+            try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { }
+        });
     }
 }

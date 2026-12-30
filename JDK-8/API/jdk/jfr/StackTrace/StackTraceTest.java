@@ -134,32 +134,35 @@ public class StackTraceTest {
         check("true".equals(settingDefault(on, "stackTrace")), "@StackTrace(true) descriptor default");
         check("false".equals(settingDefault(off, "stackTrace")), "@StackTrace(false) descriptor default");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.ST.On");
-            r.enable("test.ST.Off");
-            r.enable("test.ST.Override").withoutStackTrace(); // 录制级覆盖注解 true
-            r.start();
-            new OnEvent().commit();
-            new OffEvent().commit();
-            new OverrideEvent().commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.ST.On");
+                r.enable("test.ST.Off");
+                r.enable("test.ST.Override").withoutStackTrace(); // 录制级覆盖注解 true
+                r.start();
+                new OnEvent().commit();
+                new OffEvent().commit();
+                new OverrideEvent().commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.ST.On", 1);
+            checkLoopFacts(p, "test.ST.Off", 1);
+            checkLoopFacts(p, "test.ST.Override", 1);
+            RecordedEvent eOn = firstIn(p, "test.ST.On");
+            check(eOn != null && eOn.getStackTrace() != null, "@StackTrace(true) -> RecordedEvent.getStackTrace() non-null");
+            RecordedEvent eOff = firstIn(p, "test.ST.Off");
+            check(eOff != null && eOff.getStackTrace() == null, "@StackTrace(false) -> null stack trace");
+            RecordedEvent eOv = firstIn(p, "test.ST.Override");
+            check(eOv != null && eOv.getStackTrace() == null, "withoutStackTrace() overrides annotation true");
+            // settings 键传播
+            try (Recording r = new Recording()) {
+                r.enable("test.ST.Off").with("stackTrace", "true");
+                check("true".equals(r.getSettings().get("test.ST.Off#stackTrace")), "with(stackTrace,true) propagates");
+            }
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.ST.On", 1);
-        checkLoopFacts(p, "test.ST.Off", 1);
-        checkLoopFacts(p, "test.ST.Override", 1);
-        RecordedEvent eOn = firstIn(p, "test.ST.On");
-        check(eOn != null && eOn.getStackTrace() != null, "@StackTrace(true) -> RecordedEvent.getStackTrace() non-null");
-        RecordedEvent eOff = firstIn(p, "test.ST.Off");
-        check(eOff != null && eOff.getStackTrace() == null, "@StackTrace(false) -> null stack trace");
-        RecordedEvent eOv = firstIn(p, "test.ST.Override");
-        check(eOv != null && eOv.getStackTrace() == null, "withoutStackTrace() overrides annotation true");
-        // settings 键传播
-        try (Recording r = new Recording()) {
-            r.enable("test.ST.Off").with("stackTrace", "true");
-            check("true".equals(r.getSettings().get("test.ST.Off#stackTrace")), "with(stackTrace,true) propagates");
-        }
-        Files.delete(p);
     }
 
 }

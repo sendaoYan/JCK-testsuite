@@ -138,47 +138,56 @@ public class EnabledTest {
         check(!off.isEnabled(), "off event not enabled before recording");
         // 门控闭环 1：@Enabled(false) 且未显式 enable -> commit 被静默丢弃（recording 内其它事件已 enable）
         Path p1 = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Enabled.Def");
-            r.start();
-            check(!EventType.getEventType(OffEvent.class).isEnabled(), "off stays disabled during recording");
-            check(new OffEvent().shouldCommit() == false, "off shouldCommit false");
-            new OffEvent().commit();
-            DefEvent de = new DefEvent(); de.id = 1; de.commit();
-            r.stop();
-            r.dump(p1);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Enabled.Def");
+                r.start();
+                check(!EventType.getEventType(OffEvent.class).isEnabled(), "off stays disabled during recording");
+                check(new OffEvent().shouldCommit() == false, "off shouldCommit false");
+                new OffEvent().commit();
+                DefEvent de = new DefEvent(); de.id = 1; de.commit();
+                r.stop();
+                r.dump(p1);
+            }
+            check(countIn(p1, "test.Enabled.Off") == 0, "@Enabled(false) event dropped silently");
+            check(countIn(p1, "test.Enabled.Def") == 1, "default-enabled sibling recorded");
+        } finally {
+            Files.delete(p1);
         }
-        check(countIn(p1, "test.Enabled.Off") == 0, "@Enabled(false) event dropped silently");
-        check(countIn(p1, "test.Enabled.Def") == 1, "default-enabled sibling recorded");
-        Files.delete(p1);
         // 门控闭环 2：显式 r.enable 覆盖 @Enabled(false) -> 录制成功且 settings 键可见
         Path p2 = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Enabled.Off");
-            check("true".equals(r.getSettings().get("test.Enabled.Off#enabled")), "explicit enable propagates to settings map");
-            r.start();
-            check(EventType.getEventType(OffEvent.class).isEnabled(), "explicit enable flips isEnabled");
-            check(new OffEvent().shouldCommit() == true, "shouldCommit true after enable");
-            new OffEvent().commit();
-            r.stop();
-            r.dump(p2);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Enabled.Off");
+                check("true".equals(r.getSettings().get("test.Enabled.Off#enabled")), "explicit enable propagates to settings map");
+                r.start();
+                check(EventType.getEventType(OffEvent.class).isEnabled(), "explicit enable flips isEnabled");
+                check(new OffEvent().shouldCommit() == true, "shouldCommit true after enable");
+                new OffEvent().commit();
+                r.stop();
+                r.dump(p2);
+            }
+            checkLoopFacts(p2, "test.Enabled.Off", 1);
+        } finally {
+            Files.delete(p2);
         }
-        checkLoopFacts(p2, "test.Enabled.Off", 1);
-        Files.delete(p2);
         // 门控闭环 3：.with("enabled","false") 覆盖默认 true -> 丢弃
         Path p3 = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Enabled.On").with("enabled", "false");
-            r.enable("test.Enabled.Def");
-            r.start();
-            new OnEvent().commit();
-            DefEvent de = new DefEvent(); de.id = 2; de.commit();
-            r.stop();
-            r.dump(p3);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Enabled.On").with("enabled", "false");
+                r.enable("test.Enabled.Def");
+                r.start();
+                new OnEvent().commit();
+                DefEvent de = new DefEvent(); de.id = 2; de.commit();
+                r.stop();
+                r.dump(p3);
+            }
+            check(countIn(p3, "test.Enabled.On") == 0, "with(enabled,false) drops default-on event");
+            check(countIn(p3, "test.Enabled.Def") == 1, "sibling still recorded");
+        } finally {
+            Files.delete(p3);
         }
-        check(countIn(p3, "test.Enabled.On") == 0, "with(enabled,false) drops default-on event");
-        check(countIn(p3, "test.Enabled.Def") == 1, "sibling still recorded");
-        Files.delete(p3);
     }
 
 }

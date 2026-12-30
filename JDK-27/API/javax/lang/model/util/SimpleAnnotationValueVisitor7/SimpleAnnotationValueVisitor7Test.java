@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.lang.model.util.SimpleAnnotationValueVisitor7 conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main SimpleAnnotationValueVisitor7Test
  */
 

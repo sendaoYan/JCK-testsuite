@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.lang.model.element.ModuleElement.ExportsDirective conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ExportsDirectiveTest
  */
 

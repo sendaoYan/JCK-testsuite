@@ -152,42 +152,51 @@ public class ThresholdTest {
         check("0 ns".equals(settingDefault(def, "threshold")), "no annotation -> '0 ns'");
         // 闭环 1：阈值 0 ns -> 零时长事件被录制
         Path p1 = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Thr.T0");
-            r.start();
-            new T0Event().commit();
-            r.stop();
-            r.dump(p1);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Thr.T0");
+                r.start();
+                new T0Event().commit();
+                r.stop();
+                r.dump(p1);
+            }
+            checkLoopFacts(p1, "test.Thr.T0", 1);
+            RecordedEvent re = firstIn(p1, "test.Thr.T0");
+            check(re != null && re.getDuration().toNanos() == 0, "zero-duration commit -> duration 0");
+        } finally {
+            Files.delete(p1);
         }
-        checkLoopFacts(p1, "test.Thr.T0", 1);
-        RecordedEvent re = firstIn(p1, "test.Thr.T0");
-        check(re != null && re.getDuration().toNanos() == 0, "zero-duration commit -> duration 0");
-        Files.delete(p1);
         // 闭环 2：阈值 20 ms -> 零时长事件低于阈值被丢弃，shouldCommit=false
         Path p2 = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Thr.T0"); // sibling 保持录制非空
-            r.enable("test.Thr.T20");
-            r.start();
-            check(new T20Event().shouldCommit() == false, "below threshold -> shouldCommit false");
-            new T20Event().commit();
-            r.stop();
-            r.dump(p2);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Thr.T0"); // sibling 保持录制非空
+                r.enable("test.Thr.T20");
+                r.start();
+                check(new T20Event().shouldCommit() == false, "below threshold -> shouldCommit false");
+                new T20Event().commit();
+                r.stop();
+                r.dump(p2);
+            }
+            check(countIn(p2, "test.Thr.T20") == 0, "below-threshold event dropped");
+            check(countIn(p2, "test.Thr.T0") == 0, "T0 committed nothing here");
+        } finally {
+            Files.delete(p2);
         }
-        check(countIn(p2, "test.Thr.T20") == 0, "below-threshold event dropped");
-        check(countIn(p2, "test.Thr.T0") == 0, "T0 committed nothing here");
-        Files.delete(p2);
         // 闭环 3：录制级 with("threshold","0 ns") 覆盖注解 -> 恢复录制
         Path p3 = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Thr.T20").with("threshold", "0 ns");
-            r.start();
-            new T20Event().commit();
-            r.stop();
-            r.dump(p3);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Thr.T20").with("threshold", "0 ns");
+                r.start();
+                new T20Event().commit();
+                r.stop();
+                r.dump(p3);
+            }
+            check(countIn(p3, "test.Thr.T20") == 1, "recording-level threshold override restores capture");
+        } finally {
+            Files.delete(p3);
         }
-        check(countIn(p3, "test.Thr.T20") == 1, "recording-level threshold override restores capture");
-        Files.delete(p3);
         // 负例（双侧实测）：非法/负值 duration 串在注册时被容忍，描述符保留原始串（27 侧额外打 warning 回退，8 侧静默）
         EventType bogus = EventType.getEventType(BogusEvent.class);
         check(bogus != null, "@Threshold(\"bogus\") registration tolerated (no exception)");

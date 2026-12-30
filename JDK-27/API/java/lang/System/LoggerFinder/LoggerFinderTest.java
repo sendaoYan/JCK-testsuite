@@ -51,7 +51,6 @@ public class LoggerFinderTest {
         check("jck-finder".equals(finder.lastName), "getLogger received the name");
         check(finder.lastModule == m, "getLogger received the module");
         logger.log(System.Logger.Level.INFO, "hello via subclass finder");
-        passed++;
     }
 
     static void testLocalized() {
@@ -60,7 +59,6 @@ public class LoggerFinderTest {
         check(localized != null, "getLocalizedLogger wraps getLogger by default");
         check("jck-loc".equals(finder.lastName), "getLocalizedLogger delegates to getLogger");
         localized.log(System.Logger.Level.INFO, "localized message");
-        passed++;
     }
 
     static void testDefaultFinder() {
@@ -72,7 +70,6 @@ public class LoggerFinderTest {
         // The JDK default is the JUL bridge; logging through it must not throw.
         logger.log(System.Logger.Level.DEBUG, "msg {0}", "arg");
         logger.log(System.Logger.Level.ERROR, "boom", new RuntimeException("logged-only"));
-        passed += 2;
     }
 
     public static void main(String[] args) throws Exception {

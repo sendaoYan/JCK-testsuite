@@ -107,91 +107,101 @@ public class RuntimeLoadNativeTest {
     }
 
     public static void main(String[] args) throws Exception {
-        if (System.getProperty("test.nativepath") == null && !gccAvailable()) {
-            throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
-        }
-        Runtime rt = Runtime.getRuntime();
-        // "bare": second action without -Djava.library.path and, on newer JDKs,
-        // without --enable-native-access: Runtime.load must still work.
-        boolean bare = args.length > 0 && args[0].equals("bare");
-        if (bare) {
+        try {
+            if (System.getProperty("test.nativepath") == null && !gccAvailable()) {
+                throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
+            }
+            Runtime rt = Runtime.getRuntime();
+            // "bare": second action without -Djava.library.path and, on newer JDKs,
+            // without --enable-native-access: Runtime.load must still work.
+            boolean bare = args.length > 0 && args[0].equals("bare");
+            if (bare) {
+                Path so = obtain();
+                rt.load(so.toAbsolutePath().toString());
+                check(jckMul(6, 7) == 42, "bare run: load and call");
+                rt.load(so.toAbsolutePath().toString());
+                check(jckMul(2, 3) == 6, "bare run: idempotent second load");
+                System.out.println("PASS (" + passed + " assertions)");
+                return;
+            }
+
             Path so = obtain();
-            rt.load(so.toAbsolutePath().toString());
-            check(jckMul(6, 7) == 42, "bare run: load and call");
-            rt.load(so.toAbsolutePath().toString());
-            check(jckMul(2, 3) == 6, "bare run: idempotent second load");
+            String abs = so.toAbsolutePath().toString();
+
+            // Runtime.load of an absolute path succeeds and binds the method.
+            rt.load(abs);
+            check(jckMul(6, 7) == 42, "bound jckMul after Runtime.load");
+            check(jckMul(-3, 5) == -15, "jckMul negative operands");
+
+            // Same absolute path, same loader: idempotent.
+            rt.load(abs);
+            check(jckMul(3, 3) == 9, "still bound after the idempotent second load");
+
+            // System.load and Runtime.load share the same per-loader registry:
+            // re-loading the identical path through System is also a no-op.
+            System.load(abs);
+            check(jckMul(4, 4) == 16, "System.load of the same path interoperates");
+
+            // loadLibrary resolves the same library by name through java.library.path.
+            rt.loadLibrary("jckrtlife");
+            check(jckMul(5, 5) == 25, "Runtime.loadLibrary by name recognises the loaded path");
+
+            // Non-absolute, empty, null and missing arguments.
+            try {
+                rt.load("relative-name.so");
+                check(false, "Runtime.load(relative) must throw");
+            } catch (UnsatisfiedLinkError e) {
+                check(String.valueOf(e.getMessage()).contains("absolute path"),
+                        "Runtime.load(relative) -> ULE demanding an absolute path (got: " + e.getMessage() + ")");
+            }
+            try {
+                rt.load("");
+                check(false, "Runtime.load(\"\") must throw");
+            } catch (UnsatisfiedLinkError e) {
+                check(String.valueOf(e.getMessage()).contains("absolute path"),
+                        "Runtime.load(\"\") -> ULE demanding an absolute path (got: " + e.getMessage() + ")");
+            }
+            try {
+                rt.load(null);
+                check(false, "Runtime.load(null) must throw");
+            } catch (NullPointerException expected) {
+                check(true, "Runtime.load(null) -> NullPointerException");
+            }
+            try {
+                rt.loadLibrary(null);
+                check(false, "Runtime.loadLibrary(null) must throw");
+            } catch (NullPointerException expected) {
+                check(true, "Runtime.loadLibrary(null) -> NullPointerException");
+            }
+            try {
+                rt.loadLibrary("");
+                check(false, "Runtime.loadLibrary(\"\") must throw");
+            } catch (UnsatisfiedLinkError expected) {
+                check(true, "Runtime.loadLibrary(\"\") -> UnsatisfiedLinkError");
+            }
+            try {
+                rt.load(Paths.get(System.getProperty("user.dir"))
+                        .resolve("libjckdefinitelymissing.so").toAbsolutePath().toString());
+                check(false, "Runtime.load(missing file) must throw");
+            } catch (UnsatisfiedLinkError expected) {
+                check(true, "Runtime.load(missing file) -> UnsatisfiedLinkError");
+            }
+            try {
+                rt.loadLibrary("jck_no_such_rt_library");
+                check(false, "Runtime.loadLibrary(unknown) must throw");
+            } catch (UnsatisfiedLinkError expected) {
+                check(true, "Runtime.loadLibrary(unknown) -> UnsatisfiedLinkError");
+            }
+
             System.out.println("PASS (" + passed + " assertions)");
-            return;
+        } finally {
+            cleanup();
         }
+    }
 
-        Path so = obtain();
-        String abs = so.toAbsolutePath().toString();
-
-        // Runtime.load of an absolute path succeeds and binds the method.
-        rt.load(abs);
-        check(jckMul(6, 7) == 42, "bound jckMul after Runtime.load");
-        check(jckMul(-3, 5) == -15, "jckMul negative operands");
-
-        // Same absolute path, same loader: idempotent.
-        rt.load(abs);
-        check(jckMul(3, 3) == 9, "still bound after the idempotent second load");
-
-        // System.load and Runtime.load share the same per-loader registry:
-        // re-loading the identical path through System is also a no-op.
-        System.load(abs);
-        check(jckMul(4, 4) == 16, "System.load of the same path interoperates");
-
-        // loadLibrary resolves the same library by name through java.library.path.
-        rt.loadLibrary("jckrtlife");
-        check(jckMul(5, 5) == 25, "Runtime.loadLibrary by name recognises the loaded path");
-
-        // Non-absolute, empty, null and missing arguments.
-        try {
-            rt.load("relative-name.so");
-            check(false, "Runtime.load(relative) must throw");
-        } catch (UnsatisfiedLinkError e) {
-            check(String.valueOf(e.getMessage()).contains("absolute path"),
-                    "Runtime.load(relative) -> ULE demanding an absolute path (got: " + e.getMessage() + ")");
-        }
-        try {
-            rt.load("");
-            check(false, "Runtime.load(\"\") must throw");
-        } catch (UnsatisfiedLinkError e) {
-            check(String.valueOf(e.getMessage()).contains("absolute path"),
-                    "Runtime.load(\"\") -> ULE demanding an absolute path (got: " + e.getMessage() + ")");
-        }
-        try {
-            rt.load(null);
-            check(false, "Runtime.load(null) must throw");
-        } catch (NullPointerException expected) {
-            check(true, "Runtime.load(null) -> NullPointerException");
-        }
-        try {
-            rt.loadLibrary(null);
-            check(false, "Runtime.loadLibrary(null) must throw");
-        } catch (NullPointerException expected) {
-            check(true, "Runtime.loadLibrary(null) -> NullPointerException");
-        }
-        try {
-            rt.loadLibrary("");
-            check(false, "Runtime.loadLibrary(\"\") must throw");
-        } catch (UnsatisfiedLinkError expected) {
-            check(true, "Runtime.loadLibrary(\"\") -> UnsatisfiedLinkError");
-        }
-        try {
-            rt.load(Paths.get(System.getProperty("user.dir"))
-                    .resolve("libjckdefinitelymissing.so").toAbsolutePath().toString());
-            check(false, "Runtime.load(missing file) must throw");
-        } catch (UnsatisfiedLinkError expected) {
-            check(true, "Runtime.load(missing file) -> UnsatisfiedLinkError");
-        }
-        try {
-            rt.loadLibrary("jck_no_such_rt_library");
-            check(false, "Runtime.loadLibrary(unknown) must throw");
-        } catch (UnsatisfiedLinkError expected) {
-            check(true, "Runtime.loadLibrary(unknown) -> UnsatisfiedLinkError");
-        }
-
-        System.out.println("PASS (" + passed + " assertions)");
+    static void cleanup() {
+        Path dir = Paths.get(System.getProperty("user.dir"));
+        try { Files.deleteIfExists(dir.resolve("libjckrtlife.so")); } catch (java.io.IOException ignore) { }
+        try { Files.deleteIfExists(dir.resolve("jckrtlife.c")); } catch (java.io.IOException ignore) { }
     }
 }

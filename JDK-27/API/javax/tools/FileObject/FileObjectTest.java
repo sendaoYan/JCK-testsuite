@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.tools.FileObject conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main FileObjectTest
  */
 

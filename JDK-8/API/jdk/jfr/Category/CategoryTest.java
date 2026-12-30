@@ -160,18 +160,21 @@ public class CategoryTest {
         check(" ".equals(sp.get(1)), "literal space element kept");
         // 录制->dump->回读：category 元数据随序列化保留
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Category.Multi");
-            r.start();
-            MultiCatEvent ev = new MultiCatEvent(); ev.id = 5; ev.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Category.Multi");
+                r.start();
+                MultiCatEvent ev = new MultiCatEvent(); ev.id = 5; ev.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Category.Multi", 1);
+            RecordedEvent re = firstIn(p, "test.Category.Multi");
+            check(re != null && re.getEventType().getCategoryNames().equals(java.util.Arrays.asList("cat1", "cat2")), "category survives round-trip");
+            check(re != null && re.getLong("id") == 5, "field round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Category.Multi", 1);
-        RecordedEvent re = firstIn(p, "test.Category.Multi");
-        check(re != null && re.getEventType().getCategoryNames().equals(java.util.Arrays.asList("cat1", "cat2")), "category survives round-trip");
-        check(re != null && re.getLong("id") == 5, "field round-trip");
-        Files.delete(p);
     }
 
 }

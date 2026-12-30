@@ -1,2 +1,3 @@
 StaticContextThisSuper.java:10:16: compiler.err.non-static.cant.be.ref: kindname.variable, this
-1 error
+StaticContextThisSuper.java:13:16: compiler.err.non-static.cant.be.ref: kindname.variable, super
+2 errors

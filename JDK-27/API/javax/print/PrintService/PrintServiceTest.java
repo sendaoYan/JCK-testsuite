@@ -88,9 +88,13 @@ public class PrintServiceTest {
         check(rec.isAttributeValueSupported(new javax.print.attribute.standard.Copies(1), null, null), "stub value support true");
         check(rec.getUnsupportedAttributes(null, null) == null, "stub unsupported null");
         check(rec.getServiceUIFactory() == null, "stub ui factory null");
-        rec.addPrintServiceAttributeListener(null);
-        rec.removePrintServiceAttributeListener(null);
-        passed += 2; // listener add/remove accepted
+        javax.print.event.PrintServiceAttributeListener l = new javax.print.event.PrintServiceAttributeListener() {
+            public void attributeUpdate(javax.print.event.PrintServiceAttributeEvent e) {}
+        };
+        rec.addPrintServiceAttributeListener(l);
+        check(rec.listeners.size() == 1, "listener added");
+        rec.removePrintServiceAttributeListener(l);
+        check(rec.listeners.size() == 0, "listener removed");
         // interface surface: 15 abstract methods, equals/hashCode declared
         java.lang.reflect.Method[] ms = javax.print.PrintService.class.getMethods();
         check(ms.length >= 15, "PrintService at least 15 methods: " + ms.length);
@@ -114,10 +118,12 @@ public class PrintServiceTest {
     }
     // minimal PrintService adapter used by several probes
     static class BaseSvc implements javax.print.PrintService {
+        final java.util.List<javax.print.event.PrintServiceAttributeListener> listeners =
+            new java.util.ArrayList<>();
         public String getName() { return "RecSvc"; }
         public javax.print.DocPrintJob createPrintJob() { return null; }
-        public void addPrintServiceAttributeListener(javax.print.event.PrintServiceAttributeListener l) {}
-        public void removePrintServiceAttributeListener(javax.print.event.PrintServiceAttributeListener l) {}
+        public void addPrintServiceAttributeListener(javax.print.event.PrintServiceAttributeListener l) { listeners.add(l); }
+        public void removePrintServiceAttributeListener(javax.print.event.PrintServiceAttributeListener l) { listeners.remove(l); }
         public javax.print.attribute.PrintServiceAttributeSet getAttributes() { return new javax.print.attribute.HashPrintServiceAttributeSet(); }
         public <T extends javax.print.attribute.PrintServiceAttribute> T getAttribute(Class<T> c) { return null; }
         public javax.print.DocFlavor[] getSupportedDocFlavors() { return new javax.print.DocFlavor[] { javax.print.DocFlavor.SERVICE_FORMATTED.PRINTABLE }; }

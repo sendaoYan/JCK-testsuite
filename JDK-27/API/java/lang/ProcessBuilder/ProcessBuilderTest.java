@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary java.lang.ProcessBuilder conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ProcessBuilderTest
  */
 
@@ -231,7 +232,11 @@ public class ProcessBuilderTest {
                 new File(lcDir, "Env.java").getAbsolutePath())
             .redirectErrorStream(true).start();
         String cjo = new String(lcReadAll(cj.getInputStream()), "UTF-8");
-        check(cj.waitFor() == 0, "javac compiles helper sources: " + cjo.trim());
+        if (!cj.waitFor(120, java.util.concurrent.TimeUnit.SECONDS)) {
+            cj.destroyForcibly();
+            throw new AssertionError("javac compile helper did not exit within 120s");
+        }
+        check(cj.exitValue() == 0, "javac compiles helper sources: " + cjo.trim());
         check(new File(lcDir, "Out.class").exists(), "Out.class produced");
     }
 

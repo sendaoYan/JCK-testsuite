@@ -3,6 +3,7 @@
  * @summary java.lang.Comparable API conformance: compareTo sign (negative/zero/positive),
  *          antisymmetry of Integer/String natural ordering, self-comparison == 0, and
  *          consistency with Collections.sort.
+ * @modules jdk.compiler
  * @run main ComparableTest
  */
 

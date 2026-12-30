@@ -37,22 +37,25 @@ public class RecordedClassLoaderTest {
 
     static void testBlackBox() throws Exception {
         if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
-        Path p = Files.createTempFile("rcl", ".jfr");
         RecordedEvent ev = null;
-        try (Recording r = new Recording()) {
-            r.enable(CLEvent.class);
-            r.start();
-            CLEvent e = new CLEvent(); e.message = "hello"; e.commit();
-            r.stop();
-            r.dump(p);
-        }
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent x = rf.readEvent();
-                if ("com.test.CLEvent".equals(x.getEventType().getName())) { ev = x; break; }
+        Path p = Files.createTempFile("rcl", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(CLEvent.class);
+                r.start();
+                CLEvent e = new CLEvent(); e.message = "hello"; e.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent x = rf.readEvent();
+                    if ("com.test.CLEvent".equals(x.getEventType().getName())) { ev = x; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(ev != null, "found event");
         RecordedClass cls = ev.getStackTrace().getFrames().get(0).getMethod().getType();
         RecordedClassLoader cl = cls.getClassLoader();
@@ -61,22 +64,25 @@ public class RecordedClassLoaderTest {
 
     // ---- deepening: full loader attribute round-trip on JDK-27 ----
     static void testLoaderAttributes() throws Exception {
-        Path p = Files.createTempFile("rcl2", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(E.class).withStackTrace();
-            r.start();
-            E e = new E(); e.cls = RecordedClassLoaderTest.class; e.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent x = rf.readEvent();
-                if ("test.RecordedClassLoader.E".equals(x.getEventType().getName())) { ev = x; break; }
+        Path p = Files.createTempFile("rcl2", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(E.class).withStackTrace();
+                r.start();
+                E e = new E(); e.cls = RecordedClassLoaderTest.class; e.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent x = rf.readEvent();
+                    if ("test.RecordedClassLoader.E".equals(x.getEventType().getName())) { ev = x; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(ev != null, "fixture event");
         RecordedClassLoader cl = ev.getClass("cls").getClassLoader();
         check(cl != null, "app loader recorded");
@@ -89,19 +95,22 @@ public class RecordedClassLoaderTest {
         check(cl.hasField("name") || cl.hasField("type"), "loader object exposes fields");
         check(cl.toString() != null, "loader toString non-null");
         // stable identity: re-recording yields the same loader id
-        Path p2 = Files.createTempFile("rcl3", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(E.class);
-            r.start();
-            E e = new E(); e.cls = RecordedClassLoaderTest.class; e.commit();
-            r.stop();
-            r.dump(p2);
-        }
         RecordedEvent ev2 = null;
-        for (RecordedEvent x : RecordingFile.readAllEvents(p2)) {
-            if ("test.RecordedClassLoader.E".equals(x.getEventType().getName())) { ev2 = x; break; }
+        Path p2 = Files.createTempFile("rcl3", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(E.class);
+                r.start();
+                E e = new E(); e.cls = RecordedClassLoaderTest.class; e.commit();
+                r.stop();
+                r.dump(p2);
+            }
+            for (RecordedEvent x : RecordingFile.readAllEvents(p2)) {
+                if ("test.RecordedClassLoader.E".equals(x.getEventType().getName())) { ev2 = x; break; }
+            }
+        } finally {
+            Files.deleteIfExists(p2);
         }
-        Files.deleteIfExists(p2);
         check(ev2 != null, "second fixture event");
         RecordedClassLoader cl2 = ev2.getClass("cls").getClassLoader();
         check(cl2.getId() == cl.getId(), "loader id stable across recordings");

@@ -39,22 +39,25 @@ public class RecordedClassTest {
 
     static void testBlackBox() throws Exception {
         if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
-        Path p = Files.createTempFile("rcl", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(ConsumerEvent.class);
-            r.start();
-            ConsumerEvent ev = new ConsumerEvent(); ev.message = "hello"; ev.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+        Path p = Files.createTempFile("rcl", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(ConsumerEvent.class);
+                r.start();
+                ConsumerEvent cev = new ConsumerEvent(); cev.message = "hello"; cev.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(ev != null, "found event");
         RecordedClass c = ev.getStackTrace().getFrames().get(0).getMethod().getType();
         check(c != null, "class present");
@@ -65,22 +68,25 @@ public class RecordedClassTest {
 
     // ---- deepening: explicit Class field round-trip through serialization ----
     static void testClassField() throws Exception {
-        Path p = Files.createTempFile("rcl2", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(E.class).withStackTrace();
-            r.start();
-            E e = new E(); e.cls = RecordedClassTest.class; e.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("test.RecordedClass.E".equals(e.getEventType().getName())) { ev = e; break; }
+        Path p = Files.createTempFile("rcl2", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(E.class).withStackTrace();
+                r.start();
+                E e = new E(); e.cls = RecordedClassTest.class; e.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("test.RecordedClass.E".equals(e.getEventType().getName())) { ev = e; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(ev != null, "fixture event");
         RecordedClass rc = ev.getClass("cls");
         check(rc != null, "getClass(String) round-trip");

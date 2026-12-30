@@ -78,15 +78,18 @@ public class RecordingStreamTest {
     static void testDumpAndClose() throws Exception {
         final boolean[] closed = {false};
         Path d = Files.createTempFile("rsdump", ".jfr");
-        try (RecordingStream rs = new RecordingStream()) {
-            rs.onClose(() -> closed[0] = true);
-            rs.setMaxSize(1_000_000);
-            rs.startAsync();
-            rs.dump(d);
-            check(Files.size(d) > 0, "dump() writes a non-empty file");
+        try {
+            try (RecordingStream rs = new RecordingStream()) {
+                rs.onClose(() -> closed[0] = true);
+                rs.setMaxSize(1_000_000);
+                rs.startAsync();
+                rs.dump(d);
+                check(Files.size(d) > 0, "dump() writes a non-empty file");
+            }
+            check(closed[0], "onClose fired when stream closes");
+        } finally {
+            Files.deleteIfExists(d);
         }
-        check(closed[0], "onClose fired when stream closes");
-        Files.deleteIfExists(d);
         // Configuration constructor
         try (RecordingStream rs = new RecordingStream(Configuration.getConfiguration("default"))) {
             check(rs != null, "RecordingStream(Configuration) construct");

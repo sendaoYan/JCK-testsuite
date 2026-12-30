@@ -22,6 +22,7 @@ import java.util.concurrent.TimeUnit;
 
 public class BindingNativeMethodTest {
     static int passed;
+    static Path scratch;
 
     static void check(boolean cond, String msg) {
         if (!cond) throw new AssertionError(msg);
@@ -60,7 +61,8 @@ public class BindingNativeMethodTest {
     }
 
     static void compileAndLoad() throws Exception {
-        Path dir = Paths.get(System.getProperty("user.dir"));
+        Path dir = Files.createTempDirectory("jck-native");
+        scratch = dir;
         Path cFile = dir.resolve("jckbind.c");
         Path so = dir.resolve("libjckbind.so");
         Files.write(cFile, C_SRC.getBytes("UTF-8"));
@@ -90,53 +92,64 @@ public class BindingNativeMethodTest {
     }
 
     public static void main(String[] args) throws Exception {
-        if (!gccAvailable()) {
-            throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
-        }
-        Class<?> target = Class.forName("NativeBindingTarget");
-        Method add = target.getMethod("add", int.class, int.class);
-        Method greet = target.getMethod("greet");
-        Object instance = target.getDeclaredConstructor().newInstance();
-
-        // JVMS 5.6: before a library with the implementation is loaded, the
-        // JVM cannot find a native implementation for the method.
         try {
-            add.invoke(null, 20, 22);
-            check(false, "static native must be unbound before load");
-        } catch (java.lang.reflect.InvocationTargetException e) {
-            Throwable cause = e.getCause();
-            check(cause instanceof UnsatisfiedLinkError,
-                    "static native before load -> UnsatisfiedLinkError (got: " + cause + ")");
-            check(String.valueOf(cause.getMessage()).contains("add"),
-                    "static ULE names the method (got: " + cause.getMessage() + ")");
-        }
-        try {
-            greet.invoke(instance);
-            check(false, "instance native must be unbound before load");
-        } catch (java.lang.reflect.InvocationTargetException e) {
-            check(e.getCause() instanceof UnsatisfiedLinkError,
-                    "instance native before load -> UnsatisfiedLinkError (got: " + e.getCause() + ")");
-        }
-        try {
-            selfSquare(9);
-            check(false, "test class native must be unbound before load");
-        } catch (UnsatisfiedLinkError e) {
-            check(true, "javac-declared native before load -> UnsatisfiedLinkError");
-        }
+            if (!gccAvailable()) {
+                throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
+            }
+            Class<?> target = Class.forName("NativeBindingTarget");
+            Method add = target.getMethod("add", int.class, int.class);
+            Method greet = target.getMethod("greet");
+            Object instance = target.getDeclaredConstructor().newInstance();
 
-        // After System.load the symbols are bound; the JVM resolves lazily,
-        // so the previously failing invocations now succeed.
-        compileAndLoad();
-        check((Integer) add.invoke(null, 20, 22) == 42, "static native bound after load");
-        check("jck-native".equals(greet.invoke(instance)), "instance native bound after load");
-        check(selfSquare(9) == 81, "javac-declared native bound after load");
+            // JVMS 5.6: before a library with the implementation is loaded, the
+            // JVM cannot find a native implementation for the method.
+            try {
+                add.invoke(null, 20, 22);
+                check(false, "static native must be unbound before load");
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                Throwable cause = e.getCause();
+                check(cause instanceof UnsatisfiedLinkError,
+                        "static native before load -> UnsatisfiedLinkError (got: " + cause + ")");
+                check(String.valueOf(cause.getMessage()).contains("add"),
+                        "static ULE names the method (got: " + cause.getMessage() + ")");
+            }
+            try {
+                greet.invoke(instance);
+                check(false, "instance native must be unbound before load");
+            } catch (java.lang.reflect.InvocationTargetException e) {
+                check(e.getCause() instanceof UnsatisfiedLinkError,
+                        "instance native before load -> UnsatisfiedLinkError (got: " + e.getCause() + ")");
+            }
+            try {
+                selfSquare(9);
+                check(false, "test class native must be unbound before load");
+            } catch (UnsatisfiedLinkError e) {
+                check(true, "javac-declared native before load -> UnsatisfiedLinkError");
+            }
 
-        // The binding persists for subsequent invocations.
-        check((Integer) add.invoke(null, 1, 2) == 3, "static native re-invocation");
-        check("jck-native".equals(greet.invoke(target.getDeclaredConstructor().newInstance())),
-                "instance native re-invocation on a fresh instance");
-        check(selfSquare(-4) == 16, "javac-declared native re-invocation");
+            // After System.load the symbols are bound; the JVM resolves lazily,
+            // so the previously failing invocations now succeed.
+            compileAndLoad();
+            check((Integer) add.invoke(null, 20, 22) == 42, "static native bound after load");
+            check("jck-native".equals(greet.invoke(instance)), "instance native bound after load");
+            check(selfSquare(9) == 81, "javac-declared native bound after load");
 
-        System.out.println("PASS (" + passed + " assertions)");
+            // The binding persists for subsequent invocations.
+            check((Integer) add.invoke(null, 1, 2) == 3, "static native re-invocation");
+            check("jck-native".equals(greet.invoke(target.getDeclaredConstructor().newInstance())),
+                    "instance native re-invocation on a fresh instance");
+            check(selfSquare(-4) == 16, "javac-declared native re-invocation");
+
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(scratch);
+        }
+    }
+
+    static void deleteTree(Path root) throws java.io.IOException {
+        if (root == null || !Files.exists(root)) return;
+        Files.walk(root).sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+            try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { }
+        });
     }
 }

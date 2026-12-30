@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.event.MethodEntryEvent conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main MethodEntryEventTest
  */
 
@@ -122,7 +123,9 @@ public class MethodEntryEventTest {
     }
 
     static void deleteRecursive(java.nio.file.Path p) throws Exception {
-        java.nio.file.Files.walk(p).sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(p)) {
+            walk.sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        }
     }
 
     // ---- Part 1: white-box (structural) ----

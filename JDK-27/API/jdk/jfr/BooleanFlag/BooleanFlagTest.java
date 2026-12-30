@@ -142,20 +142,23 @@ public class BooleanFlagTest {
         check(hasAnnElem(vd.getAnnotationElements(), "jdk.jfr.BooleanFlag"), "field annotationElements contains BooleanFlag");
         check(vdOf(et, "id").getAnnotation(BooleanFlag.class) == null, "unannotated field has no BooleanFlag");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.BooleanFlag.E");
-            r.start();
-            FlaggedEvent e = new FlaggedEvent(); e.id = 11; e.flagged = true; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.BooleanFlag.E");
+                r.start();
+                FlaggedEvent e = new FlaggedEvent(); e.id = 11; e.flagged = true; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.BooleanFlag.E", 1);
+            RecordedEvent re = firstIn(p, "test.BooleanFlag.E");
+            check(re != null && re.getBoolean("flagged") == true, "boolean field round-trip via consumer");
+            check(re != null && re.getLong("id") == 11, "long field round-trip via consumer");
+            check(re != null && re.getEventType().getAnnotation(BooleanFlag.class) != null, "annotation survives record-serialize-readback");
+            check(re != null && re.getEventType().getLabel().equals("Flagged"), "type label survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.BooleanFlag.E", 1);
-        RecordedEvent re = firstIn(p, "test.BooleanFlag.E");
-        check(re != null && re.getBoolean("flagged") == true, "boolean field round-trip via consumer");
-        check(re != null && re.getLong("id") == 11, "long field round-trip via consumer");
-        check(re != null && re.getEventType().getAnnotation(BooleanFlag.class) != null, "annotation survives record-serialize-readback");
-        check(re != null && re.getEventType().getLabel().equals("Flagged"), "type label survives round-trip");
-        Files.delete(p);
     }
 
 }

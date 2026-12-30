@@ -47,9 +47,12 @@ public class AccessibilityProviderTest {
         check(java.lang.reflect.Modifier.isAbstract(javax.accessibility.AccessibilityProvider.class.getModifiers()), "abstract");
         java.lang.reflect.Constructor<?>[] cts = javax.accessibility.AccessibilityProvider.class.getDeclaredConstructors();
         check(cts.length == 1 && java.lang.reflect.Modifier.isProtected(cts[0].getModifiers()), "single protected ctor");
-        javax.accessibility.AccessibilityProvider.class.getMethod("getName");
-        javax.accessibility.AccessibilityProvider.class.getMethod("activate");
-        passed += 2;
+        java.lang.reflect.Method getName = javax.accessibility.AccessibilityProvider.class.getMethod("getName");
+        check(getName.getParameterCount() == 0 && getName.getReturnType() == String.class,
+              "getName() returns String");
+        java.lang.reflect.Method activate = javax.accessibility.AccessibilityProvider.class.getMethod("activate");
+        check(activate.getParameterCount() == 0 && activate.getReturnType() == void.class,
+              "activate() returns void");
         final boolean[] activated = new boolean[1];
         javax.accessibility.AccessibilityProvider p = new javax.accessibility.AccessibilityProvider() {
             public String getName() { return "deep-provider"; }

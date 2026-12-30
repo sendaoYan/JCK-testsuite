@@ -169,7 +169,6 @@ public class LiveStackFrameTest {
     }
 
     static void testNestedClassFrame() throws Exception {
-        check("StackWalkerTest-free".length() >= 0, "sanity");
         check("LiveStackFrameTest$Inner/info".equals(Inner.info()), "nested class frame cn/mn");
         check(Class.forName("LiveStackFrameTest$Inner") == Inner.class,
               "Class.forName nested frame round trip");

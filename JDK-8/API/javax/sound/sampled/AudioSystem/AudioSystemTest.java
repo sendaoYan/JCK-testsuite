@@ -21,6 +21,7 @@ public class AudioSystemTest {
         javax.sound.sampled.AudioFormat fmt = new javax.sound.sampled.AudioFormat(8000f, 8, 1, true, false);
         javax.sound.sampled.AudioInputStream ais = new javax.sound.sampled.AudioInputStream(new java.io.ByteArrayInputStream(data), fmt, data.length);
         java.io.File f = java.io.File.createTempFile("jck", ".wav");
+        f.deleteOnExit(); // clean up the temp wav even if an assertion fails below
         int written = javax.sound.sampled.AudioSystem.write(ais, javax.sound.sampled.AudioFileFormat.Type.WAVE, f);
         check(written > 0, "write wav");
         javax.sound.sampled.AudioFileFormat aff = javax.sound.sampled.AudioSystem.getAudioFileFormat(f);

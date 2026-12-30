@@ -1,9 +1,9 @@
 /*
  * @test
- * @summary JVMS 3.8/15.18.1: the compiler desugars the string concatenation
- *          operator + into StringBuilder.append calls, so each operand is
- *          converted to a String (null becomes "null", primitives are widened)
- *          and the pieces are appended in order.
+ * @summary JVMS 3.8 / JLS 15.18.1 (Java SE 8): string concatenation converts each
+ *          operand to a String (null becomes "null", primitives are widened)
+ *          and appends the pieces in order; javac 8 desugars + into
+ *          StringBuilder.append calls.
  * @run main StringConcatenationStringBuilder
  */
 
@@ -15,17 +15,24 @@ public class StringConcatenationStringBuilder {
         passed++;
     }
 
-    static String withObject(Object o) { return "value=" + o; }
+    // Route operands through method calls so the concatenation is performed at
+    // run time instead of being constant-folded by javac.
+    static int fi(int x) { return x; }
+    static long fl(long x) { return x; }
+    static double fd(double x) { return x; }
+    static char fc(char c) { return c; }
+    static boolean fb(boolean b) { return b; }
+    static String fs(String s) { return s; }
 
     public static void main(String[] args) {
-        check("x" + 1 == "x1", "int operand appends its decimal form");
-        check("x" + true == "xtrue", "boolean operand appends true/false");
-        check("x" + 'c' == "xc", "char operand appends the character");
-        check("x" + 1L == "x1", "long operand appends its decimal form");
-        check("x" + 1.5 == "x1.5", "double operand appends its decimal form");
-        check("1" + "2" == "12", "string operands concatenate");
-        check("value=null".equals(withObject(null)), "null operand becomes \"null\"");
-        check("value=abc".equals(withObject("abc")), "object operand uses toString()");
+        check("x1".equals("x" + fi(1)), "int operand appends its decimal form");
+        check("xtrue".equals("x" + fb(true)), "boolean operand appends true/false");
+        check("xc".equals("x" + fc('c')), "char operand appends the character");
+        check("x1".equals("x" + fl(1L)), "long operand appends its decimal form");
+        check("x1.5".equals("x" + fd(1.5)), "double operand appends its decimal form");
+        check("12".equals(fs("1") + fs("2")), "string operands concatenate");
+        check("value=null".equals("value=" + (Object) null), "null operand becomes \"null\"");
+        check("value=abc".equals("value=" + fs("abc")), "object operand uses toString()");
 
         System.out.println("PASS (" + passed + " assertions)");
     }

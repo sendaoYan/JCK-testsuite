@@ -2,6 +2,7 @@
  * @test
  * @summary JLS 13.4.12: deleting a method breaks compatibility with pre-existing
  *          binaries that reference it, throwing NoSuchMethodError.
+ * @modules jdk.compiler
  * @run main DeleteMethodBreaksBinary
  */
 
@@ -52,14 +53,54 @@ public class DeleteMethodBreaksBinary {
     }
 
     static String run(Path dir, String... cmd) throws Exception {
-        Process p = new ProcessBuilder(cmd).directory(dir.toFile()).redirectErrorStream(true).start();
-        StringBuilder out = new StringBuilder();
-        try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
-            String line;
-            while ((line = r.readLine()) != null) out.append(line).append('\n');
+        // Keep stdout separate from stderr: launcher notices such as
+        // "Picked up JAVA_TOOL_OPTIONS: ..." go to stderr and would otherwise
+        // satisfy loose contains("1"/"2"/"5") assertions. Assert stdout only,
+        // and drop JAVA_TOOL_OPTIONS/_JAVA_OPTIONS for deterministic output.
+        ProcessBuilder pb = new ProcessBuilder(cmd).directory(dir.toFile());
+        pb.environment().remove("JAVA_TOOL_OPTIONS");
+        pb.environment().remove("_JAVA_OPTIONS");
+        Process p = pb.start();
+        // Drain stdout and stderr concurrently so neither pipe can fill up and
+        // deadlock the child; then wait with a hard bound and kill on timeout.
+        final java.io.InputStream outIn = p.getInputStream();
+        final java.io.InputStream errIn = p.getErrorStream();
+        final StringBuilder outBuf = new StringBuilder();
+        final StringBuilder errBuf = new StringBuilder();
+        Thread outT = new Thread(new Runnable() {
+            public void run() {
+                try { outBuf.append(readAll(outIn)); } catch (IOException ignore) { }
+            }
+        });
+        Thread errT = new Thread(new Runnable() {
+            public void run() {
+                try { errBuf.append(readAll(errIn)); } catch (IOException ignore) { }
+            }
+        });
+        outT.start();
+        errT.start();
+        boolean finished = p.waitFor(30, java.util.concurrent.TimeUnit.SECONDS);
+        if (!finished) {
+            p.destroyForcibly();
+            p.waitFor(10, java.util.concurrent.TimeUnit.SECONDS);
+            throw new AssertionError("subprocess timed out after 30s: "
+                    + java.util.Arrays.toString(cmd));
         }
-        int exit = p.waitFor();
-        return "exit=" + exit + "\n" + out;
+        outT.join(5000);
+        errT.join(5000);
+        String out = outBuf.toString();
+        String err = errBuf.toString();
+        int exit = p.exitValue();
+        return exit == 0 ? "exit=" + exit + "\n" + out
+                         : "exit=" + exit + "\n" + out + "\n" + err;
+    }
+    static String readAll(java.io.InputStream in) throws IOException {
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(in))) {
+            String line;
+            while ((line = r.readLine()) != null) sb.append(line).append('\n');
+        }
+        return sb.toString();
     }
 
     static void deleteRecursively(Path p) {

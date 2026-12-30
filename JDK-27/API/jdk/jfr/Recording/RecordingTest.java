@@ -33,24 +33,27 @@ public class RecordingTest {
     static void testBlackBox() throws Exception {
         if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         Path p = Files.createTempFile("jfr-rec", ".jfr");
-        try (Recording r = new Recording()) {
-            check(r.getId() >= 0, "id non-negative");
-            check(r.getState() == RecordingState.NEW, "initial state NEW");
-            r.setName("conformance-test");
-            check("conformance-test".equals(r.getName()), "name");
-            r.enable("jdk.FileRead");
-            check(r.getSettings() != null && !r.getSettings().isEmpty(), "settings populated");
-            r.start();
-            check(r.getState() == RecordingState.RUNNING, "state RUNNING");
-            check(r.getStartTime() != null, "start time");
-            check(r.stop(), "stop returns true");
-            check(r.getState() == RecordingState.STOPPED, "state STOPPED");
-            check(r.getStopTime() != null, "stop time");
-            r.dump(p);
-            check(Files.size(p) > 0, "dump non-empty");
-            check(r.getSize() >= 0, "size non-negative");
+        try {
+            try (Recording r = new Recording()) {
+                check(r.getId() >= 0, "id non-negative");
+                check(r.getState() == RecordingState.NEW, "initial state NEW");
+                r.setName("conformance-test");
+                check("conformance-test".equals(r.getName()), "name");
+                r.enable("jdk.FileRead");
+                check(r.getSettings() != null && !r.getSettings().isEmpty(), "settings populated");
+                r.start();
+                check(r.getState() == RecordingState.RUNNING, "state RUNNING");
+                check(r.getStartTime() != null, "start time");
+                check(r.stop(), "stop returns true");
+                check(r.getState() == RecordingState.STOPPED, "state STOPPED");
+                check(r.getStopTime() != null, "stop time");
+                r.dump(p);
+                check(Files.size(p) > 0, "dump non-empty");
+                check(r.getSize() >= 0, "size non-negative");
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
     }
 
     public static void main(String[] args) throws Exception {

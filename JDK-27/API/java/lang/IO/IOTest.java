@@ -45,11 +45,11 @@ public class IOTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testOutput() {
-        // These write to System.out; they must not throw.
+        // Smoke test: these write to System.out and must not throw. The exact
+        // output is asserted by testOutputCaptureMatrix below.
         IO.println("jck-io-println");
         IO.println();
         IO.print("jck-io-print");
-        passed += 3;
     }
 
 

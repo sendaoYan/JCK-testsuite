@@ -159,15 +159,18 @@ public class PeriodTest {
         check(bogus != null, "@Period(\"bogus\") registration tolerated");
         check(!settingPresent(bogus, "period"), "bogus period still no descriptor for user event");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Period.E").with("period", "1 s");
-            r.start();
-            PeriodicEvent e = new PeriodicEvent(); e.id = 3; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Period.E").with("period", "1 s");
+                r.start();
+                PeriodicEvent e = new PeriodicEvent(); e.id = 3; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            check(countIn(p, "test.Period.E") == 1, "manual commit recorded exactly once (period does not auto-emit user events)");
+        } finally {
+            Files.delete(p);
         }
-        check(countIn(p, "test.Period.E") == 1, "manual commit recorded exactly once (period does not auto-emit user events)");
-        Files.delete(p);
     }
 
 }

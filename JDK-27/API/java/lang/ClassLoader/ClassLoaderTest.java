@@ -169,12 +169,21 @@ public class ClassLoaderTest {
               "getDefinedPackage(java.lang) is null on app loader");
         check(system.getDefinedPackage("jck.no.such.pkg") == null, "getDefinedPackage missing -> null");
 
-        // Assertion-status control (public void methods; callable, then reset)
-        system.setDefaultAssertionStatus(false);
-        system.setPackageAssertionStatus("jck.test.pkg", true);
-        system.setClassAssertionStatus("jck.test.Foo", false);
+        // Assertion-status control (public void methods; observable via Class.desiredAssertionStatus)
         system.clearAssertionStatus();
-        passed += 4;
+        system.setDefaultAssertionStatus(true);
+        check(ClassLoaderTest.class.desiredAssertionStatus(), "setDefaultAssertionStatus(true) reflected");
+        system.setDefaultAssertionStatus(false);
+        check(!ClassLoaderTest.class.desiredAssertionStatus(), "setDefaultAssertionStatus(false) reflected");
+        system.setClassAssertionStatus("ClassLoaderTest", true);
+        check(ClassLoaderTest.class.desiredAssertionStatus(), "setClassAssertionStatus(true) reflected");
+        system.setClassAssertionStatus("ClassLoaderTest", false);
+        check(!ClassLoaderTest.class.desiredAssertionStatus(), "setClassAssertionStatus(false) reflected");
+        // setPackageAssertionStatus applies only to named packages loaded by this
+        // loader; exercise it, then verify clearAssertionStatus resets to default.
+        system.setPackageAssertionStatus("jck.test.pkg", true);
+        system.clearAssertionStatus();
+        check(!ClassLoaderTest.class.desiredAssertionStatus(), "clearAssertionStatus restores default (false)");
 
         // Protected members via a concrete subclass.
         CL cl = new CL();

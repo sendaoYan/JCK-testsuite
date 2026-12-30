@@ -31,22 +31,25 @@ public class RecordedEventTest {
 
     // ---- original black-box smoke (kept verbatim) ----
     static void testBlackBoxOriginal() throws Exception {
-        Path p = Files.createTempFile("re", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(E.class);
-            r.start();
-            E ev = new E(); ev.message = "hello"; ev.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("test.RecordedEvent.E".equals(e.getEventType().getName())) { ev = e; break; }
+        Path p = Files.createTempFile("re", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(E.class);
+                r.start();
+                E evt = new E(); evt.message = "hello"; evt.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("test.RecordedEvent.E".equals(e.getEventType().getName())) { ev = e; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(ev != null, "found custom event");
         check(ev.getEventType() != null, "event type");
         check(ev.getStartTime() != null, "start time");

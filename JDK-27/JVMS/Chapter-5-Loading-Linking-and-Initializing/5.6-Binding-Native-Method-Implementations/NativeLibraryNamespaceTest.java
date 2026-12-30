@@ -11,6 +11,7 @@
  *          paths.  loadLibrary also maps the bare library name to
  *          lib<name>.so through java.library.path.
  * @library /lib
+ * @modules jdk.compiler
  * @run main/othervm --enable-native-access=ALL-UNNAMED -Djava.library.path=. NativeLibraryNamespaceTest
  */
 
@@ -105,76 +106,91 @@ public class NativeLibraryNamespaceTest {
     }
 
     public static void main(String[] args) throws Throwable {
-        if (!gccAvailable()) {
-            throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
-        }
-        Path libA = compile("libjcknsa.so");
-        Path libB = compile("libjcknsb.so");
-        String pathA = libA.toAbsolutePath().toString();
-        String pathB = libB.toAbsolutePath().toString();
+        try {
+            if (!gccAvailable()) {
+                throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
+            }
+            Path libA = compile("libjcknsa.so");
+            Path libB = compile("libjcknsb.so");
+            String pathA = libA.toAbsolutePath().toString();
+            String pathB = libB.toAbsolutePath().toString();
 
-        // Library-name mapping: loadLibrary finds lib<name>.so on
-        // java.library.path and loads it on behalf of this class's loader.
-        String mapped = System.mapLibraryName("jcknsa");
-        if (System.getProperty("os.name").toLowerCase().contains("linux")) {
-            check(mapped.equals("libjcknsa.so"),
-                    "mapLibraryName on Linux is lib<name>.so (got: " + mapped + ")");
-        }
-        check(mapped.equals(libA.getFileName().toString()),
-                "loadLibrary name maps to the file the JVM loads");
-        System.loadLibrary("jcknsa");
-        check(nsAdd(2, 3) == 5, "loadLibrary by name binds the method");
+            // Library-name mapping: loadLibrary finds lib<name>.so on
+            // java.library.path and loads it on behalf of this class's loader.
+            String mapped = System.mapLibraryName("jcknsa");
+            if (System.getProperty("os.name").toLowerCase().contains("linux")) {
+                check(mapped.equals("libjcknsa.so"),
+                        "mapLibraryName on Linux is lib<name>.so (got: " + mapped + ")");
+            }
+            check(mapped.equals(libA.getFileName().toString()),
+                    "loadLibrary name maps to the file the JVM loads");
+            System.loadLibrary("jcknsa");
+            check(nsAdd(2, 3) == 5, "loadLibrary by name binds the method");
 
-        // Build the helper class off the test classpath.
+            // Build the helper class off the test classpath.
+            Path dir = Paths.get(System.getProperty("user.dir"));
+            Path nsDir = dir.resolve("nsloader");
+            Files.createDirectories(nsDir);
+            Files.write(nsDir.resolve("LibLoad.java"), LIB_LOAD_SRC.getBytes("UTF-8"));
+            javax.tools.JavaCompiler jc = javax.tools.ToolProvider.getSystemJavaCompiler();
+            check(jc != null, "system Java compiler is available");
+            int rc = jc.run(null, null, System.err,
+                    "-d", nsDir.toString(), nsDir.resolve("LibLoad.java").toString());
+            check(rc == 0, "LibLoad compiles");
+
+            URL url = nsDir.toUri().toURL();
+            ClassLoader l1 = new URLClassLoader(new URL[]{url},
+                    NativeLibraryNamespaceTest.class.getClassLoader());
+            ClassLoader l2 = new URLClassLoader(new URL[]{url},
+                    NativeLibraryNamespaceTest.class.getClassLoader());
+            Class<?> lib1 = l1.loadClass("LibLoad");
+            Class<?> lib2 = l2.loadClass("LibLoad");
+            check(lib1 != lib2, "two URLClassLoaders define distinct helper classes");
+
+            // libA is already loaded on behalf of the test's loader; a second
+            // load on behalf of l1 is a namespace violation.
+            try {
+                invokeLoad(lib1, pathA);
+                check(false, "loading on behalf of a second loader must fail");
+            } catch (UnsatisfiedLinkError e) {
+                check(String.valueOf(e.getMessage()).contains("already loaded"),
+                        "cross-loader ULE reports the library as already loaded (got: " + e.getMessage() + ")");
+            }
+
+            // A distinct path is a distinct library: l1 may load its own copy.
+            invokeLoad(lib1, pathB);
+            check(true, "loader 1 loads a distinct library path");
+
+            // The same path cannot be loaded on behalf of l2 either.
+            try {
+                invokeLoad(lib2, pathB);
+                check(false, "second loader must not load loader 1's library");
+            } catch (UnsatisfiedLinkError e) {
+                check(String.valueOf(e.getMessage()).contains("already loaded"),
+                        "second cross-loader ULE reports already loaded (got: " + e.getMessage() + ")");
+            }
+
+            // The same loader loading its own path again is idempotent.
+            invokeLoad(lib1, pathB);
+            check(true, "same loader reloads its own path without error");
+
+            ((URLClassLoader) l1).close();
+            ((URLClassLoader) l2).close();
+
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            cleanup();
+        }
+    }
+
+    static void cleanup() {
         Path dir = Paths.get(System.getProperty("user.dir"));
-        Path nsDir = dir.resolve("nsloader");
-        Files.createDirectories(nsDir);
-        Files.write(nsDir.resolve("LibLoad.java"), LIB_LOAD_SRC.getBytes("UTF-8"));
-        javax.tools.JavaCompiler jc = javax.tools.ToolProvider.getSystemJavaCompiler();
-        check(jc != null, "system Java compiler is available");
-        int rc = jc.run(null, null, System.err,
-                "-d", nsDir.toString(), nsDir.resolve("LibLoad.java").toString());
-        check(rc == 0, "LibLoad compiles");
-
-        URL url = nsDir.toUri().toURL();
-        ClassLoader l1 = new URLClassLoader(new URL[]{url},
-                NativeLibraryNamespaceTest.class.getClassLoader());
-        ClassLoader l2 = new URLClassLoader(new URL[]{url},
-                NativeLibraryNamespaceTest.class.getClassLoader());
-        Class<?> lib1 = l1.loadClass("LibLoad");
-        Class<?> lib2 = l2.loadClass("LibLoad");
-        check(lib1 != lib2, "two URLClassLoaders define distinct helper classes");
-
-        // libA is already loaded on behalf of the test's loader; a second
-        // load on behalf of l1 is a namespace violation.
-        try {
-            invokeLoad(lib1, pathA);
-            check(false, "loading on behalf of a second loader must fail");
-        } catch (UnsatisfiedLinkError e) {
-            check(String.valueOf(e.getMessage()).contains("already loaded"),
-                    "cross-loader ULE reports the library as already loaded (got: " + e.getMessage() + ")");
+        try { Files.deleteIfExists(dir.resolve("jckns.c")); } catch (java.io.IOException ignore) { }
+        try { Files.deleteIfExists(dir.resolve("libjcknsa.so")); } catch (java.io.IOException ignore) { }
+        try { Files.deleteIfExists(dir.resolve("libjcknsb.so")); } catch (java.io.IOException ignore) { }
+        Path ns = dir.resolve("nsloader");
+        if (Files.exists(ns)) {
+            try { Files.walk(ns).sorted(java.util.Comparator.reverseOrder()).forEach(p -> { try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { } }); } catch (java.io.IOException ignore) { }
         }
-
-        // A distinct path is a distinct library: l1 may load its own copy.
-        invokeLoad(lib1, pathB);
-        check(true, "loader 1 loads a distinct library path");
-
-        // The same path cannot be loaded on behalf of l2 either.
-        try {
-            invokeLoad(lib2, pathB);
-            check(false, "second loader must not load loader 1's library");
-        } catch (UnsatisfiedLinkError e) {
-            check(String.valueOf(e.getMessage()).contains("already loaded"),
-                    "second cross-loader ULE reports already loaded (got: " + e.getMessage() + ")");
-        }
-
-        // The same loader loading its own path again is idempotent.
-        invokeLoad(lib1, pathB);
-        check(true, "same loader reloads its own path without error");
-
-        ((URLClassLoader) l1).close();
-        ((URLClassLoader) l2).close();
-
-        System.out.println("PASS (" + passed + " assertions)");
     }
 }

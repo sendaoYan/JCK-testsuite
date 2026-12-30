@@ -24,6 +24,7 @@ import java.util.concurrent.TimeUnit;
  */
 public class JniStringTest {
     static int passed;
+    static Path scratch;
 
     static void check(boolean cond, String msg) {
         if (!cond) throw new AssertionError(msg);
@@ -162,7 +163,8 @@ public class JniStringTest {
             }
             throw new AssertionError("test.nativepath set but no prebuilt JNI library found (run: make native)");
         }
-        Path dir = Paths.get(System.getProperty("user.dir"));
+        Path dir = Files.createTempDirectory("jck-native");
+        scratch = dir;
         Path cFile = dir.resolve("jnistring.c");
         Path so = dir.resolve("libjnistring.so");
         Files.write(cFile, C_SRC.getBytes("UTF-8"));
@@ -193,14 +195,18 @@ public class JniStringTest {
 
     // ------------------------------------------------------------------
     public static void main(String[] args) throws Exception {
-        if (System.getProperty("test.nativepath") == null && !gccAvailable()) {
-            throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
+        try {
+            if (System.getProperty("test.nativepath") == null && !gccAvailable()) {
+                throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
+            }
+            compileAndLoad();
+
+            testStrings();
+
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(scratch);
         }
-        compileAndLoad();
-
-        testStrings();
-
-        System.out.println("PASS (" + passed + " assertions)");
     }
 
     static void testStrings() {
@@ -240,5 +246,12 @@ public class JniStringTest {
         check(stringCriticalSum("😀") == 0xD83D + 0xDE00,
                 "GetStringCritical surrogate pair units");
         check(stringCriticalSum("") == 0, "GetStringCritical empty");
+    }
+
+    static void deleteTree(Path root) throws java.io.IOException {
+        if (root == null || !Files.exists(root)) return;
+        Files.walk(root).sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+            try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { }
+        });
     }
 }

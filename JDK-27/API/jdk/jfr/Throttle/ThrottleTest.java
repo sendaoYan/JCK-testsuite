@@ -167,18 +167,21 @@ public class ThrottleTest {
         check("bogus".equals(settingDefault(bogus, "throttle")), "bogus value retained raw in descriptor");
         // 录制闭环：手动 commit 在限速之上不受影响（单条）
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Throttle.T2");
-            r.start();
-            T2Event e = new T2Event(); e.id = 4; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Throttle.T2");
+                r.start();
+                T2Event e = new T2Event(); e.id = 4; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Throttle.T2", 1);
+            RecordedEvent re = firstIn(p, "test.Throttle.T2");
+            check(re != null && re.getLong("id") == 4, "field round-trip");
+            check(re != null && settingPresent(re.getEventType(), "throttle"), "throttle descriptor survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Throttle.T2", 1);
-        RecordedEvent re = firstIn(p, "test.Throttle.T2");
-        check(re != null && re.getLong("id") == 4, "field round-trip");
-        check(re != null && settingPresent(re.getEventType(), "throttle"), "throttle descriptor survives round-trip");
-        Files.delete(p);
     }
 
 }

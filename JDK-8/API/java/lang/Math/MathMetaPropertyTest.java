@@ -60,7 +60,6 @@ public class MathMetaPropertyTest {
         check(worst <= tolUlp,
               name + " Math-vs-StrictMath drift " + worst + " ulp at x=" + worstX
               + " (sample " + worstAt + "), tolerance " + tolUlp);
-        passed += xs.length; // one agreement per sample
     }
 
     static void agree2(String name, F2 fm, F2 fs, double[] xs, double[] ys, double tolUlp) {
@@ -74,7 +73,6 @@ public class MathMetaPropertyTest {
         check(worst <= tolUlp,
               name + " Math-vs-StrictMath drift " + worst + " ulp at " + where
               + ", tolerance " + tolUlp);
-        passed += xs.length;
     }
 
     static double[] gen(int count, java.util.function.DoubleSupplier g) {
@@ -138,7 +136,6 @@ public class MathMetaPropertyTest {
                 if (!bits(Math.sqrt(x), StrictMath.sqrt(x))) { ok = false; worstX = x; break; }
             }
             check(ok, "sqrt Math vs StrictMath must be bit-identical, x=" + worstX);
-            passed += N;
         }
 
         // ---------- 3) spec special-value tables (bit-exact) ----------

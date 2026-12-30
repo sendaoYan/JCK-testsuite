@@ -35,22 +35,25 @@ public class RecordedStackTraceTest {
 
     static void testBlackBox() throws Exception {
         if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
-        Path p = Files.createTempFile("rst", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(ConsumerEvent.class);
-            r.start();
-            ConsumerEvent ev = new ConsumerEvent(); ev.message = "hello"; ev.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+        Path p = Files.createTempFile("rst", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(ConsumerEvent.class);
+                r.start();
+                ConsumerEvent cev = new ConsumerEvent(); cev.message = "hello"; cev.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(ev != null, "found event");
         RecordedStackTrace st = ev.getStackTrace();
         check(st != null, "stack trace present");
@@ -60,25 +63,28 @@ public class RecordedStackTraceTest {
 
     // ---- deepening: with/without stack trace settings matrix ----
     static void testSettingMatrix() throws Exception {
-        Path p = Files.createTempFile("rst2", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(ConsumerEvent.class).withStackTrace();
-            r.enable(NoStack.class).withoutStackTrace();
-            r.start();
-            ConsumerEvent with = new ConsumerEvent(); with.message = "with"; with.commit();
-            NoStack without = new NoStack(); without.v = 1; without.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent with = null, without = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) with = e;
-                if ("test.RecordedStackTrace.NoStack".equals(e.getEventType().getName())) without = e;
+        Path p = Files.createTempFile("rst2", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(ConsumerEvent.class).withStackTrace();
+                r.enable(NoStack.class).withoutStackTrace();
+                r.start();
+                ConsumerEvent cwith = new ConsumerEvent(); cwith.message = "with"; cwith.commit();
+                NoStack nwithout = new NoStack(); nwithout.v = 1; nwithout.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) with = e;
+                    if ("test.RecordedStackTrace.NoStack".equals(e.getEventType().getName())) without = e;
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(with != null && without != null, "both fixtures found");
         // withStackTrace -> recorded and complete enough to reach main
         RecordedStackTrace st = with.getStackTrace();

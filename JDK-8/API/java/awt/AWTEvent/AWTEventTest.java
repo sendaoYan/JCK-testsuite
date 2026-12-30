@@ -82,7 +82,7 @@ public class AWTEventTest {
         Sub sub = new Sub("s3", 7);
         check(sub.idProbe() == 7 && !sub.consumedProbe(), "protected fields id/consumed accessible");
         // paramString for custom event is empty; toString still formed
-        check(ev.paramString().length() >= 0, "paramString callable");
+        check(ev.paramString() != null, "paramString returns non-null");
         check(ev.toString().length() > 0, "toString non-empty");
         // AWTEvent(Event) legacy constructor
         java.awt.Event legacy = new java.awt.Event(new Object(), 0L, java.awt.Event.ACTION_EVENT, 0, 0, 0, 0);

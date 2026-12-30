@@ -45,7 +45,6 @@ public class MetaEventListenerTest {
             try {
                 sqr.addMetaEventListener(l);
                 sqr.removeMetaEventListener(l);
-                passed += 2; // registration lifecycle accepted
             } finally { sqr.close(); }
         } catch (javax.sound.midi.MidiUnavailableException e) {
             throw new jtreg.SkippedException("no audio device/line available");

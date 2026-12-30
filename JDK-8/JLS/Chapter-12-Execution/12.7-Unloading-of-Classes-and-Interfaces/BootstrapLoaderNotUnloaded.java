@@ -13,8 +13,20 @@ public class BootstrapLoaderNotUnloaded {
     }
 
     public static void main(String[] args) {
-        check(String.class.getClassLoader() == null, "bootstrap loader should be null");
-        check("abc".equals(String.valueOf(new char[] { 'a', 'b', 'c' })), "String remains usable");
+        // The bootstrap loader is the null class loader.
+        check(String.class.getClassLoader() == null, "bootstrap class has null loader");
+        check(Integer.class.getClassLoader() == null, "another bootstrap class has null loader");
+
+        // JLS 12.7: classes loaded by the bootstrap loader may not be unloaded.
+        // Force collection and confirm the Class object remains reachable.
+        Class<?> c = String.class;
+        for (int i = 0; i < 3; i++) {
+            System.gc();
+            System.runFinalization();
+        }
+        check(c == String.class, "bootstrap-loaded Class not unloaded by GC");
+        check("abc".equals(String.valueOf(new char[] { 'a', 'b', 'c' })), "bootstrap-loaded class still usable");
+
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

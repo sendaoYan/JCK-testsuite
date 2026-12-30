@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.tools.StandardJavaFileManager conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main StandardJavaFileManagerTest
  */
 

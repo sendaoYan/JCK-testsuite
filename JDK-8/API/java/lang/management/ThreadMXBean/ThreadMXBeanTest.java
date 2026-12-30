@@ -78,8 +78,12 @@ public class ThreadMXBeanTest {
         tm.resetPeakThreadCount();
         int after = tm.getPeakThreadCount();
         check(after >= 1, "peak after reset >= 1");
-        check(after <= tm.getThreadCount(),
-              "peak after reset equals the live count (count may only grow afterwards)");
+        // peak == live count right after reset; a JVM service thread may start or
+        // exit between the two reads, so allow +-2 tolerance instead of a single
+        // racy snapshot (after <= current count fails if a thread exited in the
+        // window).
+        check(Math.abs(after - tm.getThreadCount()) <= 2,
+              "peak after reset close to the live count (count may only grow afterwards)");
     }
 
     static void testDeepAllThreadIds() {

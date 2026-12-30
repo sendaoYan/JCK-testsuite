@@ -33,22 +33,25 @@ public class RecordedFrameTest {
     }
 
     static RecordedEvent recordOne() throws Exception {
-        Path p = Files.createTempFile("rfm", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(ConsumerEvent.class).withStackTrace();
-            r.start();
-            ConsumerEvent ev = new ConsumerEvent(); ev.message = "hello"; ev.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+        Path p = Files.createTempFile("rfm", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(ConsumerEvent.class).withStackTrace();
+                r.start();
+                ConsumerEvent cev = new ConsumerEvent(); cev.message = "hello"; cev.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         return ev;
     }
 

@@ -31,7 +31,6 @@ public class LoggerTest {
         log.log(System.Logger.Level.INFO, "obj-msg", new Object());
         log.log(System.Logger.Level.INFO, "msg-varargs", "a", "b");
         log.log(System.Logger.Level.WARNING, "warn", new Exception("x"));
-        passed += 6;
     }
 
     static class Bundle extends ListResourceBundle {

@@ -1,5 +1,5 @@
 package q;
 
 public class Hidden {
-    private int secret = 7;
+    private static int secret = 7;
 }

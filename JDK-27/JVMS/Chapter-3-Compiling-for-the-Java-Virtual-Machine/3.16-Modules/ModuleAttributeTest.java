@@ -3,6 +3,7 @@
  * @summary JVMS 3.16: a module declaration compiles to a class file whose
  *          Module attribute records the module name, requires, exports, opens,
  *          uses and provides clauses (round-tripped via ModuleDescriptor).
+ * @modules jdk.compiler
  * @run main ModuleAttributeTest
  */
 

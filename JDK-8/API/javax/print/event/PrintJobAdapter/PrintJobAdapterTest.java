@@ -42,7 +42,16 @@ public class PrintJobAdapterTest {
         adapter.printJobCanceled(e);
         adapter.printJobNoMoreEvents(e);
         adapter.printJobRequiresAttention(e);
-        check(true, "no-op adapter methods");
+        // Reaching here proves the six callbacks are callable; also verify each is a
+        // concrete (non-abstract) method declared on the abstract adapter class.
+        String[] noopNames = { "printDataTransferCompleted", "printJobCompleted", "printJobFailed",
+                               "printJobCanceled", "printJobNoMoreEvents", "printJobRequiresAttention" };
+        for (String n : noopNames) {
+            java.lang.reflect.Method m = null;
+            for (java.lang.reflect.Method mm : c.getDeclaredMethods()) if (mm.getName().equals(n)) m = mm;
+            check(m != null && !java.lang.reflect.Modifier.isAbstract(m.getModifiers()),
+                  n + " is a concrete no-op");
+        }
         testContractDeep();
         System.out.println("PASS (" + passed + " assertions)");
     }
@@ -58,12 +67,12 @@ public class PrintJobAdapterTest {
         ad.printJobFailed(ev);
         ad.printJobNoMoreEvents(ev);
         ad.printJobRequiresAttention(ev);
-        passed += 6; // all six no-op callbacks complete silently
         String[] names = { "printDataTransferCompleted", "printJobCanceled", "printJobCompleted", "printJobFailed", "printJobNoMoreEvents", "printJobRequiresAttention" };
         for (String n : names) {
-            boolean found = false;
-            for (java.lang.reflect.Method m : javax.print.event.PrintJobAdapter.class.getDeclaredMethods()) if (m.getName().equals(n)) found = true;
-            check(found, "declares " + n);
+            java.lang.reflect.Method m = null;
+            for (java.lang.reflect.Method mm : javax.print.event.PrintJobAdapter.class.getDeclaredMethods()) if (mm.getName().equals(n)) m = mm;
+            check(m != null && !java.lang.reflect.Modifier.isAbstract(m.getModifiers()),
+                  n + " is a concrete no-op");
         }
         check(javax.print.event.PrintJobListener.class.isAssignableFrom(javax.print.event.PrintJobAdapter.class), "implements PrintJobListener");
     }

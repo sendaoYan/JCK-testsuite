@@ -3,6 +3,7 @@
  * @summary java.util.ServiceLoader API conformance (Java 8 surface): complete contract coverage
  *          of load(Class)/load(Class,ClassLoader)/loadInstalled(Class), null NPE, empty iteration
  *          for an unregistered service, reload() resetting the provider cache, and toString.
+ * @modules jdk.compiler
  * @run main ServiceLoaderTest
  */
 

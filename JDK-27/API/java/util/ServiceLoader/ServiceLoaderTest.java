@@ -3,6 +3,7 @@
  * @summary java.util.ServiceLoader conformance: white-box structure plus black-box behavior of
  *          empty iteration, findFirst, stream, and reload for a service with no registered
  *          providers (deterministic).
+ * @modules jdk.compiler
  * @run main ServiceLoaderTest
  */
 

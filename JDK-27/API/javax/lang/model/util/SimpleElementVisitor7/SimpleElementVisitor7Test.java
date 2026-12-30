@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.lang.model.util.SimpleElementVisitor7 conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main SimpleElementVisitor7Test
  */
 

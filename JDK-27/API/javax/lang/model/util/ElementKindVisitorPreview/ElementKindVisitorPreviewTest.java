@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.lang.model.util.ElementKindVisitorPreview conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main/othervm --add-opens java.compiler/javax.lang.model.util=ALL-UNNAMED ElementKindVisitorPreviewTest
  * @enablePreview
  */

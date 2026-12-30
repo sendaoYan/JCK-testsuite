@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary JLS 13.4.9: changing a non-final field to final breaks a pre-existing binary that assigns to it, throwing IllegalAccessError.
+ * @modules jdk.compiler
  * @run main NonFinalToFinalField
  */
 
@@ -50,14 +51,56 @@ public class NonFinalToFinalField {
         if (!out.startsWith("exit=0")) throw new AssertionError("javac failed:\n" + out);
     }
     static String run(Path d, String... cmd) throws Exception {
-        Process p = new ProcessBuilder(cmd).directory(d.toFile()).redirectErrorStream(true).start();
+        // Keep stdout separate from stderr: the launcher writes
+        // "Picked up JAVA_TOOL_OPTIONS: ..." (and other JVM notices) to
+        // stderr, which would otherwise satisfy loose contains("1"/"2"/"5")
+        // assertions and make them tautological. Assert on stdout only, and
+        // drop JAVA_TOOL_OPTIONS/_JAVA_OPTIONS so child behaviour is the same
+        // on every host regardless of the caller's environment.
+        ProcessBuilder pb = new ProcessBuilder(cmd).directory(d.toFile());
+        pb.environment().remove("JAVA_TOOL_OPTIONS");
+        pb.environment().remove("_JAVA_OPTIONS");
+        Process p = pb.start();
+        // Drain stdout and stderr concurrently so neither pipe can fill up and
+        // deadlock the child; then wait with a hard bound and kill on timeout.
+        final java.io.InputStream outIn = p.getInputStream();
+        final java.io.InputStream errIn = p.getErrorStream();
+        final StringBuilder outBuf = new StringBuilder();
+        final StringBuilder errBuf = new StringBuilder();
+        Thread outT = new Thread(new Runnable() {
+            public void run() {
+                try { outBuf.append(readAll(outIn)); } catch (IOException ignore) { }
+            }
+        });
+        Thread errT = new Thread(new Runnable() {
+            public void run() {
+                try { errBuf.append(readAll(errIn)); } catch (IOException ignore) { }
+            }
+        });
+        outT.start();
+        errT.start();
+        boolean finished = p.waitFor(30, java.util.concurrent.TimeUnit.SECONDS);
+        if (!finished) {
+            p.destroyForcibly();
+            p.waitFor(10, java.util.concurrent.TimeUnit.SECONDS);
+            throw new AssertionError("subprocess timed out after 30s: "
+                    + java.util.Arrays.toString(cmd));
+        }
+        outT.join(5000);
+        errT.join(5000);
+        String out = outBuf.toString();
+        String err = errBuf.toString();
+        int exit = p.exitValue();
+        return exit == 0 ? "exit=" + exit + "\n" + out
+                         : "exit=" + exit + "\n" + out + "\n" + err;
+    }
+    static String readAll(java.io.InputStream in) throws IOException {
         StringBuilder sb = new StringBuilder();
-        try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()))) {
+        try (BufferedReader r = new BufferedReader(new InputStreamReader(in))) {
             String line;
             while ((line = r.readLine()) != null) sb.append(line).append('\n');
         }
-        int exit = p.waitFor();
-        return "exit=" + exit + "\n" + sb;
+        return sb.toString();
     }
 
     static void deleteRecursively(Path p) {

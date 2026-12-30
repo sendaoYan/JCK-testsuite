@@ -93,22 +93,26 @@ public class RecordingFileTest {
     }
 
     static void testWriteFiltered() throws Exception {
-        Path out = Files.createTempFile("rftw", ".jfr");
-        Predicate<RecordedEvent> evenOnly = e -> e.getEventType().getName().equals("test.RecordingFile.E") && "even".equals(e.getString("tag"));
-        try (RecordingFile rf = new RecordingFile(file)) {
-            rf.write(out, evenOnly);
+        Path out = null, out2 = null;
+        try {
+            out = Files.createTempFile("rftw", ".jfr");
+            Predicate<RecordedEvent> evenOnly = e -> e.getEventType().getName().equals("test.RecordingFile.E") && "even".equals(e.getString("tag"));
+            try (RecordingFile rf = new RecordingFile(file)) {
+                rf.write(out, evenOnly);
+            }
+            List<RecordedEvent> filtered = RecordingFile.readAllEvents(out);
+            List<RecordedEvent> fmine = mine(filtered);
+            check(fmine.size() == 2, "write() predicate keeps only hits");
+            check(ids(fmine).equals(new TreeSet<>(Arrays.asList(2L, 4L))), "write() kept even ids only");
+            for (RecordedEvent e : fmine) check("even".equals(e.getString("tag")), "write() copy field intact id=" + e.getLong("id"));
+            // write to the same predicate again reproduces the same output (deterministic filter)
+            out2 = Files.createTempFile("rftw2", ".jfr");
+            try (RecordingFile rf = new RecordingFile(file)) { rf.write(out2, evenOnly); }
+            check(ids(mine(RecordingFile.readAllEvents(out2))).equals(ids(fmine)), "write() deterministic");
+        } finally {
+            if (out != null) Files.deleteIfExists(out);
+            if (out2 != null) Files.deleteIfExists(out2);
         }
-        List<RecordedEvent> filtered = RecordingFile.readAllEvents(out);
-        List<RecordedEvent> fmine = mine(filtered);
-        check(fmine.size() == 2, "write() predicate keeps only hits");
-        check(ids(fmine).equals(new TreeSet<>(Arrays.asList(2L, 4L))), "write() kept even ids only");
-        for (RecordedEvent e : fmine) check("even".equals(e.getString("tag")), "write() copy field intact id=" + e.getLong("id"));
-        // write to the same predicate again reproduces the same output (deterministic filter)
-        Path out2 = Files.createTempFile("rftw2", ".jfr");
-        try (RecordingFile rf = new RecordingFile(file)) { rf.write(out2, evenOnly); }
-        check(ids(mine(RecordingFile.readAllEvents(out2))).equals(ids(fmine)), "write() deterministic");
-        Files.deleteIfExists(out);
-        Files.deleteIfExists(out2);
     }
 
     static void testEventTypes() throws Exception {
@@ -149,23 +153,26 @@ public class RecordingFileTest {
     // ---- original black-box smoke (kept verbatim) ----
     static void testBlackBoxOriginal() throws Exception {
         Path p = Files.createTempFile("rf", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(E.class);
-            r.start();
-            E ev = new E(); ev.id = 1; ev.tag = "odd"; ev.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(E.class);
+                r.start();
+                E ev = new E(); ev.id = 1; ev.tag = "odd"; ev.commit();
+                r.stop();
+                r.dump(p);
+            }
+            check(Files.size(p) > 0, "dump non-empty");
+            try (RecordingFile rf = new RecordingFile(p)) {
+                check(rf != null, "open");
+                int n = 0;
+                while (rf.hasMoreEvents()) { RecordedEvent e = rf.readEvent(); if (e != null) n++; }
+                check(n > 0, "read events");
+            }
+            int total = RecordingFile.readAllEvents(p).size();
+            check(total > 0, "readAllEvents");
+        } finally {
+            Files.deleteIfExists(p);
         }
-        check(Files.size(p) > 0, "dump non-empty");
-        try (RecordingFile rf = new RecordingFile(p)) {
-            check(rf != null, "open");
-            int n = 0;
-            while (rf.hasMoreEvents()) { RecordedEvent e = rf.readEvent(); if (e != null) n++; }
-            check(n > 0, "read events");
-        }
-        int total = RecordingFile.readAllEvents(p).size();
-        check(total > 0, "readAllEvents");
-        Files.deleteIfExists(p);
     }
 
     static void testBlackBox() throws Exception {

@@ -99,15 +99,19 @@ public class ThreadInfoTest {
     static volatile Thread chainHolder;
     static volatile Thread chainBlocked;
     static java.util.concurrent.CountDownLatch chainAcquired;
+    static java.util.concurrent.CountDownLatch chainRelease;
 
     static void startLockChain() throws Exception {
         chainAcquired = new java.util.concurrent.CountDownLatch(1);
+        chainRelease = new java.util.concurrent.CountDownLatch(1);
         chainHolder = new Thread(new Runnable() {
             public void run() {
                 synchronized (CHAIN_LOCK) {
                     chainAcquired.countDown();
                     try {
-                        Thread.sleep(15000);
+                        // Hold the monitor until the test releases it (event-driven,
+                        // no fixed sleep); interruption also releases the monitor.
+                        chainRelease.await();
                     } catch (InterruptedException e) {
                         // release and exit
                     }
@@ -132,7 +136,9 @@ public class ThreadInfoTest {
     }
 
     static void stopLockChain() throws Exception {
-        chainHolder.interrupt();
+        // Event-driven release: signal the holder to leave the synchronized block;
+        // the blocked waiter then acquires and immediately releases the monitor.
+        chainRelease.countDown();
         chainHolder.join(10000);
         chainBlocked.join(10000);
     }

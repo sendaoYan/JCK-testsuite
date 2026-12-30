@@ -147,18 +147,21 @@ public class MetadataDefinitionTest {
         check(MId.class.getAnnotation(Retention.class).value() == RetentionPolicy.RUNTIME, "custom annotation needs RUNTIME retention");
         check(NoMeta.class.getAnnotation(Retention.class).value() == RetentionPolicy.RUNTIME, "negative control also RUNTIME (isolates @MetadataDefinition as the differentiator)");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.MetadataDefinition.E");
-            r.start();
-            MDEvent e = new MDEvent(); e.a = 1; e.b = 2; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.MetadataDefinition.E");
+                r.start();
+                MDEvent e = new MDEvent(); e.a = 1; e.b = 2; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.MetadataDefinition.E", 1);
+            RecordedEvent re = firstIn(p, "test.MetadataDefinition.E");
+            check(re != null && re.getEventType().getAnnotation(MId.class) != null, "custom meta annotation survives round-trip");
+            check(re != null && !hasAnnElem(re.getEventType().getAnnotationElements(), NoMeta.class.getName()), "non-meta stays invisible after round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.MetadataDefinition.E", 1);
-        RecordedEvent re = firstIn(p, "test.MetadataDefinition.E");
-        check(re != null && re.getEventType().getAnnotation(MId.class) != null, "custom meta annotation survives round-trip");
-        check(re != null && !hasAnnElem(re.getEventType().getAnnotationElements(), NoMeta.class.getName()), "non-meta stays invisible after round-trip");
-        Files.delete(p);
     }
 
 }

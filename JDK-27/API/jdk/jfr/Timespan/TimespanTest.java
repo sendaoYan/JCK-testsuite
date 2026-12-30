@@ -160,18 +160,21 @@ public class TimespanTest {
         // 负例：非法值被容忍并原样保留（双侧实测）
         check("bogus".equals(vdOf(et, "bogus").getAnnotation(Timespan.class).value()), "bogus value retained raw, no exception");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Timespan.E");
-            r.start();
-            TSEvent e = new TSEvent(); e.d = 1500; e.tick = 7; e.bogus = 9; e.plain = 1; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Timespan.E");
+                r.start();
+                TSEvent e = new TSEvent(); e.d = 1500; e.tick = 7; e.bogus = 9; e.plain = 1; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Timespan.E", 1);
+            RecordedEvent re = firstIn(p, "test.Timespan.E");
+            check(re != null && re.getLong("d") == 1500, "long value round-trip (annotation does not transform payload)");
+            check(re != null && "SECONDS".equals(vdOf(re.getEventType(), "d").getAnnotation(Timespan.class).value()), "Timespan survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Timespan.E", 1);
-        RecordedEvent re = firstIn(p, "test.Timespan.E");
-        check(re != null && re.getLong("d") == 1500, "long value round-trip (annotation does not transform payload)");
-        check(re != null && "SECONDS".equals(vdOf(re.getEventType(), "d").getAnnotation(Timespan.class).value()), "Timespan survives round-trip");
-        Files.delete(p);
     }
 
 }

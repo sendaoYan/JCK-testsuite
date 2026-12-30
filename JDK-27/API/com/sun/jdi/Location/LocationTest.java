@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.Location conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main LocationTest
  */
 
@@ -122,7 +123,9 @@ public class LocationTest {
     }
 
     static void deleteRecursive(java.nio.file.Path p) throws Exception {
-        java.nio.file.Files.walk(p).sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(p)) {
+            walk.sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        }
     }
 
     // ---- Part 1: white-box (structural) ----

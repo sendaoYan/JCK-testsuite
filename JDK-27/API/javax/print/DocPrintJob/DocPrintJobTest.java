@@ -54,13 +54,13 @@ public class DocPrintJobTest {
             check(job.getPrintService() == s, "job.getPrintService identity");
             javax.print.attribute.PrintJobAttributeSet jas = job.getAttributes();
             check(jas != null && jas.isEmpty(), "fresh job attribute set empty");
-            job.addPrintJobListener(null);
-            job.removePrintJobListener(null);
-            passed += 2; // listener registration accepted
+            javax.print.event.PrintJobListener l = new javax.print.event.PrintJobAdapter() {};
+            job.addPrintJobListener(l);
+            job.removePrintJobListener(l);
             javax.print.SimpleDoc doc = new javax.print.SimpleDoc(new DeepPrintable2(), javax.print.DocFlavor.SERVICE_FORMATTED.PRINTABLE, null);
             job.print(doc, new javax.print.attribute.HashPrintRequestAttributeSet());
             check(s.getOutputStream() != null, "print consumed stream");
-        } else { passed++; }
+        }
         // recording implementation: listener bookkeeping + attribute listener pairing
         RecJob rec = new RecJob();
         javax.print.event.PrintJobListener l1 = new javax.print.event.PrintJobAdapter() {};

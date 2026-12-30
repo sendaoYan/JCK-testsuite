@@ -9,4 +9,7 @@ class StaticContextThisSuper {
     static int f() {
         return this.x;   // error: non-static variable this cannot be referenced from a static context
     }
+    static int g() {
+        return super.hashCode();   // error: super cannot be used in a static context
+    }
 }

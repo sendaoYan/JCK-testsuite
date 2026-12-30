@@ -148,35 +148,38 @@ public class NameTest {
         check(def.getAnnotation(Name.class) == null, "no @Name -> null readback");
         // 录制->dump->回读（经重命名字段读值）
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Name.E");
-            r.start();
-            NamedEvent e = new NamedEvent(); e.id = 77; e.plain = 2; e.commit();
-            r.stop();
-            r.dump(p);
-        }
-        checkLoopFacts(p, "test.Name.E", 1);
-        RecordedEvent re = firstIn(p, "test.Name.E");
-        check(re != null && re.getLong("identifier") == 77, "renamed field readable via consumer");
-        check(re != null && "test.Name.E".equals(re.getEventType().getName()), "name survives round-trip");
-        // 负例：空/空格/前导点 -> ExceptionInInitializerError，cause=IllegalArgumentException("X is not a valid Java identifier")
-        String[] bads = {"BadEmptyEvent","BadSpaceEvent","BadLeadEvent"};
-        for (String bn : bads) {
-            try {
-                Class<?> bc = Class.forName("NameTest$" + bn);
-                EventType.getEventType(bc.asSubclass(Event.class));
-                check(false, bn + " must fail registration");
-            } catch (Throwable t) {
-                Throwable root = t instanceof ExceptionInInitializerError && t.getCause() != null ? t.getCause() : t;
-                check(t instanceof ExceptionInInitializerError, bn + " throws ExceptionInInitializerError (got " + t.getClass().getSimpleName() + ")");
-                check(root instanceof IllegalArgumentException, bn + " cause is IllegalArgumentException (got " + root.getClass().getSimpleName() + ")");
-                check(root.getMessage() != null && root.getMessage().contains("not a valid Java identifier"), bn + " message: " + root.getMessage());
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Name.E");
+                r.start();
+                NamedEvent e = new NamedEvent(); e.id = 77; e.plain = 2; e.commit();
+                r.stop();
+                r.dump(p);
             }
+            checkLoopFacts(p, "test.Name.E", 1);
+            RecordedEvent re = firstIn(p, "test.Name.E");
+            check(re != null && re.getLong("identifier") == 77, "renamed field readable via consumer");
+            check(re != null && "test.Name.E".equals(re.getEventType().getName()), "name survives round-trip");
+            // 负例：空/空格/前导点 -> ExceptionInInitializerError，cause=IllegalArgumentException("X is not a valid Java identifier")
+            String[] bads = {"BadEmptyEvent","BadSpaceEvent","BadLeadEvent"};
+            for (String bn : bads) {
+                try {
+                    Class<?> bc = Class.forName("NameTest$" + bn);
+                    EventType.getEventType(bc.asSubclass(Event.class));
+                    check(false, bn + " must fail registration");
+                } catch (Throwable t) {
+                    Throwable root = t instanceof ExceptionInInitializerError && t.getCause() != null ? t.getCause() : t;
+                    check(t instanceof ExceptionInInitializerError, bn + " throws ExceptionInInitializerError (got " + t.getClass().getSimpleName() + ")");
+                    check(root instanceof IllegalArgumentException, bn + " cause is IllegalArgumentException (got " + root.getClass().getSimpleName() + ")");
+                    check(root.getMessage() != null && root.getMessage().contains("not a valid Java identifier"), bn + " message: " + root.getMessage());
+                }
+            }
+            // 8 侧宽松接受面（实测）：尾点/连续点不抛且按字面量注册
+            check("test.Name.Trail.".equals(EventType.getEventType(TrailEvent.class).getName()), "trailing dot accepted literally on 8");
+            check("test.Name.Double..Dot".equals(EventType.getEventType(DoubleEvent.class).getName()), "double dot accepted literally on 8");
+        } finally {
+            Files.delete(p);
         }
-        // 8 侧宽松接受面（实测）：尾点/连续点不抛且按字面量注册
-        check("test.Name.Trail.".equals(EventType.getEventType(TrailEvent.class).getName()), "trailing dot accepted literally on 8");
-        check("test.Name.Double..Dot".equals(EventType.getEventType(DoubleEvent.class).getName()), "double dot accepted literally on 8");
-        Files.delete(p);
     }
 
 }

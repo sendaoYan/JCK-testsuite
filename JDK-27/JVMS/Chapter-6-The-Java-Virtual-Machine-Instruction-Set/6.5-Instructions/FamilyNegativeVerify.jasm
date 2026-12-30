@@ -2,7 +2,7 @@
 // OperandStackVerify does not already exercise.  Each class below carries one
 // deliberate operand-stack type error or depth error in a single method;
 // FamilyNegativeVerifyTest loads each and asserts a VerifyError.  Families:
-//   load-store   IloadOnLongLocal / LstoreIntoInt
+//   load-store   IloadOnLongLocal / LstoreOutOfRange
 //   conversion   D2iOnLong
 //   comparison   FcmplOnLong / DcmpgUnderflow
 //   cond-branch  IfAcmpeqOnInt
@@ -33,7 +33,7 @@ super public class IloadOnLongLocal
     }
 }
 
-super public class LstoreIntoInt
+super public class LstoreOutOfRange
     version 71:0
 {
     public Method "<init>":"()V"
@@ -43,7 +43,8 @@ super public class LstoreIntoInt
         invokespecial Method java/lang/Object."<init>":"()V";
         return;
     }
-    // lstore expects a long local of two slots; local 0 is a single int.
+    // lstore_0 writes a long (two slots) to local 0 and local 1, but the
+    // method declares max_locals 1, so local 1 is out of range.
     public static Method bad:"(I)V"
         stack 2 locals 1
     {

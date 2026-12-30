@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.source.doctree.IndexTree conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main IndexTreeTest
  */
 

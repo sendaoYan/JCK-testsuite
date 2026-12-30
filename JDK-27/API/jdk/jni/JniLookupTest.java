@@ -27,6 +27,7 @@ import java.util.concurrent.TimeUnit;
  */
 public class JniLookupTest {
     static int passed;
+    static Path scratch;
 
     static void check(boolean cond, String msg) {
         if (!cond) throw new AssertionError(msg);
@@ -201,7 +202,8 @@ public class JniLookupTest {
             }
             throw new AssertionError("test.nativepath set but no prebuilt JNI library found (run: make native)");
         }
-        Path dir = Paths.get(System.getProperty("user.dir"));
+        Path dir = Files.createTempDirectory("jck-native");
+        scratch = dir;
         Path cFile = dir.resolve("jnilookup.c");
         Path so = dir.resolve("libjnilookup.so");
         Files.write(cFile, C_SRC.getBytes("UTF-8"));
@@ -232,16 +234,20 @@ public class JniLookupTest {
 
     // ------------------------------------------------------------------
     public static void main(String[] args) throws Exception {
-        if (System.getProperty("test.nativepath") == null && !gccAvailable()) {
-            throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
+        try {
+            if (System.getProperty("test.nativepath") == null && !gccAvailable()) {
+                throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
+            }
+            compileAndLoad();
+
+            testFindClass();
+            testIsInstanceOf();
+            testReflected();
+
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(scratch);
         }
-        compileAndLoad();
-
-        testFindClass();
-        testIsInstanceOf();
-        testReflected();
-
-        System.out.println("PASS (" + passed + " assertions)");
     }
 
     static void testFindClass() {
@@ -280,5 +286,12 @@ public class JniLookupTest {
         Field viaFid = toReflectedField(Point.class, "x", "I");
         check(viaFid != null, "ToReflectedField returns a Field");
         check("x".equals(viaFid.getName()), "ToReflectedField name");
+    }
+
+    static void deleteTree(Path root) throws java.io.IOException {
+        if (root == null || !Files.exists(root)) return;
+        Files.walk(root).sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+            try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { }
+        });
     }
 }

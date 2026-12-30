@@ -139,18 +139,21 @@ public class UnsignedTest {
         check(hasAnnElem(vd.getAnnotationElements(), "jdk.jfr.Unsigned"), "field elements contains Unsigned");
         check(vdOf(et, "plain").getAnnotation(Unsigned.class) == null, "unannotated field absent");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Unsigned.E");
-            r.start();
-            UsgEvent e = new UsgEvent(); e.u = Long.MAX_VALUE; e.plain = 1; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Unsigned.E");
+                r.start();
+                UsgEvent e = new UsgEvent(); e.u = Long.MAX_VALUE; e.plain = 1; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Unsigned.E", 1);
+            RecordedEvent re = firstIn(p, "test.Unsigned.E");
+            check(re != null && re.getLong("u") == Long.MAX_VALUE, "max-long round-trip (unsigned semantics unchanged in payload)");
+            check(re != null && re.getEventType().getAnnotation(Unsigned.class) != null, "survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Unsigned.E", 1);
-        RecordedEvent re = firstIn(p, "test.Unsigned.E");
-        check(re != null && re.getLong("u") == Long.MAX_VALUE, "max-long round-trip (unsigned semantics unchanged in payload)");
-        check(re != null && re.getEventType().getAnnotation(Unsigned.class) != null, "survives round-trip");
-        Files.delete(p);
     }
 
 }

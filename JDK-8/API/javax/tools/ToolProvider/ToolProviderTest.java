@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.tools.ToolProvider conformance: tool provider.
+ * @modules jdk.compiler
  * @run main ToolProviderTest
  */
 

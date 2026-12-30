@@ -129,7 +129,6 @@ public class ReceiverTest {
             real.close();
             realRx.close();
             sqr.close();
-            passed += 3;
         } catch (javax.sound.midi.MidiUnavailableException e) {
             throw new jtreg.SkippedException("no audio device/line available");
         }

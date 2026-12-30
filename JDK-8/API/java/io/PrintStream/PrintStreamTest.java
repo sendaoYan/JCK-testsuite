@@ -294,7 +294,6 @@ public class PrintStreamTest {
         ProbeStream os = new ProbeStream().failAllWrites();
         PrintStream ps = utf8(os, false);
         ps.print("gone");
-        check(true, "print survived underlying IOException");
         check(ps.checkError(), "checkError true after swallowed print failure");
         // (b) error is sticky: underlying recovers, flag stays
         os.failWrite = false;
@@ -310,7 +309,6 @@ public class PrintStreamTest {
         os2.failFlush = true;
         ps2.print("x");
         ps2.flush();
-        check(true, "flush survived underlying flush IOException");
         check(ps2.checkError(), "checkError true after flush failure");
         // (e) println, write(int), write(byte[],int,int), printf failures swallowed
         ProbeStream os3 = new ProbeStream();
@@ -347,18 +345,13 @@ public class PrintStreamTest {
         PrintStream ps = utf8(os, false);
         ps.print("pre");
         ps.close();
-        check(true, "close survived underlying close IOException");
         check(os.closed, "underlying close() was invoked");
         check(ps.checkError(), "checkError true after close failure");
         // (b) after close: every output op is swallowed and sets error
         ps.print("after");
-        check(true, "print after close does not throw");
         ps.println("l");
-        check(true, "println after close does not throw");
         ps.write('w');
-        check(true, "write after close does not throw");
         ps.flush();
-        check(true, "flush after close does not throw (sets error)");
         check(ps.checkError(), "post-close output sets checkError");
         // (c) close is idempotent on a healthy stream, no error
         ProbeStream os2 = new ProbeStream();
@@ -366,7 +359,6 @@ public class PrintStreamTest {
         ps2.print("x");
         ps2.close();
         ps2.close();
-        check(true, "double close does not throw");
         check(os2.closed, "underlying closed exactly via close()");
         check(!ps2.checkError(), "clean close leaves checkError false");
         // (d) try-with-resources closes the underlying stream

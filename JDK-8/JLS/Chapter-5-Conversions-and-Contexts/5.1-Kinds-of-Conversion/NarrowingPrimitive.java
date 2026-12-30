@@ -6,15 +6,27 @@
  */
 
 public class NarrowingPrimitive {
+    static int passed = 0;
+    static void check(boolean cond, String msg) {
+        if (!cond) throw new AssertionError(msg);
+        passed++;
+    }
+
+    // Route inputs through method calls so the casts below are performed at run
+    // time, not constant-folded away by javac.
+    static double fd(double d) { return d; }
+    static long fl(long l) { return l; }
+    static int fi(int i) { return i; }
+
     public static void main(String[] args) {
-        if ((int) 3.99 != 3) throw new AssertionError("double -> int truncates toward zero");
-        if ((int) -3.99 != -3) throw new AssertionError("negative truncation toward zero");
-        if ((long) 1.5 != 1L) throw new AssertionError("double -> long");
+        check((int) fd(3.99) == 3, "double -> int truncates toward zero");
+        check((int) fd(-3.99) == -3, "negative truncation toward zero");
+        check((long) fd(1.5) == 1L, "double -> long");
 
-        if ((byte) 300 != 44) throw new AssertionError("int -> byte takes low 8 bits (300 & 0xFF = 44)");
-        if ((short) 65536 != 0) throw new AssertionError("int -> short wraps");
-        if ((char) 66 != 'B') throw new AssertionError("int -> char");
+        check((byte) fi(300) == 44, "int -> byte takes low 8 bits (300 & 0xFF = 44)");
+        check((short) fi(65536) == 0, "int -> short wraps");
+        check((char) fi(66) == 'B', "int -> char");
 
-        System.out.println("PASS");
+        System.out.println("PASS (" + passed + " assertions)");
     }
 }

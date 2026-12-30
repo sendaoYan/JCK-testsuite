@@ -64,12 +64,13 @@ public class LocalVariableInfoTest {
             Label e = cob.newLabel();
             cob.localVariable(1, "y", ConstantDescs.CD_long, s, e).labelBinding(s).labelBinding(e).return_();
         }));
-        LocalVariableInfo i = ClassFile.of().parse(b).methods().get(0).code().get().findAttribute(Attributes.localVariableTable()).get().localVariables().get(0);
+        CodeAttribute code = ClassFile.of().parse(b).methods().get(0).findAttribute(Attributes.code()).get();
+        LocalVariableInfo i = code.findAttribute(Attributes.localVariableTable()).get().localVariables().get(0);
         check(i.name().stringValue().equals("y"), "name");
         check(i.type().stringValue().equals("J"), "type");
         check(i.typeSymbol().equals(ConstantDescs.CD_long), "typeSymbol");
         check(i.slot() == 1, "slot");
-        check(i.startPc() >= 0 && i.length() >= 0, "startPc/length");
+        check(i.startPc() + i.length() <= code.codeLength(), "startPc/length within code bounds");
 
     }
 

@@ -7,6 +7,7 @@
  * @run main MethodReferenceTargetTyping
  */
 
+import java.util.Locale;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 import java.util.function.Supplier;
@@ -20,7 +21,7 @@ public class MethodReferenceTargetTyping {
         passed++;
     }
 
-    static String upper(String s) { return s.toUpperCase(); }
+    static String upper(String s) { return s.toUpperCase(Locale.ROOT); }
 
     public static void main(String[] args) {
         Function<String, Integer> len = String::length;

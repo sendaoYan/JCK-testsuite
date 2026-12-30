@@ -145,18 +145,21 @@ public class ExperimentalTest {
         check(pt.getAnnotation(Experimental.class) == null, "plain event not experimental");
         check(!hasAnnElem(pt.getAnnotationElements(), "jdk.jfr.Experimental"), "plain event elements absent");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Experimental.E");
-            r.start();
-            ExpEvent e = new ExpEvent(); e.x = 1; e.y = 2; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Experimental.E");
+                r.start();
+                ExpEvent e = new ExpEvent(); e.x = 1; e.y = 2; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Experimental.E", 1);
+            RecordedEvent re = firstIn(p, "test.Experimental.E");
+            check(re != null && re.getEventType().getAnnotation(Experimental.class) != null, "Experimental survives round-trip");
+            check(re != null && re.getEventType().getFields().size() == 6, "4 implicit + 2 user fields");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Experimental.E", 1);
-        RecordedEvent re = firstIn(p, "test.Experimental.E");
-        check(re != null && re.getEventType().getAnnotation(Experimental.class) != null, "Experimental survives round-trip");
-        check(re != null && re.getEventType().getFields().size() == 6, "4 implicit + 2 user fields");
-        Files.delete(p);
     }
 
 }

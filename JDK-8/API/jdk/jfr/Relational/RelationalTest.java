@@ -142,18 +142,21 @@ public class RelationalTest {
         check(vdOf(et, "plain").getAnnotation(PatientId.class) == null, "unannotated field absent");
         // 序列化后注解元素仍在（consumer 侧可见）
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Relational.E");
-            r.start();
-            RelEvent e = new RelEvent(); e.pid = "P123"; e.plain = "x"; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Relational.E");
+                r.start();
+                RelEvent e = new RelEvent(); e.pid = "P123"; e.plain = "x"; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Relational.E", 1);
+            RecordedEvent re = firstIn(p, "test.Relational.E");
+            check(re != null && "P123".equals(re.getString("pid")), "field value round-trip");
+            check(re != null && hasAnnElem(vdOf(re.getEventType(), "pid").getAnnotationElements(), PatientId.class.getName()), "custom relational survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Relational.E", 1);
-        RecordedEvent re = firstIn(p, "test.Relational.E");
-        check(re != null && "P123".equals(re.getString("pid")), "field value round-trip");
-        check(re != null && hasAnnElem(vdOf(re.getEventType(), "pid").getAnnotationElements(), PatientId.class.getName()), "custom relational survives round-trip");
-        Files.delete(p);
     }
 
 }

@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.ObjectReference conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ObjectReferenceTest
  */
 
@@ -122,7 +123,9 @@ public class ObjectReferenceTest {
     }
 
     static void deleteRecursive(java.nio.file.Path p) throws Exception {
-        java.nio.file.Files.walk(p).sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(p)) {
+            walk.sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        }
     }
 
     // ---- Part 1: white-box (structural) ----
@@ -168,8 +171,8 @@ public class ObjectReferenceTest {
             or.disableCollection();
             or.enableCollection();
             List<Field> fields = or.referenceType().fields();
-            check(or.getValues(fields).size() >= 0, "getValues callable");
-            check(or.referringObjects(0).size() >= 0, "referringObjects callable");
+            check(or.getValues(fields) != null, "getValues returns non-null list");
+            check(or.referringObjects(0) != null, "referringObjects returns non-null list");
             check(or.equals(or), "equals reflexive");
             check(or.hashCode() == or.hashCode(), "hashCode stable");
 

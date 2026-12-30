@@ -33,22 +33,25 @@ public class RecordedMethodTest {
 
     static void testBlackBox() throws Exception {
         if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
-        Path p = Files.createTempFile("rmd", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(ConsumerEvent.class);
-            r.start();
-            ConsumerEvent ev = new ConsumerEvent(); ev.message = "hello"; ev.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+        Path p = Files.createTempFile("rmd", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(ConsumerEvent.class);
+                r.start();
+                ConsumerEvent cev = new ConsumerEvent(); cev.message = "hello"; cev.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(ev != null, "found event");
         RecordedMethod m = ev.getStackTrace().getFrames().get(0).getMethod();
         check(m != null, "method present");
@@ -60,22 +63,25 @@ public class RecordedMethodTest {
 
     // ---- deepening: precise method identity from the committing frame ----
     static void testMethodIdentity() throws Exception {
-        Path p = Files.createTempFile("rmd2", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(ConsumerEvent.class).withStackTrace();
-            r.start();
-            ConsumerEvent ev = new ConsumerEvent(); ev.message = "deep"; ev.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+        Path p = Files.createTempFile("rmd2", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(ConsumerEvent.class).withStackTrace();
+                r.start();
+                ConsumerEvent cev = new ConsumerEvent(); cev.message = "deep"; cev.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(ev != null, "deep fixture event");
         RecordedMethod m = ev.getStackTrace().getFrames().get(0).getMethod();
         // the committing frame is the test-class method that called commit()

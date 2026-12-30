@@ -141,18 +141,21 @@ public class TransitionToTest {
         check(vdOf(et, "plain").getAnnotation(TransitionTo.class) == null, "unannotated field absent");
         // From/To 语义配对：同一事件两个字段分别标注互不干扰
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.TransitionTo.E");
-            r.start();
-            ToEvent e = new ToEvent(); e.newState = "B"; e.plain = "x"; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.TransitionTo.E");
+                r.start();
+                ToEvent e = new ToEvent(); e.newState = "B"; e.plain = "x"; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.TransitionTo.E", 1);
+            RecordedEvent re = firstIn(p, "test.TransitionTo.E");
+            check(re != null && "B".equals(re.getString("newState")), "string field round-trip");
+            check(re != null && vdOf(re.getEventType(), "newState").getAnnotation(TransitionTo.class) != null, "survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.TransitionTo.E", 1);
-        RecordedEvent re = firstIn(p, "test.TransitionTo.E");
-        check(re != null && "B".equals(re.getString("newState")), "string field round-trip");
-        check(re != null && vdOf(re.getEventType(), "newState").getAnnotation(TransitionTo.class) != null, "survives round-trip");
-        Files.delete(p);
     }
 
 }

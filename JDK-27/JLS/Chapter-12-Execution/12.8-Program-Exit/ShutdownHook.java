@@ -20,7 +20,12 @@ public class ShutdownHook {
                 "Child", f.getAbsolutePath())
                 .redirectErrorStream(true)
                 .start();
-        int exit = p.waitFor();
+        if (!p.waitFor(30, java.util.concurrent.TimeUnit.SECONDS)) {
+            p.destroyForcibly();
+            p.waitFor(10, java.util.concurrent.TimeUnit.SECONDS);
+            throw new AssertionError("child process timed out after 30s");
+        }
+        int exit = p.exitValue();
         if (exit != 0) throw new AssertionError("child exit: " + exit);
         String content = new String(Files.readAllBytes(f.toPath())).trim();
         f.delete();

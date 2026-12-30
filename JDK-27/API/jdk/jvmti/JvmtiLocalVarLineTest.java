@@ -7,6 +7,7 @@
  *          GetLocalVariableTable and GetLineNumberTable for a known method
  *          compiled with javac -g.
  * @library /lib
+ * @modules jdk.compiler
  * @run main/othervm JvmtiLocalVarLineTest
  */
 
@@ -294,32 +295,43 @@ public class JvmtiLocalVarLineTest {
 
     // ------------------------------------------------------------------
     public static void main(String[] args) throws Exception {
-        Path dir = Paths.get(System.getProperty("user.dir"));
-        Path agentSo = buildAgent(dir, "jvmtilocals");
-        compileProbe(dir, "LocalVarProbe", PROBE_SRC, "-g");
+        Path dir = Files.createTempDirectory("jvmti");
+        try {
+            Path agentSo = buildAgent(dir, "jvmtilocals");
+            compileProbe(dir, "LocalVarProbe", PROBE_SRC, "-g");
 
-        Path outFile = dir.resolve("agent.out");
-        String output = launchChild(dir, agentSo, outFile, "LocalVarProbe");
-        check(output.contains("probe-ok"), "debuggee main executed to completion");
+            Path outFile = dir.resolve("agent.out");
+            String output = launchChild(dir, agentSo, outFile, "LocalVarProbe");
+            check(output.contains("probe-ok"), "debuggee main executed to completion");
 
-        Map<String, String> props = parse(outFile);
-        check("yes".equals(prop(props, "onload")), "Agent_OnLoad invoked");
-        check("yes".equals(prop(props, "unload")), "Agent_OnUnload invoked at shutdown");
-        check(intProp(props, "addcaps.rc") == 0,
-                "AddCapabilities(local variables + line numbers) returns JVMTI_ERROR_NONE (0)");
+            Map<String, String> props = parse(outFile);
+            check("yes".equals(prop(props, "onload")), "Agent_OnLoad invoked");
+            check("yes".equals(prop(props, "unload")), "Agent_OnUnload invoked at shutdown");
+            check(intProp(props, "addcaps.rc") == 0,
+                    "AddCapabilities(local variables + line numbers) returns JVMTI_ERROR_NONE (0)");
 
-        check(intProp(props, "lvt.count") >= 4,
-                "GetLocalVariableTable reports at least 4 entries (a,b,c,s)");
-        String entries = prop(props, "lvt.entries");
-        check(entries.contains("a:I"), "local variable a has signature I (got " + entries + ")");
-        check(entries.contains("b:J"), "local variable b has signature J (got " + entries + ")");
-        check(entries.contains("c:D"), "local variable c has signature D (got " + entries + ")");
-        check(entries.contains("s:Ljava/lang/String;"),
-                "local variable s has signature Ljava/lang/String; (got " + entries + ")");
+            check(intProp(props, "lvt.count") >= 4,
+                    "GetLocalVariableTable reports at least 4 entries (a,b,c,s)");
+            String entries = prop(props, "lvt.entries");
+            check(entries.contains("a:I"), "local variable a has signature I (got " + entries + ")");
+            check(entries.contains("b:J"), "local variable b has signature J (got " + entries + ")");
+            check(entries.contains("c:D"), "local variable c has signature D (got " + entries + ")");
+            check(entries.contains("s:Ljava/lang/String;"),
+                    "local variable s has signature Ljava/lang/String; (got " + entries + ")");
 
-        check(intProp(props, "lnt.count") >= 1,
-                "GetLineNumberTable reports at least one entry");
+            check(intProp(props, "lnt.count") >= 1,
+                    "GetLineNumberTable reports at least one entry");
 
-        System.out.println("PASS (" + passed + " assertions)");
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    static void deleteTree(Path root) throws java.io.IOException {
+        if (root == null || !Files.exists(root)) return;
+        Files.walk(root).sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+            try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { }
+        });
     }
 }

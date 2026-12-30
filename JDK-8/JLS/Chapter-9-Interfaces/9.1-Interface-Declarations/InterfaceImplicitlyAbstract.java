@@ -14,11 +14,14 @@ public class InterfaceImplicitlyAbstract {
         passed++;
     }
 
-    interface I { void m(); }
+    interface Implicit { void m(); }
+    abstract interface Explicit { void m(); }
 
     public static void main(String[] args) {
-        check(Modifier.isAbstract(I.class.getModifiers()), "interface is implicitly abstract");
-        check(Modifier.isInterface(I.class.getModifiers()), "interface modifier set");
+        check(Modifier.isAbstract(Implicit.class.getModifiers()), "interface is implicitly abstract");
+        check(Modifier.isInterface(Implicit.class.getModifiers()), "interface modifier set");
+        check(Modifier.isAbstract(Explicit.class.getModifiers()), "redundant abstract modifier is accepted");
+        check(Modifier.isInterface(Explicit.class.getModifiers()), "explicitly abstract interface is still an interface");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

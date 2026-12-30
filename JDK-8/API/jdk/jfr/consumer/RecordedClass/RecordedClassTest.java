@@ -27,19 +27,22 @@ public class RecordedClassTest {
     }
 
     static RecordedEvent recordOne() throws Exception {
-        Path p = Files.createTempFile("rc8", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(E.class).withStackTrace();
-            r.start();
-            E e = new E(); e.cls = RecordedClassTest.class; e.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        for (RecordedEvent e : RecordingFile.readAllEvents(p)) {
-            if ("test.RecordedClass.E".equals(e.getEventType().getName())) { ev = e; break; }
+        Path p = Files.createTempFile("rc8", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(E.class).withStackTrace();
+                r.start();
+                E e = new E(); e.cls = RecordedClassTest.class; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            for (RecordedEvent e : RecordingFile.readAllEvents(p)) {
+                if ("test.RecordedClass.E".equals(e.getEventType().getName())) { ev = e; break; }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         return ev;
     }
 

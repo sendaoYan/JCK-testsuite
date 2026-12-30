@@ -152,18 +152,21 @@ public class ContentTypeTest {
         check(hasAnnElem(vd.getAnnotationElements(), TempUnit.class.getName()), "field elements contains custom contentType");
         check(vdOf(et, "plain").getAnnotation(TempUnit.class) == null, "unannotated field absent");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.ContentType.E");
-            r.start();
-            CTEvent e = new CTEvent(); e.t = 300; e.plain = 1; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.ContentType.E");
+                r.start();
+                CTEvent e = new CTEvent(); e.t = 300; e.plain = 1; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.ContentType.E", 1);
+            RecordedEvent re = firstIn(p, "test.ContentType.E");
+            check(re != null && re.getLong("t") == 300, "value round-trip");
+            check(re != null && hasAnnElem(vdOf(re.getEventType(), "t").getAnnotationElements(), TempUnit.class.getName()), "custom contentType survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.ContentType.E", 1);
-        RecordedEvent re = firstIn(p, "test.ContentType.E");
-        check(re != null && re.getLong("t") == 300, "value round-trip");
-        check(re != null && hasAnnElem(vdOf(re.getEventType(), "t").getAnnotationElements(), TempUnit.class.getName()), "custom contentType survives round-trip");
-        Files.delete(p);
     }
 
 }

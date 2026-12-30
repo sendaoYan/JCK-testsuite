@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.ClassType conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ClassTypeTest
  */
 
@@ -122,7 +123,9 @@ public class ClassTypeTest {
     }
 
     static void deleteRecursive(java.nio.file.Path p) throws Exception {
-        java.nio.file.Files.walk(p).sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(p)) {
+            walk.sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        }
     }
 
     // ---- Part 1: white-box (structural) ----
@@ -161,7 +164,7 @@ public class ClassTypeTest {
             check(ct.superclass() != null && "java.lang.Object".equals(ct.superclass().name()), "superclass");
             check(ct.interfaces().size() == 1 && "java.lang.Runnable".equals(ct.interfaces().get(0).name()), "interfaces");
             check(ct.allInterfaces().size() >= 1, "allInterfaces");
-            check(ct.subclasses().size() >= 0, "subclasses callable");
+            check(ct.subclasses() != null, "subclasses returns non-null list");
             Field f = target.fieldByName("VALUE");
             IntegerValue iv = vm.mirrorOf(99);
             ct.setValue(f, iv);

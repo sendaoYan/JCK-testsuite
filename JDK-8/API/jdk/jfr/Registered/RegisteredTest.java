@@ -153,20 +153,23 @@ public class RegisteredTest {
         // 重新注册后可录制（闭环）
         FlightRecorder.register(NotRegEvent.class);
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Registered.NR");
-            r.start();
-            NotRegEvent e = new NotRegEvent(); e.id = 8; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Registered.NR");
+                r.start();
+                NotRegEvent e = new NotRegEvent(); e.id = 8; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Registered.NR", 1);
+            // 默认 true：首次解析（getEventType）触发隐式注册
+            EventType auto = EventType.getEventType(AutoEvent.class);
+            check(auto != null, "default @Registered(true) resolves");
+            check(typeRegistered("test.Registered.Auto"), "auto-registered after first resolution");
+            check(auto != null && auto.getAnnotation(Registered.class) == null, "no explicit @Registered -> null readback");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Registered.NR", 1);
-        // 默认 true：首次解析（getEventType）触发隐式注册
-        EventType auto = EventType.getEventType(AutoEvent.class);
-        check(auto != null, "default @Registered(true) resolves");
-        check(typeRegistered("test.Registered.Auto"), "auto-registered after first resolution");
-        check(auto != null && auto.getAnnotation(Registered.class) == null, "no explicit @Registered -> null readback");
-        Files.delete(p);
     }
 
 }

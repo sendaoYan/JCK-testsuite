@@ -9,7 +9,8 @@ import static java.lang.Math.PI;
 
 public class SingleStaticImport {
     public static void main(String[] args) {
-        if (PI != Math.PI) throw new AssertionError("single static import of PI");
+        double pi = PI;   // non-final local: prevents constant folding of the check below
+        if (pi != Math.PI) throw new AssertionError("single static import of PI");
 
         System.out.println("PASS");
     }

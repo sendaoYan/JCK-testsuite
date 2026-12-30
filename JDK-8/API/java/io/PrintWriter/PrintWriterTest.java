@@ -261,7 +261,6 @@ public class PrintWriterTest {
         ProbeWriter w = new ProbeWriter().failAllWrites();
         PrintWriter pw = new PrintWriter(w);
         pw.print("gone");
-        check(true, "print survived underlying IOException");
         check(pw.checkError(), "checkError true after swallowed print failure");
         w.failWrite = false;
         pw.print("kept");
@@ -275,7 +274,6 @@ public class PrintWriterTest {
         w2.failFlush = true;
         pw2.print("x");
         pw2.flush();
-        check(true, "flush survived underlying flush IOException");
         check(pw2.checkError(), "checkError true after flush failure");
         // (c) every output path swallows: println, write(int), write(String),
         //     write(char[]), write(char[],int,int), write(String,int,int), append
@@ -322,22 +320,17 @@ public class PrintWriterTest {
         PrintWriter pw = new PrintWriter(w);
         pw.print("pre");
         pw.close();
-        check(true, "close survived underlying close IOException");
         check(w.closed, "underlying close() was invoked");
         check(pw.checkError(), "checkError true after close failure");
         // (b) after close every output op is swallowed and keeps the error set
+        // After close, every output op must not throw and must set/keep the error flag.
         pw.println("after");
-        check(true, "println after close does not throw");
         pw.print("p");
-        check(true, "print after close does not throw");
         pw.write('w');
-        check(true, "write after close does not throw");
         pw.flush();
-        check(true, "flush after close does not throw (sets error)");
         check(pw.checkError(), "post-close output sets checkError");
         // (c) second close retries the failed close and swallows again
         pw.close();
-        check(true, "second close after failing close does not throw");
         check(pw.checkError(), "repeated close keeps error set");
         // (d) clean double close is a no-op
         ProbeWriter w2 = new ProbeWriter();
@@ -345,7 +338,6 @@ public class PrintWriterTest {
         pw2.print("x");
         pw2.close();
         pw2.close();
-        check(true, "double close does not throw");
         check(w2.closed, "underlying closed via close()");
         check(!pw2.checkError(), "clean close leaves checkError false");
         // (e) try-with-resources closes the underlying writer

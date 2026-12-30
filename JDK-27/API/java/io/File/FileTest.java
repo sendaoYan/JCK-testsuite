@@ -500,7 +500,7 @@ public class FileTest {
             inTmp.deleteOnExit();
             inTmp.deleteOnExit();                          // idempotent
             new File(d, "nope").deleteOnExit();            // missing file: no exception
-            passed += 1;                                   // reaching here proves deleteOnExit safety
+            check(inTmp.exists(), "deleteOnExit registers but does not delete immediately");
         } finally {
             deleteRecursively(d);
         }

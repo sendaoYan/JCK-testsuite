@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.ClassLoaderReference conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ClassLoaderReferenceTest
  */
 
@@ -122,7 +123,9 @@ public class ClassLoaderReferenceTest {
     }
 
     static void deleteRecursive(java.nio.file.Path p) throws Exception {
-        java.nio.file.Files.walk(p).sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(p)) {
+            walk.sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        }
     }
 
     // ---- Part 1: white-box (structural) ----
@@ -151,8 +154,8 @@ public class ClassLoaderReferenceTest {
             ReferenceType target = waitPrepared(vm);
             ClassLoaderReference cl = target.classLoader();
             check(cl != null, "non-null");
-            check(cl.definedClasses().size() >= 0, "definedClasses callable");
-            check(cl.visibleClasses().size() >= 0, "visibleClasses callable");
+            check(cl.definedClasses() != null, "definedClasses returns non-null list");
+            check(cl.visibleClasses() != null, "visibleClasses returns non-null list");
             check(cl.uniqueID() > 0, "uniqueID");
 
         } finally { cleanup(vm); }

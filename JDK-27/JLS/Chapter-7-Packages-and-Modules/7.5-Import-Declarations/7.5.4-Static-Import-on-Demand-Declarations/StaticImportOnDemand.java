@@ -13,7 +13,8 @@ public class StaticImportOnDemand {
         double m = max(3.0, 4.0);
         if (d != 4.0) throw new AssertionError("sqrt");
         if (m != 4.0) throw new AssertionError("max");
-        if (PI != java.lang.Math.PI) throw new AssertionError("PI");
+        double pi = PI;   // non-final local: prevents constant folding of the check below
+        if (pi != java.lang.Math.PI) throw new AssertionError("PI");
 
         System.out.println("PASS");
     }

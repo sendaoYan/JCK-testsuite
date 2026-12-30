@@ -854,10 +854,13 @@ public class ThreadTest {
         });
         live.setDaemon(true);
         live.start();
-        long t2 = System.currentTimeMillis();
+        long t2 = System.nanoTime();
         live.join(80);
-        long waited = System.currentTimeMillis() - t2;
-        check(waited >= 80, "join(80) on live thread waited at least 80ms");
+        long waited = System.nanoTime() - t2;
+        // join(80) must not return immediately; measure with the monotonic clock
+        // and allow a small tolerance for timer granularity (Windows ~15.6ms)
+        // rather than asserting a zero-tolerance >= 80ms wall-clock difference.
+        check(waited >= 75_000_000L, "join(80) on live thread waited at least ~80ms");
         check(live.isAlive(), "thread still alive after timed-out join");
         // Negative/out-of-range timeout arguments are rejected, even on a dead thread.
         expectIAEMsg(() -> { try { dead.join(-1); } catch (InterruptedException e) { throw new RuntimeException(e); } },
@@ -877,9 +880,11 @@ public class ThreadTest {
         passed++; // sleep(0) is legal and returns immediately
         Thread.sleep(1);
         check(Thread.currentThread().isAlive(), "current thread alive after sleep(1)");
-        long t0 = System.currentTimeMillis();
+        long t0 = System.nanoTime();
         Thread.sleep(5, 500_000);
-        check(System.currentTimeMillis() - t0 >= 5, "sleep(5,500000) waits at least 5ms");
+        // sleep(5.5ms) must not return immediately; the monotonic clock avoids
+        // currentTimeMillis granularity under-reads (Windows ~15.6ms).
+        check(System.nanoTime() - t0 >= 4_000_000L, "sleep(5,500000) waits at least ~5ms");
         Thread.sleep(0, 0);
         passed++; // sleep(0,0) is legal
         expectIAEMsg(() -> doSleep(-1), "timeout value is negative", "sleep(-1) IAE message");

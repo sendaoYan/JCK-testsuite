@@ -141,18 +141,21 @@ public class TransitionFromTest {
         check(hasAnnElem(vd.getAnnotationElements(), "jdk.jfr.TransitionFrom"), "field elements contains TransitionFrom");
         check(vdOf(et, "plain").getAnnotation(TransitionFrom.class) == null, "unannotated field absent");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.TransitionFrom.E");
-            r.start();
-            FromEvent e = new FromEvent(); e.oldState = "A"; e.plain = "B"; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.TransitionFrom.E");
+                r.start();
+                FromEvent e = new FromEvent(); e.oldState = "A"; e.plain = "B"; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.TransitionFrom.E", 1);
+            RecordedEvent re = firstIn(p, "test.TransitionFrom.E");
+            check(re != null && "A".equals(re.getString("oldState")), "string field round-trip");
+            check(re != null && vdOf(re.getEventType(), "oldState").getAnnotation(TransitionFrom.class) != null, "survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.TransitionFrom.E", 1);
-        RecordedEvent re = firstIn(p, "test.TransitionFrom.E");
-        check(re != null && "A".equals(re.getString("oldState")), "string field round-trip");
-        check(re != null && vdOf(re.getEventType(), "oldState").getAnnotation(TransitionFrom.class) != null, "survives round-trip");
-        Files.delete(p);
     }
 
 }

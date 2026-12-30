@@ -64,11 +64,12 @@ public class LocalVariableTypeInfoTest {
             Label e = cob.newLabel();
             cob.localVariableType(2, "x", Signature.parseFrom("Ljava/util/List<Ljava/lang/String;>;"), s, e).labelBinding(s).labelBinding(e).return_();
         }));
-        LocalVariableTypeInfo i = ClassFile.of().parse(b).methods().get(0).code().get().findAttribute(Attributes.localVariableTypeTable()).get().localVariableTypes().get(0);
+        CodeAttribute code = ClassFile.of().parse(b).methods().get(0).findAttribute(Attributes.code()).get();
+        LocalVariableTypeInfo i = code.findAttribute(Attributes.localVariableTypeTable()).get().localVariableTypes().get(0);
         check(i.name().stringValue().equals("x"), "name");
         check(i.signature().stringValue().equals("Ljava/util/List<Ljava/lang/String;>;"), "signature");
         check(i.slot() == 2, "slot");
-        check(i.startPc() >= 0 && i.length() >= 0, "startPc/length");
+        check(i.startPc() + i.length() <= code.codeLength(), "startPc/length within code bounds");
 
     }
 

@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.source.tree.BinaryTree conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main BinaryTreeTest
  */
 

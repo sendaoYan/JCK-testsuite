@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary java.lang.Process conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ProcessTest
  */
 
@@ -282,7 +283,11 @@ public class ProcessTest {
         try (InputStream in = cj.getInputStream()) {
             while ((n = in.read(buf)) != -1) bos.write(buf, 0, n);
         }
-        check(cj.waitFor() == 0, "javac compiles helper sources: " + bos.toString("UTF-8").trim());
+        if (!cj.waitFor(120, java.util.concurrent.TimeUnit.SECONDS)) {
+            cj.destroyForcibly();
+            throw new AssertionError("javac compile helper did not exit within 120s");
+        }
+        check(cj.exitValue() == 0, "javac compiles helper sources: " + bos.toString("UTF-8").trim());
         check(new File(lcDir, "Sleeper.class").exists(), "Sleeper.class produced");
     }
 

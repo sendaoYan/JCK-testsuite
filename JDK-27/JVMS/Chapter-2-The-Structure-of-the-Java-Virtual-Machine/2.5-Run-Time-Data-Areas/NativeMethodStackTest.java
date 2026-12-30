@@ -19,6 +19,7 @@ import java.util.concurrent.TimeUnit;
 
 public class NativeMethodStackTest {
     static int passed;
+    static Path scratch;
 
     static void check(boolean cond, String msg) {
         if (!cond) throw new AssertionError(msg);
@@ -71,7 +72,8 @@ public class NativeMethodStackTest {
     }
 
     static void compileAndLoad() throws Exception {
-        Path dir = Paths.get(System.getProperty("user.dir"));
+        Path dir = Files.createTempDirectory("jck-native");
+        scratch = dir;
         Path cFile = dir.resolve("jcknstack.c");
         Path so = dir.resolve("libjcknstack.so");
         Files.write(cFile, C_SRC.getBytes("UTF-8"));
@@ -101,35 +103,46 @@ public class NativeMethodStackTest {
     }
 
     public static void main(String[] args) throws Exception {
-        if (!gccAvailable()) {
-            throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
-        }
-        compileAndLoad();
-
-        // 100 native frames and 100 Java frames interleave on the same thread;
-        // the native call ping(d) re-enters pong(d+1), so the terminal depth
-        // reported from the Java side is one past the requested depth.
-        check(ping(0) == DEPTH + 1,
-                "mutual native/Java recursion reaches depth " + (DEPTH + 1));
-        check(ping(DEPTH - 1) == DEPTH,
-                "a second recursion run reaches the expected depth");
-
-        // Unbounded mutual recursion exhausts the native method stack (or the
-        // Java stack, whichever limit is hit first); either way the failure
-        // surfaces as a catchable StackOverflowError propagating through the
-        // native frames.
-        boolean overflowed = false;
         try {
-            pingOverflow(0);
-        } catch (StackOverflowError expected) {
-            overflowed = true;
+            if (!gccAvailable()) {
+                throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
+            }
+            compileAndLoad();
+
+            // 100 native frames and 100 Java frames interleave on the same thread;
+            // the native call ping(d) re-enters pong(d+1), so the terminal depth
+            // reported from the Java side is one past the requested depth.
+            check(ping(0) == DEPTH + 1,
+                    "mutual native/Java recursion reaches depth " + (DEPTH + 1));
+            check(ping(DEPTH - 1) == DEPTH,
+                    "a second recursion run reaches the expected depth");
+
+            // Unbounded mutual recursion exhausts the native method stack (or the
+            // Java stack, whichever limit is hit first); either way the failure
+            // surfaces as a catchable StackOverflowError propagating through the
+            // native frames.
+            boolean overflowed = false;
+            try {
+                pingOverflow(0);
+            } catch (StackOverflowError expected) {
+                overflowed = true;
+            }
+            check(overflowed, "unbounded native/Java recursion throws StackOverflowError");
+
+            // The VM remains usable after the overflow.
+            check(ping(0) == DEPTH + 1, "native method stack works again after the overflow");
+            check(pong(DEPTH + 5) == DEPTH + 5, "pure Java side of the recursion still works");
+
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(scratch);
         }
-        check(overflowed, "unbounded native/Java recursion throws StackOverflowError");
+    }
 
-        // The VM remains usable after the overflow.
-        check(ping(0) == DEPTH + 1, "native method stack works again after the overflow");
-        check(pong(DEPTH + 5) == DEPTH + 5, "pure Java side of the recursion still works");
-
-        System.out.println("PASS (" + passed + " assertions)");
+    static void deleteTree(Path root) throws java.io.IOException {
+        if (root == null || !Files.exists(root)) return;
+        Files.walk(root).sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+            try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { }
+        });
     }
 }

@@ -139,18 +139,21 @@ public class PercentageTest {
         check(hasAnnElem(vd.getAnnotationElements(), "jdk.jfr.Percentage"), "field elements contains Percentage");
         check(vdOf(et, "plain").getAnnotation(Percentage.class) == null, "unannotated field absent");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Percentage.E");
-            r.start();
-            PctEvent e = new PctEvent(); e.ratio = 0.25f; e.plain = 3; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Percentage.E");
+                r.start();
+                PctEvent e = new PctEvent(); e.ratio = 0.25f; e.plain = 3; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Percentage.E", 1);
+            RecordedEvent re = firstIn(p, "test.Percentage.E");
+            check(re != null && re.getFloat("ratio") == 0.25f, "float field round-trip");
+            check(re != null && re.getEventType().getAnnotation(Percentage.class) != null, "survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Percentage.E", 1);
-        RecordedEvent re = firstIn(p, "test.Percentage.E");
-        check(re != null && re.getFloat("ratio") == 0.25f, "float field round-trip");
-        check(re != null && re.getEventType().getAnnotation(Percentage.class) != null, "survives round-trip");
-        Files.delete(p);
     }
 
 }

@@ -141,18 +141,21 @@ public class FrequencyTest {
         check(hasAnnElem(vd.getAnnotationElements(), "jdk.jfr.Frequency"), "field annotationElements contains Frequency");
         check(vdOf(et, "plain").getAnnotation(Frequency.class) == null, "unannotated field absent");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Frequency.E");
-            r.start();
-            FreqEvent e = new FreqEvent(); e.hz = 60; e.plain = 1; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Frequency.E");
+                r.start();
+                FreqEvent e = new FreqEvent(); e.hz = 60; e.plain = 1; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Frequency.E", 1);
+            RecordedEvent re = firstIn(p, "test.Frequency.E");
+            check(re != null && re.getLong("hz") == 60, "hz field round-trip");
+            check(re != null && vdOf(re.getEventType(), "hz").getAnnotation(Frequency.class) != null, "Frequency survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Frequency.E", 1);
-        RecordedEvent re = firstIn(p, "test.Frequency.E");
-        check(re != null && re.getLong("hz") == 60, "hz field round-trip");
-        check(re != null && vdOf(re.getEventType(), "hz").getAnnotation(Frequency.class) != null, "Frequency survives round-trip");
-        Files.delete(p);
     }
 
 }

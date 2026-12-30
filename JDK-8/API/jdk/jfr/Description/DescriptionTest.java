@@ -140,18 +140,21 @@ public class DescriptionTest {
         // 隐式字段的 Description（双侧实测文案）
         check("Thread in which event was committed in".equals(vdOf(et, "eventThread").getDescription()), "implicit eventThread description");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Description.E");
-            r.start();
-            DescEvent e = new DescEvent(); e.id = 9; e.empty = "v"; e.plain = 1; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Description.E");
+                r.start();
+                DescEvent e = new DescEvent(); e.id = 9; e.empty = "v"; e.plain = 1; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Description.E", 1);
+            RecordedEvent re = firstIn(p, "test.Description.E");
+            check(re != null && "event-level description".equals(re.getEventType().getDescription()), "description survives round-trip");
+            check(re != null && "field description".equals(vdOf(re.getEventType(), "id").getDescription()), "field description survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Description.E", 1);
-        RecordedEvent re = firstIn(p, "test.Description.E");
-        check(re != null && "event-level description".equals(re.getEventType().getDescription()), "description survives round-trip");
-        check(re != null && "field description".equals(vdOf(re.getEventType(), "id").getDescription()), "field description survives round-trip");
-        Files.delete(p);
     }
 
 }

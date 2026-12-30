@@ -67,7 +67,6 @@ public class MidiChannelTest {
                 ch.noteOn(60, 127);
                 ch.noteOff(60, 0);
                 ch.noteOff(61);
-                passed += 3; // note lifecycle silent
                 ch.setPolyPressure(62, 99);
                 check(ch.getPolyPressure(62) == 99, "poly pressure");
                 check(ch.getPolyPressure(61) == 0, "other note pressure 0");
@@ -85,7 +84,6 @@ public class MidiChannelTest {
                 ch.resetAllControllers();
                 check(ch.getController(7) == 100, "resetAllControllers restores GM default cc7=100");
                 ch.allSoundOff(); ch.allNotesOff();
-                passed += 2;
             } finally { syn.close(); }
         } catch (javax.sound.midi.MidiUnavailableException e) {
             throw new jtreg.SkippedException("no audio device/line available");

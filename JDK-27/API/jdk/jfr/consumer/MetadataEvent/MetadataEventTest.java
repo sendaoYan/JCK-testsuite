@@ -44,21 +44,24 @@ public class MetadataEventTest {
     }
 
     static void testViaFileStream() throws Exception {
-        Path f = Files.createTempFile("met", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(E.class);
-            r.start();
-            E e = new E(); e.id = 1; e.commit();
-            r.stop();
-            r.dump(f);
-        }
         final List<MetadataEvent> metas = new ArrayList<>();
-        try (EventStream es = EventStream.openFile(f)) {
-            es.onMetadata(metas::add);
-            es.onEvent(ev -> {});
-            es.start();
+        Path f = Files.createTempFile("met", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(E.class);
+                r.start();
+                E e = new E(); e.id = 1; e.commit();
+                r.stop();
+                r.dump(f);
+            }
+            try (EventStream es = EventStream.openFile(f)) {
+                es.onMetadata(metas::add);
+                es.onEvent(ev -> {});
+                es.start();
+            }
+        } finally {
+            Files.deleteIfExists(f);
         }
-        Files.deleteIfExists(f);
         check(metas.size() >= 1, "MetadataEvent delivered via onMetadata");
         MetadataEvent me = metas.get(0);
         List<EventType> types = me.getEventTypes();

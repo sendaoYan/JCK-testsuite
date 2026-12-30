@@ -44,21 +44,24 @@ public class RecordedObjectTest {
     // ---- original black-box smoke (kept verbatim) ----
     static void testBlackBoxOriginal() throws Exception {
         Path p = Files.createTempFile("ro", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(ConsumerEvent.class);
-            r.start();
-            ConsumerEvent c = new ConsumerEvent(); c.message = "hello"; c.commit();
-            r.stop();
-            r.dump(p);
-        }
-        RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(ConsumerEvent.class);
+                r.start();
+                ConsumerEvent c = new ConsumerEvent(); c.message = "hello"; c.commit();
+                r.stop();
+                r.dump(p);
             }
+            RecordedEvent ev = null;
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(ev != null, "found event");
         RecordedObject o = ev;
         check(o.hasField("message"), "hasField");
@@ -69,20 +72,23 @@ public class RecordedObjectTest {
 
     static void recordFixture() throws Exception {
         Path p = Files.createTempFile("rot", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(E.class).withStackTrace();
-            r.start();
-            E e = new E();
-            e.thr = Thread.currentThread();
-            e.cls = RecordedObjectTest.class;
-            e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(E.class).withStackTrace();
+                r.start();
+                E e = new E();
+                e.thr = Thread.currentThread();
+                e.cls = RecordedObjectTest.class;
+                e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            for (RecordedEvent cand : RecordingFile.readAllEvents(p)) {
+                if (cand.getEventType().getName().equals("test.RecordedObject.E")) { ev = cand; break; }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        for (RecordedEvent cand : RecordingFile.readAllEvents(p)) {
-            if (cand.getEventType().getName().equals("test.RecordedObject.E")) { ev = cand; break; }
-        }
-        Files.deleteIfExists(p);
     }
 
     static Throwable caught(Runnable r) {

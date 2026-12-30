@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.InterfaceType conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main InterfaceTypeTest
  */
 
@@ -122,7 +123,9 @@ public class InterfaceTypeTest {
     }
 
     static void deleteRecursive(java.nio.file.Path p) throws Exception {
-        java.nio.file.Files.walk(p).sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(p)) {
+            walk.sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        }
     }
 
     // ---- Part 1: white-box (structural) ----
@@ -153,9 +156,9 @@ public class InterfaceTypeTest {
             ReferenceType target = waitPrepared(vm);
             InterfaceType it = (InterfaceType) vm.classesByName("java.lang.Runnable").get(0);
             check(it != null, "Runnable interface found");
-            check(it.superinterfaces().size() >= 0, "superinterfaces callable");
-            check(it.subinterfaces().size() >= 0, "subinterfaces callable");
-            check(it.implementors().size() >= 0, "implementors callable");
+            check(it.superinterfaces() != null, "superinterfaces returns non-null list");
+            check(it.subinterfaces() != null, "subinterfaces returns non-null list");
+            check(it.implementors() != null, "implementors returns non-null list");
             check(it.methods().size() >= 1, "methods non-empty (run)");
             check("java.lang.Runnable".equals(it.name()), "name");
 

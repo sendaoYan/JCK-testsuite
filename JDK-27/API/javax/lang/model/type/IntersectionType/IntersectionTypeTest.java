@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.lang.model.type.IntersectionType conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main IntersectionTypeTest
  */
 

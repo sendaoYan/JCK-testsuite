@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.request.EventRequestManager conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main EventRequestManagerTest
  */
 
@@ -122,7 +123,9 @@ public class EventRequestManagerTest {
     }
 
     static void deleteRecursive(java.nio.file.Path p) throws Exception {
-        java.nio.file.Files.walk(p).sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(p)) {
+            walk.sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        }
     }
 
     // ---- Part 1: white-box (structural) ----
@@ -196,7 +199,7 @@ public class EventRequestManagerTest {
             check(erm.createMonitorWaitRequest() != null, "createMonitorWaitRequest");
             check(erm.createMonitorWaitedRequest() != null, "createMonitorWaitedRequest");
             check(erm.createVMDeathRequest() != null, "createVMDeathRequest");
-            check(erm.breakpointRequests().size() >= 0, "breakpointRequests callable");
+            check(erm.breakpointRequests() != null, "breakpointRequests returns non-null list");
             check(erm.classPrepareRequests().size() >= 1, "classPrepareRequests includes cpr");
             erm.deleteEventRequest(cpr);
             check(true, "deleteEventRequest callable");

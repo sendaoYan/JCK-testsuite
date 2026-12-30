@@ -157,17 +157,21 @@ public class NameTest {
         check(DefaultEvent.class.getName().equals(def.getName()), "default name is Class.getName(): " + def.getName());
         check(def.getAnnotation(Name.class) == null, "no @Name -> null readback");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Name.E");
-            r.start();
-            NamedEvent e = new NamedEvent(); e.id = 77; e.plain = 2; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Name.E");
+                r.start();
+                NamedEvent e = new NamedEvent(); e.id = 77; e.plain = 2; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Name.E", 1);
+            RecordedEvent re = firstIn(p, "test.Name.E");
+            check(re != null && re.getLong("identifier") == 77, "renamed field readable via consumer");
+            check(re != null && "test.Name.E".equals(re.getEventType().getName()), "name survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Name.E", 1);
-        RecordedEvent re = firstIn(p, "test.Name.E");
-        check(re != null && re.getLong("identifier") == 77, "renamed field readable via consumer");
-        check(re != null && "test.Name.E".equals(re.getEventType().getName()), "name survives round-trip");
         // 负例（27 侧实测）：全部非法名被忽略并回退为类二进制名（打 jfr warning，不抛异常）——与 8 侧 EIIE 相反
         String[] bads = {"BadEmptyEvent","BadSpaceEvent","BadLeadEvent","TrailEvent","DoubleEvent"};
         for (String bn : bads) {
@@ -178,16 +182,18 @@ public class NameTest {
         }
         // 回退名的事件可正常录制（负例不破坏录制链路）
         Path p2 = tmp();
-        try (Recording r = new Recording()) {
-            r.enable(BadSpaceEvent.class.getName());
-            r.start();
-            BadSpaceEvent e = new BadSpaceEvent(); e.id = 1; e.commit();
-            r.stop();
-            r.dump(p2);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(BadSpaceEvent.class.getName());
+                r.start();
+                BadSpaceEvent e = new BadSpaceEvent(); e.id = 1; e.commit();
+                r.stop();
+                r.dump(p2);
+            }
+            check(countIn(p2, BadSpaceEvent.class.getName()) == 1, "fallback-named event recordable");
+        } finally {
+            Files.delete(p2);
         }
-        check(countIn(p2, BadSpaceEvent.class.getName()) == 1, "fallback-named event recordable");
-        Files.delete(p2);
-        Files.delete(p);
     }
 
 }

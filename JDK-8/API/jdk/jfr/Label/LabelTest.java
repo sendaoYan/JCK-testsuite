@@ -145,19 +145,22 @@ public class LabelTest {
         check("Event Thread".equals(vdOf(et, "eventThread").getLabel()), "implicit eventThread label");
         check("Stack Trace".equals(vdOf(et, "stackTrace").getLabel()), "implicit stackTrace label");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Label.E");
-            r.start();
-            LabeledEvent e = new LabeledEvent(); e.id = 42; e.empty = ""; e.plain = 7; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Label.E");
+                r.start();
+                LabeledEvent e = new LabeledEvent(); e.id = 42; e.empty = ""; e.plain = 7; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Label.E", 1);
+            RecordedEvent re = firstIn(p, "test.Label.E");
+            check(re != null && "Hello".equals(re.getEventType().getLabel()), "label survives record-serialize-readback");
+            check(re != null && re.getLong("id") == 42 && "idL".equals(vdOf(re.getEventType(), "id").getLabel()), "field label survives round-trip");
+            check(re != null && "".equals(re.getString("empty")), "empty-string field value round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Label.E", 1);
-        RecordedEvent re = firstIn(p, "test.Label.E");
-        check(re != null && "Hello".equals(re.getEventType().getLabel()), "label survives record-serialize-readback");
-        check(re != null && re.getLong("id") == 42 && "idL".equals(vdOf(re.getEventType(), "id").getLabel()), "field label survives round-trip");
-        check(re != null && "".equals(re.getString("empty")), "empty-string field value round-trip");
-        Files.delete(p);
     }
 
 }

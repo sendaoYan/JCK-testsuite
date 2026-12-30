@@ -35,9 +35,12 @@ public class ThreadGroupTest {
         check(!c.isInterface(), "ThreadGroup is a class");
         check(Thread.UncaughtExceptionHandler.class.isAssignableFrom(c),
               "ThreadGroup implements UncaughtExceptionHandler");
-        c.getConstructor(String.class);
-        c.getConstructor(ThreadGroup.class, String.class);
-        passed += 2;
+        java.lang.reflect.Constructor<?> c1 = c.getConstructor(String.class);
+        check(java.util.Arrays.equals(c1.getParameterTypes(), new Class<?>[]{String.class}),
+              "String ctor parameter type");
+        java.lang.reflect.Constructor<?> c2 = c.getConstructor(ThreadGroup.class, String.class);
+        check(java.util.Arrays.equals(c2.getParameterTypes(), new Class<?>[]{ThreadGroup.class, String.class}),
+              "parent+name ctor parameter type");
     }
 
     // ===================== 契约深化（2026-11）=====================

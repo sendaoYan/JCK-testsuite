@@ -30,22 +30,25 @@ public class RecordedThreadGroupTest {
 
     static void testBlackBox() throws Exception {
         if (!FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
-        Path p = Files.createTempFile("rtg", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(ConsumerEvent.class);
-            r.start();
-            ConsumerEvent ev = new ConsumerEvent(); ev.message = "hello"; ev.commit();
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+        Path p = Files.createTempFile("rtg", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(ConsumerEvent.class);
+                r.start();
+                ConsumerEvent cev = new ConsumerEvent(); cev.message = "hello"; cev.commit();
+                r.stop();
+                r.dump(p);
             }
+            try (RecordingFile rf = new RecordingFile(p)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(ev != null, "found event");
         RecordedThreadGroup g = ev.getThread().getThreadGroup();
         check(g == null || g.getName() != null, "thread group name callable when present");
@@ -53,22 +56,25 @@ public class RecordedThreadGroupTest {
 
     // ---- deepening: real group hierarchy main -> system -> null via jdk.ThreadStart ----
     static void testGroupHierarchy() throws Exception {
-        Path p = Files.createTempFile("rtg2", ".jfr");
-        Thread named = new Thread(() -> {}, "rtg-named-thread");
-        try (Recording r = new Recording()) {
-            r.enable("jdk.ThreadStart");
-            r.start();
-            named.start();
-            named.join(3000);
-            r.stop();
-            r.dump(p);
-        }
         RecordedEvent start = null;
-        for (RecordedEvent e : RecordingFile.readAllEvents(p)) {
-            if (!"jdk.ThreadStart".equals(e.getEventType().getName())) continue;
-            if (e.getThread() != null && "rtg-named-thread".equals(e.getThread().getJavaName())) { start = e; break; }
+        Path p = Files.createTempFile("rtg2", ".jfr");
+        try {
+            Thread named = new Thread(() -> {}, "rtg-named-thread");
+            try (Recording r = new Recording()) {
+                r.enable("jdk.ThreadStart");
+                r.start();
+                named.start();
+                named.join(3000);
+                r.stop();
+                r.dump(p);
+            }
+            for (RecordedEvent e : RecordingFile.readAllEvents(p)) {
+                if (!"jdk.ThreadStart".equals(e.getEventType().getName())) continue;
+                if (e.getThread() != null && "rtg-named-thread".equals(e.getThread().getJavaName())) { start = e; break; }
+            }
+        } finally {
+            Files.deleteIfExists(p);
         }
-        Files.deleteIfExists(p);
         check(start != null, "jdk.ThreadStart captured for the named thread");
         String creatorGroup = Thread.currentThread().getThreadGroup().getName();
         RecordedThreadGroup g = start.getThread().getThreadGroup();
@@ -86,22 +92,25 @@ public class RecordedThreadGroupTest {
         check(cur == null, "group chain terminates at root (null parent)");
         check(g.toString() != null, "group toString non-null");
         // group of the committing thread (implicit eventThread) is also main
-        Path p2 = Files.createTempFile("rtg3", ".jfr");
-        try (Recording r = new Recording()) {
-            r.enable(ConsumerEvent.class);
-            r.start();
-            ConsumerEvent ev = new ConsumerEvent(); ev.message = "grp"; ev.commit();
-            r.stop();
-            r.dump(p2);
-        }
         RecordedEvent ev = null;
-        try (RecordingFile rf = new RecordingFile(p2)) {
-            while (rf.hasMoreEvents()) {
-                RecordedEvent e = rf.readEvent();
-                if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+        Path p2 = Files.createTempFile("rtg3", ".jfr");
+        try {
+            try (Recording r = new Recording()) {
+                r.enable(ConsumerEvent.class);
+                r.start();
+                ConsumerEvent cev = new ConsumerEvent(); cev.message = "grp"; cev.commit();
+                r.stop();
+                r.dump(p2);
             }
+            try (RecordingFile rf = new RecordingFile(p2)) {
+                while (rf.hasMoreEvents()) {
+                    RecordedEvent e = rf.readEvent();
+                    if ("com.test.ConsumerEvent".equals(e.getEventType().getName())) { ev = e; break; }
+                }
+            }
+        } finally {
+            Files.deleteIfExists(p2);
         }
-        Files.deleteIfExists(p2);
         check(ev != null, "implicit-channel fixture");
         RecordedThreadGroup mg = ev.getThread().getThreadGroup();
         check(mg != null && creatorGroup.equals(mg.getName()), "committing thread's group == creating thread's group");

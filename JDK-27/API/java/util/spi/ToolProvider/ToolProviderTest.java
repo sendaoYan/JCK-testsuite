@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary java.util.spi.ToolProvider conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ToolProviderTest
  */
 

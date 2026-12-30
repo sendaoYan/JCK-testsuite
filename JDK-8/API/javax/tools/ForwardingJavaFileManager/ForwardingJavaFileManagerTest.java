@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.tools.ForwardingJavaFileManager conformance: forwarding java file manager.
+ * @modules jdk.compiler
  * @run main ForwardingJavaFileManagerTest
  */
 

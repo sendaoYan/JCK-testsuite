@@ -61,7 +61,7 @@ public class BasicFileAttributesTest {
             BasicFileAttributes dattrs = Files.readAttributes(dir, BasicFileAttributes.class);
             check(dattrs.isDirectory(), "dir is directory");
             check(!dattrs.isRegularFile(), "dir not regular file");
-            check(dattrs.size() >= 0, "dir size non-negative");
+            check(dattrs.lastModifiedTime() != null && dattrs.creationTime() != null, "dir timestamps present");
 
             // attributes read with NOFOLLOW vs attributes of a link target (symlink platform-guarded)
             if (Files.getFileStore(dir).supportsFileAttributeView(

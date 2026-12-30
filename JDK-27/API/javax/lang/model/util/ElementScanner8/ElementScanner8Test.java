@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.lang.model.util.ElementScanner8 conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ElementScanner8Test
  */
 

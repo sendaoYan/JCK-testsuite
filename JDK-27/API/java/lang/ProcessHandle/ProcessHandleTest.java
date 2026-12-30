@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary java.lang.ProcessHandle conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main ProcessHandleTest
  */
 
@@ -363,8 +364,11 @@ public class ProcessHandleTest {
                 check(info.commandLine() != null && info.arguments() != null,
                       "commandLine/arguments Optionals exist where the platform omits them");
             }
-            check(info.user().isPresent(), "child user present");
-            check(sameUser(info.user().get()), "child user names user.name: " + info.user());
+            // user() is an Optional<String> per the spec: empty when the OS cannot
+            // resolve the owning account (e.g. a container running under an
+            // arbitrary UID with no passwd entry). Only assert the name when it
+            // is present; do not fail on an unresolvable account.
+            info.user().ifPresent(u -> check(sameUser(u), "child user names user.name: " + u));
             check(info.startInstant().isPresent(), "child startInstant present");
             check(info.totalCpuDuration().isPresent(), "child totalCpuDuration present");
         } finally {
@@ -378,8 +382,9 @@ public class ProcessHandleTest {
         } else {
             check(mine.commandLine() != null, "current commandLine Optional exists on Windows");
         }
-        check(mine.user().isPresent() && sameUser(mine.user().get()),
-              "current user names user.name: " + mine.user());
+        // user() is Optional per the spec; only assert the name when the OS can
+        // resolve the owning account (arbitrary-UID containers report empty).
+        mine.user().ifPresent(u -> check(sameUser(u), "current user names user.name: " + u));
         check(mine.startInstant().isPresent(), "current startInstant present");
     }
 

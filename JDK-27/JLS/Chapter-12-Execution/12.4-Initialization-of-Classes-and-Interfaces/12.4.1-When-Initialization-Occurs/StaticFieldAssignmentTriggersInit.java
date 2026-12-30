@@ -12,14 +12,17 @@ public class StaticFieldAssignmentTriggersInit {
         passed++;
     }
 
+    static boolean initialized;
+
     static class T {
         static int x;
-        static { check(true, "T initialized on static field assignment"); }
+        static { initialized = true; }
     }
 
     public static void main(String[] args) {
         T.x = 1;
         check(T.x == 1, "static field assigned");
+        check(initialized, "T initialized on static field assignment");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

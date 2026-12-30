@@ -8,6 +8,7 @@
  *          GetPotentialCapabilities, AddCapabilities and RelinquishCapabilities
  *          from the on-load phase.
  * @library /lib
+ * @modules jdk.compiler
  * @run main/othervm JvmtiEnvTest
  */
 
@@ -267,37 +268,48 @@ public class JvmtiEnvTest {
 
     // ------------------------------------------------------------------
     public static void main(String[] args) throws Exception {
-        Path dir = Paths.get(System.getProperty("user.dir"));
-        Path agentSo = buildAgent(dir, "jvmtienv");
-        compileProbe(dir, "EnvProbe", PROBE_SRC);
+        Path dir = Files.createTempDirectory("jvmti");
+        try {
+            Path agentSo = buildAgent(dir, "jvmtienv");
+            compileProbe(dir, "EnvProbe", PROBE_SRC);
 
-        Path outFile = dir.resolve("agent.out");
-        String output = launchChild(dir, agentSo, outFile, "EnvProbe");
-        check(output.contains("probe-ok"), "debuggee main executed to completion");
+            Path outFile = dir.resolve("agent.out");
+            String output = launchChild(dir, agentSo, outFile, "EnvProbe");
+            check(output.contains("probe-ok"), "debuggee main executed to completion");
 
-        Map<String, String> props = parse(outFile);
-        check("yes".equals(prop(props, "onload")), "Agent_OnLoad invoked");
-        check("yes".equals(prop(props, "unload")), "Agent_OnUnload invoked at shutdown");
+            Map<String, String> props = parse(outFile);
+            check("yes".equals(prop(props, "onload")), "Agent_OnLoad invoked");
+            check("yes".equals(prop(props, "unload")), "Agent_OnUnload invoked at shutdown");
 
-        int version = intProp(props, "version");
-        check(version > 0, "GetVersionNumber non-zero (got " + version + ")");
-        check((version & 0xFF000000) == 0x30000000,
-                "GetVersionNumber JVMTI kind byte 0x30 (got 0x" + Integer.toHexString(version) + ")");
+            int version = intProp(props, "version");
+            check(version > 0, "GetVersionNumber non-zero (got " + version + ")");
+            check((version & 0xFF000000) == 0x30000000,
+                    "GetVersionNumber JVMTI kind byte 0x30 (got 0x" + Integer.toHexString(version) + ")");
 
-        int phase = intProp(props, "phase");
-        check(phase == 1, "GetPhase returns JVMTI_PHASE_ONLOAD (1) in Agent_OnLoad (got " + phase + ")");
+            int phase = intProp(props, "phase");
+            check(phase == 1, "GetPhase returns JVMTI_PHASE_ONLOAD (1) in Agent_OnLoad (got " + phase + ")");
 
-        check(intProp(props, "cap.potential.tag") == 1,
-                "GetPotentialCapabilities: can_tag_objects is potentially available");
-        check(intProp(props, "cap.add.rc") == 0,
-                "AddCapabilities(can_tag_objects) returns JVMTI_ERROR_NONE (0)");
-        check(intProp(props, "cap.after.add.tag") == 1,
-                "GetCapabilities: can_tag_objects enabled after AddCapabilities");
-        check(intProp(props, "cap.relinquish.rc") == 0,
-                "RelinquishCapabilities(can_tag_objects) returns JVMTI_ERROR_NONE (0)");
-        check(intProp(props, "cap.after.relinquish.tag") == 0,
-                "GetCapabilities: can_tag_objects disabled after RelinquishCapabilities");
+            check(intProp(props, "cap.potential.tag") == 1,
+                    "GetPotentialCapabilities: can_tag_objects is potentially available");
+            check(intProp(props, "cap.add.rc") == 0,
+                    "AddCapabilities(can_tag_objects) returns JVMTI_ERROR_NONE (0)");
+            check(intProp(props, "cap.after.add.tag") == 1,
+                    "GetCapabilities: can_tag_objects enabled after AddCapabilities");
+            check(intProp(props, "cap.relinquish.rc") == 0,
+                    "RelinquishCapabilities(can_tag_objects) returns JVMTI_ERROR_NONE (0)");
+            check(intProp(props, "cap.after.relinquish.tag") == 0,
+                    "GetCapabilities: can_tag_objects disabled after RelinquishCapabilities");
 
-        System.out.println("PASS (" + passed + " assertions)");
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    static void deleteTree(Path root) throws java.io.IOException {
+        if (root == null || !Files.exists(root)) return;
+        Files.walk(root).sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+            try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { }
+        });
     }
 }

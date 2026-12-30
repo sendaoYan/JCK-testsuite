@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.source.tree.TryTree conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main TryTreeTest
  */
 

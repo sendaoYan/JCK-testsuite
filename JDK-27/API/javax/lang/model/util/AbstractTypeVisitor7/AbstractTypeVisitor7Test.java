@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.lang.model.util.AbstractTypeVisitor7 conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main AbstractTypeVisitor7Test
  */
 

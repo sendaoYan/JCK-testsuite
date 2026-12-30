@@ -231,7 +231,7 @@ public class UnmarshallerTest {
         } catch (UnmarshalException e) {
             check(true, "handler returning false turns event into UnmarshalException");
         }
-        check(reject.events.size() >= 0, "events observed: " + reject.events.size() + " (measured)");
+        check(!reject.events.isEmpty(), "handler recorded the unexpected-root event");
         for (ValidationEvent ev : reject.events) {
             check(ev.getSeverity() == ValidationEvent.ERROR || ev.getSeverity() == ValidationEvent.FATAL_ERROR,
                   "unexpected-element event severity is ERROR/FATAL, got " + ev.getSeverity());

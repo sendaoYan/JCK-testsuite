@@ -103,11 +103,11 @@ public class NodeChangeListenerTest {
             n.addNodeChangeListener(l);
             java.util.prefs.Preferences c = n.node("kid");
             java.util.prefs.Preferences.userRoot().flush();
-            for (int i = 0; i < 100 && added[0] == 0; i++) Thread.sleep(20);
+            awaitCount(added);
             check(added[0] >= 1, "childAdded callback invoked");
             c.removeNode();
             java.util.prefs.Preferences.userRoot().flush();
-            for (int i = 0; i < 100 && removed[0] == 0; i++) Thread.sleep(20);
+            awaitCount(removed);
             check(removed[0] >= 1, "childRemoved callback invoked");
             // 移除监听器（已注册）不抛
             n.removeNodeChangeListener(l);
@@ -115,6 +115,15 @@ public class NodeChangeListenerTest {
         } finally {
             try { n.removeNode(); } catch (Exception ignore) { }
         }
+    }
+
+    // Poll until the asynchronous NodeChangeListener delivery lands. Preference
+    // events are dispatched on the JDK's background event thread, so wait on a
+    // generous 30s deadline rather than the old fixed 100 x 20ms = 2s budget,
+    // which timed out on Windows/NFS and under load.
+    static void awaitCount(int[] c) throws InterruptedException {
+        long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(30);
+        while (c[0] == 0 && System.nanoTime() < deadline) Thread.sleep(20);
     }
 
     public static void main(String[] args) throws Exception {

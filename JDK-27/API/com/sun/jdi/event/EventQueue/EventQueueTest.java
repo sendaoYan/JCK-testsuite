@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.event.EventQueue conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main EventQueueTest
  */
 
@@ -122,7 +123,9 @@ public class EventQueueTest {
     }
 
     static void deleteRecursive(java.nio.file.Path p) throws Exception {
-        java.nio.file.Files.walk(p).sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        try (java.util.stream.Stream<java.nio.file.Path> walk = java.nio.file.Files.walk(p)) {
+            walk.sorted(java.util.Comparator.reverseOrder()).forEach(x -> { try { java.nio.file.Files.delete(x); } catch (Exception e) {} });
+        }
     }
 
     // ---- Part 1: white-box (structural) ----
@@ -151,7 +154,7 @@ public class EventQueueTest {
             check(q != null, "non-null");
             check(q.virtualMachine() == vm, "virtualMachine");
             EventSet es = q.remove(1);
-            check(es == null || es.size() >= 0, "remove(timeout) returns null or EventSet");
+            check(es == null, "remove(timeout) returns null when no event is requested");
 
         } finally { cleanup(vm); }
 

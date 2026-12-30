@@ -4,6 +4,7 @@
  *          abstract methods, concrete waitFor(timeout)/destroyForcibly/isAlive)
  *          + black-box behavior via an in-memory mock and one trivial real
  *          process (stdout, exit status, isAlive, destroyForcibly).
+ * @modules jdk.compiler
  * @run main ProcessTest
  */
 
@@ -177,7 +178,11 @@ public class ProcessTest {
                 new File(lcDir, "Cat.java").getAbsolutePath())
             .redirectErrorStream(true).start();
         String cjo = new String(readAll(cj.getInputStream()), "UTF-8");
-        check(cj.waitFor() == 0, "javac compiles helper sources: " + cjo.trim());
+        if (!cj.waitFor(120, java.util.concurrent.TimeUnit.SECONDS)) {
+            cj.destroyForcibly();
+            throw new AssertionError("javac compile helper did not exit within 120s");
+        }
+        check(cj.exitValue() == 0, "javac compiles helper sources: " + cjo.trim());
         check(new File(lcDir, "Sleeper.class").exists(), "Sleeper.class produced");
     }
 

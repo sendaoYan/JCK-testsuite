@@ -70,7 +70,7 @@ public class DOMLocatorTest {
         check(loc.getLineNumber() >= 2, "line number points at the offending line");
         check(loc.getColumnNumber() >= 1, "column number is 1-based positive");
         check(loc.getUtf16Offset() >= 0, "utf16 offset non-negative when known");
-        check(loc.getUri() == null || loc.getUri().length() >= 0, "uri null or a string");
+        check(loc.getUri() == null || loc.getUri().length() > 0, "uri null or non-empty when present");
         // byte offset: -1 when the input was character-based
         boolean byteKnown = loc.getByteOffset() != -1;
         check(!byteKnown || loc.getByteOffset() >= 0, "byte offset either -1 (unknown) or non-negative");

@@ -146,18 +146,21 @@ public class ContextualTest {
         check(vdOf(et, "plain").getAnnotation(Contextual.class) == null, "unannotated field absent");
         check(!hasAnnElem(vdOf(et, "plain").getAnnotationElements(), "jdk.jfr.Contextual"), "unannotated elements absent");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.Contextual.E");
-            r.start();
-            CtxEvent e = new CtxEvent(); e.who = "main"; e.w2 = 1; e.plain = "x"; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.Contextual.E");
+                r.start();
+                CtxEvent e = new CtxEvent(); e.who = "main"; e.w2 = 1; e.plain = "x"; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.Contextual.E", 1);
+            RecordedEvent re = firstIn(p, "test.Contextual.E");
+            check(re != null && "main".equals(re.getString("who")), "string field round-trip");
+            check(re != null && hasAnnElem(vdOf(re.getEventType(), "who").getAnnotationElements(), "jdk.jfr.Contextual"), "Contextual survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.Contextual.E", 1);
-        RecordedEvent re = firstIn(p, "test.Contextual.E");
-        check(re != null && "main".equals(re.getString("who")), "string field round-trip");
-        check(re != null && hasAnnElem(vdOf(re.getEventType(), "who").getAnnotationElements(), "jdk.jfr.Contextual"), "Contextual survives round-trip");
-        Files.delete(p);
     }
 
 }

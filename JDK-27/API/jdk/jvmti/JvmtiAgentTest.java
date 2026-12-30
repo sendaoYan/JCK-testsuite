@@ -7,6 +7,7 @@
  *          Agent_OnLoad/Agent_OnUnload, GetVersionNumber, GetClassSignature /
  *          GetClassStatus at ClassPrepare, and GetThreadInfo.
  * @library /lib
+ * @modules jdk.compiler
  * @run main/othervm JvmtiAgentTest
  */
 
@@ -176,71 +177,75 @@ public class JvmtiAgentTest {
 
     // ------------------------------------------------------------------
     public static void main(String[] args) throws Exception {
-        Path dir = Paths.get(System.getProperty("user.dir"));
-        Path agentSo;
-        String nativepath = System.getProperty("test.nativepath");
-        if (nativepath != null) {
-            Path pre = Paths.get(nativepath).resolve("libjvmtiagent.so");
-            if (!Files.exists(pre))
-                throw new AssertionError("test.nativepath set but no libjvmtiagent.so (run: make native)");
-            agentSo = pre.toAbsolutePath();
-        } else {
-            if (!gccAvailable())
-                throw new jtreg.SkippedException("no C compiler (gcc) available; JVMTI agent cannot be built");
-            Path cFile = dir.resolve("jvmtiagent.c");
-            Files.write(cFile, AGENT_SRC.getBytes("UTF-8"));
-            agentSo = dir.resolve("libjvmtiagent.so");
-            Path inc = jdkHome().resolve("include");
-            ProcessBuilder pb = new ProcessBuilder("gcc", "-shared", "-fPIC",
-                    "-I" + inc, "-I" + inc.resolve("linux"),
-                    "-o", agentSo.toString(), cFile.toString());
-            runCollect(pb);
+        Path dir = Files.createTempDirectory("jvmti");
+        try {
+            Path agentSo;
+            String nativepath = System.getProperty("test.nativepath");
+            if (nativepath != null) {
+                Path pre = Paths.get(nativepath).resolve("libjvmtiagent.so");
+                if (!Files.exists(pre))
+                    throw new AssertionError("test.nativepath set but no libjvmtiagent.so (run: make native)");
+                agentSo = pre.toAbsolutePath();
+            } else {
+                if (!gccAvailable())
+                    throw new jtreg.SkippedException("no C compiler (gcc) available; JVMTI agent cannot be built");
+                Path cFile = dir.resolve("jvmtiagent.c");
+                Files.write(cFile, AGENT_SRC.getBytes("UTF-8"));
+                agentSo = dir.resolve("libjvmtiagent.so");
+                Path inc = jdkHome().resolve("include");
+                ProcessBuilder pb = new ProcessBuilder("gcc", "-shared", "-fPIC",
+                        "-I" + inc, "-I" + inc.resolve("linux"),
+                        "-o", agentSo.toString(), cFile.toString());
+                runCollect(pb);
+            }
+
+            // Compile the child's probe class with the JDK under test's javac.
+            Path probeFile = dir.resolve("AgentProbe.java");
+            Files.write(probeFile, PROBE_SRC.getBytes("UTF-8"));
+            runCollect(new ProcessBuilder(javacBinary().toString(),
+                    "-d", dir.toString(), probeFile.toString()));
+
+            // Launch the child with the agent; the agent writes key=value lines here.
+            Path outFile = dir.resolve("agent.out");
+            Files.deleteIfExists(outFile);
+            ProcessBuilder child = new ProcessBuilder(javaBinary().toString(),
+                    "-agentpath:" + agentSo + "=" + outFile,
+                    "-cp", dir.toString(), "AgentProbe");
+            child.redirectErrorStream(true);
+            Process p = child.start();
+            byte[] childOut = readAll(p.getInputStream());
+            if (!p.waitFor(120, TimeUnit.SECONDS)) {
+                p.destroyForcibly();
+                throw new AssertionError("child JVM did not finish within 120s");
+            }
+            String output = new String(childOut, "UTF-8");
+            check(p.exitValue() == 0, "child JVM exits cleanly (rc=" + p.exitValue()
+                    + " output=" + output + ")");
+
+            Map<String, String> props = parse(outFile);
+            check(props.size() == 7, "agent recorded all 7 observations (got " + props.size() + ")");
+            check("yes".equals(prop(props, "onload")), "Agent_OnLoad invoked");
+            check("yes".equals(prop(props, "unload")), "Agent_OnUnload invoked at shutdown");
+
+            int version = intProp(props, "version");
+            check(version > 0, "GetVersionNumber non-zero (got " + version + ")");
+            check((version & 0xFF000000) == 0x30000000,
+                    "GetVersionNumber JVMTI kind byte 0x30 (got 0x" + Integer.toHexString(version) + ")");
+
+            check("LAgentProbe;".equals(prop(props, "class.signature")),
+                    "GetClassSignature returns the JNI descriptor LAgentProbe;");
+            int status = intProp(props, "class.status");
+            check((status & 0x2) != 0, "GetClassStatus PREPARED bit set at ClassPrepare (status=" + status + ")");
+            check((status & 0x4) == 0, "GetClassStatus INITIALIZED bit clear at ClassPrepare (status=" + status + ")");
+
+            check("main".equals(prop(props, "thread.name")), "GetThreadInfo thread name is main");
+            check("5".equals(prop(props, "thread.priority")), "GetThreadInfo priority is NORM_PRIORITY=5");
+            check(output.contains("probe-ok"), "debuggee main executed to completion");
+
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(dir);
         }
-
-        // Compile the child's probe class with the JDK under test's javac.
-        Path probeFile = dir.resolve("AgentProbe.java");
-        Files.write(probeFile, PROBE_SRC.getBytes("UTF-8"));
-        runCollect(new ProcessBuilder(javacBinary().toString(),
-                "-d", dir.toString(), probeFile.toString()));
-
-        // Launch the child with the agent; the agent writes key=value lines here.
-        Path outFile = dir.resolve("agent.out");
-        Files.deleteIfExists(outFile);
-        ProcessBuilder child = new ProcessBuilder(javaBinary().toString(),
-                "-agentpath:" + agentSo + "=" + outFile,
-                "-cp", dir.toString(), "AgentProbe");
-        child.redirectErrorStream(true);
-        Process p = child.start();
-        byte[] childOut = readAll(p.getInputStream());
-        if (!p.waitFor(120, TimeUnit.SECONDS)) {
-            p.destroyForcibly();
-            throw new AssertionError("child JVM did not finish within 120s");
-        }
-        String output = new String(childOut, "UTF-8");
-        check(p.exitValue() == 0, "child JVM exits cleanly (rc=" + p.exitValue()
-                + " output=" + output + ")");
-
-        Map<String, String> props = parse(outFile);
-        check(props.size() == 7, "agent recorded all 7 observations (got " + props.size() + ")");
-        check("yes".equals(prop(props, "onload")), "Agent_OnLoad invoked");
-        check("yes".equals(prop(props, "unload")), "Agent_OnUnload invoked at shutdown");
-
-        int version = intProp(props, "version");
-        check(version > 0, "GetVersionNumber non-zero (got " + version + ")");
-        check((version & 0xFF000000) == 0x30000000,
-                "GetVersionNumber JVMTI kind byte 0x30 (got 0x" + Integer.toHexString(version) + ")");
-
-        check("LAgentProbe;".equals(prop(props, "class.signature")),
-                "GetClassSignature returns the JNI descriptor LAgentProbe;");
-        int status = intProp(props, "class.status");
-        check((status & 0x2) != 0, "GetClassStatus PREPARED bit set at ClassPrepare (status=" + status + ")");
-        check((status & 0x4) == 0, "GetClassStatus INITIALIZED bit clear at ClassPrepare (status=" + status + ")");
-
-        check("main".equals(prop(props, "thread.name")), "GetThreadInfo thread name is main");
-        check("5".equals(prop(props, "thread.priority")), "GetThreadInfo priority is NORM_PRIORITY=5");
-        check(output.contains("probe-ok"), "debuggee main executed to completion");
-
-        System.out.println("PASS (" + passed + " assertions)");
     }
 
     // ------------------------------------------------------------------
@@ -263,5 +268,12 @@ public class JvmtiAgentTest {
             m.put(line.substring(0, eq), line.substring(eq + 1));
         }
         return m;
+    }
+
+    static void deleteTree(Path root) throws java.io.IOException {
+        if (root == null || !Files.exists(root)) return;
+        Files.walk(root).sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+            try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { }
+        });
     }
 }

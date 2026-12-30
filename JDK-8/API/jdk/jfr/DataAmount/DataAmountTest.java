@@ -144,18 +144,21 @@ public class DataAmountTest {
         check(vdOf(et, "plain").getAnnotation(DataAmount.class) == null, "unannotated field null");
         check("bogus".equals(vdOf(et, "bogus").getAnnotation(DataAmount.class).value()), "bogus value retained raw, no exception");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.DataAmount.E");
-            r.start();
-            DAEvent e = new DAEvent(); e.bytes = 4096; e.bits = 8; e.bogus = 1; e.plain = 2; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.DataAmount.E");
+                r.start();
+                DAEvent e = new DAEvent(); e.bytes = 4096; e.bits = 8; e.bogus = 1; e.plain = 2; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.DataAmount.E", 1);
+            RecordedEvent re = firstIn(p, "test.DataAmount.E");
+            check(re != null && re.getLong("bytes") == 4096, "value round-trip");
+            check(re != null && "BYTES".equals(vdOf(re.getEventType(), "bytes").getAnnotation(DataAmount.class).value()), "DataAmount survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.DataAmount.E", 1);
-        RecordedEvent re = firstIn(p, "test.DataAmount.E");
-        check(re != null && re.getLong("bytes") == 4096, "value round-trip");
-        check(re != null && "BYTES".equals(vdOf(re.getEventType(), "bytes").getAnnotation(DataAmount.class).value()), "DataAmount survives round-trip");
-        Files.delete(p);
     }
 
 }

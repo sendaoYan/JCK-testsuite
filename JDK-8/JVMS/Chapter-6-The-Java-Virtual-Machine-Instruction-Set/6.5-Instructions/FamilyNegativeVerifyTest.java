@@ -21,7 +21,7 @@ public class FamilyNegativeVerifyTest {
     // One class per verifier failure; each is loaded and expected to fail
     // linking with VerifyError.
     static final String[] BAD_CLASSES = {
-        "IloadOnLongLocal", "LstoreIntoInt", "D2iOnLong",
+        "IloadOnLongLocal", "LstoreOutOfRange", "D2iOnLong",
         "FcmplOnLong", "DcmpgUnderflow", "IfAcmpeqOnInt",
         "TableswitchUnderflow", "LookupswitchOnLong",
         "IastoreOnLongArray", "ArraylengthOnInt", "NewarrayLongCount",

@@ -7,23 +7,34 @@
  */
 
 public class MultiplicativeOperators {
+    static int passed = 0;
+    static void check(boolean cond, String msg) {
+        if (!cond) throw new AssertionError(msg);
+        passed++;
+    }
+
+    // Route operands through method calls so the operations are evaluated at
+    // run time instead of being constant-folded by javac.
+    static int v(int x) { return x; }
+    static double vd(double d) { return d; }
+
     public static void main(String[] args) {
-        if (6 * 7 != 42) throw new AssertionError("*");
-        if (7 / 2 != 3) throw new AssertionError("7 / 2");
-        if (-7 / 2 != -3) throw new AssertionError("-7 / 2 (truncate toward zero)");
-        if (7 % 2 != 1) throw new AssertionError("7 % 2");
-        if (-7 % 2 != -1) throw new AssertionError("-7 % 2 (sign of dividend)");
-        if (7 % -2 != 1) throw new AssertionError("7 % -2 (sign of dividend)");
+        check(v(6) * v(7) == 42, "*");
+        check(v(7) / v(2) == 3, "7 / 2");
+        check(v(-7) / v(2) == -3, "-7 / 2 (truncate toward zero)");
+        check(v(7) % v(2) == 1, "7 % 2");
+        check(v(-7) % v(2) == -1, "-7 % 2 (sign of dividend)");
+        check(v(7) % v(-2) == 1, "7 % -2 (sign of dividend)");
 
         try {
-            int x = 1 / 0;
+            int x = v(1) / v(0);
             throw new AssertionError("1/0 did not throw");
         } catch (ArithmeticException e) {
-            // expected
+            check(true, "int division by zero throws");
         }
 
-        if (7.0 / 2 != 3.5) throw new AssertionError("floating-point division");
+        check(vd(7.0) / v(2) == 3.5, "floating-point division");
 
-        System.out.println("PASS");
+        System.out.println("PASS (" + passed + " assertions)");
     }
 }

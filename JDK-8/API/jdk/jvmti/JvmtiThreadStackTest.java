@@ -7,6 +7,7 @@
  *          GetAllThreads, GetThreadInfo, GetFrameCount and GetStackTrace on the
  *          current thread.
  * @library /lib
+ * @modules jdk.compiler
  * @run main/othervm JvmtiThreadStackTest
  */
 
@@ -289,32 +290,43 @@ public class JvmtiThreadStackTest {
 
     // ------------------------------------------------------------------
     public static void main(String[] args) throws Exception {
-        Path dir = Paths.get(System.getProperty("user.dir"));
-        Path agentSo = buildAgent(dir, "jvmtistack");
-        compileProbe(dir, "StackProbe", PROBE_SRC);
+        Path dir = Files.createTempDirectory("jvmti");
+        try {
+            Path agentSo = buildAgent(dir, "jvmtistack");
+            compileProbe(dir, "StackProbe", PROBE_SRC);
 
-        Path outFile = dir.resolve("agent.out");
-        String output = launchChild(dir, agentSo, outFile, "StackProbe");
-        check(output.contains("probe-ok"), "debuggee main executed to completion");
+            Path outFile = dir.resolve("agent.out");
+            String output = launchChild(dir, agentSo, outFile, "StackProbe");
+            check(output.contains("probe-ok"), "debuggee main executed to completion");
 
-        Map<String, String> props = parse(outFile);
-        check("yes".equals(prop(props, "onload")), "Agent_OnLoad invoked");
-        check("yes".equals(prop(props, "unload")), "Agent_OnUnload invoked at shutdown");
+            Map<String, String> props = parse(outFile);
+            check("yes".equals(prop(props, "onload")), "Agent_OnLoad invoked");
+            check("yes".equals(prop(props, "unload")), "Agent_OnUnload invoked at shutdown");
 
-        check(intProp(props, "threads.count") >= 1, "GetAllThreads returns at least one thread");
-        check("yes".equals(prop(props, "found.main")), "GetAllThreads includes a thread named main");
+            check(intProp(props, "threads.count") >= 1, "GetAllThreads returns at least one thread");
+            check("yes".equals(prop(props, "found.main")), "GetAllThreads includes a thread named main");
 
-        check("main".equals(prop(props, "current.name")), "GetThreadInfo current thread name is main");
-        check(intProp(props, "current.priority") == 5, "GetThreadInfo current thread priority is 5");
-        check(intProp(props, "current.daemon") == 0, "GetThreadInfo current thread is not a daemon");
+            check("main".equals(prop(props, "current.name")), "GetThreadInfo current thread name is main");
+            check(intProp(props, "current.priority") == 5, "GetThreadInfo current thread priority is 5");
+            check(intProp(props, "current.daemon") == 0, "GetThreadInfo current thread is not a daemon");
 
-        check(intProp(props, "frame.count") >= 2, "GetFrameCount reports at least leaf+main frames");
-        check(intProp(props, "stack.count") >= 2, "GetStackTrace reports at least leaf+main frames");
+            check(intProp(props, "frame.count") >= 2, "GetFrameCount reports at least leaf+main frames");
+            check(intProp(props, "stack.count") >= 2, "GetStackTrace reports at least leaf+main frames");
 
-        String frames = prop(props, "stack.frames");
-        check(frames.contains("leaf"), "GetStackTrace includes the leaf frame (got " + frames + ")");
-        check(frames.contains("main"), "GetStackTrace includes the main frame (got " + frames + ")");
+            String frames = prop(props, "stack.frames");
+            check(frames.contains("leaf"), "GetStackTrace includes the leaf frame (got " + frames + ")");
+            check(frames.contains("main"), "GetStackTrace includes the main frame (got " + frames + ")");
 
-        System.out.println("PASS (" + passed + " assertions)");
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(dir);
+        }
+    }
+
+    static void deleteTree(Path root) throws java.io.IOException {
+        if (root == null || !Files.exists(root)) return;
+        Files.walk(root).sorted(java.util.Comparator.reverseOrder()).forEach(p -> {
+            try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { }
+        });
     }
 }

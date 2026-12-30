@@ -88,7 +88,7 @@ public class NodeChangeEventTest {
             });
             java.util.prefs.Preferences c = parent.node("newchild");
             java.util.prefs.Preferences.userRoot().flush();
-            for (int i = 0; i < 100 && events.isEmpty(); i++) Thread.sleep(20);
+            awaitNodeEvent(events);
             check(events.size() >= 1, "childAdded fired");
             if (!events.isEmpty()) {
                 java.util.prefs.NodeChangeEvent ev = events.get(0);
@@ -98,13 +98,22 @@ public class NodeChangeEventTest {
             events.clear();
             c.removeNode();
             java.util.prefs.Preferences.userRoot().flush();
-            for (int i = 0; i < 100 && events.isEmpty(); i++) Thread.sleep(20);
+            awaitNodeEvent(events);
             check(events.size() >= 1, "childRemoved fired");
             if (!events.isEmpty())
                 check(events.get(0).getParent() == parent, "remove event parent is source");
         } finally {
             try { parent.removeNode(); } catch (Exception ignore) { }
         }
+    }
+
+    // Poll until the asynchronous NodeChangeListener delivery lands. Preference
+    // events are dispatched on the JDK's background event thread, so wait on a
+    // generous 30s deadline rather than the old fixed 100 x 20ms = 2s budget,
+    // which timed out on Windows/NFS and under load.
+    static void awaitNodeEvent(java.util.List<?> events) throws InterruptedException {
+        long deadline = System.nanoTime() + java.util.concurrent.TimeUnit.SECONDS.toNanos(30);
+        while (events.isEmpty() && System.nanoTime() < deadline) Thread.sleep(20);
     }
 
     public static void main(String[] args) throws Exception {

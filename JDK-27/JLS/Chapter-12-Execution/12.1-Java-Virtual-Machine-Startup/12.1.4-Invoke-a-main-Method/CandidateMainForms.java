@@ -28,8 +28,13 @@ public class CandidateMainForms {
         Process p = new ProcessBuilder(javaHome + "/bin/java", "-cp", classPath, className)
                 .redirectErrorStream(true)
                 .start();
+        if (!p.waitFor(30, java.util.concurrent.TimeUnit.SECONDS)) {
+            p.destroyForcibly();
+            p.waitFor(10, java.util.concurrent.TimeUnit.SECONDS);
+            throw new AssertionError(className + " timed out after 30s");
+        }
         String out = new String(p.getInputStream().readAllBytes());
-        int exit = p.waitFor();
+        int exit = p.exitValue();
         check(exit == 0, className + " exit code 0 (was " + exit + ")");
         check(out.contains(marker), className + " printed " + marker + " (was: " + out.trim() + ")");
     }

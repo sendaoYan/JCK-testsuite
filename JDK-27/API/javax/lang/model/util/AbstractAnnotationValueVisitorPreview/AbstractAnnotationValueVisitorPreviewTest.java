@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary javax.lang.model.util.AbstractAnnotationValueVisitorPreview conformance: white-box structure + black-box behavior.
+ * @modules jdk.compiler
  * @run main AbstractAnnotationValueVisitorPreviewTest
  * @enablePreview
  */

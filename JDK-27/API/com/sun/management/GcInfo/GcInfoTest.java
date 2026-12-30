@@ -75,7 +75,7 @@ public class GcInfoTest {
         check(after != null, "memoryUsageAfterGc non-null");
         List<String> keys = new ArrayList<>(before.keySet());
         Collections.sort(keys);
-        check(keys.size() >= 0, "before map size >= 0");
+        check(before.keySet().equals(after.keySet()), "before/after key sets consistent");
         for (String k : keys) {
             check(k != null, "before key non-null");
             MemoryUsage b = before.get(k);

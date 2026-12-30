@@ -136,18 +136,21 @@ public class MemoryAddressTest {
         check(hasAnnElem(vd.getAnnotationElements(), "jdk.jfr.MemoryAddress"), "field annotationElements contains MemoryAddress");
         check(vdOf(et, "plain").getAnnotation(MemoryAddress.class) == null, "unannotated field absent");
         Path p = tmp();
-        try (Recording r = new Recording()) {
-            r.enable("test.MemoryAddress.E");
-            r.start();
-            MemEvent e = new MemEvent(); e.addr = 0x1L; e.plain = 2; e.commit();
-            r.stop();
-            r.dump(p);
+        try {
+            try (Recording r = new Recording()) {
+                r.enable("test.MemoryAddress.E");
+                r.start();
+                MemEvent e = new MemEvent(); e.addr = 0x1L; e.plain = 2; e.commit();
+                r.stop();
+                r.dump(p);
+            }
+            checkLoopFacts(p, "test.MemoryAddress.E", 1);
+            RecordedEvent re = firstIn(p, "test.MemoryAddress.E");
+            check(re != null && re.getLong("addr") == 1L, "addr round-trip");
+            check(re != null && re.getEventType().getAnnotation(MemoryAddress.class) != null, "survives round-trip");
+        } finally {
+            Files.delete(p);
         }
-        checkLoopFacts(p, "test.MemoryAddress.E", 1);
-        RecordedEvent re = firstIn(p, "test.MemoryAddress.E");
-        check(re != null && re.getLong("addr") == 1L, "addr round-trip");
-        check(re != null && re.getEventType().getAnnotation(MemoryAddress.class) != null, "survives round-trip");
-        Files.delete(p);
     }
 
 }

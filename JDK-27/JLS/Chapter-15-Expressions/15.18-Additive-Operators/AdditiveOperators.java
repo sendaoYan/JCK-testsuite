@@ -6,16 +6,29 @@
  */
 
 public class AdditiveOperators {
+    static int passed = 0;
+    static void check(boolean cond, String msg) {
+        if (!cond) throw new AssertionError(msg);
+        passed++;
+    }
+
+    // Route operands through method calls so the operations below are evaluated
+    // at run time instead of being constant-folded by javac.
+    static int v(int x) { return x; }
+    static double vd(double d) { return d; }
+    static Object nil() { return null; }
+
     public static void main(String[] args) {
-        if (1 + 2 != 3) throw new AssertionError("+");
-        if (5 - 3 != 2) throw new AssertionError("-");
+        check(v(1) + v(2) == 3, "+");
+        check(v(5) - v(3) == 2, "-");
 
-        if (!"ab".equals("a" + "b")) throw new AssertionError("string concat");
-        if (!"x12".equals("x" + 1 + 2)) throw new AssertionError("left-to-right concat");
-        if (!"3x".equals(1 + 2 + "x")) throw new AssertionError("numeric then concat");
-        if (!"v=null".equals("v=" + null)) throw new AssertionError("null concat");
-        if (!"1.5".equals("" + 1.5)) throw new AssertionError("double concat");
+        String a = "a", b = "b";
+        check("ab".equals(a + b), "string concat");
+        check("x12".equals("x" + v(1) + v(2)), "left-to-right concat");
+        check("3x".equals(v(1) + v(2) + "x"), "numeric then concat");
+        check("v=null".equals("v=" + nil()), "null concat");
+        check("1.5".equals("" + vd(1.5)), "double concat");
 
-        System.out.println("PASS");
+        System.out.println("PASS (" + passed + " assertions)");
     }
 }
