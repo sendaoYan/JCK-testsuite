@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.11: the selector expression of a switch statement may not have
  *          type boolean, long, float or double.
- * @compile/fail/ref=SwitchCompatibilityFail.out -XDrawDiagnostics SwitchCompatibilityFail.java
+ * @compile/fail/ref=SwitchCompatibilityFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US SwitchCompatibilityFail.java
  */
 
 class SwitchCompatibilityFail {

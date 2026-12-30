@@ -4,7 +4,7 @@
  *          result expression is not representable in the otherwise-byte result
  *          type, the promoted type becomes int, so assigning the switch
  *          expression to byte is a compile-time error.
- * @compile/fail/ref=NumericChoiceContextOverflow.out -XDrawDiagnostics NumericChoiceContextOverflow.java
+ * @compile/fail/ref=NumericChoiceContextOverflow.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US NumericChoiceContextOverflow.java
  */
 
 class NumericChoiceContextOverflow {

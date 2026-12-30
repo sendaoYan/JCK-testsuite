@@ -3,7 +3,7 @@
  * @summary JLS 8.8: a constructor declaration must have the same name as the class
  *          it is declared in; a different name makes it a method, which requires
  *          a return type.
- * @compile/fail/ref=ConstructorNameMustMatchClass.out -XDrawDiagnostics ConstructorNameMustMatchClass.java
+ * @compile/fail/ref=ConstructorNameMustMatchClass.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US ConstructorNameMustMatchClass.java
  */
 
 class ConstructorNameMustMatchClass {

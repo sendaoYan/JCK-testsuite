@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 16.1.6 (Java SE 8): each operand of a relational or equality
  *          expression must be definitely assigned before it is evaluated.
- * @compile/fail/ref=RelationalOperandUnassignedFail.out -XDrawDiagnostics RelationalOperandUnassignedFail.java
+ * @compile/fail/ref=RelationalOperandUnassignedFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US RelationalOperandUnassignedFail.java
  */
 
 class RelationalOperandUnassignedFail {

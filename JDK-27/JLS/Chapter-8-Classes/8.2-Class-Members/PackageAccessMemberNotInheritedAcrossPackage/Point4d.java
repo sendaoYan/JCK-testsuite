@@ -4,7 +4,7 @@
  *          subclasses declared in a package other than the one in which the
  *          class is declared; package-access members are not inherited across
  *          packages.
- * @compile/fail/ref=Point4d.out -XDrawDiagnostics points/Point.java points/Point3d.java Point4d.java
+ * @compile/fail/ref=Point4d.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US points/Point.java points/Point3d.java Point4d.java
  */
 
 import points.Point3d;

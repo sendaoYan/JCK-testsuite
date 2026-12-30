@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.3.2: the declaration of a static method introduces a static
  *          context; the keyword this is prohibited there.
- * @compile/fail/ref=StaticMethodCannotUseThis.out -XDrawDiagnostics StaticMethodCannotUseThis.java
+ * @compile/fail/ref=StaticMethodCannotUseThis.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US StaticMethodCannotUseThis.java
  */
 
 class StaticMethodCannotUseThis {

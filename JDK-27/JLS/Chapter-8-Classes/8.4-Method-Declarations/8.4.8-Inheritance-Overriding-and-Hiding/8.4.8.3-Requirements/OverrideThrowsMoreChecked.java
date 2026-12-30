@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.8.3: an overriding method may not throw checked exceptions
  *          that are not assignable to those declared by the overridden method.
- * @compile/fail/ref=OverrideThrowsMoreChecked.out -XDrawDiagnostics OverrideThrowsMoreChecked.java
+ * @compile/fail/ref=OverrideThrowsMoreChecked.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US OverrideThrowsMoreChecked.java
  */
 
 class BadPointException extends Exception {}

@@ -3,7 +3,7 @@
  * @summary JLS 8.4.3: a method declaration that contains the keyword abstract
  *          may not also contain private, static, final, native, strictfp, or
  *          synchronized.
- * @compile/fail/ref=AbstractWithStatic.out -XDrawDiagnostics AbstractWithStatic.java
+ * @compile/fail/ref=AbstractWithStatic.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US AbstractWithStatic.java
  */
 
 class AbstractWithStatic {

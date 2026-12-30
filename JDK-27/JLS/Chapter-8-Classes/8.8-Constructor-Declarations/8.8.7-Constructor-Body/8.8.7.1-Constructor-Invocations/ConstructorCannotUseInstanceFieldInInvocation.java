@@ -3,7 +3,7 @@
  * @summary JLS 8.8.7.1: an early construction context restricts references to the
  *          current object, so an instance variable cannot be used as an argument
  *          to an explicit constructor invocation.
- * @compile/fail/ref=ConstructorCannotUseInstanceFieldInInvocation.out -XDrawDiagnostics ConstructorCannotUseInstanceFieldInInvocation.java
+ * @compile/fail/ref=ConstructorCannotUseInstanceFieldInInvocation.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US ConstructorCannotUseInstanceFieldInInvocation.java
  */
 
 class Point {

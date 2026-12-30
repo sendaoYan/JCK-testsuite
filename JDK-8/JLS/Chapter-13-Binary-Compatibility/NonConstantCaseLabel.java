@@ -3,7 +3,7 @@
  * @summary JLS 13.4.9/4.12.4 (Java SE 8): a static final field whose initializer
  *          is not a constant expression is not a constant variable and cannot be
  *          used as a switch case label.
- * @compile/fail/ref=NonConstantCaseLabel.out -XDrawDiagnostics NonConstantCaseLabel.java
+ * @compile/fail/ref=NonConstantCaseLabel.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US NonConstantCaseLabel.java
  */
 
 class NonConstantCaseLabel {

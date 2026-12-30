@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.3: it is a compile-time error if an abstract method is also
  *          declared private.
- * @compile/fail/ref=AbstractPrivateMethod.out -XDrawDiagnostics AbstractPrivateMethod.java
+ * @compile/fail/ref=AbstractPrivateMethod.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US AbstractPrivateMethod.java
  */
 abstract class AbstractPrivateMethod {
     abstract private void m();   // error: illegal combination of modifiers: abstract and private

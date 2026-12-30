@@ -3,7 +3,7 @@
  * @summary JLS 6.5.6.1 / 15.27.2 (Java SE 8): a local variable used in a lambda
  *          body must be effectively final; reassigning it after capture is a
  *          compile-time error.
- * @compile/fail/ref=NotEffectivelyFinalInLambda.out -XDrawDiagnostics NotEffectivelyFinalInLambda.java
+ * @compile/fail/ref=NotEffectivelyFinalInLambda.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US NotEffectivelyFinalInLambda.java
  */
 
 class NotEffectivelyFinalInLambda {

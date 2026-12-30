@@ -4,7 +4,7 @@
  *          variable is assigned to unless it is definitely unassigned
  *          immediately prior to the assignment." Assigning a final variable a
  *          second time is a compile-time error.
- * @compile/fail/ref=FinalVariableAssignedTwice.out -XDrawDiagnostics FinalVariableAssignedTwice.java
+ * @compile/fail/ref=FinalVariableAssignedTwice.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US FinalVariableAssignedTwice.java
  */
 
 class FinalVariableAssignedTwice {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 7.5.1: an import declaration cannot import a
  *          subpackage, only a type (Example 7.5.1-3).
- * @compile/fail/ref=SingleTypeImportOfSubpackage.out -XDrawDiagnostics SingleTypeImportOfSubpackage.java
+ * @compile/fail/ref=SingleTypeImportOfSubpackage.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US SingleTypeImportOfSubpackage.java
  */
 
 import java.util;

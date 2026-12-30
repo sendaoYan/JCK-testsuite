@@ -3,7 +3,7 @@
  * @summary JLS 9.3.1 (Example 9.3.1-1): an interface field initializer may not
  *          use the simple name of a field declared to its right, nor the field
  *          itself.
- * @compile/fail/ref=InterfaceFieldForwardReference.out -XDrawDiagnostics InterfaceFieldForwardReference.java
+ * @compile/fail/ref=InterfaceFieldForwardReference.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US InterfaceFieldForwardReference.java
  */
 
 interface InterfaceFieldForwardReference {

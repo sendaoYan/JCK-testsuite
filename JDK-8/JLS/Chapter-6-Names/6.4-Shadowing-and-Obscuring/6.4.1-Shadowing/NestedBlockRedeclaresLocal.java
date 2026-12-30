@@ -3,7 +3,7 @@
  * @summary JLS 6.4 (Java SE 8): a local variable may not be redeclared in a
  *          nested block of the same method, because the nested block lies
  *          within the scope of the outer variable.
- * @compile/fail/ref=NestedBlockRedeclaresLocal.out -XDrawDiagnostics NestedBlockRedeclaresLocal.java
+ * @compile/fail/ref=NestedBlockRedeclaresLocal.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US NestedBlockRedeclaresLocal.java
  */
 
 class NestedBlockRedeclaresLocal {

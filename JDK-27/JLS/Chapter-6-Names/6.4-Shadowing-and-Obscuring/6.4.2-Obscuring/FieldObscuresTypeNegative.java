@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.4.2: a field named System obscures the type java.lang.System,
  *          so the unqualified System.out fails to compile.
- * @compile/fail/ref=FieldObscuresTypeNegative.out -XDrawDiagnostics FieldObscuresTypeNegative.java
+ * @compile/fail/ref=FieldObscuresTypeNegative.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US FieldObscuresTypeNegative.java
  */
 
 class FieldObscuresTypeNegative {

@@ -4,7 +4,7 @@
  *          single-type-import of a type whose simple name is n and a
  *          single-static-import of a type whose simple name is n is a
  *          compile-time error.
- * @compile/fail/ref=SingleTypeImportAndSingleStaticImportSameName.out -XDrawDiagnostics q/Holder.java SingleTypeImportAndSingleStaticImportSameName.java
+ * @compile/fail/ref=SingleTypeImportAndSingleStaticImportSameName.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US q/Holder.java SingleTypeImportAndSingleStaticImportSameName.java
  */
 
 package p;

@@ -3,7 +3,7 @@
  * @summary JLS 15.21: the operands of == and != must be castable to each other
  *          or to a common numeric type; incomparable operands are a compile-time
  *          error.
- * @compile/fail/ref=IncompatibleEquality.out -XDrawDiagnostics IncompatibleEquality.java
+ * @compile/fail/ref=IncompatibleEquality.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US IncompatibleEquality.java
  */
 
 class IncompatibleEquality {

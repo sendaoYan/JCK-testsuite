@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 16.2.4 (Java SE 8): a local variable declared without an initializer
  *          is not definitely assigned until an assignment statement assigns it.
- * @compile/fail/ref=LocalVarDeclarationNoInitFail.out -XDrawDiagnostics LocalVarDeclarationNoInitFail.java
+ * @compile/fail/ref=LocalVarDeclarationNoInitFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US LocalVarDeclarationNoInitFail.java
  */
 
 class LocalVarDeclarationNoInitFail {

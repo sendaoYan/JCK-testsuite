@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 6.5.6.1 Example 6.5.6.1-3: a local variable that is neither final
  *          nor effectively final cannot be referenced from a lambda expression.
- * @compile/fail/ref=LocalVariableInLambda.out -XDrawDiagnostics LocalVariableInLambda.java
+ * @compile/fail/ref=LocalVariableInLambda.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US LocalVariableInLambda.java
  */
 
 class LocalVariableInLambda {

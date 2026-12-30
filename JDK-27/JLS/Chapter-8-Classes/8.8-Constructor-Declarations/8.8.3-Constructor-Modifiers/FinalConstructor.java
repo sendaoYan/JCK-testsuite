@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary JLS 8.8.3: a constructor cannot be final.
- * @compile/fail/ref=FinalConstructor.out -XDrawDiagnostics FinalConstructor.java
+ * @compile/fail/ref=FinalConstructor.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US FinalConstructor.java
  */
 
 class FinalConstructor {

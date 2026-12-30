@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 4.4 (Java SE 8): "It is a compile-time error if any of the types
  *          I1 ... In [additional bounds] is a class type or type variable."
- * @compile/fail/ref=ClassTypeInAdditionalBound.out -XDrawDiagnostics ClassTypeInAdditionalBound.java
+ * @compile/fail/ref=ClassTypeInAdditionalBound.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US ClassTypeInAdditionalBound.java
  */
 
 class ClassTypeInAdditionalBound {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 9.6.4.7: it is a compile-time error to annotate a fixed arity
  *          method with SafeVarargs.
- * @compile/fail/ref=SafeVarargsFixedArity.out -XDrawDiagnostics SafeVarargsFixedArity.java
+ * @compile/fail/ref=SafeVarargsFixedArity.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US SafeVarargsFixedArity.java
  */
 
 class SafeVarargsFixedArity {

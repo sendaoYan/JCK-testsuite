@@ -4,7 +4,7 @@
  *          allowed is forbidden." No conversion exists between boolean and any
  *          non-boolean type, so an assignment of int to boolean is a
  *          compile-time error.
- * @compile/fail/ref=ForbiddenConversions.out -XDrawDiagnostics ForbiddenConversions.java
+ * @compile/fail/ref=ForbiddenConversions.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US ForbiddenConversions.java
  */
 
 class ForbiddenConversions {

@@ -3,7 +3,7 @@
  * @summary JLS 15.20.2 (Java SE 8): the relational expression instanceof
  *          requires the reference type to be castable to the target type;
  *          otherwise it is a compile-time error.
- * @compile/fail/ref=InstanceofIncompatible.out -XDrawDiagnostics InstanceofIncompatible.java
+ * @compile/fail/ref=InstanceofIncompatible.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US InstanceofIncompatible.java
  */
 
 class InstanceofIncompatible {

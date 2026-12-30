@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.4.8.2: it is a compile-time error if a static method hides an
  *          instance method.
- * @compile/fail/ref=StaticMethodHidesInstanceMethod.out -XDrawDiagnostics StaticMethodHidesInstanceMethod.java
+ * @compile/fail/ref=StaticMethodHidesInstanceMethod.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US StaticMethodHidesInstanceMethod.java
  */
 class A { void m() { } }
 class StaticMethodHidesInstanceMethod extends A {

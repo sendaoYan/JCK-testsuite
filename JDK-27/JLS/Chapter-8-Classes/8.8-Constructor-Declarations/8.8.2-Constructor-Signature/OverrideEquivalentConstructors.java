@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.8.2: it is a compile-time error to declare two constructors with
  *          override-equivalent signatures in a class.
- * @compile/fail/ref=OverrideEquivalentConstructors.out -XDrawDiagnostics OverrideEquivalentConstructors.java
+ * @compile/fail/ref=OverrideEquivalentConstructors.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US OverrideEquivalentConstructors.java
  */
 
 class OverrideEquivalentConstructors {

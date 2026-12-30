@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 9.1.3 (Java SE 8): an interface may extend only other interfaces, not
  *          classes.
- * @compile/fail/ref=InterfaceCannotExtendClass.out -XDrawDiagnostics InterfaceCannotExtendClass.java
+ * @compile/fail/ref=InterfaceCannotExtendClass.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US InterfaceCannotExtendClass.java
  */
 
 class Base {}

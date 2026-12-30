@@ -3,7 +3,7 @@
  * @summary JLS 16.2.9: after a switch statement, a variable assigned only in some
  *          case arms (and not on every possible path, e.g. no default) is not
  *          definitely assigned, so reading it is a compile-time error.
- * @compile/fail/ref=SwitchStatementNoDefaultFail.out -XDrawDiagnostics SwitchStatementNoDefaultFail.java
+ * @compile/fail/ref=SwitchStatementNoDefaultFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US SwitchStatementNoDefaultFail.java
  */
 
 class SwitchStatementNoDefaultFail {

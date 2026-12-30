@@ -4,7 +4,7 @@
  *          body of the top level class that encloses its declaration, so another
  *          top-level class in a different package cannot access it.
  * @compile Base.java
- * @compile/fail/ref=Bad.out -XDrawDiagnostics Bad.java
+ * @compile/fail/ref=Bad.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US Bad.java
  */
 package pv2;
 

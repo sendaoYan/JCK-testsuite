@@ -4,7 +4,7 @@
  *          only in a subclass and only when accessed via the right qualifying
  *          type; a non-subclass in another package cannot access it.
  * @compile Base.java
- * @compile/fail/ref=Bad.out -XDrawDiagnostics Bad.java
+ * @compile/fail/ref=Bad.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US Bad.java
  */
 package p2;
 

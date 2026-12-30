@@ -3,7 +3,7 @@
  * @summary java.lang.annotation.Target negative: a FIELD-only annotation applied to a parameter is
  *          a compile-time error (javac: "annotation type/interface not applicable to this kind of
  *          declaration").
- * @compile/fail/ref=FieldOnlyOnParameter.out -XDrawDiagnostics FieldOnlyOnParameter.java
+ * @compile/fail/ref=FieldOnlyOnParameter.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US FieldOnlyOnParameter.java
  */
 
 import java.lang.annotation.ElementType;

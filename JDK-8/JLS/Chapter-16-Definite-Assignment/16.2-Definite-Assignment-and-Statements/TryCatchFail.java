@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 16.2.15 (Java SE 8): a variable assigned in the try block but not in
  *          the catch block is not definitely assigned after the try statement.
- * @compile/fail/ref=TryCatchFail.out -XDrawDiagnostics TryCatchFail.java
+ * @compile/fail/ref=TryCatchFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US TryCatchFail.java
  */
 
 class TryCatchFail {

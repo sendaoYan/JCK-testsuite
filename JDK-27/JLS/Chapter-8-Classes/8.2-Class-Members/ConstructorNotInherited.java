@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary JLS 8.2: constructors are not members and therefore are not inherited.
- * @compile/fail/ref=ConstructorNotInherited.out -XDrawDiagnostics ConstructorNotInherited.java
+ * @compile/fail/ref=ConstructorNotInherited.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US ConstructorNotInherited.java
  */
 
 class Point {

@@ -3,7 +3,7 @@
  * @summary JLS 6.6.1: a package-private member is accessible only from within the
  *          package in which it is declared.
  * @compile Base.java
- * @compile/fail/ref=Bad.out -XDrawDiagnostics Bad.java
+ * @compile/fail/ref=Bad.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US Bad.java
  */
 package p2;
 

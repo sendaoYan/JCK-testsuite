@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 11.2.3 (Java SE 8): each alternative of a multi-catch clause must
  *          not already be caught by a preceding catch clause.
- * @compile/fail/ref=MultiCatchAlreadyCaught.out -XDrawDiagnostics MultiCatchAlreadyCaught.java
+ * @compile/fail/ref=MultiCatchAlreadyCaught.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US MultiCatchAlreadyCaught.java
  */
 
 class MultiCatchAlreadyCaught {

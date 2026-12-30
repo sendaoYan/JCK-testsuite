@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.3: a local class or interface declaration may not have the
  *          modifier sealed or non-sealed.
- * @compile/fail/ref=LocalClassSealedModifierFail.out -XDrawDiagnostics LocalClassSealedModifierFail.java
+ * @compile/fail/ref=LocalClassSealedModifierFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US LocalClassSealedModifierFail.java
  */
 
 class LocalClassSealedModifierFail {

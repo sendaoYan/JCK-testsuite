@@ -3,7 +3,7 @@
  * @summary JLS 8.8.7.1: a prologue preceding a constructor invocation occurs in
  *          an early construction context, so it must not refer to instance
  *          variables of the class being constructed.
- * @compile/fail/ref=PrologueCannotUseInstanceField.out -XDrawDiagnostics PrologueCannotUseInstanceField.java
+ * @compile/fail/ref=PrologueCannotUseInstanceField.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US PrologueCannotUseInstanceField.java
  */
 
 class Super {

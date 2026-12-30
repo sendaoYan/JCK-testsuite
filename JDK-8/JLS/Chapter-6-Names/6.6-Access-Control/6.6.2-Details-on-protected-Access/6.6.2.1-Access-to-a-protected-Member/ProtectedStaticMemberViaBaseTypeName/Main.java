@@ -4,7 +4,7 @@
  *          by a qualified name Q.Id from a subclass in another package when Q is
  *          the base class type (rather than the subclass type).
  * @compile Base.java Sub.java
- * @compile/fail/ref=Main.out -XDrawDiagnostics Main.java
+ * @compile/fail/ref=Main.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US Main.java
  */
 package psb2;
 

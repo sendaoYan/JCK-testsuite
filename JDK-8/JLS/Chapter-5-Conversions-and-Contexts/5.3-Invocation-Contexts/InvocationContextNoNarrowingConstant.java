@@ -4,7 +4,7 @@
  *          include the implicit narrowing of integer constant expressions which
  *          is allowed in assignment contexts. m(12, 2) with byte/short overloads
  *          is ambiguous/fails because int literals do not narrow in invocation.
- * @compile/fail/ref=InvocationContextNoNarrowingConstant.out -XDrawDiagnostics InvocationContextNoNarrowingConstant.java
+ * @compile/fail/ref=InvocationContextNoNarrowingConstant.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US InvocationContextNoNarrowingConstant.java
  */
 
 class InvocationContextNoNarrowingConstant {

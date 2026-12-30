@@ -4,7 +4,7 @@
  *          used in control flow statements." An integer expression may NOT be
  *          used as the condition of an if statement; this must be a compile-time
  *          error.
- * @compile/fail/ref=IfIntegerCondition.out -XDrawDiagnostics IfIntegerCondition.java
+ * @compile/fail/ref=IfIntegerCondition.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US IfIntegerCondition.java
  */
 
 class IfIntegerCondition {

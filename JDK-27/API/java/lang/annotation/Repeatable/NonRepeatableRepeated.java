@@ -2,7 +2,7 @@
  * @test
  * @summary java.lang.annotation.Repeatable negative: repeating a non-repeatable annotation type
  *          is a compile-time error (javac: "... is not a repeatable annotation type/interface").
- * @compile/fail/ref=NonRepeatableRepeated.out -XDrawDiagnostics NonRepeatableRepeated.java
+ * @compile/fail/ref=NonRepeatableRepeated.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US NonRepeatableRepeated.java
  */
 
 import java.lang.annotation.Retention;

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 3.9: the 50 reserved keywords (excluding the underscore, which
  *          is tested separately) cannot be used as identifiers.
- * @compile/fail/ref=ReservedKeywordsAreNotIdentifiers.out -XDrawDiagnostics ReservedKeywordsAreNotIdentifiers.java
+ * @compile/fail/ref=ReservedKeywordsAreNotIdentifiers.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US ReservedKeywordsAreNotIdentifiers.java
  */
 
 public class ReservedKeywordsAreNotIdentifiers {

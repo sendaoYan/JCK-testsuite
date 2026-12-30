@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 15.8.3 (Java SE 8): "It is a compile-time error if a this
  *          expression occurs in a static context."
- * @compile/fail/ref=ThisInStaticContext.out -XDrawDiagnostics ThisInStaticContext.java
+ * @compile/fail/ref=ThisInStaticContext.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US ThisInStaticContext.java
  */
 
 class ThisInStaticContext {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.6: an instance initializer that completes abruptly with a checked
  *          exception must be matched by the throws clauses of the constructors.
- * @compile/fail/ref=InstanceInitializerCheckedException.out -XDrawDiagnostics InstanceInitializerCheckedException.java
+ * @compile/fail/ref=InstanceInitializerCheckedException.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US InstanceInitializerCheckedException.java
  */
 
 class InstanceInitializerCheckedException {

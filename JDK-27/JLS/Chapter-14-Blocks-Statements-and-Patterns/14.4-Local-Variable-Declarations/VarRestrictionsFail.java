@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.4: when LocalVariableType is var, more than one
  *          VariableDeclarator is not allowed.
- * @compile/fail/ref=VarRestrictionsFail.out -XDrawDiagnostics VarRestrictionsFail.java
+ * @compile/fail/ref=VarRestrictionsFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US VarRestrictionsFail.java
  */
 
 class VarRestrictionsFail {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 3.10.1 (Java SE 8): underscores are not allowed immediately after
  *          0x/0b, nor after the last digit of a numeral.
- * @compile/fail/ref=IntegerLiteralBadUnderscores.out -XDrawDiagnostics IntegerLiteralBadUnderscores.java
+ * @compile/fail/ref=IntegerLiteralBadUnderscores.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US IntegerLiteralBadUnderscores.java
  */
 
 public class IntegerLiteralBadUnderscores {

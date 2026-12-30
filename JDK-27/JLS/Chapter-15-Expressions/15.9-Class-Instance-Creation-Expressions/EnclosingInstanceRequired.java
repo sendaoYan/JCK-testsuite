@@ -4,7 +4,7 @@
  *          non-static inner class must be lexically within an instance context;
  *          from a static context it is a compile-time error because there is no
  *          enclosing instance.
- * @compile/fail/ref=EnclosingInstanceRequired.out -XDrawDiagnostics EnclosingInstanceRequired.java
+ * @compile/fail/ref=EnclosingInstanceRequired.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US EnclosingInstanceRequired.java
  */
 
 class EnclosingInstanceRequired {

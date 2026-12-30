@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.8.7: a return statement with an expression is prohibited in a
  *          constructor body.
- * @compile/fail/ref=ConstructorReturnValue.out -XDrawDiagnostics ConstructorReturnValue.java
+ * @compile/fail/ref=ConstructorReturnValue.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US ConstructorReturnValue.java
  */
 
 class ConstructorReturnValue {

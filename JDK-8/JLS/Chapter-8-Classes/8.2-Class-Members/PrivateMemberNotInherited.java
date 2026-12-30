@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.2 (Java SE 8): members of a class that are declared private are not
  *          inherited by subclasses.
- * @compile/fail/ref=PrivateMemberNotInherited.out -XDrawDiagnostics PrivateMemberNotInherited.java
+ * @compile/fail/ref=PrivateMemberNotInherited.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US PrivateMemberNotInherited.java
  */
 
 class Point {

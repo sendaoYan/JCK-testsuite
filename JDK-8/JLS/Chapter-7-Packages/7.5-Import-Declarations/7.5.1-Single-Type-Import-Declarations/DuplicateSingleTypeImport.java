@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 7.5.1 (Java SE 8): two single-type-import declarations importing
  *          different types with the same simple name are a compile-time error.
- * @compile/fail/ref=DuplicateSingleTypeImport.out -XDrawDiagnostics DuplicateSingleTypeImport.java
+ * @compile/fail/ref=DuplicateSingleTypeImport.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US DuplicateSingleTypeImport.java
  */
 
 import java.util.List;

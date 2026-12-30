@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 15.29: a case label must be a constant expression or an enum
  *          constant; a non-constant local variable is a compile-time error.
- * @compile/fail/ref=NotConstantVariable.out -XDrawDiagnostics NotConstantVariable.java
+ * @compile/fail/ref=NotConstantVariable.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US NotConstantVariable.java
  */
 
 class NotConstantVariable {

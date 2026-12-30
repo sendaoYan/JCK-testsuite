@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 8.8.1: the formal parameters of a constructor follow the rules of
  *          method formal parameters, including uniqueness of parameter names.
- * @compile/fail/ref=DuplicateConstructorParameterName.out -XDrawDiagnostics DuplicateConstructorParameterName.java
+ * @compile/fail/ref=DuplicateConstructorParameterName.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US DuplicateConstructorParameterName.java
  */
 
 class DuplicateConstructorParameterName {

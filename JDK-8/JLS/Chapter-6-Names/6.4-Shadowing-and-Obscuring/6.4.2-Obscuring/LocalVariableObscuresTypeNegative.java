@@ -3,7 +3,7 @@
  * @summary JLS 6.4.2 (Java SE 8): a local variable obscures a type name, so in a
  *          context where the name is classified as an expression name the type
  *          is unreachable and member access fails.
- * @compile/fail/ref=LocalVariableObscuresTypeNegative.out -XDrawDiagnostics LocalVariableObscuresTypeNegative.java
+ * @compile/fail/ref=LocalVariableObscuresTypeNegative.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US LocalVariableObscuresTypeNegative.java
  */
 
 class LocalVariableObscuresTypeNegative {

@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 5.5: a cast between unrelated class types Long and Point will
  *          always fail, so it is a compile-time error (Example 5.5-1, error #1).
- * @compile/fail/ref=UnrelatedClassCast.out -XDrawDiagnostics UnrelatedClassCast.java
+ * @compile/fail/ref=UnrelatedClassCast.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US UnrelatedClassCast.java
  */
 
 class Point { int x, y; }

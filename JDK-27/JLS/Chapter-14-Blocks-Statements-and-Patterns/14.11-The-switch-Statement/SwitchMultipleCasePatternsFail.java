@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.11.1: a case label with more than one case pattern may not
  *          declare any pattern variables.
- * @compile/fail/ref=SwitchMultipleCasePatternsFail.out -XDrawDiagnostics SwitchMultipleCasePatternsFail.java
+ * @compile/fail/ref=SwitchMultipleCasePatternsFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US SwitchMultipleCasePatternsFail.java
  */
 
 class SwitchMultipleCasePatternsFail {

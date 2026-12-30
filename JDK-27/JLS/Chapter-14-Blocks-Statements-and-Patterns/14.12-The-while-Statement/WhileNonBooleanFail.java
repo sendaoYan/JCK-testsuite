@@ -2,7 +2,7 @@
  * @test
  * @summary JLS 14.12: the expression of a while statement must have type boolean
  *          or Boolean.
- * @compile/fail/ref=WhileNonBooleanFail.out -XDrawDiagnostics WhileNonBooleanFail.java
+ * @compile/fail/ref=WhileNonBooleanFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US WhileNonBooleanFail.java
  */
 
 class WhileNonBooleanFail {
