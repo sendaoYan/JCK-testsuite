@@ -262,7 +262,15 @@ public class SelectorTest {
             InetSocketAddress addr = (InetSocketAddress) ssc.getLocalAddress();
             try (Selector sel = Selector.open(); SocketChannel client = SocketChannel.open(addr)) {
                 SelectionKey key = ssc.register(sel, SelectionKey.OP_ACCEPT);
-                check(sel.selectNow() == 1, "one ready channel after connect");
+                // The client's blocking connect() returning does not guarantee the
+                // server's accept queue is visible to select() yet (a Windows timing
+                // quirk); poll briefly instead of asserting a single selectNow().
+                int ready = 0;
+                for (int i = 0; i < 100 && ready == 0; i++) {
+                    ready = sel.selectNow();
+                    if (ready == 0) Thread.sleep(10);
+                }
+                check(ready == 1, "one ready channel after connect, got " + ready);
                 check(sel.selectedKeys().size() == 1, "selectedKeys size 1");
                 check(sel.selectedKeys().contains(key), "selectedKeys contains the accept key");
                 check(key.readyOps() == SelectionKey.OP_ACCEPT, "readyOps == OP_ACCEPT");
