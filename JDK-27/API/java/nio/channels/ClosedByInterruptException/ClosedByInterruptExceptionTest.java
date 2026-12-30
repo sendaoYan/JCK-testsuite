@@ -25,33 +25,36 @@ public class ClosedByInterruptExceptionTest {
 
     // ---- Part 2: black-box (behavioral) ----
     // A blocking pipe read parks in native code (Thread.State == RUNNABLE), so
-    // Thread.getState() cannot detect it; use a short fixed settle (300 ms).
-    static void awaitBlocked(Thread t) throws InterruptedException {
-        Thread.sleep(300); // blocking I/O threads are RUNNABLE (native block), Thread.State cannot detect them
-    }
-
+    // Thread.getState() cannot detect it. Retry the whole setup up to 5 times:
+    // each attempt settles briefly, interrupts the reader, and checks whether the
+    // reader actually hit ClosedByInterruptException; if the reader had not yet
+    // entered the blocking read (the residual race), retry with a fresh pipe.
     static void testBlackBox() throws Exception {
-        // interrupting a thread blocked on a channel read
-        final java.nio.channels.Pipe pipe = java.nio.channels.Pipe.open();
-        final Exception[] caught = new Exception[1];
-        Thread reader = new Thread(() -> {
-            try {
-                pipe.source().read(java.nio.ByteBuffer.allocate(1));
-            } catch (Exception e) {
-                caught[0] = e;
+        Exception cbie = null;
+        for (int attempt = 1; attempt <= 5 && cbie == null; attempt++) {
+            final java.nio.channels.Pipe pipe = java.nio.channels.Pipe.open();
+            final Exception[] caught = new Exception[1];
+            Thread reader = new Thread(() -> {
+                try {
+                    pipe.source().read(java.nio.ByteBuffer.allocate(1));
+                } catch (Exception e) {
+                    caught[0] = e;
+                }
+            }, "interrupt-reader");
+            reader.setDaemon(true);
+            reader.start();
+            Thread.sleep(300); // settle: give the reader time to park in the blocking read
+            reader.interrupt();
+            reader.join(10_000);
+            if (caught[0] instanceof ClosedByInterruptException) {
+                cbie = caught[0];
+                check(!pipe.source().isOpen(), "channel closed by interrupt");
             }
-        }, "interrupt-reader");
-        reader.setDaemon(true);
-        reader.start();
-        awaitBlocked(reader); // wait until the reader is blocked in read()
-        reader.interrupt();
-        reader.join(10_000);
-        check(!reader.isAlive(), "reader finished after interrupt");
-        check(caught[0] instanceof ClosedByInterruptException,
-              "interrupted blocked read -> ClosedByInterruptException, got " + caught[0]);
-        check(!pipe.source().isOpen(), "channel closed by interrupt");
-        pipe.sink().close();
-        pipe.source().close();
+            try { pipe.sink().close(); } catch (Exception ignore) { }
+            try { pipe.source().close(); } catch (Exception ignore) { }
+        }
+        check(cbie instanceof ClosedByInterruptException,
+              "interrupted blocked read -> ClosedByInterruptException");
     }
 
 

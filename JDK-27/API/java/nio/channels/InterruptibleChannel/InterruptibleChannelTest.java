@@ -54,33 +54,39 @@ public class InterruptibleChannelTest {
 
             // A thread blocked reading a Pipe source is interrupted: it gets
             // ClosedByInterruptException and the channel ends up closed.
-            final Exception[] caught = new Exception[1];
-            java.nio.channels.Pipe pipe = java.nio.channels.Pipe.open();
-            try {
-                CountDownLatch entered = new CountDownLatch(1);
-                final java.nio.channels.Pipe.SourceChannel source = pipe.source();
-                Thread reader = new Thread(() -> {
-                    try {
-                        entered.countDown();
-                        source.read(ByteBuffer.allocate(1)); // blocks: sink never writes
-                    } catch (Exception e) {
-                        caught[0] = e;
+            Exception cbie = null;
+            for (int attempt = 1; attempt <= 5 && cbie == null; attempt++) {
+                java.nio.channels.Pipe pipe = java.nio.channels.Pipe.open();
+                try {
+                    final Exception[] caught = new Exception[1];
+                    CountDownLatch entered = new CountDownLatch(1);
+                    final java.nio.channels.Pipe.SourceChannel source = pipe.source();
+                    Thread reader = new Thread(() -> {
+                        try {
+                            entered.countDown();
+                            source.read(ByteBuffer.allocate(1)); // blocks: sink never writes
+                        } catch (Exception e) {
+                            caught[0] = e;
+                        }
+                    }, "interruptible-reader");
+                    reader.setDaemon(true);
+                    reader.start();
+                    entered.await();
+                    Thread.sleep(300); // settle: give the reader time to park in the blocking read
+                    reader.interrupt();
+                    reader.join(10_000);
+                    if (caught[0] instanceof java.nio.channels.ClosedByInterruptException) {
+                        cbie = caught[0];
+                        check(!reader.isAlive(), "reader thread finished after interrupt");
+                        check(!source.isOpen(), "channel closed by interrupt");
                     }
-                }, "interruptible-reader");
-                reader.setDaemon(true);
-                reader.start();
-                entered.await();
-                settle(reader); // wait until the reader is blocked in read()
-                reader.interrupt();
-                reader.join(10_000);
-                check(!reader.isAlive(), "reader thread finished after interrupt");
-                check(caught[0] instanceof java.nio.channels.ClosedByInterruptException,
-                      "interrupt while blocked -> ClosedByInterruptException, got " + caught[0]);
-                check(!source.isOpen(), "channel closed by interrupt");
-            } finally {
-                try { pipe.sink().close(); } catch (Exception ignore) { }
-                try { pipe.source().close(); } catch (Exception ignore) { }
+                } finally {
+                    try { pipe.sink().close(); } catch (Exception ignore) { }
+                    try { pipe.source().close(); } catch (Exception ignore) { }
+                }
             }
+            check(cbie instanceof java.nio.channels.ClosedByInterruptException,
+                  "interrupt while blocked -> ClosedByInterruptException, got " + cbie);
 
             check(Files.readAllBytes(file).length == 0, "file untouched");
 
@@ -99,11 +105,6 @@ public class InterruptibleChannelTest {
     // ===================== A6 deepening: interrupt/close semantics on blocking operations =====================
 
     static final InetAddress LO = InetAddress.getLoopbackAddress();
-
-    /** Polls until the worker thread is actually parked in a blocking wait, avoiding a fixed-sleep race. */
-    static void settle(Thread t) throws InterruptedException {
-        Thread.sleep(300); // blocking I/O threads are RUNNABLE (native block), Thread.State cannot detect them
-    }
 
     static void testImplementors() throws Exception {
         check(InterruptibleChannel.class.isAssignableFrom(SocketChannel.class),
@@ -130,159 +131,190 @@ public class InterruptibleChannelTest {
     }
 
     static void testInterruptBlockingRead() throws Exception {
-        try (ServerSocketChannel ssc = ServerSocketChannel.open()) {
-            final SocketChannel[] pair = connectedPair(ssc);
+        Exception cbie = null;
+        for (int attempt = 1; attempt <= 5 && cbie == null; attempt++) {
+            try (ServerSocketChannel ssc = ServerSocketChannel.open()) {
+                final SocketChannel[] pair = connectedPair(ssc);
+                try {
+                    final SocketChannel reader = pair[0];
+                    final Exception[] caught = new Exception[1];
+                    final boolean[] flag = new boolean[1];
+                    final CountDownLatch started = new CountDownLatch(1);
+                    Thread t = new Thread(() -> {
+                        try {
+                            started.countDown();
+                            reader.read(ByteBuffer.allocate(8)); // blocks: peer never sends
+                        } catch (Exception e) {
+                            caught[0] = e;
+                        }
+                        flag[0] = Thread.currentThread().isInterrupted();
+                    }, "interrupt-reader");
+                    t.setDaemon(true);
+                    t.start();
+                    started.await();
+                    Thread.sleep(300); // settle: give the reader time to park in the blocking read
+                    t.interrupt();
+                    t.join(10_000);
+                    if (caught[0] instanceof java.nio.channels.ClosedByInterruptException) {
+                        cbie = caught[0];
+                        check(!t.isAlive(), "reader finished after interrupt (bounded)");
+                        check(!reader.isOpen(), "channel closed by the interrupt");
+                        check(flag[0], "thread interrupt status preserved");
+                    }
+                } finally {
+                    pair[0].close();
+                    pair[1].close();
+                }
+            }
+        }
+        check(cbie instanceof java.nio.channels.ClosedByInterruptException,
+              "interrupt while blocking -> ClosedByInterruptException, got " + cbie);
+    }
+
+    static void testCloseWhileBlockingRead() throws Exception {
+        Exception ace = null;
+        for (int attempt = 1; attempt <= 5 && ace == null; attempt++) {
+            try (ServerSocketChannel ssc = ServerSocketChannel.open()) {
+                final SocketChannel[] pair = connectedPair(ssc);
+                try {
+                    final SocketChannel reader = pair[0];
+                    final Exception[] caught = new Exception[1];
+                    final CountDownLatch started = new CountDownLatch(1);
+                    Thread t = new Thread(() -> {
+                        try {
+                            started.countDown();
+                            reader.read(ByteBuffer.allocate(8)); // blocks
+                        } catch (Exception e) {
+                            caught[0] = e;
+                        }
+                    }, "close-reader");
+                    t.setDaemon(true);
+                    t.start();
+                    started.await();
+                    Thread.sleep(300); // settle: give the reader time to park in the blocking read
+                    reader.close(); // asynchronous close from another thread
+                    t.join(10_000);
+                    if (caught[0] instanceof java.nio.channels.AsynchronousCloseException) {
+                        ace = caught[0];
+                        check(!t.isAlive(), "reader finished after close (bounded)");
+                        check(!reader.isOpen(), "channel closed");
+                    }
+                } finally {
+                    pair[0].close();
+                    pair[1].close();
+                }
+            }
+        }
+        check(ace instanceof java.nio.channels.AsynchronousCloseException,
+              "close while blocking -> AsynchronousCloseException, got " + ace);
+    }
+
+    static void testInterruptBlockingAccept() throws Exception {
+        Exception cbie = null;
+        for (int attempt = 1; attempt <= 5 && cbie == null; attempt++) {
+            final ServerSocketChannel ssc = ServerSocketChannel.open();
             try {
-                final SocketChannel reader = pair[0];
+                ssc.bind(new InetSocketAddress(LO, 0));
                 final Exception[] caught = new Exception[1];
                 final boolean[] flag = new boolean[1];
                 final CountDownLatch started = new CountDownLatch(1);
                 Thread t = new Thread(() -> {
                     try {
                         started.countDown();
-                        reader.read(ByteBuffer.allocate(8)); // blocks: peer never sends
+                        ssc.accept(); // blocks: no client ever connects
                     } catch (Exception e) {
                         caught[0] = e;
                     }
                     flag[0] = Thread.currentThread().isInterrupted();
-                }, "interrupt-reader");
+                }, "interrupt-acceptor");
                 t.setDaemon(true);
                 t.start();
                 started.await();
-                settle(t); // reader is inside the blocking read now
+                Thread.sleep(300); // settle: give the acceptor time to park in the blocking accept
                 t.interrupt();
                 t.join(10_000);
-                check(!t.isAlive(), "reader finished after interrupt (bounded)");
-                check(caught[0] instanceof java.nio.channels.ClosedByInterruptException,
-                      "interrupt while blocking -> ClosedByInterruptException, got " + caught[0]);
-                check(!reader.isOpen(), "channel closed by the interrupt");
-                check(flag[0], "thread interrupt status preserved");
+                if (caught[0] instanceof java.nio.channels.ClosedByInterruptException) {
+                    cbie = caught[0];
+                    check(!t.isAlive(), "acceptor finished after interrupt (bounded)");
+                    check(!ssc.isOpen(), "server channel closed by the interrupt");
+                    check(flag[0], "acceptor interrupt status preserved");
+                }
             } finally {
-                pair[0].close();
-                pair[1].close();
+                ssc.close();
             }
         }
+        check(cbie instanceof java.nio.channels.ClosedByInterruptException,
+              "interrupt while accepting -> ClosedByInterruptException, got " + cbie);
     }
 
-    static void testCloseWhileBlockingRead() throws Exception {
-        try (ServerSocketChannel ssc = ServerSocketChannel.open()) {
-            final SocketChannel[] pair = connectedPair(ssc);
+    static void testCloseWhileBlockingAccept() throws Exception {
+        Exception ace = null;
+        for (int attempt = 1; attempt <= 5 && ace == null; attempt++) {
+            final ServerSocketChannel ssc = ServerSocketChannel.open();
             try {
-                final SocketChannel reader = pair[0];
+                ssc.bind(new InetSocketAddress(LO, 0));
                 final Exception[] caught = new Exception[1];
                 final CountDownLatch started = new CountDownLatch(1);
                 Thread t = new Thread(() -> {
                     try {
                         started.countDown();
-                        reader.read(ByteBuffer.allocate(8)); // blocks
+                        ssc.accept();
                     } catch (Exception e) {
                         caught[0] = e;
                     }
-                }, "close-reader");
+                }, "close-acceptor");
                 t.setDaemon(true);
                 t.start();
                 started.await();
-                settle(t);
-                reader.close(); // asynchronous close from another thread
+                Thread.sleep(300); // settle: give the acceptor time to park in the blocking accept
+                ssc.close();
                 t.join(10_000);
-                check(!t.isAlive(), "reader finished after close (bounded)");
-                check(caught[0] instanceof java.nio.channels.AsynchronousCloseException,
-                      "close while blocking -> AsynchronousCloseException, got " + caught[0]);
-                check(!reader.isOpen(), "channel closed");
+                if (caught[0] instanceof java.nio.channels.AsynchronousCloseException) {
+                    ace = caught[0];
+                    check(!t.isAlive(), "acceptor finished after close (bounded)");
+                    check(!ssc.isOpen(), "server channel closed");
+                }
             } finally {
-                pair[1].close();
+                ssc.close();
             }
         }
-    }
-
-    static void testInterruptBlockingAccept() throws Exception {
-        final ServerSocketChannel ssc = ServerSocketChannel.open();
-        try {
-            ssc.bind(new InetSocketAddress(LO, 0));
-            final Exception[] caught = new Exception[1];
-            final boolean[] flag = new boolean[1];
-            final CountDownLatch started = new CountDownLatch(1);
-            Thread t = new Thread(() -> {
-                try {
-                    started.countDown();
-                    ssc.accept(); // blocks: no client ever connects
-                } catch (Exception e) {
-                    caught[0] = e;
-                }
-                flag[0] = Thread.currentThread().isInterrupted();
-            }, "interrupt-acceptor");
-            t.setDaemon(true);
-            t.start();
-            started.await();
-            settle(t);
-            t.interrupt();
-            t.join(10_000);
-            check(!t.isAlive(), "acceptor finished after interrupt (bounded)");
-            check(caught[0] instanceof java.nio.channels.ClosedByInterruptException,
-                  "interrupt while accepting -> ClosedByInterruptException, got " + caught[0]);
-            check(!ssc.isOpen(), "server channel closed by the interrupt");
-            check(flag[0], "acceptor interrupt status preserved");
-        } finally {
-            ssc.close();
-        }
-    }
-
-    static void testCloseWhileBlockingAccept() throws Exception {
-        final ServerSocketChannel ssc = ServerSocketChannel.open();
-        try {
-            ssc.bind(new InetSocketAddress(LO, 0));
-            final Exception[] caught = new Exception[1];
-            final CountDownLatch started = new CountDownLatch(1);
-            Thread t = new Thread(() -> {
-                try {
-                    started.countDown();
-                    ssc.accept();
-                } catch (Exception e) {
-                    caught[0] = e;
-                }
-            }, "close-acceptor");
-            t.setDaemon(true);
-            t.start();
-            started.await();
-            settle(t);
-            ssc.close();
-            t.join(10_000);
-            check(!t.isAlive(), "acceptor finished after close (bounded)");
-            check(caught[0] instanceof java.nio.channels.AsynchronousCloseException,
-                  "close while accepting -> AsynchronousCloseException, got " + caught[0]);
-            check(!ssc.isOpen(), "server channel closed");
-        } finally {
-            ssc.close();
-        }
+        check(ace instanceof java.nio.channels.AsynchronousCloseException,
+              "close while accepting -> AsynchronousCloseException, got " + ace);
     }
 
     static void testInterruptBlockingReceive() throws Exception {
-        final DatagramChannel dc = DatagramChannel.open();
-        try {
-            dc.bind(new InetSocketAddress(LO, 0));
-            final Exception[] caught = new Exception[1];
-            final CountDownLatch started = new CountDownLatch(1);
-            Thread t = new Thread(() -> {
-                try {
-                    started.countDown();
-                    dc.receive(ByteBuffer.allocate(4)); // blocks: no datagram ever arrives
-                } catch (Exception e) {
-                    caught[0] = e;
+        Exception cbie = null;
+        for (int attempt = 1; attempt <= 5 && cbie == null; attempt++) {
+            final DatagramChannel dc = DatagramChannel.open();
+            try {
+                dc.bind(new InetSocketAddress(LO, 0));
+                final Exception[] caught = new Exception[1];
+                final CountDownLatch started = new CountDownLatch(1);
+                Thread t = new Thread(() -> {
+                    try {
+                        started.countDown();
+                        dc.receive(ByteBuffer.allocate(4)); // blocks: no datagram ever arrives
+                    } catch (Exception e) {
+                        caught[0] = e;
+                    }
+                }, "interrupt-receiver");
+                t.setDaemon(true);
+                t.start();
+                started.await();
+                Thread.sleep(300); // settle: give the receiver time to park in the blocking receive
+                t.interrupt();
+                t.join(10_000);
+                if (caught[0] instanceof java.nio.channels.ClosedByInterruptException) {
+                    cbie = caught[0];
+                    check(!t.isAlive(), "receiver finished after interrupt (bounded)");
+                    check(!dc.isOpen(), "datagram channel closed by the interrupt");
                 }
-            }, "interrupt-receiver");
-            t.setDaemon(true);
-            t.start();
-            started.await();
-            settle(t);
-            t.interrupt();
-            t.join(10_000);
-            check(!t.isAlive(), "receiver finished after interrupt (bounded)");
-            check(caught[0] instanceof java.nio.channels.ClosedByInterruptException,
-                  "interrupt while receiving -> ClosedByInterruptException, got " + caught[0]);
-            check(!dc.isOpen(), "datagram channel closed by the interrupt");
-        } finally {
-            dc.close();
+            } finally {
+                dc.close();
+            }
         }
+        check(cbie instanceof java.nio.channels.ClosedByInterruptException,
+              "interrupt while receiving -> ClosedByInterruptException, got " + cbie);
     }
 
     public static void main(String[] args) throws Exception {

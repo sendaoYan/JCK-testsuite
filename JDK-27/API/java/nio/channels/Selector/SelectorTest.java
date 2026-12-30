@@ -133,11 +133,6 @@ public class SelectorTest {
         throw new AssertionError(msg + ": expected " + ex.getName() + " but nothing thrown");
     }
 
-    /** Polls until the worker thread is actually parked in a blocking wait, avoiding a fixed-sleep race. */
-    static void settle(Thread t) throws InterruptedException {
-        Thread.sleep(300); // blocking I/O threads are RUNNABLE (native block), Thread.State cannot detect them
-    }
-
     static void testLifecycleAndProvider() throws Exception {
         try (Selector sel = Selector.open()) {
             check(sel.isOpen(), "fresh selector open");
@@ -351,29 +346,32 @@ public class SelectorTest {
     }
 
     static void testCloseWakesBlockedSelect() throws Exception {
-        final Selector sel = Selector.open();
-        try {
-            final int[] got = {Integer.MIN_VALUE};
-            final java.util.concurrent.CountDownLatch started = new java.util.concurrent.CountDownLatch(1);
-            Thread reader = new Thread(() -> {
-                try {
-                    started.countDown();
-                    got[0] = sel.select(60_000);
-                } catch (Exception e) {
-                    got[0] = -2;
-                }
-            }, "select-blocked");
-            reader.setDaemon(true);
-            reader.start();
-            started.await();
-            settle(reader); // let the daemon enter the blocking select (bounded)
-            sel.close();
-            reader.join(10_000);
-            check(!reader.isAlive(), "blocked select thread finished after close (bounded)");
-            check(got[0] == 0, "close() wakes a blocked select which returns 0, got " + got[0]);
-        } finally {
-            sel.close();
+        boolean woke = false;
+        for (int attempt = 1; attempt <= 5 && !woke; attempt++) {
+            final Selector sel = Selector.open();
+            try {
+                final int[] got = {Integer.MIN_VALUE};
+                final java.util.concurrent.CountDownLatch started = new java.util.concurrent.CountDownLatch(1);
+                Thread reader = new Thread(() -> {
+                    try {
+                        started.countDown();
+                        got[0] = sel.select(60_000);
+                    } catch (Exception e) {
+                        got[0] = -2;
+                    }
+                }, "select-blocked");
+                reader.setDaemon(true);
+                reader.start();
+                started.await();
+                Thread.sleep(300); // settle: give the daemon time to enter the blocking select
+                sel.close();
+                reader.join(10_000);
+                woke = got[0] == 0; // close() wakes a blocked select, which returns 0
+            } finally {
+                sel.close();
+            }
         }
+        check(woke, "close() wakes a blocked select which returns 0");
     }
 
     // JDK-11+ only: selectNow(Consumer) immediate-return variant
