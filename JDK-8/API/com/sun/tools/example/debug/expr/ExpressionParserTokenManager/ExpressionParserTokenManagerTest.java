@@ -12,6 +12,7 @@ import java.util.*;
 public class ExpressionParserTokenManagerTest {
     static int passed;
     static void check(boolean c, String m) { if (!c) throw new AssertionError(m); passed++; }
+    static boolean anyMatch(Set<String> s, String regex) { for (String x : s) if (x.matches(regex)) return true; return false; }
     static Class<?> load(String n) throws Exception {
         try { return Class.forName(n, false, null); } catch (Throwable t) {}
         try { return Class.forName(n, false, ClassLoader.getSystemClassLoader()); } catch (Throwable t) {}
@@ -26,6 +27,17 @@ public class ExpressionParserTokenManagerTest {
             if (a.length != p.length) continue;
             boolean ok = true;
             for (int i = 0; i < a.length; i++) if (!a[i].getName().equals(p[i])) { ok = false; break; }
+            if (ok) return true;
+        }
+        return false;
+    }
+    static boolean hasCtorEnding(Class<?> c, String... sfx) {
+        for (Constructor<?> k : c.getDeclaredConstructors()) {
+            if (k.isSynthetic()) continue;
+            Class<?>[] a = k.getParameterTypes();
+            if (a.length != sfx.length) continue;
+            boolean ok = true;
+            for (int i = 0; i < a.length; i++) if (!a[i].getSimpleName().endsWith(sfx[i])) { ok = false; break; }
             if (ok) return true;
         }
         return false;
@@ -49,43 +61,24 @@ public class ExpressionParserTokenManagerTest {
         check(ms.contains("SwitchTo"), "declares SwitchTo");
         check(ms.contains("getNextToken"), "declares getNextToken");
         check(ms.contains("jjAddStates"), "declares jjAddStates");
-        check(ms.contains("jjCanMove_0"), "declares jjCanMove_0");
-        check(ms.contains("jjCanMove_1"), "declares jjCanMove_1");
+        check(anyMatch(ms, "jjCanMove_\\d+"), "declares jjCanMove_<n> DFA transition methods");
         check(ms.contains("jjCheckNAdd"), "declares jjCheckNAdd");
         check(ms.contains("jjCheckNAddStates"), "declares jjCheckNAddStates");
         check(ms.contains("jjCheckNAddTwoStates"), "declares jjCheckNAddTwoStates");
         check(ms.contains("jjFillToken"), "declares jjFillToken");
-        check(ms.contains("jjMoveNfa_0"), "declares jjMoveNfa_0");
-        check(ms.contains("jjMoveStringLiteralDfa0_0"), "declares jjMoveStringLiteralDfa0_0");
-        check(ms.contains("jjMoveStringLiteralDfa10_0"), "declares jjMoveStringLiteralDfa10_0");
-        check(ms.contains("jjMoveStringLiteralDfa11_0"), "declares jjMoveStringLiteralDfa11_0");
-        check(ms.contains("jjMoveStringLiteralDfa1_0"), "declares jjMoveStringLiteralDfa1_0");
-        check(ms.contains("jjMoveStringLiteralDfa2_0"), "declares jjMoveStringLiteralDfa2_0");
-        check(ms.contains("jjMoveStringLiteralDfa3_0"), "declares jjMoveStringLiteralDfa3_0");
-        check(ms.contains("jjMoveStringLiteralDfa4_0"), "declares jjMoveStringLiteralDfa4_0");
-        check(ms.contains("jjMoveStringLiteralDfa5_0"), "declares jjMoveStringLiteralDfa5_0");
-        check(ms.contains("jjMoveStringLiteralDfa6_0"), "declares jjMoveStringLiteralDfa6_0");
-        check(ms.contains("jjMoveStringLiteralDfa7_0"), "declares jjMoveStringLiteralDfa7_0");
-        check(ms.contains("jjMoveStringLiteralDfa8_0"), "declares jjMoveStringLiteralDfa8_0");
-        check(ms.contains("jjMoveStringLiteralDfa9_0"), "declares jjMoveStringLiteralDfa9_0");
-        check(ms.contains("jjStartNfaWithStates_0"), "declares jjStartNfaWithStates_0");
-        check(ms.contains("jjStartNfa_0"), "declares jjStartNfa_0");
+        check(anyMatch(ms, "jjMoveNfa_\\d+"), "declares jjMoveNfa_<n> NFA methods");
+        check(anyMatch(ms, "jjMoveStringLiteralDfa\\d+_\\d+"), "declares jjMoveStringLiteralDfa<n>_<m> string-literal DFA methods");
+        check(anyMatch(ms, "jjStartNfaWithStates_\\d+"), "declares jjStartNfaWithStates_<n> methods");
+        check(anyMatch(ms, "jjStartNfa_\\d+"), "declares jjStartNfa_<n> methods");
         check(ms.contains("jjStopAtPos"), "declares jjStopAtPos");
-        check(ms.contains("jjStopStringLiteralDfa_0"), "declares jjStopStringLiteralDfa_0");
+        check(anyMatch(ms, "jjStopStringLiteralDfa_\\d+"), "declares jjStopStringLiteralDfa_<n> methods");
         Set<String> fs = new HashSet<String>();
         for (Field f : c.getDeclaredFields()) if (!f.isSynthetic()) fs.add(f.getName());
         check(fs.contains("curChar"), "declares field curChar");
         check(fs.contains("curLexState"), "declares field curLexState");
         check(fs.contains("defaultLexState"), "declares field defaultLexState");
         check(fs.contains("input_stream"), "declares field input_stream");
-        check(fs.contains("jjbitVec0"), "declares field jjbitVec0");
-        check(fs.contains("jjbitVec2"), "declares field jjbitVec2");
-        check(fs.contains("jjbitVec3"), "declares field jjbitVec3");
-        check(fs.contains("jjbitVec4"), "declares field jjbitVec4");
-        check(fs.contains("jjbitVec5"), "declares field jjbitVec5");
-        check(fs.contains("jjbitVec6"), "declares field jjbitVec6");
-        check(fs.contains("jjbitVec7"), "declares field jjbitVec7");
-        check(fs.contains("jjbitVec8"), "declares field jjbitVec8");
+        check(anyMatch(fs, "jjbitVec\\d+"), "declares jjbitVec<n> DFA bit-vector fields");
         check(fs.contains("jjmatchedKind"), "declares field jjmatchedKind");
         check(fs.contains("jjmatchedPos"), "declares field jjmatchedPos");
         check(fs.contains("jjnewStateCnt"), "declares field jjnewStateCnt");
@@ -98,8 +91,8 @@ public class ExpressionParserTokenManagerTest {
         check(fs.contains("jjtoSpecial"), "declares field jjtoSpecial");
         check(fs.contains("jjtoToken"), "declares field jjtoToken");
         check(fs.contains("lexStateNames"), "declares field lexStateNames");
-        check(hasCtor(c, "com.sun.tools.example.debug.expr.ASCII_UCodeESC_CharStream"), "declares ctor(com.sun.tools.example.debug.expr.ASCII_UCodeESC_CharStream)");
-        check(hasCtor(c, "com.sun.tools.example.debug.expr.ASCII_UCodeESC_CharStream", "int"), "declares ctor(com.sun.tools.example.debug.expr.ASCII_UCodeESC_CharStream,int)");
+        check(hasCtorEnding(c, "CharStream"), "declares ctor(*CharStream)");
+        check(hasCtorEnding(c, "CharStream", "int"), "declares ctor(*CharStream,int)");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

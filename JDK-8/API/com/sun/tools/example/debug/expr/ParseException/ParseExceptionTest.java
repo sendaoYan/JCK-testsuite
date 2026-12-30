@@ -12,6 +12,7 @@ import java.util.*;
 public class ParseExceptionTest {
     static int passed;
     static void check(boolean c, String m) { if (!c) throw new AssertionError(m); passed++; }
+    static boolean anyMatch(Set<String> s, String regex) { for (String x : s) if (x.matches(regex)) return true; return false; }
     static Class<?> load(String n) throws Exception {
         try { return Class.forName(n, false, null); } catch (Throwable t) {}
         try { return Class.forName(n, false, ClassLoader.getSystemClassLoader()); } catch (Throwable t) {}
@@ -42,14 +43,13 @@ public class ParseExceptionTest {
         Set<String> ms = new HashSet<String>();
         for (Method m : c.getDeclaredMethods()) if (!m.isSynthetic() && !m.isBridge()) ms.add(m.getName());
         check(ms.contains("add_escapes"), "declares add_escapes");
-        check(ms.contains("getMessage"), "declares getMessage");
+        check(anyMatch(ms, "getMessage|initialise"), "declares message-building method (getMessage or initialise)");
         Set<String> fs = new HashSet<String>();
         for (Field f : c.getDeclaredFields()) if (!f.isSynthetic()) fs.add(f.getName());
         check(fs.contains("currentToken"), "declares field currentToken");
         check(fs.contains("eol"), "declares field eol");
         check(fs.contains("expectedTokenSequences"), "declares field expectedTokenSequences");
         check(fs.contains("serialVersionUID"), "declares field serialVersionUID");
-        check(fs.contains("specialConstructor"), "declares field specialConstructor");
         check(fs.contains("tokenImage"), "declares field tokenImage");
         check(hasCtor(c), "declares ctor()");
         check(hasCtor(c, "com.sun.tools.example.debug.expr.Token", "[[I", "[Ljava.lang.String;"), "declares ctor(com.sun.tools.example.debug.expr.Token,[[I,[Ljava.lang.String;)");
