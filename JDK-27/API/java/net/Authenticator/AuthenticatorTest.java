@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.net.Authenticator conformance: abstract class hierarchy and members.
- * @run main AuthenticatorTest
+ * @run main/othervm AuthenticatorTest
  */
 
 import java.lang.reflect.Method;

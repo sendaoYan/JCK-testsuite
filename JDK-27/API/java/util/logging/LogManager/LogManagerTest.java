@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.util.logging.LogManager conformance: white-box structure + black-box behavior.
- * @run main LogManagerTest
+ * @run main/othervm LogManagerTest
  */
 
 import java.io.ByteArrayInputStream;

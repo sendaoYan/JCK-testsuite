@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.net.PasswordAuthentication conformance: userName/password copy.
- * @run main PasswordAuthenticationTest
+ * @run main/othervm PasswordAuthenticationTest
  */
 
 import java.net.PasswordAuthentication;

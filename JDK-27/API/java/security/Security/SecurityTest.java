@@ -6,7 +6,7 @@
  *          empty set, getProviders(String filter) and getProviders(Map filter),
  *          getProperty/setProperty round-trip, and a deterministic (unique-key)
  *          property mutation that is restored afterwards.
- * @run main SecurityTest
+ * @run main/othervm SecurityTest
  */
 
 import java.security.Security;
