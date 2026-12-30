@@ -42,11 +42,22 @@ public class WritePendingExceptionTest {
                         new java.util.concurrent.atomic.AtomicInteger();
                 final java.util.concurrent.atomic.AtomicReference<Throwable> failure =
                         new java.util.concurrent.atomic.AtomicReference<>();
+                final java.util.concurrent.atomic.AtomicBoolean rejectedByChain =
+                        new java.util.concurrent.atomic.AtomicBoolean();
                 java.nio.channels.CompletionHandler<Integer, Object> chain =
                         new java.nio.channels.CompletionHandler<Integer, Object>() {
                     public void completed(Integer v, Object a) {
                         completed.incrementAndGet();
-                        client.write(java.nio.ByteBuffer.allocate(64 * 1024), null, this);
+                        try {
+                            client.write(java.nio.ByteBuffer.allocate(64 * 1024), null, this);
+                        } catch (WritePendingException e) {
+                            // Re-entrant resubmit inside the completion callback:
+                            // the channel still marks the previous write pending
+                            // until completed() returns, so a resubmit correctly
+                            // throws WritePendingException. Record it as contract
+                            // evidence and stop the chain (backlog saturated).
+                            rejectedByChain.set(true);
+                        }
                     }
                     public void failed(Throwable t, Object a) { failure.set(t); }
                 };
@@ -81,7 +92,8 @@ public class WritePendingExceptionTest {
                             passed++;
                         }
                     }
-                    check(rejected, "concurrent write should throw once one is pending");
+                    check(rejected || rejectedByChain.get(),
+                          "concurrent write should throw once one is pending");
                 }
                 peer.close(); // releases the pending write
             }

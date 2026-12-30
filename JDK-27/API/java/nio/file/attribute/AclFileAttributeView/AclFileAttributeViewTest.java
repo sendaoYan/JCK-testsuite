@@ -58,16 +58,14 @@ public class AclFileAttributeViewTest {
             check(view.getAcl().equals(original), "setAcl/getAcl round trip");
 
             // an ALLOW entry for the current owner is honored and readable back.
-            // Include READ_ACL/READ_ATTRIBUTES: on Windows an ACL without
-            // READ_CONTROL makes the subsequent getAcl() throw AccessDeniedException.
+            // Grant full access: on Windows a minimal entry (e.g. READ_DATA only)
+            // strips READ_CONTROL/WRITE_OWNER/DELETE, so the subsequent getAcl()/
+            // setOwner()/cleanup would throw AccessDeniedException.
             java.nio.file.attribute.UserPrincipal owner = view.getOwner();
             AclEntry mine = AclEntry.newBuilder()
                     .setType(AclEntryType.ALLOW)
                     .setPrincipal(owner)
-                    .setPermissions(java.util.EnumSet.of(
-                            AclEntryPermission.READ_DATA,
-                            AclEntryPermission.READ_ACL,
-                            AclEntryPermission.READ_ATTRIBUTES))
+                    .setPermissions(java.util.EnumSet.allOf(AclEntryPermission.class))
                     .build();
             view.setAcl(List.of(mine));
             List<AclEntry> now = view.getAcl();
@@ -78,7 +76,7 @@ public class AclFileAttributeViewTest {
             // FileOwnerAttributeView face works through the same object
             check(view.getOwner() != null, "getOwner non-null");
             view.setOwner(view.getOwner());
-            check(true, "setOwner with same owner succeeds");
+            check(view.getOwner().equals(owner), "setOwner with same owner keeps owner unchanged");
 
             // restore the original ACL, then string-form read works too
             view.setAcl(original);
