@@ -44,6 +44,7 @@ public class RecordedObjectTest {
     // ---- original black-box smoke (kept verbatim) ----
     static void testBlackBoxOriginal() throws Exception {
         Path p = Files.createTempFile("ro", ".jfr");
+        RecordedEvent ev = null;
         try {
             try (Recording r = new Recording()) {
                 r.enable(ConsumerEvent.class);
@@ -52,7 +53,6 @@ public class RecordedObjectTest {
                 r.stop();
                 r.dump(p);
             }
-            RecordedEvent ev = null;
             try (RecordingFile rf = new RecordingFile(p)) {
                 while (rf.hasMoreEvents()) {
                     RecordedEvent e = rf.readEvent();
