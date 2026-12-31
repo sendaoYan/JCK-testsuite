@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary jdk.management.jfr.RecordingInfo conformance: value-object getters + CompositeData round-trip.
+ * @library /lib
  * @run main RecordingInfoTest
  */
 
@@ -138,7 +139,7 @@ public class RecordingInfoTest {
     }
 
     static void testBaselineBlackBox() throws Exception {
-        if (!jdk.jfr.FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!jdk.jfr.FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         FlightRecorderMXBean bean = ManagementFactory.getPlatformMXBean(FlightRecorderMXBean.class);
         long id = bean.newRecording();
         RecordingInfo ri = null;

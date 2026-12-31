@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary jdk.management.jfr.SettingDescriptorInfo conformance: value-object getters + CompositeData round-trip.
+ * @library /lib
  * @run main SettingDescriptorInfoTest
  */
 
@@ -111,7 +112,7 @@ public class SettingDescriptorInfoTest {
     }
 
     static void testBaselineBlackBox() throws Exception {
-        if (!jdk.jfr.FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!jdk.jfr.FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         FlightRecorderMXBean bean = ManagementFactory.getPlatformMXBean(FlightRecorderMXBean.class);
         List<EventTypeInfo> types = bean.getEventTypes();
         if (!types.isEmpty()) {

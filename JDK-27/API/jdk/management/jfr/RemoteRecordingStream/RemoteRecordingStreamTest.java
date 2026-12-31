@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary jdk.management.jfr.RemoteRecordingStream conformance: white-box structure + black-box behavior.
+ * @library /lib
  * @run main RemoteRecordingStreamTest
  */
 
@@ -40,7 +41,7 @@ public class RemoteRecordingStreamTest {
     }
 
     static void testBlackBox() throws Exception {
-        if (!jdk.jfr.FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!jdk.jfr.FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         MBeanServerConnection mbsc = ManagementFactory.getPlatformMBeanServer();
         RemoteRecordingStream rrs = new RemoteRecordingStream(mbsc);
         check(rrs != null, "constructed");

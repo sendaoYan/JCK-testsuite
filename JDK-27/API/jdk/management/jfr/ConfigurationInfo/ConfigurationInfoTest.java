@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary jdk.management.jfr.ConfigurationInfo conformance: value-object getters + CompositeData round-trip.
+ * @library /lib
  * @run main ConfigurationInfoTest
  */
 
@@ -103,7 +104,7 @@ public class ConfigurationInfoTest {
     }
 
     static void testBaselineBlackBox() throws Exception {
-        if (!jdk.jfr.FlightRecorder.isAvailable()) { check(true, "JFR unavailable"); return; }
+        if (!jdk.jfr.FlightRecorder.isAvailable()) throw new jtreg.SkippedException("JFR unavailable");
         FlightRecorderMXBean bean = ManagementFactory.getPlatformMXBean(FlightRecorderMXBean.class);
         List<ConfigurationInfo> list = bean.getConfigurations();
         check(list != null, "configurations list");
