@@ -38,8 +38,7 @@ public class SequencerTest {
         try {
             seq = MidiSystem.getSequencer(false);
         } catch (MidiUnavailableException e) {
-            check(true, "sequencer unavailable (degraded)");
-            return;
+            throw new jtreg.SkippedException("sequencer unavailable (no MIDI device)");
         }
         check(seq != null, "getSequencer(false) non-null");
         check(seq instanceof MidiDevice, "sequencer is MidiDevice");

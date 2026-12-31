@@ -45,22 +45,26 @@ public class MidiDeviceTest {
         javax.sound.midi.MidiDevice d = javax.sound.midi.MidiSystem.getMidiDevice(infos[0]);
         check(d != null, "device resolved from info");
         check(d.getDeviceInfo().equals(infos[0]), "device info round-trip identity");
-        javax.sound.midi.Sequencer sqr = javax.sound.midi.MidiSystem.getSequencer();
-        check("Real Time Sequencer".equals(sqr.getDeviceInfo().getName()), "sequencer info name");
-        check(!sqr.isOpen(), "closed");
-        sqr.open();
-        check(sqr.isOpen(), "open flag");
-        check(sqr.getReceivers() != null, "getReceivers returns non-null list");
-        javax.sound.midi.Transmitter tx = sqr.getTransmitter();
-        check(sqr.getTransmitters().contains(tx), "transmitter registered");
-        tx.close();
-        check(!sqr.getTransmitters().contains(tx), "transmitter unregistered after close");
-        javax.sound.midi.Receiver rx = sqr.getReceiver();
-        check(sqr.getReceivers().contains(rx), "receiver registered");
-        rx.close();
-        check(!sqr.getReceivers().contains(rx), "receiver unregistered after close");
-        sqr.close();
-        check(!sqr.isOpen(), "close");
+        try {
+            javax.sound.midi.Sequencer sqr = javax.sound.midi.MidiSystem.getSequencer();
+            check("Real Time Sequencer".equals(sqr.getDeviceInfo().getName()), "sequencer info name");
+            check(!sqr.isOpen(), "closed");
+            sqr.open();
+            check(sqr.isOpen(), "open flag");
+            check(sqr.getReceivers() != null, "getReceivers returns non-null list");
+            javax.sound.midi.Transmitter tx = sqr.getTransmitter();
+            check(sqr.getTransmitters().contains(tx), "transmitter registered");
+            tx.close();
+            check(!sqr.getTransmitters().contains(tx), "transmitter unregistered after close");
+            javax.sound.midi.Receiver rx = sqr.getReceiver();
+            check(sqr.getReceivers().contains(rx), "receiver registered");
+            rx.close();
+            check(!sqr.getReceivers().contains(rx), "receiver unregistered after close");
+            sqr.close();
+            check(!sqr.isOpen(), "close");
+        } catch (javax.sound.midi.MidiUnavailableException e) {
+            throw new jtreg.SkippedException("MIDI device registered but audio line unavailable: " + e.getMessage());
+        }
         // Info reflection: name/vendor/description/version getters, no public ctor
         java.lang.reflect.Constructor<?>[] cts = javax.sound.midi.MidiDevice.Info.class.getDeclaredConstructors();
         boolean noPublic = true;

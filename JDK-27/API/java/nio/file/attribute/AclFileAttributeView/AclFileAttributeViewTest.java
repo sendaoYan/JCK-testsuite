@@ -188,7 +188,6 @@ public class AclFileAttributeViewTest {
             java.nio.file.Files.write(f, "x".getBytes("UTF-8"));
             AclFileAttributeView v = java.nio.file.Files.getFileAttributeView(f, AclFileAttributeView.class);
             if (v == null) {
-                check(true, "acl view unavailable on this filesystem: getFileAttributeView returns null");
                 checkThrowsIO(java.lang.UnsupportedOperationException.class,
                         () -> java.nio.file.Files.getAttribute(f, "acl:acl"),
                         "getAttribute acl: unsupported view UOE");

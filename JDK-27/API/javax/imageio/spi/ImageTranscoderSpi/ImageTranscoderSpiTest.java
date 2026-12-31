@@ -50,10 +50,8 @@ public class ImageTranscoderSpiTest {
             check(tr != null, "createTranscoderInstance non-null");
             count++;
         }
-        // The JDK ships no built-in transcoder SPI; degrade gracefully if empty.
-        if (count == 0) {
-            check(true, "no transcoder providers registered (degraded)");
-        }
+        // The JDK ships no built-in transcoder SPI: an empty registry is the expected default.
+        check(count == 0, "no built-in transcoder providers");
     }
 
     public static void main(String[] args) throws Exception {

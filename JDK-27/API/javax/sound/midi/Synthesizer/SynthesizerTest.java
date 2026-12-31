@@ -38,8 +38,7 @@ public class SynthesizerTest {
         try {
             syn = MidiSystem.getSynthesizer();
         } catch (MidiUnavailableException e) {
-            check(true, "synthesizer unavailable (degraded)");
-            return;
+            throw new jtreg.SkippedException("synthesizer unavailable (no MIDI device)");
         }
         check(syn != null, "getSynthesizer non-null");
         check(syn instanceof MidiDevice, "synthesizer is MidiDevice");

@@ -63,7 +63,7 @@ public class AlgorithmConstraintsTest {
             KeyPair dsaKp = KeyPairGenerator.getInstance("DSA").generateKeyPair();
             check(!selective.permits(sig, dsaKp.getPublic()), "dsa key denied");
         } catch (Exception e) {
-            check(true, "DSA unavailable; tolerated");
+            // DSA unavailable/disabled in this runtime: the DSA-denial sub-check is skipped.
         }
 
         // ---- appended contract dimensions ----

@@ -93,33 +93,38 @@ public class MidiSystemTest {
             new java.io.ObjectInputStream(new java.io.ByteArrayInputStream(bos.toByteArray())).readObject();
             throw new AssertionError("expected NotSerializableException");
         } catch (java.io.NotSerializableException e) { passed++; }
-        // sequencer + synthesizer closed loops (software, no audio hardware needed)
-        javax.sound.midi.Sequencer sqr = javax.sound.midi.MidiSystem.getSequencer();
-        check(!sqr.isOpen(), "sequencer starts closed");
-        sqr.open();
-        check(sqr.isOpen(), "open");
-        sqr.setSequence(seq);
-        check(sqr.getTickLength() == 48, "sequencer tickLength matches sequence");
-        check(sqr.getTickPosition() == 0, "position 0");
-        sqr.setTempoInBPM(120.0f);
-        check(sqr.getTempoInBPM() == 120.0f, "tempo BPM round-trip");
-        check(sqr.getTempoFactor() == 1.0f, "tempo factor 1.0");
-        sqr.close();
-        check(!sqr.isOpen(), "closed");
-        javax.sound.midi.Synthesizer syn = javax.sound.midi.MidiSystem.getSynthesizer();
-        syn.open();
-        check(syn.getMaxPolyphony() == 64, "Gervill max polyphony 64");
-        check(syn.getChannels().length == 16, "16 channels");
-        check(syn.getVoiceStatus().length == 64, "64 voice slots");
-        check(syn.getDefaultSoundbank() != null, "default soundbank present");
-        check(syn.getLoadedInstruments().length == 129, "129 loaded instruments (Emergency GM set)");
-        check(syn.loadAllInstruments(syn.getDefaultSoundbank()), "loadAllInstruments idempotent true");
-        syn.close();
-        // receiver/transmitter from sequencer
-        javax.sound.midi.Receiver rx = javax.sound.midi.MidiSystem.getReceiver();
-        rx.send(new javax.sound.midi.ShortMessage(0x90, 60, 64), -1);
-        rx.close();
-        check(rx != null, "system receiver headless (software)");
+        // sequencer + synthesizer closed loops (software, but opening them still needs a
+        // usable audio line; on hosts with registered-but-unopenable devices this throws).
+        try {
+            javax.sound.midi.Sequencer sqr = javax.sound.midi.MidiSystem.getSequencer();
+            check(!sqr.isOpen(), "sequencer starts closed");
+            sqr.open();
+            check(sqr.isOpen(), "open");
+            sqr.setSequence(seq);
+            check(sqr.getTickLength() == 48, "sequencer tickLength matches sequence");
+            check(sqr.getTickPosition() == 0, "position 0");
+            sqr.setTempoInBPM(120.0f);
+            check(sqr.getTempoInBPM() == 120.0f, "tempo BPM round-trip");
+            check(sqr.getTempoFactor() == 1.0f, "tempo factor 1.0");
+            sqr.close();
+            check(!sqr.isOpen(), "closed");
+            javax.sound.midi.Synthesizer syn = javax.sound.midi.MidiSystem.getSynthesizer();
+            syn.open();
+            check(syn.getMaxPolyphony() == 64, "Gervill max polyphony 64");
+            check(syn.getChannels().length == 16, "16 channels");
+            check(syn.getVoiceStatus().length == 64, "64 voice slots");
+            check(syn.getDefaultSoundbank() != null, "default soundbank present");
+            check(syn.getLoadedInstruments().length == 129, "129 loaded instruments (Emergency GM set)");
+            check(syn.loadAllInstruments(syn.getDefaultSoundbank()), "loadAllInstruments idempotent true");
+            syn.close();
+            // receiver from sequencer
+            javax.sound.midi.Receiver rx = javax.sound.midi.MidiSystem.getReceiver();
+            rx.send(new javax.sound.midi.ShortMessage(0x90, 60, 64), -1);
+            rx.close();
+            check(rx != null, "system receiver (software)");
+        } catch (javax.sound.midi.MidiUnavailableException e) {
+            throw new jtreg.SkippedException("MIDI device registered but audio line unavailable: " + e.getMessage());
+        }
         try {
             javax.sound.midi.MidiSystem.getTransmitter();
             check(false, "default transmitter should be unavailable headless");
