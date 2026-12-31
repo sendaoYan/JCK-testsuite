@@ -18,13 +18,15 @@ public class BootstrapLoaderNotUnloaded {
         check(Integer.class.getClassLoader() == null, "another bootstrap class has null loader");
 
         // JLS 12.7: classes loaded by the bootstrap loader may not be unloaded.
-        // Force collection and confirm the Class object remains reachable.
-        Class<?> c = String.class;
+        // Hold only a weak reference to a bootstrap-loaded Class object, force GC,
+        // and confirm it is still reachable (bootstrap classes are never unloaded).
+        java.lang.ref.WeakReference<Class<?>> cRef =
+                new java.lang.ref.WeakReference<Class<?>>(String.class);
         for (int i = 0; i < 3; i++) {
             System.gc();
             System.runFinalization();
         }
-        check(c == String.class, "bootstrap-loaded Class not unloaded by GC");
+        check(cRef.get() == String.class, "bootstrap-loaded Class not unloaded by GC");
         check("abc".equals(String.valueOf(new char[] { 'a', 'b', 'c' })), "bootstrap-loaded class still usable");
 
         System.out.println("PASS (" + passed + " assertions)");

@@ -168,9 +168,9 @@ public class ToolkitTest {
         int[] pix = new int[w * h];
         Arrays.fill(pix, 0xFF00FF00);
         Image img = tk.createImage(new MemoryImageSource(w, h, pix, 0, w));
-        // prepareImage returns whether the image is fully loaded (boolean)
-        boolean prepped = tk.prepareImage(img, -1, -1, null);
-        check(prepped || !prepped, "prepareImage returns boolean");
+        // prepareImage returns whether the image is fully loaded; the load may be
+        // asynchronous, so the meaningful completion check is after MediaTracker below.
+        tk.prepareImage(img, -1, -1, null);
         // deterministic completion via MediaTracker (in-memory source)
         Frame f = new Frame();
         MediaTracker mt = new MediaTracker(f);
@@ -188,18 +188,23 @@ public class ToolkitTest {
     // ---- Part 5: keyboard/cursor/desktop platform contracts ----
     static void testPlatformContracts() {
         Toolkit tk = Toolkit.getDefaultToolkit();
-        // dynamic layout: setter callable, getter returns a boolean
-        tk.setDynamicLayout(true);
-        boolean a1 = tk.isDynamicLayoutActive();
-        check(a1 || !a1, "isDynamicLayoutActive returns boolean (true)");
-        tk.setDynamicLayout(false);
-        boolean a2 = tk.isDynamicLayoutActive();
-        check(a2 || !a2, "isDynamicLayoutActive returns boolean (false)");
+        // dynamic layout: setter callable, getter stable; restore original state
+        boolean prevDynamicLayout = tk.isDynamicLayoutActive();
+        try {
+            tk.setDynamicLayout(true);
+            boolean a1 = tk.isDynamicLayoutActive();
+            check(tk.isDynamicLayoutActive() == a1, "isDynamicLayoutActive stable (true)");
+            tk.setDynamicLayout(false);
+            boolean a2 = tk.isDynamicLayoutActive();
+            check(tk.isDynamicLayoutActive() == a2, "isDynamicLayoutActive stable (false)");
+        } finally {
+            tk.setDynamicLayout(prevDynamicLayout);
+        }
 
         // locking keys: invalid key is always IAE; valid keys are boolean or UOE
         try {
             boolean caps = tk.getLockingKeyState(KeyEvent.VK_CAPS_LOCK);
-            check(caps || !caps, "getLockingKeyState(CAPS) returns boolean");
+            check(tk.getLockingKeyState(KeyEvent.VK_CAPS_LOCK) == caps, "getLockingKeyState(CAPS) stable");
         } catch (UnsupportedOperationException uoe) {
             check(true, "getLockingKeyState(CAPS) may throw UOE");
         }
@@ -255,9 +260,9 @@ public class ToolkitTest {
         // Frame.NORMAL state is always supported (Toolkit base implementation)
         check(tk.isFrameStateSupported(Frame.NORMAL), "NORMAL frame state supported");
         boolean icon = tk.isFrameStateSupported(Frame.ICONIFIED);
-        check(icon || !icon, "ICONIFIED support reported");
+        check(tk.isFrameStateSupported(Frame.ICONIFIED) == icon, "ICONIFIED support stable");
         boolean max = tk.isFrameStateSupported(Frame.MAXIMIZED_BOTH);
-        check(max || !max, "MAXIMIZED_BOTH support reported");
+        check(tk.isFrameStateSupported(Frame.MAXIMIZED_BOTH) == max, "MAXIMIZED_BOTH support stable");
         boolean bogusState = tk.isFrameStateSupported(99);
         check(!bogusState, "bogus frame state not supported");
 

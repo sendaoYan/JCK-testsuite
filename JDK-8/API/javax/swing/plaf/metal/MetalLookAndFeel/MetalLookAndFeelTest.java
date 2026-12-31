@@ -83,6 +83,7 @@ public class MetalLookAndFeelTest {
     // ---- Part 3: static font/color surface (theme-driven, measured under Steel) ----
     static void testStaticColorsAndFonts() {
         MetalTheme savedTheme = MetalLookAndFeel.getCurrentTheme();
+        try {
         MetalLookAndFeel.setCurrentTheme(new DefaultMetalTheme());
         String[] fontGetters = { "getControlTextFont", "getSystemTextFont", "getUserTextFont",
                 "getMenuTextFont", "getWindowTitleFont", "getSubTextFont" };
@@ -124,7 +125,9 @@ public class MetalLookAndFeelTest {
         MetalLookAndFeel.setCurrentTheme(new OceanTheme());
         // Ocean substitutes the printer-friendly near-black for pure black
         check(MetalLookAndFeel.getBlack().equals(new Color(51, 51, 51)), "Ocean black is print black (51,51,51)");
-        MetalLookAndFeel.setCurrentTheme(savedTheme);
+        } finally {
+            MetalLookAndFeel.setCurrentTheme(savedTheme);
+        }
     }
 
     // ---- Part 4: installed behaviour ----
@@ -188,7 +191,6 @@ public class MetalLookAndFeelTest {
         testThemeRegistry();
         testStaticColorsAndFonts();
         testInstalled();
-        MetalLookAndFeel.setCurrentTheme(new OceanTheme());
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

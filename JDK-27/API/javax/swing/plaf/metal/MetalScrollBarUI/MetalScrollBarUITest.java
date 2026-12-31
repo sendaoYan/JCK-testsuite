@@ -41,8 +41,14 @@ public class MetalScrollBarUITest {
     }
 
     public static void main(String[] args) throws Exception {
-        runOnEDT(MetalScrollBarUITest::testWhiteBox);
-        runOnEDT(MetalScrollBarUITest::testBlackBox);
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            runOnEDT(MetalScrollBarUITest::testWhiteBox);
+            runOnEDT(MetalScrollBarUITest::testBlackBox);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 

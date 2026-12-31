@@ -61,8 +61,8 @@ public class NimbusStyleTest {
 
     static void testBlackBox() throws Exception {
         LookAndFeel old = UIManager.getLookAndFeel();
-        UIManager.setLookAndFeel(new NimbusLookAndFeel());
         try {
+            UIManager.setLookAndFeel(new NimbusLookAndFeel());
             JButton b = new JButton("x");
             NimbusStyle style = NimbusLookAndFeel.getStyle(b, Region.BUTTON);
             check(style != null, "style non-null");

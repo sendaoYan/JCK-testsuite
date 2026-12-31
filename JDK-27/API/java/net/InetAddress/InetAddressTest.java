@@ -350,6 +350,10 @@ public class InetAddressTest {
         // query that can block for tens of seconds on hosts without DNS.
         check(InetAddress.getByAddress("h", ipv4(1, 2, 3, 4)).getHostName() != null,
                 "getHostName non-null (no reverse DNS)");
+        // getCanonicalHostName() on a loopback address resolves via the local hosts
+        // file without any PTR query to DNS, so it is safe to call.
+        check(InetAddress.getByAddress(new byte[]{127, 0, 0, 1}).getCanonicalHostName() != null,
+                "getCanonicalHostName non-null (loopback, no DNS)");
     }
 
     static void testHashCodeExactValues() throws Exception {

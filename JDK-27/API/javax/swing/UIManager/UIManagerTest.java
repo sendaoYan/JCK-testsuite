@@ -60,32 +60,37 @@ public class UIManagerTest {
         check(UIManager.getLookAndFeel() == metal, "getLookAndFeel returns instance set");
         check("Metal".equals(UIManager.getLookAndFeel().getName()), "Metal active");
         final List<PropertyChangeEvent> evts = new ArrayList<PropertyChangeEvent>();
-        UIManager.addPropertyChangeListener(new java.beans.PropertyChangeListener() {
+        java.beans.PropertyChangeListener listener = new java.beans.PropertyChangeListener() {
             public void propertyChange(PropertyChangeEvent e) { evts.add(e); }
-        });
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        check(evts.size() == 1 && "lookAndFeel".equals(evts.get(0).getPropertyName()),
-                "setLookAndFeel fires lookAndFeel event");
-        check(evts.get(0).getNewValue() instanceof MetalLookAndFeel,
-                "event carries new LookAndFeel");
-        check(UIManager.getLookAndFeel() instanceof MetalLookAndFeel, "still Metal after switch");
-        // String overload
-        UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
-        check(UIManager.getLookAndFeel() instanceof MetalLookAndFeel, "setLookAndFeel(String)");
-        boolean threwCNFE = false;
+        };
         try {
-            UIManager.setLookAndFeel("com.bogus.BogusLookAndFeel");
-        } catch (ClassNotFoundException e) {
-            threwCNFE = true;
-        } catch (Exception e) {
-            throw new AssertionError("unexpected exception from bogus LAF", e);
+            UIManager.addPropertyChangeListener(listener);
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            check(evts.size() == 1 && "lookAndFeel".equals(evts.get(0).getPropertyName()),
+                    "setLookAndFeel fires lookAndFeel event");
+            check(evts.get(0).getNewValue() instanceof MetalLookAndFeel,
+                    "event carries new LookAndFeel");
+            check(UIManager.getLookAndFeel() instanceof MetalLookAndFeel, "still Metal after switch");
+            // String overload
+            UIManager.setLookAndFeel("javax.swing.plaf.metal.MetalLookAndFeel");
+            check(UIManager.getLookAndFeel() instanceof MetalLookAndFeel, "setLookAndFeel(String)");
+            boolean threwCNFE = false;
+            try {
+                UIManager.setLookAndFeel("com.bogus.BogusLookAndFeel");
+            } catch (ClassNotFoundException e) {
+                threwCNFE = true;
+            } catch (Exception e) {
+                throw new AssertionError("unexpected exception from bogus LAF", e);
+            }
+            check(threwCNFE, "setLookAndFeel(bogus) throws ClassNotFoundException");
+            check(UIManager.getLookAndFeel() instanceof MetalLookAndFeel,
+                    "failed setLookAndFeel leaves current LAF intact");
+            check("javax.swing.plaf.metal.MetalLookAndFeel".equals(
+                    UIManager.getCrossPlatformLookAndFeelClassName()),
+                    "cross-platform LAF is Metal");
+        } finally {
+            UIManager.removePropertyChangeListener(listener);
         }
-        check(threwCNFE, "setLookAndFeel(bogus) throws ClassNotFoundException");
-        check(UIManager.getLookAndFeel() instanceof MetalLookAndFeel,
-                "failed setLookAndFeel leaves current LAF intact");
-        check("javax.swing.plaf.metal.MetalLookAndFeel".equals(
-                UIManager.getCrossPlatformLookAndFeelClassName()),
-                "cross-platform LAF is Metal");
     }
 
     static void testInstalledLookAndFeels() {

@@ -19,7 +19,8 @@ public class ConditionalTypeUnification {
 
     public static void main(String[] args) {
         check((cond(true) ? 1 : 2) == 1, "int/int -> int");
-        check((cond(true) ? (byte) 1 : (short) 2) == 1, "byte/short -> int (numeric promotion)");
+        short bs = cond(true) ? (byte) 1 : (short) 2;
+        check(bs == 1, "byte/short -> short (JLS 15.25-A: type is short, not int)");
         check((cond(true) ? 'a' : 2) == 97, "char/int -> int");
         check((cond(true) ? 1 : 2L) == 1L, "int/long -> long");
         check((cond(true) ? 1 : 2.0) == 1.0, "int/double -> double");

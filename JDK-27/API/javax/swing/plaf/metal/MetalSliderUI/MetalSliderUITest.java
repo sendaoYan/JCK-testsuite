@@ -40,8 +40,14 @@ public class MetalSliderUITest {
     }
 
     public static void main(String[] args) throws Exception {
-        runOnEDT(MetalSliderUITest::testWhiteBox);
-        runOnEDT(MetalSliderUITest::testBlackBox);
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            runOnEDT(MetalSliderUITest::testWhiteBox);
+            runOnEDT(MetalSliderUITest::testBlackBox);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 
