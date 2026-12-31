@@ -94,12 +94,17 @@ public class BasicLookAndFeelContractTest {
         javax.swing.plaf.metal.MetalLookAndFeel instance =
                 new javax.swing.plaf.metal.MetalLookAndFeel();
         check(instance instanceof BasicLookAndFeel, "Metal instance is a BasicLookAndFeel");
-        javax.swing.UIManager.setLookAndFeel(instance);
-        JButton b = new JButton();
-        b.updateUI();
-        check(b.getUI() instanceof javax.swing.plaf.ButtonUI, "Metal-driven button UI is a ButtonUI");
-        UIDefaults metalDefaults = instance.getDefaults();
-        check(metalDefaults != null && metalDefaults.size() > 0, "Metal getDefaults populated");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(instance);
+            JButton b = new JButton();
+            b.updateUI();
+            check(b.getUI() instanceof javax.swing.plaf.ButtonUI, "Metal-driven button UI is a ButtonUI");
+            UIDefaults metalDefaults = instance.getDefaults();
+            check(metalDefaults != null && metalDefaults.size() > 0, "Metal getDefaults populated");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {

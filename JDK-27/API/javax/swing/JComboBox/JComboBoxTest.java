@@ -283,9 +283,15 @@ public class JComboBoxTest {
     }
 
     public static void main(String[] args) throws Exception {
-        runOnEDT(JComboBoxTest::testWhiteBox);
-        runOnEDT(JComboBoxTest::testBlackBox);
-        runOnEDT(JComboBoxTest::testDeepContracts);
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            runOnEDT(JComboBoxTest::testWhiteBox);
+            runOnEDT(JComboBoxTest::testBlackBox);
+            runOnEDT(JComboBoxTest::testDeepContracts);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

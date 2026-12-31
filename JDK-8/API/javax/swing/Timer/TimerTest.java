@@ -129,11 +129,16 @@ public class TimerTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        testConfig();
-        testValidation();
-        testFiring();
-        testInitialDelayFirst();
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            testConfig();
+            testValidation();
+            testFiring();
+            testInitialDelayFirst();
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

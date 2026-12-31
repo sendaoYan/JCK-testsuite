@@ -83,61 +83,71 @@ public class JButtonTest {
         check("javax.swing.plaf.metal.MetalButtonUI".equals(b0.getUI().getClass().getName()),
                 "Metal installs MetalButtonUI");
         JButton pre = new JButton("before");
-        UIManager.setLookAndFeel(new MetalLookAndFeel()); // reinstall same LaF
-        check("javax.swing.plaf.metal.MetalButtonUI".equals(pre.getUI().getClass().getName()),
-                "setLookAndFeel updates existing button UI");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel()); // reinstall same LaF
+            check("javax.swing.plaf.metal.MetalButtonUI".equals(pre.getUI().getClass().getName()),
+                    "setLookAndFeel updates existing button UI");
 
-        // ---- default capability / default-button state
-        check(b0.isDefaultCapable(), "default capable");
-        check(!b0.isDefaultButton(), "not a default button without a root pane");
+            // ---- default capability / default-button state
+            check(b0.isDefaultCapable(), "default capable");
+            check(!b0.isDefaultButton(), "not a default button without a root pane");
 
-        // ---- model defaults and swap
-        check(b0.getModel() instanceof DefaultButtonModel, "DefaultButtonModel by default");
-        DefaultButtonModel m2 = new DefaultButtonModel();
-        b0.setModel(m2);
-        check(b0.getModel() == m2, "setModel identity");
-        b0.updateUI(); // no-throw with swapped model
-        passed++; // updateUI survived
+            // ---- model defaults and swap
+            check(b0.getModel() instanceof DefaultButtonModel, "DefaultButtonModel by default");
+            DefaultButtonModel m2 = new DefaultButtonModel();
+            b0.setModel(m2);
+            check(b0.getModel() == m2, "setModel identity");
+            b0.updateUI(); // no-throw with swapped model
+            passed++; // updateUI survived
 
-        // ---- doClick plumbing through the model
-        final List<ActionEvent> acts = new ArrayList<ActionEvent>();
-        b0.setText("go");
-        b0.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) { acts.add(e); }
-        });
-        b0.doClick();
-        check(acts.size() == 1 && "go".equals(acts.get(0).getActionCommand()), "doClick via model");
+            // ---- doClick plumbing through the model
+            final List<ActionEvent> acts = new ArrayList<ActionEvent>();
+            b0.setText("go");
+            b0.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent e) { acts.add(e); }
+            });
+            b0.doClick();
+            check(acts.size() == 1 && "go".equals(acts.get(0).getActionCommand()), "doClick via model");
 
-        // ---- selection state is observable but not a toggle for plain buttons
-        final List<ItemEvent> items = new ArrayList<ItemEvent>();
-        b0.addItemListener(new ItemListener() {
-            public void itemStateChanged(ItemEvent e) { items.add(e); }
-        });
-        b0.setSelected(true);
-        check(b0.isSelected(), "setSelected(true) reflected");
-        check(items.size() == 1, "one ItemEvent on setSelected");
-        check(b0.isRolloverEnabled(), "rolloverEnabled default true under Metal");
+            // ---- selection state is observable but not a toggle for plain buttons
+            final List<ItemEvent> items = new ArrayList<ItemEvent>();
+            b0.addItemListener(new ItemListener() {
+                public void itemStateChanged(ItemEvent e) { items.add(e); }
+            });
+            b0.setSelected(true);
+            check(b0.isSelected(), "setSelected(true) reflected");
+            check(items.size() == 1, "one ItemEvent on setSelected");
+            check(b0.isRolloverEnabled(), "rolloverEnabled default true under Metal");
 
-        // ---- alignment inheritance from AbstractButton remains valid here
-        b0.setHorizontalAlignment(SwingConstants.LEFT);
-        check(b0.getHorizontalAlignment() == SwingConstants.LEFT, "horizontalAlignment setter");
-        b0.setVerticalAlignment(SwingConstants.TOP);
-        check(b0.getVerticalAlignment() == SwingConstants.TOP, "verticalAlignment setter");
+            // ---- alignment inheritance from AbstractButton remains valid here
+            b0.setHorizontalAlignment(SwingConstants.LEFT);
+            check(b0.getHorizontalAlignment() == SwingConstants.LEFT, "horizontalAlignment setter");
+            b0.setVerticalAlignment(SwingConstants.TOP);
+            check(b0.getVerticalAlignment() == SwingConstants.TOP, "verticalAlignment setter");
 
-        // ---- change listeners present out of the box (UI + handler wiring)
-        check(b0.getChangeListeners().length >= 1, "change listeners non-empty");
+            // ---- change listeners present out of the box (UI + handler wiring)
+            check(b0.getChangeListeners().length >= 1, "change listeners non-empty");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        SwingUtilities.invokeAndWait(new Runnable() {
-            public void run() {
-                try {
-                    testShape();
-                    testContract();
-                } catch (Exception e) { throw new RuntimeException(e); }
-            }
-        });
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            SwingUtilities.invokeAndWait(new Runnable() {
+                public void run() {
+                    try {
+                        testShape();
+                        testContract();
+                    } catch (Exception e) { throw new RuntimeException(e); }
+                }
+            });
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

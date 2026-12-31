@@ -361,11 +361,21 @@ public class GaugeMonitorTest {
                     "difference mode baseline settles at 0.0");
             server.setAttribute(observedName, new javax.management.Attribute("Gauge", 7.0));
             boolean sawDelta = false;
-            deadline = System.currentTimeMillis() + 3000;
+            // The difference-mode delta 2.0 exists for only one 200ms sampling
+            // window after each 5.0->7.0 transition; a single window can be missed
+            // if this thread is descheduled, so we flip 5.0 <-> 7.0 to recreate it.
+            deadline = System.currentTimeMillis() + 5000;
+            long nextFlip = System.currentTimeMillis() + 500L; // > one granularity period
+            double gauge = 7.0;
             while (System.currentTimeMillis() < deadline && !sawDelta) {
                 Number dg = (Number) gm.getDerivedGauge(observedName);
                 if (dg != null && dg.doubleValue() == 2.0) sawDelta = true;
-                else Thread.sleep(STEP_MS);
+                if (System.currentTimeMillis() >= nextFlip) {
+                    gauge = (gauge == 7.0) ? 5.0 : 7.0;
+                    server.setAttribute(observedName, new javax.management.Attribute("Gauge", gauge));
+                    nextFlip = System.currentTimeMillis() + 500L;
+                }
+                Thread.sleep(STEP_MS);
             }
             check(sawDelta, "difference mode derives transient delta 2.0 (7.0-5.0)");
         } finally {

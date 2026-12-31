@@ -2,7 +2,7 @@
  * @test
  * @summary java.util.prefs.Preferences conformance: white-box structure + black-box behavior
  *          via a custom in-memory PreferencesFactory (no real prefs written).
- * @run main PreferencesTest
+ * @run main/othervm PreferencesTest
  */
 
 import java.lang.reflect.Constructor;

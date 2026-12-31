@@ -219,9 +219,15 @@ public class JScrollBarTest {
     }
 
     public static void main(String[] args) throws Exception {
-        runOnEDT(JScrollBarTest::testWhiteBox);
-        runOnEDT(JScrollBarTest::testBlackBox);
-        runOnEDT(JScrollBarTest::testDeepContracts);
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            runOnEDT(JScrollBarTest::testWhiteBox);
+            runOnEDT(JScrollBarTest::testBlackBox);
+            runOnEDT(JScrollBarTest::testDeepContracts);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

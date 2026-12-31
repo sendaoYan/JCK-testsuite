@@ -212,11 +212,16 @@ public class BoxLayoutTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        testStructure();
-        testAxisAndValidation();
-        testTilingGeometry();
-        testProtocolAndSharing();
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            testStructure();
+            testAxisAndValidation();
+            testTilingGeometry();
+            testProtocolAndSharing();
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

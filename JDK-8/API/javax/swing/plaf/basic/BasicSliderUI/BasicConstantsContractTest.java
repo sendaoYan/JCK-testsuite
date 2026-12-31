@@ -126,28 +126,33 @@ public class BasicConstantsContractTest {
     }
 
     static void testArrowButton() throws Exception {
-        UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        int[] dirs = { SwingConstants.NORTH, SwingConstants.SOUTH, SwingConstants.EAST, SwingConstants.WEST };
-        for (int dir : dirs) {
-            BasicArrowButton b = new BasicArrowButton(dir);
-            check(b.getDirection() == dir, "direction round-trip " + dir);
-            check(b.getPreferredSize().width > 0 && b.getPreferredSize().height > 0,
-                    "arrow preferred size non-null");
-        }
-        BasicArrowButton b = new BasicArrowButton(SwingConstants.NORTH);
-        b.setDirection(SwingConstants.SOUTH);
-        check(b.getDirection() == SwingConstants.SOUTH, "setDirection round-trip");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            int[] dirs = { SwingConstants.NORTH, SwingConstants.SOUTH, SwingConstants.EAST, SwingConstants.WEST };
+            for (int dir : dirs) {
+                BasicArrowButton b = new BasicArrowButton(dir);
+                check(b.getDirection() == dir, "direction round-trip " + dir);
+                check(b.getPreferredSize().width > 0 && b.getPreferredSize().height > 0,
+                        "arrow preferred size non-null");
+            }
+            BasicArrowButton b = new BasicArrowButton(SwingConstants.NORTH);
+            b.setDirection(SwingConstants.SOUTH);
+            check(b.getDirection() == SwingConstants.SOUTH, "setDirection round-trip");
 
-        // deterministic paint: an opaque 16x16 arrow button fills every pixel
-        b = new BasicArrowButton(SwingConstants.EAST);
-        b.setSize(16, 16);
-        BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-        b.paint(img.getGraphics());
-        int drawn = 0;
-        for (int y = 0; y < 16; y++)
-            for (int x = 0; x < 16; x++)
-                if ((img.getRGB(x, y) >>> 24) != 0) drawn++;
-        check(drawn == 256, "arrow button paints all 256 pixels of a 16x16 tile");
+            // deterministic paint: an opaque 16x16 arrow button fills every pixel
+            b = new BasicArrowButton(SwingConstants.EAST);
+            b.setSize(16, 16);
+            BufferedImage img = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+            b.paint(img.getGraphics());
+            int drawn = 0;
+            for (int y = 0; y < 16; y++)
+                for (int x = 0; x < 16; x++)
+                    if ((img.getRGB(x, y) >>> 24) != 0) drawn++;
+            check(drawn == 256, "arrow button paints all 256 pixels of a 16x16 tile");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     static void testInternalFrameTitlePane() {
@@ -162,14 +167,19 @@ public class BasicConstantsContractTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        testSliderConstants();
-        testScrollBarConstants();
-        testComboBoxRenderer();
-        testComboBoxEditor();
-        testBasicIconFactory();
-        testArrowButton();
-        testInternalFrameTitlePane();
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            testSliderConstants();
+            testScrollBarConstants();
+            testComboBoxRenderer();
+            testComboBoxEditor();
+            testBasicIconFactory();
+            testArrowButton();
+            testInternalFrameTitlePane();
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

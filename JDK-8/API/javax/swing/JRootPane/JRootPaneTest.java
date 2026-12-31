@@ -177,15 +177,20 @@ public class JRootPaneTest {
     }
 
     public static void main(String[] args) throws Exception {
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            UIManager.setLookAndFeel(new MetalLookAndFeel());
-        } catch (Exception e) {
-            throw new AssertionError("cannot install Metal LaF", e);
+            try {
+                UIManager.setLookAndFeel(new MetalLookAndFeel());
+            } catch (Exception e) {
+                throw new AssertionError("cannot install Metal LaF", e);
+            }
+            testShape();
+            SwingUtilities.invokeAndWait(new Runnable() { public void run() { testConstantsAndDefaults(); } });
+            SwingUtilities.invokeAndWait(new Runnable() { public void run() { testPaneSwaps(); } });
+            SwingUtilities.invokeAndWait(new Runnable() { public void run() { testDefaultButtonAndStyle(); } });
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
-        testShape();
-        SwingUtilities.invokeAndWait(new Runnable() { public void run() { testConstantsAndDefaults(); } });
-        SwingUtilities.invokeAndWait(new Runnable() { public void run() { testPaneSwaps(); } });
-        SwingUtilities.invokeAndWait(new Runnable() { public void run() { testDefaultButtonAndStyle(); } });
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

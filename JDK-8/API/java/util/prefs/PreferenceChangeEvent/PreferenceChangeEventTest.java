@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.util.prefs.PreferenceChangeEvent conformance: white-box structure + black-box behavior.
- * @run main PreferenceChangeEventTest
+ * @run main/othervm PreferenceChangeEventTest
  */
 
 import java.lang.reflect.Constructor;
@@ -132,6 +132,20 @@ public class PreferenceChangeEventTest {
         String pfr = System.getProperty("java.io.tmpdir") + "/jck-prefs-" + java.util.UUID.randomUUID();
         System.setProperty(userProp, pfr);
         System.setProperty(sysProp, pfr + "-sys");
+        // FileSystemPreferences appends ".java/.userPrefs" to
+        // java.util.prefs.userRoot and ".systemPrefs" to
+        // java.util.prefs.systemRoot. Pre-create both backing-store dirs:
+        // if the system dir is missing, FileSystemPreferences silently
+        // falls back to ${java.home}/.systemPrefs and writes the system
+        // root into the JDK install tree.
+        if (!new java.io.File(pfr, ".java/.userPrefs").mkdirs()
+                && !new java.io.File(pfr, ".java/.userPrefs").isDirectory()) {
+            throw new RuntimeException("cannot create prefs user root");
+        }
+        if (!new java.io.File(pfr + "-sys", ".systemPrefs").mkdirs()
+                && !new java.io.File(pfr + "-sys", ".systemPrefs").isDirectory()) {
+            throw new RuntimeException("cannot create prefs system root");
+        }
         try {
         try { testContracts(); } catch (Exception e) { throw new RuntimeException(e); }
         testWhiteBox();

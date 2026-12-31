@@ -69,47 +69,52 @@ public class BlockViewTest {
 
     // ---- Part 2: model-layer behavior ----
     static void testModelLayer() throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        HTMLDocument doc = load("<html><body><div id='d' align='center'><p>Para one</p></div>"
-                + "<p>Para two</p></body></html>");
-        Element div = doc.getElement("d");
-        check(div != null, "div element found");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            HTMLDocument doc = load("<html><body><div id='d' align='center'><p>Para one</p></div>"
+                    + "<p>Para two</p></body></html>");
+            Element div = doc.getElement("d");
+            check(div != null, "div element found");
 
-        BlockView bv = new BlockView(div, View.Y_AXIS);
-        check(bv.getElement() == div, "element identity");
-        check(bv.getStartOffset() == div.getStartOffset(), "start offset");
-        check(bv.getEndOffset() == div.getEndOffset(), "end offset");
-        check(bv.getAxis() == View.Y_AXIS, "Y_AXIS stored");
-        check(bv.getViewCount() == 0, "children not loaded before parenting");
+            BlockView bv = new BlockView(div, View.Y_AXIS);
+            check(bv.getElement() == div, "element identity");
+            check(bv.getStartOffset() == div.getStartOffset(), "start offset");
+            check(bv.getEndOffset() == div.getEndOffset(), "end offset");
+            check(bv.getAxis() == View.Y_AXIS, "Y_AXIS stored");
+            check(bv.getViewCount() == 0, "children not loaded before parenting");
 
-        BlockView bx = new BlockView(div, View.X_AXIS);
-        check(bx.getAxis() == View.X_AXIS, "X_AXIS stored");
+            BlockView bx = new BlockView(div, View.X_AXIS);
+            check(bx.getAxis() == View.X_AXIS, "X_AXIS stored");
 
-        check(bv.getResizeWeight(View.X_AXIS) == 1, "resizeWeight X == 1");
-        check(bv.getResizeWeight(View.Y_AXIS) == 0, "resizeWeight Y == 0");
-        check(throwsIAE(() -> bv.getResizeWeight(5)), "resizeWeight(5) IAE");
-        check(throwsIAE(() -> bv.getResizeWeight(-1)), "resizeWeight(-1) IAE");
+            check(bv.getResizeWeight(View.X_AXIS) == 1, "resizeWeight X == 1");
+            check(bv.getResizeWeight(View.Y_AXIS) == 0, "resizeWeight Y == 0");
+            check(throwsIAE(() -> bv.getResizeWeight(5)), "resizeWeight(5) IAE");
+            check(throwsIAE(() -> bv.getResizeWeight(-1)), "resizeWeight(-1) IAE");
 
-        AttributeSet attrs = bv.getAttributes();
-        check(attrs != null, "attributes non-null");
-        check(bv.getAttributes() == attrs, "attributes instance stable");
-        check(attrs.getAttributeCount() == 1, "one attribute (text-align) for align=center");
-        check(attrs.isDefined(CSS.Attribute.TEXT_ALIGN), "text-align defined");
-        check(String.valueOf(attrs.getAttribute(CSS.Attribute.TEXT_ALIGN)).contains("center"),
-              "text-align value center");
-        check(attrs.getAttribute(StyleConstants.NameAttribute) == null, "name attribute not exposed");
+            AttributeSet attrs = bv.getAttributes();
+            check(attrs != null, "attributes non-null");
+            check(bv.getAttributes() == attrs, "attributes instance stable");
+            check(attrs.getAttributeCount() == 1, "one attribute (text-align) for align=center");
+            check(attrs.isDefined(CSS.Attribute.TEXT_ALIGN), "text-align defined");
+            check(String.valueOf(attrs.getAttribute(CSS.Attribute.TEXT_ALIGN)).contains("center"),
+                  "text-align value center");
+            check(attrs.getAttribute(StyleConstants.NameAttribute) == null, "name attribute not exposed");
 
-        // before layout: spans are zero, minimum does not exceed preferred
-        bv.setSize(100f, 100f);
-        check(bv.getPreferredSpan(View.X_AXIS) == 0.0f, "preferred X zero before layout");
-        check(bv.getPreferredSpan(View.Y_AXIS) == 0.0f, "preferred Y zero before layout");
-        check(bv.getMinimumSpan(View.Y_AXIS) <= bv.getPreferredSpan(View.Y_AXIS), "min <= pref");
-        check(bv.getMaximumSpan(View.X_AXIS) >= bv.getMinimumSpan(View.X_AXIS), "max >= min");
+            // before layout: spans are zero, minimum does not exceed preferred
+            bv.setSize(100f, 100f);
+            check(bv.getPreferredSpan(View.X_AXIS) == 0.0f, "preferred X zero before layout");
+            check(bv.getPreferredSpan(View.Y_AXIS) == 0.0f, "preferred Y zero before layout");
+            check(bv.getMinimumSpan(View.Y_AXIS) <= bv.getPreferredSpan(View.Y_AXIS), "min <= pref");
+            check(bv.getMaximumSpan(View.X_AXIS) >= bv.getMinimumSpan(View.X_AXIS), "max >= min");
 
-        // a plain div has no text-align entry
-        HTMLDocument plain = load("<html><body><div id='p'>x</div></body></html>");
-        BlockView bp = new BlockView(plain.getElement("p"), View.Y_AXIS);
-        check(bp.getAttributes().getAttributeCount() == 0, "plain div carries no css attributes");
+            // a plain div has no text-align entry
+            HTMLDocument plain = load("<html><body><div id='p'>x</div></body></html>");
+            BlockView bp = new BlockView(plain.getElement("p"), View.Y_AXIS);
+            check(bp.getAttributes().getAttributeCount() == 0, "plain div carries no css attributes");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {

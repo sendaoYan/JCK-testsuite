@@ -64,7 +64,13 @@ public class LineListenerTest {
                 Thread.sleep(300);
                 c2.stop();
                 c2.close();
-                Thread.sleep(100);
+                // Line events are delivered asynchronously; use bounded polling
+                // rather than a fixed sleep so a slow event thread cannot make
+                // the Start/Stop/Close assertion miss its window.
+                long seqDeadline = System.currentTimeMillis() + 2000L;
+                while (seq.size() < 3 && System.currentTimeMillis() < seqDeadline) {
+                    Thread.sleep(10);
+                }
                 for (String s : seq) { if (s.equals("Start")) sawStart = true; if (s.equals("Stop")) sawStop = true; if (s.equals("Close")) sawClose = true; if (s.equals("Open")) sawOpen = true; }
                 check(sawStart && sawStop, "Start and Stop events delivered [" + seq + "]");
                 check(sawClose, "Close event delivered");

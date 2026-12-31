@@ -83,14 +83,19 @@ public class JComboBoxTest {
     public static void main(String[] args) throws Exception {
         final Class<?> c = Class.forName("javax.swing.JComboBox", false, JComboBoxTest.class.getClassLoader());
         EventQueue.invokeAndWait(new Runnable() { public void run() { testShape(c); }});
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        EventQueue.invokeAndWait(new Runnable() { public void run() {
-            testDefaults();
-            testCtors();
-            testSelectionEvents();
-            testEditableAndConfig();
-            testMutators();
-        }});
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            EventQueue.invokeAndWait(new Runnable() { public void run() {
+                testDefaults();
+                testCtors();
+                testSelectionEvents();
+                testEditableAndConfig();
+                testMutators();
+            }});
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 

@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.util.prefs.PreferencesFactory conformance: white-box structure + black-box behavior.
- * @run main PreferencesFactoryTest
+ * @run main/othervm PreferencesFactoryTest
  */
 
 import java.lang.reflect.Method;
@@ -127,6 +127,12 @@ public class PreferencesFactoryTest {
         try {
             System.setProperty(userProp, prefsRoot.resolve("user").toString());
             System.setProperty(sysProp, prefsRoot.resolve("sys").toString());
+            // FileSystemPreferences appends ".java/.userPrefs" to userRoot and
+            // ".systemPrefs" to systemRoot. Pre-create both backing dirs: if the
+            // system dir is missing, FileSystemPreferences silently falls back to
+            // ${java.home}/.systemPrefs and writes into the JDK install tree.
+            Files.createDirectories(prefsRoot.resolve("user/.java/.userPrefs"));
+            Files.createDirectories(prefsRoot.resolve("sys/.systemPrefs"));
             try { testContracts(); } catch (Exception e) { throw new RuntimeException(e); }
             testWhiteBox();
             testBlackBox();

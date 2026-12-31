@@ -65,13 +65,18 @@ public class JSpinnerTest {
     public static void main(String[] args) throws Exception {
         final Class<?> c = Class.forName("javax.swing.JSpinner", false, JSpinnerTest.class.getClassLoader());
         EventQueue.invokeAndWait(new Runnable() { public void run() { testShape(c); }});
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        EventQueue.invokeAndWait(new Runnable() { public void run() {
-            testDefaults();
-            testNumberModel();
-            testListAndDateModels();
-            testEditorAndEvents();
-        }});
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            EventQueue.invokeAndWait(new Runnable() { public void run() {
+                testDefaults();
+                testNumberModel();
+                testListAndDateModels();
+                testEditorAndEvents();
+            }});
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 

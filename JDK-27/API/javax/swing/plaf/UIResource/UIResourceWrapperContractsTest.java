@@ -254,16 +254,21 @@ public class UIResourceWrapperContractsTest {
 
     /** LaF-installed defaults carry the UIResource marker end to end. */
     static void testLaFInstalledDefaultsAreUIResources() throws Exception {
-        UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        Object font = UIManager.get("Label.font");
-        check(font instanceof UIResource, "Label.font is a UIResource");
-        JPanel p = new JPanel();
-        p.updateUI();
-        check(p.getBackground() instanceof UIResource, "LaF background is UIResource");
-        check(p.getForeground() instanceof UIResource, "LaF foreground is UIResource");
-        check(p.getFont() instanceof UIResource, "LaF font is UIResource");
-        Border b = p.getBorder();
-        check(b == null || b instanceof UIResource, "LaF border is UIResource or null");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            Object font = UIManager.get("Label.font");
+            check(font instanceof UIResource, "Label.font is a UIResource");
+            JPanel p = new JPanel();
+            p.updateUI();
+            check(p.getBackground() instanceof UIResource, "LaF background is UIResource");
+            check(p.getForeground() instanceof UIResource, "LaF foreground is UIResource");
+            check(p.getFont() instanceof UIResource, "LaF font is UIResource");
+            Border b = p.getBorder();
+            check(b == null || b instanceof UIResource, "LaF border is UIResource or null");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {

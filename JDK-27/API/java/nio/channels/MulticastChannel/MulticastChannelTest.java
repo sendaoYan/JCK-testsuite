@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary java.nio.channels.MulticastChannel conformance: white-box structure + black-box behavior.
+ * @library /lib
  * @run main MulticastChannelTest
  */
 
@@ -53,6 +54,14 @@ public class MulticastChannelTest {
             if (loopback == null) loopback = ni;
         }
         return loopback;
+    }
+
+    /** Like pickMulticastInterface, but skips the test when no interface is usable. */
+    static NetworkInterface requireMulticastInterface() throws Exception {
+        NetworkInterface nif = pickMulticastInterface();
+        if (nif == null)
+            throw new jtreg.SkippedException("no multicast-capable IPv4 interface available");
+        return nif;
     }
 
     // ---- Part 2: black-box (behavioral) ----
@@ -134,11 +143,7 @@ public class MulticastChannelTest {
 
     static void testJoinIdempotency() throws Exception {
         InetAddress group = InetAddress.getByName("239.255.19.1");
-        NetworkInterface nif = pickMulticastInterface();
-        if (nif == null) {
-            System.out.println("NOTE: no multicast-capable interface; idempotency test skipped");
-            return;
-        }
+        NetworkInterface nif = requireMulticastInterface();
         try (DatagramChannel dc = DatagramChannel.open(java.net.StandardProtocolFamily.INET)) {
             dc.setOption(java.net.StandardSocketOptions.SO_REUSEADDR, true);
             // Wildcard bind: joining is independent of the local endpoint, and
@@ -165,8 +170,7 @@ public class MulticastChannelTest {
     }
 
     static void testGroupRoundTrip() throws Exception {
-        NetworkInterface nif = pickMulticastInterface();
-        if (nif == null) return;
+        NetworkInterface nif = requireMulticastInterface();
         InetAddress group = InetAddress.getByName("239.255.19.2");
         try (DatagramChannel rx = DatagramChannel.open(java.net.StandardProtocolFamily.INET);
              DatagramChannel tx = DatagramChannel.open(java.net.StandardProtocolFamily.INET)) {

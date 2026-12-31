@@ -208,14 +208,19 @@ public class JSplitPaneTest {
     }
 
     public static void main(String[] args) throws Exception {
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            UIManager.setLookAndFeel(new MetalLookAndFeel());
-        } catch (Exception e) {
-            throw new AssertionError("cannot install Metal LaF", e);
+            try {
+                UIManager.setLookAndFeel(new MetalLookAndFeel());
+            } catch (Exception e) {
+                throw new AssertionError("cannot install Metal LaF", e);
+            }
+            runOnEDT(JSplitPaneTest::testWhiteBox);
+            runOnEDT(JSplitPaneTest::testBlackBox);
+            runOnEDT(JSplitPaneTest::testContractExtras);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
-        runOnEDT(JSplitPaneTest::testWhiteBox);
-        runOnEDT(JSplitPaneTest::testBlackBox);
-        runOnEDT(JSplitPaneTest::testContractExtras);
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

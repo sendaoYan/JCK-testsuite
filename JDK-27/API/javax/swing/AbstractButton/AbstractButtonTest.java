@@ -316,16 +316,21 @@ public class AbstractButtonTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        SwingUtilities.invokeAndWait(() -> {
-            try {
-                testWhiteBox();
-                testBlackBox();
-                testContract();
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        });
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            SwingUtilities.invokeAndWait(() -> {
+                try {
+                    testWhiteBox();
+                    testBlackBox();
+                    testContract();
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

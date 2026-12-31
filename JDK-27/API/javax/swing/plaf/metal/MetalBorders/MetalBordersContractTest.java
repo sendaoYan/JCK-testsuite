@@ -143,14 +143,19 @@ public class MetalBordersContractTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            testFactories();
-            testFactoryInsets();
-            testNestedBorderInsets();
-            testTypeShape();
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            try {
+                testFactories();
+                testFactoryInsets();
+                testNestedBorderInsets();
+                testTypeShape();
+            } finally {
+                MetalLookAndFeel.setCurrentTheme(new OceanTheme());
+            }
         } finally {
-            MetalLookAndFeel.setCurrentTheme(new OceanTheme());
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
         System.out.println("PASS (" + passed + " assertions)");
     }

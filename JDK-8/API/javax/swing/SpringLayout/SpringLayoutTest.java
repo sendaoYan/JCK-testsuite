@@ -136,11 +136,16 @@ public class SpringLayoutTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        testStructure();
-        testEdgeConstants();
-        testConstraintsObject();
-        testPutConstraintAndLayout();
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            testStructure();
+            testEdgeConstants();
+            testConstraintsObject();
+            testPutConstraintAndLayout();
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

@@ -245,10 +245,15 @@ public class JLabelTest {
     }
 
     public static void main(String[] args) throws Exception {
-        javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        runOnEDT(JLabelTest::testWhiteBox);
-        runOnEDT(JLabelTest::testBlackBox);
-        runOnEDT(JLabelTest::testContract);
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            runOnEDT(JLabelTest::testWhiteBox);
+            runOnEDT(JLabelTest::testBlackBox);
+            runOnEDT(JLabelTest::testContract);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
     interface ThrowingRunnable { void run() throws Exception; }

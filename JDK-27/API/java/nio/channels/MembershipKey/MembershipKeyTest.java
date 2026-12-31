@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary java.nio.channels.MembershipKey conformance: white-box structure + black-box behavior.
+ * @library /lib
  * @run main MembershipKeyTest
  */
 
@@ -120,12 +121,16 @@ public class MembershipKeyTest {
         return fallback;
     }
 
-    static void testLifecycleNegatives() throws Exception {
+    /** Like pickMulticastInterface, but skips the test when no interface is usable. */
+    static NetworkInterface requireMulticastInterface() throws Exception {
         NetworkInterface nif = pickMulticastInterface();
-        if (nif == null) {
-            System.out.println("NOTE: no multicast-capable interface; extra membership tests skipped");
-            return;
-        }
+        if (nif == null)
+            throw new jtreg.SkippedException("no multicast-capable IPv4 interface available");
+        return nif;
+    }
+
+    static void testLifecycleNegatives() throws Exception {
+        NetworkInterface nif = requireMulticastInterface();
         InetAddress group = InetAddress.getByName("239.255.18.1");
         try (DatagramChannel dc = DatagramChannel.open(java.net.StandardProtocolFamily.INET)) {
             dc.setOption(java.net.StandardSocketOptions.SO_REUSEADDR, true);
@@ -149,8 +154,7 @@ public class MembershipKeyTest {
     }
 
     static void testBlockContract() throws Exception {
-        NetworkInterface nif = pickMulticastInterface();
-        if (nif == null) return;
+        NetworkInterface nif = requireMulticastInterface();
         InetAddress group = InetAddress.getByName("239.255.18.2");
         try (DatagramChannel dc = DatagramChannel.open(java.net.StandardProtocolFamily.INET)) {
             dc.setOption(java.net.StandardSocketOptions.SO_REUSEADDR, true);
@@ -175,8 +179,7 @@ public class MembershipKeyTest {
     }
 
     static void testSourceSpecificMembership() throws Exception {
-        NetworkInterface nif = pickMulticastInterface();
-        if (nif == null) return;
+        NetworkInterface nif = requireMulticastInterface();
         InetAddress group = InetAddress.getByName("239.255.18.3");
         InetAddress src = InetAddress.getByName("192.0.2.66");
         try (DatagramChannel dc = DatagramChannel.open(java.net.StandardProtocolFamily.INET)) {
@@ -200,8 +203,7 @@ public class MembershipKeyTest {
     }
 
     static void testSourceFilteringDelivery() throws Exception {
-        NetworkInterface nif = pickMulticastInterface();
-        if (nif == null) return;
+        NetworkInterface nif = requireMulticastInterface();
         InetAddress group = InetAddress.getByName("239.255.18.4");
         InetAddress ifaceAddr = null;
         for (InetAddress a : java.util.Collections.list(nif.getInetAddresses()))

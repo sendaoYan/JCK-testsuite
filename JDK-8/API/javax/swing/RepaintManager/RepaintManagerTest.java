@@ -96,11 +96,16 @@ public class RepaintManagerTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        testShape();
-        testCurrentManager();
-        testDoubleBuffering();
-        testDirtyRegions();
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            testShape();
+            testCurrentManager();
+            testDoubleBuffering();
+            testDirtyRegions();
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

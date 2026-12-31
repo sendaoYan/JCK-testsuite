@@ -62,32 +62,37 @@ public class ParagraphViewTest {
 
     // ---- Part 2: model-layer behavior ----
     static void testModelLayer() throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        HTMLDocument doc = load("<html><body><div align='center'><p id='p'>Para one</p></div></body></html>");
-        Element para = doc.getElement("p");
-        check(para != null, "paragraph element found");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            HTMLDocument doc = load("<html><body><div align='center'><p id='p'>Para one</p></div></body></html>");
+            Element para = doc.getElement("p");
+            check(para != null, "paragraph element found");
 
-        ParagraphView pv = new ParagraphView(para);
-        check(pv.getElement() == para, "element identity");
-        check(pv.getViewCount() == 0, "children not loaded before parenting");
-        check(pv.getAttributes().getAttributeCount() == 2,
-              "paragraph attributes carry name + resolved style: " + pv.getAttributes().getAttributeCount());
+            ParagraphView pv = new ParagraphView(para);
+            check(pv.getElement() == para, "element identity");
+            check(pv.getViewCount() == 0, "children not loaded before parenting");
+            check(pv.getAttributes().getAttributeCount() == 2,
+                  "paragraph attributes carry name + resolved style: " + pv.getAttributes().getAttributeCount());
 
-        // isVisible without a parent throws NPE (layout not established)
-        boolean npe = false;
-        try { pv.isVisible(); } catch (NullPointerException e) { npe = true; }
-        check(npe, "isVisible before parenting NPE");
+            // isVisible without a parent throws NPE (layout not established)
+            boolean npe = false;
+            try { pv.isVisible(); } catch (NullPointerException e) { npe = true; }
+            check(npe, "isVisible before parenting NPE");
 
-        check(pv.getAlignment(View.X_AXIS) == 0.5f, "alignment X 0.5");
-        check(pv.getAlignment(View.Y_AXIS) == 0.5f, "alignment Y 0.5");
+            check(pv.getAlignment(View.X_AXIS) == 0.5f, "alignment X 0.5");
+            check(pv.getAlignment(View.Y_AXIS) == 0.5f, "alignment Y 0.5");
 
-        BlockView host = new BlockView(para.getParentElement(), View.Y_AXIS);
-        pv.setParent(host);
-        check(pv.getParent() == host, "setParent round-trip");
-        check(pv.getBreakWeight(View.X_AXIS, 0f, 10f) == View.GoodBreakWeight,
-              "break weight good for a wide request");
-        check(pv.getBreakWeight(View.X_AXIS, 0f, 0f) == View.BadBreakWeight,
-              "break weight bad for a zero-width request");
+            BlockView host = new BlockView(para.getParentElement(), View.Y_AXIS);
+            pv.setParent(host);
+            check(pv.getParent() == host, "setParent round-trip");
+            check(pv.getBreakWeight(View.X_AXIS, 0f, 10f) == View.GoodBreakWeight,
+                  "break weight good for a wide request");
+            check(pv.getBreakWeight(View.X_AXIS, 0f, 0f) == View.BadBreakWeight,
+                  "break weight bad for a zero-width request");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {

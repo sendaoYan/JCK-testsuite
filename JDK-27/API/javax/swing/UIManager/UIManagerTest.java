@@ -143,14 +143,19 @@ public class UIManagerTest {
     }
 
     public static void main(String[] args) throws Exception {
-        testShape();
-        testLookAndFeelSwitching();
-        testInstalledLookAndFeels();
-        testDefaults();
-        // setLookAndFeel(null) is accepted without throwing but poisons the UI:
-        // keep it last and restore Metal immediately afterwards.
-        UIManager.setLookAndFeel((javax.swing.LookAndFeel) null);
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            testShape();
+            testLookAndFeelSwitching();
+            testInstalledLookAndFeels();
+            testDefaults();
+            // setLookAndFeel(null) is accepted without throwing but poisons the UI:
+            // keep it last and restore immediately afterwards.
+            UIManager.setLookAndFeel((javax.swing.LookAndFeel) null);
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

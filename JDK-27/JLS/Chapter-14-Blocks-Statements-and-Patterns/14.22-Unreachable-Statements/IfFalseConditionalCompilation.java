@@ -7,10 +7,19 @@
 
 public class IfFalseConditionalCompilation {
     static final boolean DEBUG = false;
+    static int passed;
+
+    static void check(boolean cond, String msg) {
+        if (!cond) throw new AssertionError(msg);
+        passed++;
+    }
 
     public static void main(String[] args) {
-        if (DEBUG) { int x = 3; }   // legal: not unreachable
-        if (false) { int x = 3; }   // legal: not unreachable
-        System.out.println("PASS");
+        int ran = 0;
+        if (DEBUG) { ran++; }   // legal: constant false, but not unreachable
+        if (false) { ran++; }   // legal: not unreachable (unlike while (false))
+        ran++;                  // both if statements complete normally
+        check(ran == 1, "if (false) / if (constant false) bodies not executed; control flows past them");
+        System.out.println("PASS (" + passed + " assertions)");
     }
 }

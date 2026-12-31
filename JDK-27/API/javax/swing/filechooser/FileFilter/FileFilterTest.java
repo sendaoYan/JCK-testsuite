@@ -66,18 +66,27 @@ public class FileFilterTest {
 
     // Appended contract section: JFileChooser interop and JDK-provided subclass.
     static void testContract() {
-        try { javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel()); }
-        catch (Exception e) { throw new AssertionError("Metal LaF: " + e); }
-        TextFilter txt = new TextFilter();
-        javax.swing.JFileChooser fc = new javax.swing.JFileChooser();
-        fc.setFileFilter(txt);
-        check(fc.getFileFilter() == txt, "JFileChooser.setFileFilter accepts custom filter");
-        check("Text files".equals(fc.getFileFilter().getDescription()),
-              "chooser delegates description to custom filter");
-        check(fc.getFileFilter().accept(new File("x.txt")), "chooser delegates accept to custom filter");
-        check(fc.removeChoosableFileFilter(txt), "custom filter removable from choosable list");
-        FileFilter fnef = new javax.swing.filechooser.FileNameExtensionFilter("d", "ext");
-        check(fnef instanceof FileFilter, "FileNameExtensionFilter is a FileFilter");
-        check(!txt.accept(new File("nosuchdir")), "accept evaluates by name, not existence");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            try { javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel()); }
+            catch (Exception e) { throw new AssertionError("Metal LaF: " + e); }
+            TextFilter txt = new TextFilter();
+            javax.swing.JFileChooser fc = new javax.swing.JFileChooser();
+            fc.setFileFilter(txt);
+            check(fc.getFileFilter() == txt, "JFileChooser.setFileFilter accepts custom filter");
+            check("Text files".equals(fc.getFileFilter().getDescription()),
+                  "chooser delegates description to custom filter");
+            check(fc.getFileFilter().accept(new File("x.txt")), "chooser delegates accept to custom filter");
+            check(fc.removeChoosableFileFilter(txt), "custom filter removable from choosable list");
+            FileFilter fnef = new javax.swing.filechooser.FileNameExtensionFilter("d", "ext");
+            check(fnef instanceof FileFilter, "FileNameExtensionFilter is a FileFilter");
+            check(!txt.accept(new File("nosuchdir")), "accept evaluates by name, not existence");
+        } finally {
+            try {
+                javax.swing.UIManager.setLookAndFeel(oldLaF);
+            } catch (Exception e) {
+                throw new AssertionError("restore LaF: " + e);
+            }
+        }
     }
 }

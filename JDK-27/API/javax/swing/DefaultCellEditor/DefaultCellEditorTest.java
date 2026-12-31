@@ -146,13 +146,18 @@ public class DefaultCellEditorTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        testShape();
-        testConstructors();
-        testValues();
-        testEditorComponents();
-        testEditability();
-        testLifecycle();
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            testShape();
+            testConstructors();
+            testValues();
+            testEditorComponents();
+            testEditability();
+            testLifecycle();
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

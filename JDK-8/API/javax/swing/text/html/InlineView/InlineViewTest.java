@@ -61,42 +61,47 @@ public class InlineViewTest {
 
     // ---- Part 2: model-layer behavior ----
     static void testModelLayer() throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        HTMLDocument bdoc = load("<html><body><p><b>bold text</b> plain</p></body></html>");
-        Element pEl = bdoc.getDefaultRootElement().getElement(1).getElement(0);
-        Element boldRun = pEl.getElement(0);
-        check("content".equals(boldRun.getName()), "bold run is a content element");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            HTMLDocument bdoc = load("<html><body><p><b>bold text</b> plain</p></body></html>");
+            Element pEl = bdoc.getDefaultRootElement().getElement(1).getElement(0);
+            Element boldRun = pEl.getElement(0);
+            check("content".equals(boldRun.getName()), "bold run is a content element");
 
-        InlineView iv = new InlineView(boldRun);
-        check(iv.getElement() == boldRun, "element identity");
-        check(iv.getStartOffset() == boldRun.getStartOffset(), "start offset");
-        check(iv.getEndOffset() == boldRun.getEndOffset(), "end offset");
-        AttributeSet attrs = iv.getAttributes();
-        check(attrs != null, "attributes non-null");
-        check(iv.getAttributes() == attrs, "attributes instance stable");
-        check(attrs.getAttributeCount() == 3, "bold run carries three attributes");
-        check(attrs.isDefined(CSS.Attribute.FONT_WEIGHT), "font-weight defined for <b>");
-        check(String.valueOf(attrs.getAttribute(CSS.Attribute.FONT_WEIGHT)).contains("bold"),
-              "font-weight value bold");
+            InlineView iv = new InlineView(boldRun);
+            check(iv.getElement() == boldRun, "element identity");
+            check(iv.getStartOffset() == boldRun.getStartOffset(), "start offset");
+            check(iv.getEndOffset() == boldRun.getEndOffset(), "end offset");
+            AttributeSet attrs = iv.getAttributes();
+            check(attrs != null, "attributes non-null");
+            check(iv.getAttributes() == attrs, "attributes instance stable");
+            check(attrs.getAttributeCount() == 3, "bold run carries three attributes");
+            check(attrs.isDefined(CSS.Attribute.FONT_WEIGHT), "font-weight defined for <b>");
+            check(String.valueOf(attrs.getAttribute(CSS.Attribute.FONT_WEIGHT)).contains("bold"),
+                  "font-weight value bold");
 
-        HTMLDocument ndoc = load("<html><body><p>plain</p></body></html>");
-        Element plainRun = ndoc.getDefaultRootElement().getElement(1).getElement(0).getElement(0);
-        InlineView iv2 = new InlineView(plainRun);
-        check(!iv2.getAttributes().isDefined(CSS.Attribute.FONT_WEIGHT),
-              "no font-weight for unstyled text");
+            HTMLDocument ndoc = load("<html><body><p>plain</p></body></html>");
+            Element plainRun = ndoc.getDefaultRootElement().getElement(1).getElement(0).getElement(0);
+            InlineView iv2 = new InlineView(plainRun);
+            check(!iv2.getAttributes().isDefined(CSS.Attribute.FONT_WEIGHT),
+                  "no font-weight for unstyled text");
 
-        // narrow widths are bad break locations
-        check(iv.getBreakWeight(View.X_AXIS, 0f, 3f) == View.BadBreakWeight,
-              "break weight bad for 3px request");
-        check(iv.getBreakWeight(View.X_AXIS, 0f, 0f) == View.BadBreakWeight,
-              "break weight bad for 0px request");
+            // narrow widths are bad break locations
+            check(iv.getBreakWeight(View.X_AXIS, 0f, 3f) == View.BadBreakWeight,
+                  "break weight bad for 3px request");
+            check(iv.getBreakWeight(View.X_AXIS, 0f, 0f) == View.BadBreakWeight,
+                  "break weight bad for 0px request");
 
-        // breakView yields a fragment view anchored at the requested offset
-        View frag = iv.breakView(View.X_AXIS, 0, iv.getStartOffset(), 3f);
-        check(frag != null, "breakView returns a fragment");
-        check(frag.getEndOffset() >= frag.getStartOffset(), "fragment range ordered");
-        check(frag.getEndOffset() - frag.getStartOffset() <= iv.getEndOffset() - iv.getStartOffset(),
-              "fragment no longer than the original run");
+            // breakView yields a fragment view anchored at the requested offset
+            View frag = iv.breakView(View.X_AXIS, 0, iv.getStartOffset(), 3f);
+            check(frag != null, "breakView returns a fragment");
+            check(frag.getEndOffset() >= frag.getStartOffset(), "fragment range ordered");
+            check(frag.getEndOffset() - frag.getStartOffset() <= iv.getEndOffset() - iv.getStartOffset(),
+                  "fragment no longer than the original run");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {

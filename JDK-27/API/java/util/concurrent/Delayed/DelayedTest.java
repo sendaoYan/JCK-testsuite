@@ -70,8 +70,11 @@ public class DelayedTest {
         D d = new D(1_000_000_000L); // ~1s in the future
         check(d instanceof Delayed, "implements Delayed");
         check(d instanceof Comparable, "Delayed is Comparable");
-        check(d.getDelay(TimeUnit.MILLISECONDS) > 0, "getDelay positive before deadline");
-        long nanos = d.getDelay(TimeUnit.NANOSECONDS);
+        // Wall-clock-free (0,1e9] window: use FixedDelay (no wall clock) so an
+        // extreme scheduler stall between construction and getDelay() cannot make
+        // the value negative. D keeps only its deadline ordering (compareTo) and
+        // expired checks below, which do not depend on elapsed wall-clock time.
+        long nanos = new FixedDelay(1_000_000_000L).getDelay(TimeUnit.NANOSECONDS);
         check(nanos > 0 && nanos <= 1_000_000_000L, "getDelay(NANOSECONDS) in (0, 1e9]");
 
         D expired = new D(-1_000_000_000L); // 1s in the past

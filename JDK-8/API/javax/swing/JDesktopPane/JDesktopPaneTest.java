@@ -54,68 +54,76 @@ public class JDesktopPaneTest {
 
     // ---- black-box: behavioral contract ----
     static void behavior() {
-        try { UIManager.setLookAndFeel(new MetalLookAndFeel0()); }
-        catch (Exception e) { throw new AssertionError("Metal LaF: " + e); }
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            try { UIManager.setLookAndFeel(new MetalLookAndFeel0()); }
+            catch (Exception e) { throw new AssertionError("Metal LaF: " + e); }
 
-        JDesktopPane dp = new JDesktopPane();
+            JDesktopPane dp = new JDesktopPane();
 
-        // drag mode constants + default
-        check(JDesktopPane.LIVE_DRAG_MODE == 0, "LIVE_DRAG_MODE 0");
-        check(JDesktopPane.OUTLINE_DRAG_MODE == 1, "OUTLINE_DRAG_MODE 1");
-        check(dp.getDragMode() == JDesktopPane.LIVE_DRAG_MODE, "default drag mode LIVE");
-        dp.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
-        check(dp.getDragMode() == JDesktopPane.OUTLINE_DRAG_MODE, "setDragMode roundtrip");
-        dp.setDragMode(JDesktopPane.LIVE_DRAG_MODE);
-        check(dp.getDragMode() == JDesktopPane.LIVE_DRAG_MODE, "setDragMode back to LIVE");
+            // drag mode constants + default
+            check(JDesktopPane.LIVE_DRAG_MODE == 0, "LIVE_DRAG_MODE 0");
+            check(JDesktopPane.OUTLINE_DRAG_MODE == 1, "OUTLINE_DRAG_MODE 1");
+            check(dp.getDragMode() == JDesktopPane.LIVE_DRAG_MODE, "default drag mode LIVE");
+            dp.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
+            check(dp.getDragMode() == JDesktopPane.OUTLINE_DRAG_MODE, "setDragMode roundtrip");
+            dp.setDragMode(JDesktopPane.LIVE_DRAG_MODE);
+            check(dp.getDragMode() == JDesktopPane.LIVE_DRAG_MODE, "setDragMode back to LIVE");
 
-        // desktop manager
-        check(dp.getDesktopManager() != null, "default desktop manager non-null");
-        check(dp.getDesktopManager() instanceof DesktopManager, "manager implements DesktopManager");
-        DefaultDesktopManager dm = new DefaultDesktopManager();
-        dp.setDesktopManager(dm);
-        check(dp.getDesktopManager() == dm, "setDesktopManager roundtrip");
+            // desktop manager
+            check(dp.getDesktopManager() != null, "default desktop manager non-null");
+            check(dp.getDesktopManager() instanceof DesktopManager, "manager implements DesktopManager");
+            DefaultDesktopManager dm = new DefaultDesktopManager();
+            dp.setDesktopManager(dm);
+            check(dp.getDesktopManager() == dm, "setDesktopManager roundtrip");
 
-        // selected frame
-        check(dp.getSelectedFrame() == null, "default selected frame null");
-        JInternalFrame a = new JInternalFrame("a", true, true, true, true);
-        dp.add(a);
-        dp.setSelectedFrame(a);
-        check(dp.getSelectedFrame() == a, "setSelectedFrame roundtrip");
-        dp.setSelectedFrame(null);
-        check(dp.getSelectedFrame() == null, "setSelectedFrame(null) allowed");
+            // selected frame
+            check(dp.getSelectedFrame() == null, "default selected frame null");
+            JInternalFrame a = new JInternalFrame("a", true, true, true, true);
+            dp.add(a);
+            dp.setSelectedFrame(a);
+            check(dp.getSelectedFrame() == a, "setSelectedFrame roundtrip");
+            dp.setSelectedFrame(null);
+            check(dp.getSelectedFrame() == null, "setSelectedFrame(null) allowed");
 
-        // frame tracking: add / remove / removeAll keep getAllFrames in sync
-        JInternalFrame b = new JInternalFrame("b");
-        JInternalFrame c2 = new JInternalFrame("c");
-        dp.add(b);
-        dp.add(c2);
-        check(dp.getAllFrames().length == 3, "getAllFrames tracks adds");
-        check(dp.getComponentCount() == dp.getAllFrames().length, "componentCount == frame count");
-        check(a.getDesktopPane() == dp, "added frame reports desktop pane");
-        check(b.getDesktopPane() == dp && c2.getDesktopPane() == dp, "all frames linked");
-        dp.remove(b);
-        check(dp.getAllFrames().length == 2, "getAllFrames tracks remove");
-        check(b.getDesktopPane() == null, "removed frame unlinked");
-        dp.removeAll();
-        check(dp.getAllFrames().length == 0, "getAllFrames empty after removeAll");
+            // frame tracking: add / remove / removeAll keep getAllFrames in sync
+            JInternalFrame b = new JInternalFrame("b");
+            JInternalFrame c2 = new JInternalFrame("c");
+            dp.add(b);
+            dp.add(c2);
+            check(dp.getAllFrames().length == 3, "getAllFrames tracks adds");
+            check(dp.getComponentCount() == dp.getAllFrames().length, "componentCount == frame count");
+            check(a.getDesktopPane() == dp, "added frame reports desktop pane");
+            check(b.getDesktopPane() == dp && c2.getDesktopPane() == dp, "all frames linked");
+            dp.remove(b);
+            check(dp.getAllFrames().length == 2, "getAllFrames tracks remove");
+            check(b.getDesktopPane() == null, "removed frame unlinked");
+            dp.removeAll();
+            check(dp.getAllFrames().length == 0, "getAllFrames empty after removeAll");
 
-        // adding at an explicit layer still tracked
-        JInternalFrame layered = new JInternalFrame("L");
-        dp.add(layered, JLayeredPane.PALETTE_LAYER);
-        check(dp.getAllFrames().length == 1, "explicit-layer add tracked");
-        check(layered.getLayer() == JLayeredPane.PALETTE_LAYER.intValue(), "explicit layer preserved");
-        dp.remove(layered);
+            // adding at an explicit layer still tracked
+            JInternalFrame layered = new JInternalFrame("L");
+            dp.add(layered, JLayeredPane.PALETTE_LAYER);
+            check(dp.getAllFrames().length == 1, "explicit-layer add tracked");
+            check(layered.getLayer() == JLayeredPane.PALETTE_LAYER.intValue(), "explicit layer preserved");
+            dp.remove(layered);
 
-        // UI plumbing
-        check(dp.getUIClassID().equals("DesktopPaneUI"), "getUIClassID");
-        check(dp.getUI() instanceof BasicDesktopPaneUI, "Metal LaF installs BasicDesktopPaneUI");
-        dp.updateUI();
-        check(dp.getUI() != null, "updateUI no-throw");
-        check(dp.getAccessibleContext() != null, "accessible context non-null");
+            // UI plumbing
+            check(dp.getUIClassID().equals("DesktopPaneUI"), "getUIClassID");
+            check(dp.getUI() instanceof BasicDesktopPaneUI, "Metal LaF installs BasicDesktopPaneUI");
+            dp.updateUI();
+            check(dp.getUI() != null, "updateUI no-throw");
+            check(dp.getAccessibleContext() != null, "accessible context non-null");
 
-        // no frames selected-state leakage after clearing
-        check(dp.getAllFramesInLayer(JLayeredPane.DEFAULT_LAYER.intValue()).length == 0,
-              "getAllFramesInLayer empty for unused layer");
+            // no frames selected-state leakage after clearing
+            check(dp.getAllFramesInLayer(JLayeredPane.DEFAULT_LAYER.intValue()).length == 0,
+                  "getAllFramesInLayer empty for unused layer");
+        } finally {
+            try {
+                javax.swing.UIManager.setLookAndFeel(oldLaF);
+            } catch (Exception ignored) {
+            }
+        }
     }
 
     // indirection so the LaF class loads after Swing init in all JDKs

@@ -110,26 +110,31 @@ public class ParagraphViewTest {
 
     // ---- model layer over a fixed document (headless-safe) ----
     static void testModelLayer() throws Exception {
-                javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        javax.swing.text.html.HTMLDocument doc = deepLoad("<html><body><div align='center'><p id='p'>Para one</p></div></body></html>");
-        javax.swing.text.Element para = doc.getElement("p");
-        check(para != null, "model: paragraph element found");
-        javax.swing.text.html.ParagraphView pv = new javax.swing.text.html.ParagraphView(para);
-        check(pv.getElement() == para, "model: element identity");
-        check(pv.getViewCount() == 0, "model: children not loaded before parenting");
-        check(pv.getAttributes().getAttributeCount() == 2, "model: two paragraph attributes");
-        boolean npe = false;
-        try { pv.isVisible(); } catch (NullPointerException e) { npe = true; }
-        check(npe, "model: isVisible before parenting NPE");
-        check(pv.getAlignment(javax.swing.text.View.X_AXIS) == 0.5f, "model: alignment X 0.5");
-        check(pv.getAlignment(javax.swing.text.View.Y_AXIS) == 0.5f, "model: alignment Y 0.5");
-        javax.swing.text.html.BlockView host = new javax.swing.text.html.BlockView(para.getParentElement(), javax.swing.text.View.Y_AXIS);
-        pv.setParent(host);
-        check(pv.getParent() == host, "model: setParent round-trip");
-        check(pv.getBreakWeight(javax.swing.text.View.X_AXIS, 0f, 10f) == javax.swing.text.View.GoodBreakWeight,
-              "model: break weight good for a wide request");
-        check(pv.getBreakWeight(javax.swing.text.View.X_AXIS, 0f, 0f) == javax.swing.text.View.BadBreakWeight,
-              "model: break weight bad for a zero-width request");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            javax.swing.text.html.HTMLDocument doc = deepLoad("<html><body><div align='center'><p id='p'>Para one</p></div></body></html>");
+            javax.swing.text.Element para = doc.getElement("p");
+            check(para != null, "model: paragraph element found");
+            javax.swing.text.html.ParagraphView pv = new javax.swing.text.html.ParagraphView(para);
+            check(pv.getElement() == para, "model: element identity");
+            check(pv.getViewCount() == 0, "model: children not loaded before parenting");
+            check(pv.getAttributes().getAttributeCount() == 2, "model: two paragraph attributes");
+            boolean npe = false;
+            try { pv.isVisible(); } catch (NullPointerException e) { npe = true; }
+            check(npe, "model: isVisible before parenting NPE");
+            check(pv.getAlignment(javax.swing.text.View.X_AXIS) == 0.5f, "model: alignment X 0.5");
+            check(pv.getAlignment(javax.swing.text.View.Y_AXIS) == 0.5f, "model: alignment Y 0.5");
+            javax.swing.text.html.BlockView host = new javax.swing.text.html.BlockView(para.getParentElement(), javax.swing.text.View.Y_AXIS);
+            pv.setParent(host);
+            check(pv.getParent() == host, "model: setParent round-trip");
+            check(pv.getBreakWeight(javax.swing.text.View.X_AXIS, 0f, 10f) == javax.swing.text.View.GoodBreakWeight,
+                  "model: break weight good for a wide request");
+            check(pv.getBreakWeight(javax.swing.text.View.X_AXIS, 0f, 0f) == javax.swing.text.View.BadBreakWeight,
+                  "model: break weight bad for a zero-width request");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {

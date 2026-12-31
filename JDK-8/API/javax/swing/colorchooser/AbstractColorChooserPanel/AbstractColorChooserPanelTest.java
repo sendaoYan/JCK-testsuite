@@ -66,47 +66,55 @@ public class AbstractColorChooserPanelTest {
     }
 
     static void behavior() {
-        try { UIManager.setLookAndFeel(new MetalLookAndFeel0()); }
-        catch (Exception e) { throw new AssertionError("Metal LaF: " + e); }
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            try { UIManager.setLookAndFeel(new MetalLookAndFeel0()); }
+            catch (Exception e) { throw new AssertionError("Metal LaF: " + e); }
 
-        ProbePanel p = new ProbePanel();
+            ProbePanel p = new ProbePanel();
 
-        // defaults before install
-        check(p.getMnemonic() == 0, "default mnemonic 0");
-        check(p.getDisplayedMnemonicIndex() == -1, "default displayed mnemonic index -1");
-        check(p.getColorSelectionModel() == null, "no model before install");
-        check(p.buildCalls == 0 && p.updateCalls == 0, "no lifecycle callbacks before install");
-        check("probe".equals(p.getDisplayName()), "getDisplayName from subclass");
-        check(p.getSmallDisplayIcon() == null && p.getLargeDisplayIcon() == null,
-              "icons from subclass");
-        check(p instanceof javax.swing.JPanel, "panel is a JPanel (usable as component)");
+            // defaults before install
+            check(p.getMnemonic() == 0, "default mnemonic 0");
+            check(p.getDisplayedMnemonicIndex() == -1, "default displayed mnemonic index -1");
+            check(p.getColorSelectionModel() == null, "no model before install");
+            check(p.buildCalls == 0 && p.updateCalls == 0, "no lifecycle callbacks before install");
+            check("probe".equals(p.getDisplayName()), "getDisplayName from subclass");
+            check(p.getSmallDisplayIcon() == null && p.getLargeDisplayIcon() == null,
+                  "icons from subclass");
+            check(p instanceof javax.swing.JPanel, "panel is a JPanel (usable as component)");
 
-        // install lifecycle against a real chooser
-        JColorChooser chooser = new JColorChooser();
-        p.installChooserPanel(chooser);
-        check(p.buildCalls == 1, "install invokes buildChooser exactly once");
-        check(p.updateCalls == 1, "install invokes updateChooser exactly once");
-        check(p.getColorSelectionModel() == chooser.getSelectionModel(),
-              "model wired to enclosing chooser after install");
+            // install lifecycle against a real chooser
+            JColorChooser chooser = new JColorChooser();
+            p.installChooserPanel(chooser);
+            check(p.buildCalls == 1, "install invokes buildChooser exactly once");
+            check(p.updateCalls == 1, "install invokes updateChooser exactly once");
+            check(p.getColorSelectionModel() == chooser.getSelectionModel(),
+                  "model wired to enclosing chooser after install");
 
-        // second install of the same panel instance is rejected
-        checkThrows(RuntimeException.class, new Runnable() {
-            public void run() { p.installChooserPanel(new JColorChooser()); }});
+            // second install of the same panel instance is rejected
+            checkThrows(RuntimeException.class, new Runnable() {
+                public void run() { p.installChooserPanel(new JColorChooser()); }});
 
-        // uninstall detaches the model
-        p.uninstallChooserPanel(chooser);
-        check(p.getColorSelectionModel() == null, "model detached after uninstall");
+            // uninstall detaches the model
+            p.uninstallChooserPanel(chooser);
+            check(p.getColorSelectionModel() == null, "model detached after uninstall");
 
-        // the panel sees color changes through the chooser's model while installed
-        ProbePanel q = new ProbePanel();
-        JColorChooser ch2 = new JColorChooser();
-        q.installChooserPanel(ch2);
-        ch2.getSelectionModel().setSelectedColor(java.awt.Color.MAGENTA);
-        check(q.getColorSelectionModel().getSelectedColor().equals(java.awt.Color.MAGENTA),
-              "selected color visible through panel model");
-        q.uninstallChooserPanel(ch2);
+            // the panel sees color changes through the chooser's model while installed
+            ProbePanel q = new ProbePanel();
+            JColorChooser ch2 = new JColorChooser();
+            q.installChooserPanel(ch2);
+            ch2.getSelectionModel().setSelectedColor(java.awt.Color.MAGENTA);
+            check(q.getColorSelectionModel().getSelectedColor().equals(java.awt.Color.MAGENTA),
+                  "selected color visible through panel model");
+            q.uninstallChooserPanel(ch2);
 
-        check(p.getAccessibleContext() != null, "accessible context non-null");
+            check(p.getAccessibleContext() != null, "accessible context non-null");
+        } finally {
+            try {
+                javax.swing.UIManager.setLookAndFeel(oldLaF);
+            } catch (Exception ignored) {
+            }
+        }
     }
 
     static class MetalLookAndFeel0 extends javax.swing.plaf.metal.MetalLookAndFeel {}

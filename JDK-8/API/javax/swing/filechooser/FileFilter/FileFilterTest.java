@@ -55,41 +55,49 @@ public class FileFilterTest {
 
     // ---- black-box: behavioral contract ----
     static void behavior() {
-        try { UIManager.setLookAndFeel(new MetalLookAndFeel0()); }
-        catch (Exception e) { throw new AssertionError("Metal LaF: " + e); }
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            try { UIManager.setLookAndFeel(new MetalLookAndFeel0()); }
+            catch (Exception e) { throw new AssertionError("Metal LaF: " + e); }
 
-        FileFilter txt = new FileFilter() {
-            public boolean accept(File f) { return f == null ? false : f.getName().toLowerCase().endsWith(".txt"); }
-            public String getDescription() { return "Text files"; }
-        };
-        check(txt instanceof FileFilter, "custom filter instanceof FileFilter");
-        check("Text files".equals(txt.getDescription()), "getDescription returns subclass value");
-        check(txt.accept(new File("report.txt")), "accept matches .txt");
-        check(txt.accept(new File("REPORT.TXT")), "accept case-insensitive (subclass logic)");
-        check(!txt.accept(new File("report.java")), "accept rejects other extension");
-        check(!txt.accept((File) null), "accept rejects null defensively");
-        check(!txt.accept(new File("nosuchdir")), "accept evaluates by name, not existence");
+            FileFilter txt = new FileFilter() {
+                public boolean accept(File f) { return f == null ? false : f.getName().toLowerCase().endsWith(".txt"); }
+                public String getDescription() { return "Text files"; }
+            };
+            check(txt instanceof FileFilter, "custom filter instanceof FileFilter");
+            check("Text files".equals(txt.getDescription()), "getDescription returns subclass value");
+            check(txt.accept(new File("report.txt")), "accept matches .txt");
+            check(txt.accept(new File("REPORT.TXT")), "accept case-insensitive (subclass logic)");
+            check(!txt.accept(new File("report.java")), "accept rejects other extension");
+            check(!txt.accept((File) null), "accept rejects null defensively");
+            check(!txt.accept(new File("nosuchdir")), "accept evaluates by name, not existence");
 
-        // polymorphism over a list of files
-        File[] files = {new File("a.txt"), new File("b.jpg"), new File("c.txt")};
-        int hits = 0;
-        for (File f : files) if (txt.accept(f)) hits++;
-        check(hits == 2, "polymorphic accept over a file list");
+            // polymorphism over a list of files
+            File[] files = {new File("a.txt"), new File("b.jpg"), new File("c.txt")};
+            int hits = 0;
+            for (File f : files) if (txt.accept(f)) hits++;
+            check(hits == 2, "polymorphic accept over a file list");
 
-        // interop with JFileChooser
-        JFileChooser fc = new JFileChooser();
-        fc.setFileFilter(txt);
-        check(fc.getFileFilter() == txt, "JFileChooser.setFileFilter accepts custom filter");
-        check(fc.getFileFilter().getDescription().equals("Text files"),
-              "chooser delegates description to custom filter");
-        check(fc.getFileFilter().accept(new File("x.txt")), "chooser delegates accept to custom filter");
-        boolean removed = fc.removeChoosableFileFilter(txt);
-        check(removed, "custom filter removable from choosable list");
+            // interop with JFileChooser
+            JFileChooser fc = new JFileChooser();
+            fc.setFileFilter(txt);
+            check(fc.getFileFilter() == txt, "JFileChooser.setFileFilter accepts custom filter");
+            check(fc.getFileFilter().getDescription().equals("Text files"),
+                  "chooser delegates description to custom filter");
+            check(fc.getFileFilter().accept(new File("x.txt")), "chooser delegates accept to custom filter");
+            boolean removed = fc.removeChoosableFileFilter(txt);
+            check(removed, "custom filter removable from choosable list");
 
-        // FileNameExtensionFilter is the JDK-provided concrete subclass
-        FileFilter fnef = new javax.swing.filechooser.FileNameExtensionFilter("d", "ext");
-        check(fnef instanceof FileFilter, "FileNameExtensionFilter is a FileFilter");
-        check(!fnef.getClass().equals(FileFilter.class), "concrete subclass distinct from abstract base");
+            // FileNameExtensionFilter is the JDK-provided concrete subclass
+            FileFilter fnef = new javax.swing.filechooser.FileNameExtensionFilter("d", "ext");
+            check(fnef instanceof FileFilter, "FileNameExtensionFilter is a FileFilter");
+            check(!fnef.getClass().equals(FileFilter.class), "concrete subclass distinct from abstract base");
+        } finally {
+            try {
+                javax.swing.UIManager.setLookAndFeel(oldLaF);
+            } catch (Exception ignored) {
+            }
+        }
     }
 
     static class MetalLookAndFeel0 extends javax.swing.plaf.metal.MetalLookAndFeel {}

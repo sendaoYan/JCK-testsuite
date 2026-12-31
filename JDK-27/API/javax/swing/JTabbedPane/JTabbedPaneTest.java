@@ -291,16 +291,21 @@ public class JTabbedPaneTest {
     }
 
     public static void main(String[] args) throws Exception {
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            UIManager.setLookAndFeel(new MetalLookAndFeel());
-        } catch (Exception e) {
-            throw new AssertionError("cannot install Metal LaF", e);
+            try {
+                UIManager.setLookAndFeel(new MetalLookAndFeel());
+            } catch (Exception e) {
+                throw new AssertionError("cannot install Metal LaF", e);
+            }
+            runOnEDT(JTabbedPaneTest::testWhiteBox);
+            runOnEDT(JTabbedPaneTest::testBlackBox);
+            runOnEDT(JTabbedPaneTest::testContractDefaults);
+            runOnEDT(JTabbedPaneTest::testContractSelection);
+            runOnEDT(JTabbedPaneTest::testContractNegatives);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
-        runOnEDT(JTabbedPaneTest::testWhiteBox);
-        runOnEDT(JTabbedPaneTest::testBlackBox);
-        runOnEDT(JTabbedPaneTest::testContractDefaults);
-        runOnEDT(JTabbedPaneTest::testContractSelection);
-        runOnEDT(JTabbedPaneTest::testContractNegatives);
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

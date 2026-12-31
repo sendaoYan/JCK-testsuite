@@ -303,12 +303,23 @@ public class CounterMonitorTest {
             server.setAttribute(observedName, new javax.management.Attribute("Count", 0)); // wrap
             boolean sawOne = false;
             boolean sawNegative = false;
-            long deadline = System.currentTimeMillis() + 3000;
+            // The wrapped derived gauge 1 exists for only a single 200ms sampling
+            // window after each 9->0 flip. If this thread is descheduled for longer
+            // than the granularity period it can miss that one window, so we flip
+            // 0 <-> 9 repeatedly to recreate the transient 1 across many windows.
+            long deadline = System.currentTimeMillis() + 5000;
+            long nextFlip = System.currentTimeMillis() + 500L; // > one granularity period
+            int count = 0;
             while (System.currentTimeMillis() < deadline && !sawOne) {
                 Number dg = cm.getDerivedGauge(observedName);
                 if (dg != null) {
                     if (dg.intValue() == 1) sawOne = true;
                     if (dg.intValue() == -9) sawNegative = true;
+                }
+                if (System.currentTimeMillis() >= nextFlip) {
+                    count = (count == 0) ? 9 : 0;
+                    server.setAttribute(observedName, new javax.management.Attribute("Count", count));
+                    nextFlip = System.currentTimeMillis() + 500L;
                 }
                 Thread.sleep(STEP_MS);
             }

@@ -36,9 +36,15 @@ public class JProgressBarTest {
     }
 
     public static void main(String[] args) throws Exception {
-        runOnEDT(JProgressBarTest::testWhiteBox);
-        runOnEDT(JProgressBarTest::testBlackBox);
-        runOnEDT(JProgressBarTest::testDeepContracts);
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            runOnEDT(JProgressBarTest::testWhiteBox);
+            runOnEDT(JProgressBarTest::testBlackBox);
+            runOnEDT(JProgressBarTest::testDeepContracts);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 

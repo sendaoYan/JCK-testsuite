@@ -185,11 +185,16 @@ public class SwingWorkerTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        testShape();
-        testLifecycle();
-        testCancel();
-        testProgressBounds();
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            testShape();
+            testLifecycle();
+            testCancel();
+            testProgressBounds();
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

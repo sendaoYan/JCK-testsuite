@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.print.PrintServiceLookup conformance: service lookup.
- * @run main PrintServiceLookupTest
+ * @run main/othervm PrintServiceLookupTest
  */
 
 import java.lang.reflect.*;

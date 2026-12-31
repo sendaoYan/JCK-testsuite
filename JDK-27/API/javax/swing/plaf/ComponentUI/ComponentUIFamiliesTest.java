@@ -310,15 +310,20 @@ public class ComponentUIFamiliesTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            testComponentUIDefaults();
-            testBaseClassShapes();
-            SwingUtilities.invokeAndWait(() -> testMetalDelegates());
-            SwingUtilities.invokeAndWait(() -> testLayerUIFamily());
+            UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            try {
+                testComponentUIDefaults();
+                testBaseClassShapes();
+                SwingUtilities.invokeAndWait(() -> testMetalDelegates());
+                SwingUtilities.invokeAndWait(() -> testLayerUIFamily());
+            } finally {
+                javax.swing.plaf.metal.MetalLookAndFeel.setCurrentTheme(
+                        new javax.swing.plaf.metal.OceanTheme());
+            }
         } finally {
-            javax.swing.plaf.metal.MetalLookAndFeel.setCurrentTheme(
-                    new javax.swing.plaf.metal.OceanTheme());
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
         System.out.println("PASS (" + passed + " assertions)");
     }

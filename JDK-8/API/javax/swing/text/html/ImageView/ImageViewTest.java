@@ -76,69 +76,74 @@ public class ImageViewTest {
 
     // ---- Part 2: model-layer behavior ----
     static void testModelLayer() throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        HTMLDocument doc = load("<html><body><img src='x.png' alt='ALT' width=20 height=10></body></html>");
-        Element img = findImg(doc);
-        check(img != null, "img element found");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            HTMLDocument doc = load("<html><body><img src='x.png' alt='ALT' width=20 height=10></body></html>");
+            Element img = findImg(doc);
+            check(img != null, "img element found");
 
-        ImageView imageV = new ImageView(img);
-        check(imageV.getElement() == img, "element identity");
-        check("ALT".equals(imageV.getAltText()), "alt text");
-        check(imageV.getImageURL() == null, "relative src without base yields null url");
-        check(imageV.getNoImageIcon() != null, "no-image icon available");
-        check(imageV.getLoadingImageIcon() != null, "loading icon available");
-        check(imageV.getLoadsSynchronously() == false, "loads asynchronously by default");
-        imageV.setLoadsSynchronously(true);
-        check(imageV.getLoadsSynchronously() == true, "setLoadsSynchronously round-trip");
+            ImageView imageV = new ImageView(img);
+            check(imageV.getElement() == img, "element identity");
+            check("ALT".equals(imageV.getAltText()), "alt text");
+            check(imageV.getImageURL() == null, "relative src without base yields null url");
+            check(imageV.getNoImageIcon() != null, "no-image icon available");
+            check(imageV.getLoadingImageIcon() != null, "loading icon available");
+            check(imageV.getLoadsSynchronously() == false, "loads asynchronously by default");
+            imageV.setLoadsSynchronously(true);
+            check(imageV.getLoadsSynchronously() == true, "setLoadsSynchronously round-trip");
 
-        check(imageV.getAttributes().getAttributeCount() == 0,
-              "view attributes empty (html attrs not exposed as css)");
-        check(imageV.getAttributes().getAttribute(HTML.Attribute.WIDTH) == null,
-              "width attribute not exposed");
+            check(imageV.getAttributes().getAttributeCount() == 0,
+                  "view attributes empty (html attrs not exposed as css)");
+            check(imageV.getAttributes().getAttribute(HTML.Attribute.WIDTH) == null,
+                  "width attribute not exposed");
 
-        imageV.setSize(100f, 100f);
-        // The exact span depends on the LAF's border/metric stack (observed
-        // 59x53 on x86 temurin, 61x59 on a riscv64 build whose freetype/font
-        // stack differs), so anchor on the contract: the span derives from
-        // the no-image icon plus decorations, never from width=20/height=10.
-        javax.swing.Icon fallback = imageV.getNoImageIcon();
-        float px = imageV.getPreferredSpan(View.X_AXIS);
-        float py = imageV.getPreferredSpan(View.Y_AXIS);
-        check(px >= fallback.getIconWidth() && px - fallback.getIconWidth() < 32,
-              "preferred X derives from the no-image icon, not the width attr (got " + px + ")");
-        check(py >= fallback.getIconHeight() && py - fallback.getIconHeight() < 32,
-              "preferred Y derives from the no-image icon, not the height attr (got " + py + ")");
-        check(imageV.getAlignment(View.X_AXIS) == 0.5f, "alignment X 0.5");
-        check(imageV.getAlignment(View.Y_AXIS) == 1.0f, "alignment Y 1.0 (bottom)");
-        check("ALT".equals(imageV.getToolTipText(1f, 1f, new java.awt.Rectangle(0, 0, 50, 50))),
-              "tooltip falls back to alt text");
-        check(imageV.getImage() == null, "image not loaded for a missing file without sync load");
+            imageV.setSize(100f, 100f);
+            // The exact span depends on the LAF's border/metric stack (observed
+            // 59x53 on x86 temurin, 61x59 on a riscv64 build whose freetype/font
+            // stack differs), so anchor on the contract: the span derives from
+            // the no-image icon plus decorations, never from width=20/height=10.
+            javax.swing.Icon fallback = imageV.getNoImageIcon();
+            float px = imageV.getPreferredSpan(View.X_AXIS);
+            float py = imageV.getPreferredSpan(View.Y_AXIS);
+            check(px >= fallback.getIconWidth() && px - fallback.getIconWidth() < 32,
+                  "preferred X derives from the no-image icon, not the width attr (got " + px + ")");
+            check(py >= fallback.getIconHeight() && py - fallback.getIconHeight() < 32,
+                  "preferred Y derives from the no-image icon, not the height attr (got " + py + ")");
+            check(imageV.getAlignment(View.X_AXIS) == 0.5f, "alignment X 0.5");
+            check(imageV.getAlignment(View.Y_AXIS) == 1.0f, "alignment Y 1.0 (bottom)");
+            check("ALT".equals(imageV.getToolTipText(1f, 1f, new java.awt.Rectangle(0, 0, 50, 50))),
+                  "tooltip falls back to alt text");
+            check(imageV.getImage() == null, "image not loaded for a missing file without sync load");
 
-        // image without src: alt kept, no url, icon fallback span
-        HTMLDocument dnos = load("<html><body>nosrc<img alt='NO'>x</body></html>");
-        Element nos = findImg(dnos);
-        check(nos != null, "src-less img element found");
-        ImageView ivn = new ImageView(nos);
-        check(ivn.getImageURL() == null, "no src -> null url");
-        check("NO".equals(ivn.getAltText()), "no src -> alt text kept");
-        check(ivn.getImage() == null, "no src -> no image");
-        ivn.setSize(50f, 50f);
-        javax.swing.Icon fb2 = ivn.getNoImageIcon();
-        float nx = ivn.getPreferredSpan(View.X_AXIS);
-        float ny = ivn.getPreferredSpan(View.Y_AXIS);
-        check(nx >= fb2.getIconWidth() && nx - fb2.getIconWidth() < 32,
-              "src-less preferred X derives from the icon (got " + nx + ")");
-        check(ny >= fb2.getIconHeight() && ny - fb2.getIconHeight() < 32,
-              "src-less preferred Y derives from the icon (got " + ny + ")");
+            // image without src: alt kept, no url, icon fallback span
+            HTMLDocument dnos = load("<html><body>nosrc<img alt='NO'>x</body></html>");
+            Element nos = findImg(dnos);
+            check(nos != null, "src-less img element found");
+            ImageView ivn = new ImageView(nos);
+            check(ivn.getImageURL() == null, "no src -> null url");
+            check("NO".equals(ivn.getAltText()), "no src -> alt text kept");
+            check(ivn.getImage() == null, "no src -> no image");
+            ivn.setSize(50f, 50f);
+            javax.swing.Icon fb2 = ivn.getNoImageIcon();
+            float nx = ivn.getPreferredSpan(View.X_AXIS);
+            float ny = ivn.getPreferredSpan(View.Y_AXIS);
+            check(nx >= fb2.getIconWidth() && nx - fb2.getIconWidth() < 32,
+                  "src-less preferred X derives from the icon (got " + nx + ")");
+            check(ny >= fb2.getIconHeight() && ny - fb2.getIconHeight() < 32,
+                  "src-less preferred Y derives from the icon (got " + ny + ")");
 
-        // url resolution against the document base
-        HTMLDocument dabs = load("<html><head><base href='http://ex.com/dir/'></head>"
-                + "<body><img src='sub/x.png'></body></html>");
-        Element baseImg = findImg(dabs);
-        check(baseImg != null, "base img found");
-        URL u = new ImageView(baseImg).getImageURL();
-        check(u != null && "http://ex.com/dir/sub/x.png".equals(u.toString()),
-              "src resolved against base: " + u);
+            // url resolution against the document base
+            HTMLDocument dabs = load("<html><head><base href='http://ex.com/dir/'></head>"
+                    + "<body><img src='sub/x.png'></body></html>");
+            Element baseImg = findImg(dabs);
+            check(baseImg != null, "base img found");
+            URL u = new ImageView(baseImg).getImageURL();
+            check(u != null && "http://ex.com/dir/sub/x.png".equals(u.toString()),
+                  "src resolved against base: " + u);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {

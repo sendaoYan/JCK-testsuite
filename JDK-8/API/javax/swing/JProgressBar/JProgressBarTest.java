@@ -59,13 +59,18 @@ public class JProgressBarTest {
     public static void main(String[] args) throws Exception {
         final Class<?> c = Class.forName("javax.swing.JProgressBar", false, JProgressBarTest.class.getClassLoader());
         EventQueue.invokeAndWait(new Runnable() { public void run() { testShape(c); }});
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        EventQueue.invokeAndWait(new Runnable() { public void run() {
-            testDefaults();
-            testCtors();
-            testValuesAndStrings();
-            testModelAndEvents();
-        }});
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            EventQueue.invokeAndWait(new Runnable() { public void run() {
+                testDefaults();
+                testCtors();
+                testValuesAndStrings();
+                testModelAndEvents();
+            }});
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 

@@ -57,44 +57,49 @@ public class ListViewTest {
 
     // ---- Part 2: model-layer behavior ----
     static void testModelLayer() throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        HTMLDocument doc = load("<html><body><ul id='ul'><li>item one</li><li>item two</li></ul></body></html>");
-        Element ul = doc.getElement("ul");
-        check(ul != null, "ul element found");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            HTMLDocument doc = load("<html><body><ul id='ul'><li>item one</li><li>item two</li></ul></body></html>");
+            Element ul = doc.getElement("ul");
+            check(ul != null, "ul element found");
 
-        ListView lv = new ListView(ul);
-        check(lv.getElement() == ul, "element identity");
-        check(lv.getViewCount() == 0, "children not loaded before parenting");
-        AttributeSet attrs = lv.getAttributes();
-        check(attrs != null, "attributes non-null");
-        check(attrs.getAttributeCount() == 6, "ul view carries six attributes (name + 5 css)");
-        check(attrs.isDefined(CSS.Attribute.LIST_STYLE_TYPE), "list-style-type defined");
-        check(String.valueOf(attrs.getAttribute(CSS.Attribute.LIST_STYLE_TYPE)).contains("disc"),
-              "default marker is disc");
-        check(attrs.isDefined(CSS.Attribute.MARGIN_TOP), "margin-top defined");
-        check(attrs.isDefined(CSS.Attribute.MARGIN_BOTTOM), "margin-bottom defined");
-        check(hasAttrName(attrs, "margin-left-ltr"), "margin-left-ltr defined");
-        check(hasAttrName(attrs, "margin-right-rtl"), "margin-right-rtl defined");
-        check(String.valueOf(attrs.getAttribute(CSS.Attribute.MARGIN_TOP)).contains("10"),
-              "default list margins are 10");
+            ListView lv = new ListView(ul);
+            check(lv.getElement() == ul, "element identity");
+            check(lv.getViewCount() == 0, "children not loaded before parenting");
+            AttributeSet attrs = lv.getAttributes();
+            check(attrs != null, "attributes non-null");
+            check(attrs.getAttributeCount() == 6, "ul view carries six attributes (name + 5 css)");
+            check(attrs.isDefined(CSS.Attribute.LIST_STYLE_TYPE), "list-style-type defined");
+            check(String.valueOf(attrs.getAttribute(CSS.Attribute.LIST_STYLE_TYPE)).contains("disc"),
+                  "default marker is disc");
+            check(attrs.isDefined(CSS.Attribute.MARGIN_TOP), "margin-top defined");
+            check(attrs.isDefined(CSS.Attribute.MARGIN_BOTTOM), "margin-bottom defined");
+            check(hasAttrName(attrs, "margin-left-ltr"), "margin-left-ltr defined");
+            check(hasAttrName(attrs, "margin-right-rtl"), "margin-right-rtl defined");
+            check(String.valueOf(attrs.getAttribute(CSS.Attribute.MARGIN_TOP)).contains("10"),
+                  "default list margins are 10");
 
-        check(lv.getAlignment(View.Y_AXIS) == 0.5f, "alignment Y 0.5");
-        check(lv.getResizeWeight(View.X_AXIS) == 1, "resizeWeight X == 1");
-        check(lv.getResizeWeight(View.Y_AXIS) == 0, "resizeWeight Y == 0");
+            check(lv.getAlignment(View.Y_AXIS) == 0.5f, "alignment Y 0.5");
+            check(lv.getResizeWeight(View.X_AXIS) == 1, "resizeWeight X == 1");
+            check(lv.getResizeWeight(View.Y_AXIS) == 0, "resizeWeight Y == 0");
 
-        // type attribute maps to list-style-type
-        HTMLDocument sdoc = load("<html><body><ul type='square'><li>one</li></ul></body></html>");
-        Element sul = sdoc.getDefaultRootElement().getElement(1).getElement(0);
-        ListView slv = new ListView(sul);
-        check(String.valueOf(slv.getAttributes().getAttribute(CSS.Attribute.LIST_STYLE_TYPE)).contains("square"),
-              "type=square maps to list-style-type square");
+            // type attribute maps to list-style-type
+            HTMLDocument sdoc = load("<html><body><ul type='square'><li>one</li></ul></body></html>");
+            Element sul = sdoc.getDefaultRootElement().getElement(1).getElement(0);
+            ListView slv = new ListView(sul);
+            check(String.valueOf(slv.getAttributes().getAttribute(CSS.Attribute.LIST_STYLE_TYPE)).contains("square"),
+                  "type=square maps to list-style-type square");
 
-        // ordered lists use decimal markers
-        HTMLDocument odoc = load("<html><body><ol><li>one</li></ol></body></html>");
-        Element ol = odoc.getDefaultRootElement().getElement(1).getElement(0);
-        ListView olv = new ListView(ol);
-        check(String.valueOf(olv.getAttributes().getAttribute(CSS.Attribute.LIST_STYLE_TYPE)).contains("decimal"),
-              "ol default marker is decimal");
+            // ordered lists use decimal markers
+            HTMLDocument odoc = load("<html><body><ol><li>one</li></ol></body></html>");
+            Element ol = odoc.getDefaultRootElement().getElement(1).getElement(0);
+            ListView olv = new ListView(ol);
+            check(String.valueOf(olv.getAttributes().getAttribute(CSS.Attribute.LIST_STYLE_TYPE)).contains("decimal"),
+                  "ol default marker is decimal");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     static boolean hasAttrName(AttributeSet s, String name) {

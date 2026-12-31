@@ -128,11 +128,16 @@ public class MetalIconFactoryContractTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        testDimensions();
-        testParametrizedIcons();
-        testThemeDependentSliderIcons();
-        testPaintGeometry();
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            testDimensions();
+            testParametrizedIcons();
+            testThemeDependentSliderIcons();
+            testPaintGeometry();
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

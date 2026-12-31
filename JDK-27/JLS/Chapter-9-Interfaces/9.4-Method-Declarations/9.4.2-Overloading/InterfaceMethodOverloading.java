@@ -14,17 +14,26 @@ interface RealPointInterface extends PointInterface {
 }
 
 public class InterfaceMethodOverloading {
+    static int passed;
+    static String lastMove;
+
+    static void check(boolean cond, String msg) {
+        if (!cond) throw new AssertionError(msg);
+        passed++;
+    }
+
     static class Impl implements RealPointInterface {
-        public void move(int dx, int dy) {}
-        public void move(float dx, float dy) {}
-        public void move(double dx, double dy) {}
+        public void move(int dx, int dy) { lastMove = "int"; }
+        public void move(float dx, float dy) { lastMove = "float"; }
+        public void move(double dx, double dy) { lastMove = "double"; }
     }
 
     public static void main(String[] args) {
         RealPointInterface r = new Impl();
-        r.move(1, 2);
-        r.move(1.0f, 2.0f);
-        r.move(1.0, 2.0);
-        System.out.println("PASS");
+        // Overload resolution picks the most specific applicable signature.
+        r.move(1, 2);          check("int".equals(lastMove), "int literals select move(int,int)");
+        r.move(1.0f, 2.0f);    check("float".equals(lastMove), "float literals select move(float,float)");
+        r.move(1.0, 2.0);      check("double".equals(lastMove), "double literals select move(double,double)");
+        System.out.println("PASS (" + passed + " assertions)");
     }
 }

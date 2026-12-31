@@ -166,19 +166,24 @@ public class ComponentUIPaintContractTest {
     static class LayerUIProbe<V extends java.awt.Component> extends javax.swing.plaf.LayerUI<V> { }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        MetalLookAndFeel.setCurrentTheme(new OceanTheme());
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            testUpdateFill();
-            SwingUtilities.invokeAndWait(() -> {
-                testPanelFullFill();
-                testMetalButtonPaint();
-                testBorderPaintRules();
-                testArrowButtonAndIcons();
-                testLayerPaint();
-            });
-        } finally {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
             MetalLookAndFeel.setCurrentTheme(new OceanTheme());
+            try {
+                testUpdateFill();
+                SwingUtilities.invokeAndWait(() -> {
+                    testPanelFullFill();
+                    testMetalButtonPaint();
+                    testBorderPaintRules();
+                    testArrowButtonAndIcons();
+                    testLayerPaint();
+                });
+            } finally {
+                MetalLookAndFeel.setCurrentTheme(new OceanTheme());
+            }
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
         System.out.println("PASS (" + passed + " assertions)");
     }

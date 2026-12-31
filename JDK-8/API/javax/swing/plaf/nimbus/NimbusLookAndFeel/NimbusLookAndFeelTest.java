@@ -87,28 +87,33 @@ public class NimbusLookAndFeelTest {
 
     // ---- Part 5: installed behaviour (headless) ----
     static void testInstalledBehaviour() throws Exception {
-        javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.nimbus.NimbusLookAndFeel());
-        javax.swing.JButton b = new javax.swing.JButton("x");
-        b.updateUI();
-        check(b.getUI() instanceof javax.swing.plaf.synth.SynthUI, "Nimbus delegates are SynthUIs");
-        check(b.getUI().getClass().getName().equals("javax.swing.plaf.synth.SynthButtonUI"),
-                "button delegate is SynthButtonUI under Nimbus");
-        check(!b.isOpaque(), "Nimbus buttons are non-opaque (painted by regions)");
-        javax.swing.UIDefaults d = javax.swing.UIManager.getLookAndFeel().getDefaults();
-        check(d != null && d.size() > 100, "Nimbus defaults heavily populated");
-        check(d.get("ButtonUI") != null, "ButtonUI present in Nimbus defaults");
-        // static style lookup resolves through the installed Nimbus factory
-        Object style = javax.swing.plaf.nimbus.NimbusLookAndFeel.getStyle(
-                b, javax.swing.plaf.synth.Region.BUTTON);
-        check(style != null, "getStyle(Button) non-null when installed");
-        check(style instanceof javax.swing.plaf.nimbus.NimbusStyle, "style is a NimbusStyle");
-        Object labelStyle = javax.swing.plaf.nimbus.NimbusLookAndFeel.getStyle(
-                new javax.swing.JLabel(), javax.swing.plaf.synth.Region.LABEL);
-        check(labelStyle != null, "label style non-null when installed");
-        // back to Metal for other tests in the same JVM
-        javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        javax.swing.plaf.metal.MetalLookAndFeel.setCurrentTheme(
-                new javax.swing.plaf.metal.OceanTheme());
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.nimbus.NimbusLookAndFeel());
+            javax.swing.JButton b = new javax.swing.JButton("x");
+            b.updateUI();
+            check(b.getUI() instanceof javax.swing.plaf.synth.SynthUI, "Nimbus delegates are SynthUIs");
+            check(b.getUI().getClass().getName().equals("javax.swing.plaf.synth.SynthButtonUI"),
+                    "button delegate is SynthButtonUI under Nimbus");
+            check(!b.isOpaque(), "Nimbus buttons are non-opaque (painted by regions)");
+            javax.swing.UIDefaults d = javax.swing.UIManager.getLookAndFeel().getDefaults();
+            check(d != null && d.size() > 100, "Nimbus defaults heavily populated");
+            check(d.get("ButtonUI") != null, "ButtonUI present in Nimbus defaults");
+            // static style lookup resolves through the installed Nimbus factory
+            Object style = javax.swing.plaf.nimbus.NimbusLookAndFeel.getStyle(
+                    b, javax.swing.plaf.synth.Region.BUTTON);
+            check(style != null, "getStyle(Button) non-null when installed");
+            check(style instanceof javax.swing.plaf.nimbus.NimbusStyle, "style is a NimbusStyle");
+            Object labelStyle = javax.swing.plaf.nimbus.NimbusLookAndFeel.getStyle(
+                    new javax.swing.JLabel(), javax.swing.plaf.synth.Region.LABEL);
+            check(labelStyle != null, "label style non-null when installed");
+            // back to Metal for other tests in the same JVM
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            javax.swing.plaf.metal.MetalLookAndFeel.setCurrentTheme(
+                    new javax.swing.plaf.metal.OceanTheme());
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     // ---- Part 6: legacy shallow coverage (retained verbatim) ----

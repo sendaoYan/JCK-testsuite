@@ -257,21 +257,26 @@ public class BasicUIInstallTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            testCreateUIFactories();
-            testSharedVsPerComponentInstances();
-            SwingUtilities.invokeAndWait(() -> testInstallUninstallRoundTrip());
-            SwingUtilities.invokeAndWait(() -> {
-                try {
-                    testInternalFrameUI();
-                } catch (Exception e) {
-                    throw new AssertionError(e);
-                }
-            });
+            UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            try {
+                testCreateUIFactories();
+                testSharedVsPerComponentInstances();
+                SwingUtilities.invokeAndWait(() -> testInstallUninstallRoundTrip());
+                SwingUtilities.invokeAndWait(() -> {
+                    try {
+                        testInternalFrameUI();
+                    } catch (Exception e) {
+                        throw new AssertionError(e);
+                    }
+                });
+            } finally {
+                javax.swing.plaf.metal.MetalLookAndFeel.setCurrentTheme(
+                        new javax.swing.plaf.metal.OceanTheme());
+            }
         } finally {
-            javax.swing.plaf.metal.MetalLookAndFeel.setCurrentTheme(
-                    new javax.swing.plaf.metal.OceanTheme());
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
         System.out.println("PASS (" + passed + " assertions)");
     }

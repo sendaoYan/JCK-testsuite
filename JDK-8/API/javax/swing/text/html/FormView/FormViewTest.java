@@ -71,54 +71,59 @@ public class FormViewTest {
 
     // ---- Part 2: model-layer behavior ----
     static void testModelLayer() throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        check("Submit Query".equals(FormView.SUBMIT), "SUBMIT default label");
-        check("Reset".equals(FormView.RESET), "RESET default label");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            check("Submit Query".equals(FormView.SUBMIT), "SUBMIT default label");
+            check("Reset".equals(FormView.RESET), "RESET default label");
 
-        HTMLDocument doc = load("<html><body><form action='/go'>"
-                + "<input type='text' name='t1'>"
-                + "<input type='submit' value='Go'>"
-                + "<input type='reset'>"
-                + "</form></body></html>");
-        Element input = findByTag(doc, HTML.Tag.INPUT);
-        check(input != null, "input element found");
+            HTMLDocument doc = load("<html><body><form action='/go'>"
+                    + "<input type='text' name='t1'>"
+                    + "<input type='submit' value='Go'>"
+                    + "<input type='reset'>"
+                    + "</form></body></html>");
+            Element input = findByTag(doc, HTML.Tag.INPUT);
+            check(input != null, "input element found");
 
-        FormView fv = new FormView(input);
-        check(fv.getElement() == input, "element identity");
-        check(fv.getComponent() == null, "no component before parenting");
-        check(fv.getMaximumSpan(View.X_AXIS) == 0.0f, "max span X zero without parent");
-        check(fv.getMaximumSpan(View.Y_AXIS) == 0.0f, "max span Y zero without parent");
+            FormView fv = new FormView(input);
+            check(fv.getElement() == input, "element identity");
+            check(fv.getComponent() == null, "no component before parenting");
+            check(fv.getMaximumSpan(View.X_AXIS) == 0.0f, "max span X zero without parent");
+            check(fv.getMaximumSpan(View.Y_AXIS) == 0.0f, "max span Y zero without parent");
 
-        // activation without an established container fails with NPE
-        boolean npe1 = false;
-        try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, "x")); }
-        catch (NullPointerException e) { npe1 = true; }
-        check(npe1, "actionPerformed(plain command) NPE without container");
+            // activation without an established container fails with NPE
+            boolean npe1 = false;
+            try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, "x")); }
+            catch (NullPointerException e) { npe1 = true; }
+            check(npe1, "actionPerformed(plain command) NPE without container");
 
-        boolean npe2 = false;
-        try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, FormView.SUBMIT)); }
-        catch (NullPointerException e) { npe2 = true; }
-        check(npe2, "actionPerformed(SUBMIT) NPE without container");
+            boolean npe2 = false;
+            try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, FormView.SUBMIT)); }
+            catch (NullPointerException e) { npe2 = true; }
+            check(npe2, "actionPerformed(SUBMIT) NPE without container");
 
-        boolean npe3 = false;
-        try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, FormView.RESET)); }
-        catch (NullPointerException e) { npe3 = true; }
-        check(npe3, "actionPerformed(RESET) NPE without container");
+            boolean npe3 = false;
+            try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, FormView.RESET)); }
+            catch (NullPointerException e) { npe3 = true; }
+            check(npe3, "actionPerformed(RESET) NPE without container");
 
-        // the three input types parsed above are leaves carrying type attributes
-        Element submit = findByTag(doc, HTML.Tag.INPUT);
-        int types = 0;
-        Deque<Element> q = new ArrayDeque<Element>();
-        q.add(doc.getDefaultRootElement());
-        while (!q.isEmpty()) {
-            Element e = q.poll();
-            if (e.getAttributes().getAttribute(StyleConstants.NameAttribute) == HTML.Tag.INPUT) {
-                check(e.isLeaf(), "input is a leaf element");
-                types++;
+            // the three input types parsed above are leaves carrying type attributes
+            Element submit = findByTag(doc, HTML.Tag.INPUT);
+            int types = 0;
+            Deque<Element> q = new ArrayDeque<Element>();
+            q.add(doc.getDefaultRootElement());
+            while (!q.isEmpty()) {
+                Element e = q.poll();
+                if (e.getAttributes().getAttribute(StyleConstants.NameAttribute) == HTML.Tag.INPUT) {
+                    check(e.isLeaf(), "input is a leaf element");
+                    types++;
+                }
+                for (int i = 0; i < e.getElementCount(); i++) q.add(e.getElement(i));
             }
-            for (int i = 0; i < e.getElementCount(); i++) q.add(e.getElement(i));
+            check(types == 3, "three input elements in the form");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
-        check(types == 3, "three input elements in the form");
     }
 
     public static void main(String[] args) throws Exception {

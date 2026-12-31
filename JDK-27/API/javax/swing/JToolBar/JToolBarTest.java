@@ -42,9 +42,15 @@ public class JToolBarTest {
     }
 
     public static void main(String[] args) throws Exception {
-        runOnEDT(JToolBarTest::testWhiteBox);
-        runOnEDT(JToolBarTest::testBlackBox);
-        runOnEDT(JToolBarTest::testDeepContracts);
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            runOnEDT(JToolBarTest::testWhiteBox);
+            runOnEDT(JToolBarTest::testBlackBox);
+            runOnEDT(JToolBarTest::testDeepContracts);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 

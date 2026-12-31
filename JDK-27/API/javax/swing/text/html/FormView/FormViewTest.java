@@ -134,30 +134,35 @@ public class FormViewTest {
 
     // ---- model layer over a fixed document (headless-safe) ----
     static void testModelLayer() throws Exception {
-                javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        check("Submit Query".equals(javax.swing.text.html.FormView.SUBMIT), "model: SUBMIT default label");
-        check("Reset".equals(javax.swing.text.html.FormView.RESET), "model: RESET default label");
-        javax.swing.text.html.HTMLDocument doc = deepLoad("<html><body><form action='/go'><input type='text' name='t1'><input type='submit' value='Go'><input type='reset'></form></body></html>");
-        javax.swing.text.Element input = deepFindByTag(doc, javax.swing.text.html.HTML.Tag.INPUT);
-        check(input != null, "model: input element found");
-        javax.swing.text.html.FormView fv = new javax.swing.text.html.FormView(input);
-        check(fv.getElement() == input, "model: element identity");
-        check(fv.getComponent() == null, "model: no component before parenting");
-        check(fv.getMaximumSpan(javax.swing.text.View.X_AXIS) == 0.0f, "model: max span X zero without parent");
-        check(fv.getMaximumSpan(javax.swing.text.View.Y_AXIS) == 0.0f, "model: max span Y zero without parent");
-        boolean npe1 = false;
-        try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, "x")); }
-        catch (NullPointerException e) { npe1 = true; }
-        check(npe1, "model: actionPerformed(plain command) NPE without container");
-        boolean npe2 = false;
-        try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, javax.swing.text.html.FormView.SUBMIT)); }
-        catch (NullPointerException e) { npe2 = true; }
-        check(npe2, "model: actionPerformed(SUBMIT) NPE without container");
-        boolean npe3 = false;
-        try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, javax.swing.text.html.FormView.RESET)); }
-        catch (NullPointerException e) { npe3 = true; }
-        check(npe3, "model: actionPerformed(RESET) NPE without container");
-        check(input.isLeaf(), "model: input is a leaf element");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            check("Submit Query".equals(javax.swing.text.html.FormView.SUBMIT), "model: SUBMIT default label");
+            check("Reset".equals(javax.swing.text.html.FormView.RESET), "model: RESET default label");
+            javax.swing.text.html.HTMLDocument doc = deepLoad("<html><body><form action='/go'><input type='text' name='t1'><input type='submit' value='Go'><input type='reset'></form></body></html>");
+            javax.swing.text.Element input = deepFindByTag(doc, javax.swing.text.html.HTML.Tag.INPUT);
+            check(input != null, "model: input element found");
+            javax.swing.text.html.FormView fv = new javax.swing.text.html.FormView(input);
+            check(fv.getElement() == input, "model: element identity");
+            check(fv.getComponent() == null, "model: no component before parenting");
+            check(fv.getMaximumSpan(javax.swing.text.View.X_AXIS) == 0.0f, "model: max span X zero without parent");
+            check(fv.getMaximumSpan(javax.swing.text.View.Y_AXIS) == 0.0f, "model: max span Y zero without parent");
+            boolean npe1 = false;
+            try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, "x")); }
+            catch (NullPointerException e) { npe1 = true; }
+            check(npe1, "model: actionPerformed(plain command) NPE without container");
+            boolean npe2 = false;
+            try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, javax.swing.text.html.FormView.SUBMIT)); }
+            catch (NullPointerException e) { npe2 = true; }
+            check(npe2, "model: actionPerformed(SUBMIT) NPE without container");
+            boolean npe3 = false;
+            try { fv.actionPerformed(new java.awt.event.ActionEvent(fv, 0, javax.swing.text.html.FormView.RESET)); }
+            catch (NullPointerException e) { npe3 = true; }
+            check(npe3, "model: actionPerformed(RESET) NPE without container");
+            check(input.isLeaf(), "model: input is a leaf element");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {

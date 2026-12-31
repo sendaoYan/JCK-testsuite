@@ -178,13 +178,18 @@ public class BasicBordersContractTest {
     }
 
     public static void main(String[] args) throws Exception {
-        UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        testFactoryTypes();
-        testFactoryInsetsOnUIMountedComponents();
-        testNestedBorderConstructors();
-        testPaintGeometry();
-        javax.swing.plaf.metal.MetalLookAndFeel.setCurrentTheme(
-                new javax.swing.plaf.metal.OceanTheme());
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            testFactoryTypes();
+            testFactoryInsetsOnUIMountedComponents();
+            testNestedBorderConstructors();
+            testPaintGeometry();
+            javax.swing.plaf.metal.MetalLookAndFeel.setCurrentTheme(
+                    new javax.swing.plaf.metal.OceanTheme());
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

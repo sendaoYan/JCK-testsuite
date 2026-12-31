@@ -39,9 +39,15 @@ public class JSliderTest {
     }
 
     public static void main(String[] args) throws Exception {
-        runOnEDT(JSliderTest::testWhiteBox);
-        runOnEDT(JSliderTest::testBlackBox);
-        runOnEDT(JSliderTest::testDeepContracts);
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            runOnEDT(JSliderTest::testWhiteBox);
+            runOnEDT(JSliderTest::testBlackBox);
+            runOnEDT(JSliderTest::testDeepContracts);
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 

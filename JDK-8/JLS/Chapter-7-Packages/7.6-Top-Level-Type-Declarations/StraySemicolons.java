@@ -13,7 +13,11 @@ public class StraySemicolons {
     }
 
     public static void main(String[] args) {
-        check(true, "stray semicolons tolerated");
+        // Stray ";" tokens at the type-declaration level are legal and have no
+        // effect on the compilation unit: both top-level types still exist and
+        // are independently instantiable.
+        check(new StraySemicolons() != null, "primary top-level type instantiable");
+        check(new AlsoHere() != null, "secondary top-level type instantiable");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

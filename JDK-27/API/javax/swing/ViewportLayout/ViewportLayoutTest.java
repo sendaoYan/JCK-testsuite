@@ -85,19 +85,24 @@ public class ViewportLayoutTest {
     }
 
     public static void main(String[] args) throws Exception {
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            UIManager.setLookAndFeel(new MetalLookAndFeel());
-        } catch (Exception e) {
-            throw new AssertionError("cannot install Metal LaF", e);
-        }
-        EventQueue.invokeAndWait(() -> {
             try {
-                testWhiteBox();
-                testBlackBox();
+                UIManager.setLookAndFeel(new MetalLookAndFeel());
             } catch (Exception e) {
-                throw new RuntimeException(e);
+                throw new AssertionError("cannot install Metal LaF", e);
             }
-        });
+            EventQueue.invokeAndWait(() -> {
+                try {
+                    testWhiteBox();
+                    testBlackBox();
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            });
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

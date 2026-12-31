@@ -59,14 +59,19 @@ public class LayoutStyleTest {
 
     // ---- Part 3: deep contract coverage ----
     static void testPlacementEnum() throws Exception {
-        javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        LayoutStyle.ComponentPlacement[] vals = LayoutStyle.ComponentPlacement.values();
-        check(vals.length == 3, "ComponentPlacement has 3 constants");
-        check(LayoutStyle.ComponentPlacement.RELATED.ordinal() == 0, "RELATED ordinal 0");
-        check(LayoutStyle.ComponentPlacement.UNRELATED.ordinal() == 1, "UNRELATED ordinal 1");
-        check(LayoutStyle.ComponentPlacement.INDENT.ordinal() == 2, "INDENT ordinal 2");
-        check(LayoutStyle.ComponentPlacement.valueOf("RELATED") == LayoutStyle.ComponentPlacement.RELATED,
-                "valueOf RELATED");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            LayoutStyle.ComponentPlacement[] vals = LayoutStyle.ComponentPlacement.values();
+            check(vals.length == 3, "ComponentPlacement has 3 constants");
+            check(LayoutStyle.ComponentPlacement.RELATED.ordinal() == 0, "RELATED ordinal 0");
+            check(LayoutStyle.ComponentPlacement.UNRELATED.ordinal() == 1, "UNRELATED ordinal 1");
+            check(LayoutStyle.ComponentPlacement.INDENT.ordinal() == 2, "INDENT ordinal 2");
+            check(LayoutStyle.ComponentPlacement.valueOf("RELATED") == LayoutStyle.ComponentPlacement.RELATED,
+                    "valueOf RELATED");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     static void testInstanceLifecycle() {
@@ -123,11 +128,16 @@ public class LayoutStyleTest {
 
     public static void main(String[] args) throws Exception {
         testWhiteBox();
-        javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        testBlackBox();
-        testPlacementEnum();
-        testInstanceLifecycle();
-        testMetalSpacing();
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            testBlackBox();
+            testPlacementEnum();
+            testInstanceLifecycle();
+            testMetalSpacing();
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

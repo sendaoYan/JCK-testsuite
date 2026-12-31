@@ -132,15 +132,20 @@ public class JViewportTest {
     }
 
     public static void main(String[] args) throws Exception {
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            UIManager.setLookAndFeel(new MetalLookAndFeel());
-        } catch (Exception e) {
-            throw new AssertionError("cannot install Metal LaF", e);
+            try {
+                UIManager.setLookAndFeel(new MetalLookAndFeel());
+            } catch (Exception e) {
+                throw new AssertionError("cannot install Metal LaF", e);
+            }
+            testShape();
+            SwingUtilities.invokeAndWait(new Runnable() { public void run() { testDefaults(); } });
+            SwingUtilities.invokeAndWait(new Runnable() { public void run() { testView(); } });
+            SwingUtilities.invokeAndWait(new Runnable() { public void run() { testBorder(); } });
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
-        testShape();
-        SwingUtilities.invokeAndWait(new Runnable() { public void run() { testDefaults(); } });
-        SwingUtilities.invokeAndWait(new Runnable() { public void run() { testView(); } });
-        SwingUtilities.invokeAndWait(new Runnable() { public void run() { testBorder(); } });
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

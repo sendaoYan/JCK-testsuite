@@ -89,23 +89,28 @@ public class SynthLookAndFeelContractTest {
     static void testInstalledSynthDelegates() throws Exception {
         javax.swing.plaf.metal.MetalLookAndFeel.setCurrentTheme(
                 new javax.swing.plaf.metal.OceanTheme());
-        UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        SynthLookAndFeel slf = new SynthLookAndFeel();
-        slf.load(in("<synth></synth>"), SynthLookAndFeelContractTest.class);
-        UIManager.setLookAndFeel(slf);
-        JButton b = new JButton();
-        b.updateUI();
-        check(b.getUI() instanceof SynthUI, "button delegate is a SynthUI under Synth");
-        check(b.getUI().getClass().getName().equals("javax.swing.plaf.synth.SynthButtonUI"),
-                "button delegate is SynthButtonUI");
-        JLabel l = new JLabel("x");
-        l.updateUI();
-        check(l.getUI() instanceof SynthUI, "label delegate is a SynthUI under Synth");
-        Object viaCreate = Class.forName("javax.swing.plaf.synth.SynthButtonUI")
-                .getMethod("createUI", javax.swing.JComponent.class).invoke(null, b);
-        check(viaCreate instanceof ComponentUI, "SynthButtonUI.createUI returns a ComponentUI");
-        // back to Metal for the remaining sections
-        UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            SynthLookAndFeel slf = new SynthLookAndFeel();
+            slf.load(in("<synth></synth>"), SynthLookAndFeelContractTest.class);
+            UIManager.setLookAndFeel(slf);
+            JButton b = new JButton();
+            b.updateUI();
+            check(b.getUI() instanceof SynthUI, "button delegate is a SynthUI under Synth");
+            check(b.getUI().getClass().getName().equals("javax.swing.plaf.synth.SynthButtonUI"),
+                    "button delegate is SynthButtonUI");
+            JLabel l = new JLabel("x");
+            l.updateUI();
+            check(l.getUI() instanceof SynthUI, "label delegate is a SynthUI under Synth");
+            Object viaCreate = Class.forName("javax.swing.plaf.synth.SynthButtonUI")
+                    .getMethod("createUI", javax.swing.JComponent.class).invoke(null, b);
+            check(viaCreate instanceof ComponentUI, "SynthButtonUI.createUI returns a ComponentUI");
+            // back to Metal for the remaining sections
+            UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     static void testColorTypeConstants() {

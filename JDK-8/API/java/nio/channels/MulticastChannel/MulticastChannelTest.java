@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary java.nio.channels.MulticastChannel conformance: interface hierarchy and methods.
+ * @library /lib
  * @run main MulticastChannelTest
  */
 
@@ -82,12 +83,16 @@ public class MulticastChannelTest {
         return fallback;
     }
 
-    static void testJoinAndGetters() throws Exception {
+    /** Like pickMulticastInterface, but skips the test when no interface is usable. */
+    static NetworkInterface requireMulticastInterface() throws Exception {
         NetworkInterface nif = pickMulticastInterface();
-        if (nif == null) {
-            System.out.println("NOTE: no multicast-capable interface; join behavioral tests skipped");
-            return;
-        }
+        if (nif == null)
+            throw new jtreg.SkippedException("no multicast-capable IPv4 interface available");
+        return nif;
+    }
+
+    static void testJoinAndGetters() throws Exception {
+        NetworkInterface nif = requireMulticastInterface();
         InetAddress group = InetAddress.getByName("239.255.16.1");
         try (DatagramChannel dc = DatagramChannel.open(StandardProtocolFamily.INET)) {
             dc.setOption(StandardSocketOptions.SO_REUSEADDR, true);
@@ -113,8 +118,7 @@ public class MulticastChannelTest {
     }
 
     static void testGroupRoundTrip() throws Exception {
-        NetworkInterface nif = pickMulticastInterface();
-        if (nif == null) return;
+        NetworkInterface nif = requireMulticastInterface();
         InetAddress group = InetAddress.getByName("239.255.16.2");
         try (DatagramChannel rx = DatagramChannel.open(StandardProtocolFamily.INET);
              DatagramChannel tx = DatagramChannel.open(StandardProtocolFamily.INET)) {
@@ -147,8 +151,7 @@ public class MulticastChannelTest {
     }
 
     static void testJoinNegativesAndClose() throws Exception {
-        NetworkInterface nif = pickMulticastInterface();
-        if (nif == null) return;
+        NetworkInterface nif = requireMulticastInterface();
         InetAddress group = InetAddress.getByName("239.255.16.3");
         InetAddress src = InetAddress.getByName("127.0.0.1");
         try (DatagramChannel dc = DatagramChannel.open(StandardProtocolFamily.INET)) {

@@ -124,14 +124,19 @@ public class JSeparatorTest {
     }
 
     public static void main(String[] args) throws Exception {
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            UIManager.setLookAndFeel(new MetalLookAndFeel());
-        } catch (Exception e) {
-            throw new AssertionError("cannot install Metal LaF", e);
+            try {
+                UIManager.setLookAndFeel(new MetalLookAndFeel());
+            } catch (Exception e) {
+                throw new AssertionError("cannot install Metal LaF", e);
+            }
+            testShape();
+            SwingUtilities.invokeAndWait(new Runnable() { public void run() { testOrientation(); } });
+            SwingUtilities.invokeAndWait(new Runnable() { public void run() { testProperties(); } });
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
-        testShape();
-        SwingUtilities.invokeAndWait(new Runnable() { public void run() { testOrientation(); } });
-        SwingUtilities.invokeAndWait(new Runnable() { public void run() { testProperties(); } });
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

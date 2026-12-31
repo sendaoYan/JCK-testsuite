@@ -220,14 +220,19 @@ public class SwingUtilitiesTest {
 
     public static void main(String[] args) throws Exception {
         testWhiteBox();
-        javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        testBlackBox();
-        testRectangleMath();
-        testCoordinateConversion();
-        testTreeQueries();
-        testMouseButtons();
-        testCompoundLabel();
-        testEdtHelpers();
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            testBlackBox();
+            testRectangleMath();
+            testCoordinateConversion();
+            testTreeQueries();
+            testMouseButtons();
+            testCompoundLabel();
+            testEdtHelpers();
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

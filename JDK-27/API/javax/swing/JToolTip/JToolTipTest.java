@@ -55,40 +55,45 @@ public class JToolTipTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        JToolTip tip = new JToolTip();
-        check(tip.getComponent() == null, "component initially null");
-        check(tip.getTipText() == null, "tip text initially null");
-        tip.setTipText("tip text");
-        check("tip text".equals(tip.getTipText()), "setTipText/getTipText");
-        tip.setTipText("second");
-        check("second".equals(tip.getTipText()), "setTipText overwrite");
-        tip.setTipText(null);
-        check(tip.getTipText() == null, "setTipText(null) clears, no NPE");
-        JPanel c = new JPanel();
-        tip.setComponent(c);
-        check(tip.getComponent() == c, "setComponent/getComponent");
-        tip.setComponent(null);
-        check(tip.getComponent() == null, "setComponent(null) clears, no NPE");
-        JButton host = new JButton("host");
-        tip.setComponent(host);
-        check(tip.getComponent() == host, "setComponent identity rebind");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            JToolTip tip = new JToolTip();
+            check(tip.getComponent() == null, "component initially null");
+            check(tip.getTipText() == null, "tip text initially null");
+            tip.setTipText("tip text");
+            check("tip text".equals(tip.getTipText()), "setTipText/getTipText");
+            tip.setTipText("second");
+            check("second".equals(tip.getTipText()), "setTipText overwrite");
+            tip.setTipText(null);
+            check(tip.getTipText() == null, "setTipText(null) clears, no NPE");
+            JPanel c = new JPanel();
+            tip.setComponent(c);
+            check(tip.getComponent() == c, "setComponent/getComponent");
+            tip.setComponent(null);
+            check(tip.getComponent() == null, "setComponent(null) clears, no NPE");
+            JButton host = new JButton("host");
+            tip.setComponent(host);
+            check(tip.getComponent() == host, "setComponent identity rebind");
 
-        // UI binding under Metal
-        check(tip.getUI() != null && tip.getUI().getClass().getName().endsWith("MetalToolTipUI"),
-                "Metal binding installs MetalToolTipUI");
-        check("ToolTipUI".equals(tip.getUIClassID()), "getUIClassID ToolTipUI");
-        tip.updateUI();
-        check(tip.getUI() != null, "updateUI rebinds no-throw");
+            // UI binding under Metal
+            check(tip.getUI() != null && tip.getUI().getClass().getName().endsWith("MetalToolTipUI"),
+                    "Metal binding installs MetalToolTipUI");
+            check("ToolTipUI".equals(tip.getUIClassID()), "getUIClassID ToolTipUI");
+            tip.updateUI();
+            check(tip.getUI() != null, "updateUI rebinds no-throw");
 
-        // accessibility context exists and is stable across construction
-        check(tip.getAccessibleContext() != null, "getAccessibleContext non-null");
-        check(tip.getAccessibleContext() == tip.getAccessibleContext(), "accessible context stable instance");
+            // accessibility context exists and is stable across construction
+            check(tip.getAccessibleContext() != null, "getAccessibleContext non-null");
+            check(tip.getAccessibleContext() == tip.getAccessibleContext(), "accessible context stable instance");
 
-        // setToolTipText is the JComponent-level property, distinct from setTipText
-        tip.setToolTipText("x");
-        check(tip.getTipText() == null, "setToolTipText does not feed getTipText");
-        check("x".equals(tip.getToolTipText()), "JComponent tooltip property roundtrip");
+            // setToolTipText is the JComponent-level property, distinct from setTipText
+            tip.setToolTipText("x");
+            check(tip.getTipText() == null, "setToolTipText does not feed getTipText");
+            check("x".equals(tip.getToolTipText()), "JComponent tooltip property roundtrip");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {

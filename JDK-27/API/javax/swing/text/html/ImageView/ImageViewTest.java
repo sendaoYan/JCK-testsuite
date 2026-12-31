@@ -151,54 +151,59 @@ public class ImageViewTest {
 
     // ---- model layer over a fixed document (headless-safe) ----
     static void testModelLayer() throws Exception {
-                javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
-        javax.swing.text.html.HTMLDocument doc = deepLoad("<html><body><img src='x.png' alt='ALT' width=20 height=10></body></html>");
-        javax.swing.text.Element img = deepFindImg(doc);
-        check(img != null, "model: img element found");
-        javax.swing.text.html.ImageView imageV = new javax.swing.text.html.ImageView(img);
-        check(imageV.getElement() == img, "model: element identity");
-        check("ALT".equals(imageV.getAltText()), "model: alt text");
-        check(imageV.getImageURL() == null, "model: relative src without base yields null url");
-        check(imageV.getNoImageIcon() != null, "model: no-image icon available");
-        check(imageV.getLoadingImageIcon() != null, "model: loading icon available");
-        check(imageV.getLoadsSynchronously() == false, "model: loads asynchronously by default");
-        imageV.setLoadsSynchronously(true);
-        check(imageV.getLoadsSynchronously() == true, "model: setLoadsSynchronously round-trip");
-        check(imageV.getAttributes().getAttributeCount() == 0, "model: view attributes empty");
-        imageV.setSize(100f, 100f);
-        // The exact span depends on the LAF's border/metric stack (observed
-        // 59x53 on x86, 61x59 on a riscv64 build whose freetype/font stack
-        // differs), so anchor on the contract: the span derives from the
-        // no-image icon plus decorations, never from the width/height attrs.
-        javax.swing.Icon fallback = imageV.getNoImageIcon();
-        float px = imageV.getPreferredSpan(javax.swing.text.View.X_AXIS);
-        float py = imageV.getPreferredSpan(javax.swing.text.View.Y_AXIS);
-        check(px >= fallback.getIconWidth() && px - fallback.getIconWidth() < 32,
-              "model: preferred X derives from the no-image icon, not the width attr (got " + px + ")");
-        check(py >= fallback.getIconHeight() && py - fallback.getIconHeight() < 32,
-              "model: preferred Y derives from the no-image icon, not the height attr (got " + py + ")");
-        check(imageV.getAlignment(javax.swing.text.View.X_AXIS) == 0.5f, "model: alignment X 0.5");
-        check(imageV.getAlignment(javax.swing.text.View.Y_AXIS) == 1.0f, "model: alignment Y 1.0");
-        check("ALT".equals(imageV.getToolTipText(1f, 1f, new java.awt.Rectangle(0, 0, 50, 50))),
-              "model: tooltip falls back to alt text");
-        check(imageV.getImage() == null, "model: image not loaded for a missing file without sync load");
-        javax.swing.text.html.HTMLDocument dnos = deepLoad("<html><body>nosrc<img alt='NO'>x</body></html>");
-        javax.swing.text.Element nos = deepFindImg(dnos);
-        javax.swing.text.html.ImageView ivn = new javax.swing.text.html.ImageView(nos);
-        check(ivn.getImageURL() == null, "model: no src -> null url");
-        check("NO".equals(ivn.getAltText()), "model: no src -> alt text kept");
-        ivn.setSize(50f, 50f);
-        javax.swing.Icon fb2 = ivn.getNoImageIcon();
-        float nx = ivn.getPreferredSpan(javax.swing.text.View.X_AXIS);
-        float ny = ivn.getPreferredSpan(javax.swing.text.View.Y_AXIS);
-        check(nx >= fb2.getIconWidth() && nx - fb2.getIconWidth() < 32,
-              "model: src-less preferred X derives from the icon (got " + nx + ")");
-        check(ny >= fb2.getIconHeight() && ny - fb2.getIconHeight() < 32,
-              "model: src-less preferred Y derives from the icon (got " + ny + ")");
-        javax.swing.text.html.HTMLDocument dabs = deepLoad("<html><head><base href='http://ex.com/dir/'></head><body><img src='sub/x.png'></body></html>");
-        javax.swing.text.Element baseImg = deepFindImg(dabs);
-        java.net.URL u = new javax.swing.text.html.ImageView(baseImg).getImageURL();
-        check(u != null && "http://ex.com/dir/sub/x.png".equals(u.toString()), "model: src resolved against base");
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
+        try {
+            javax.swing.UIManager.setLookAndFeel(new javax.swing.plaf.metal.MetalLookAndFeel());
+            javax.swing.text.html.HTMLDocument doc = deepLoad("<html><body><img src='x.png' alt='ALT' width=20 height=10></body></html>");
+            javax.swing.text.Element img = deepFindImg(doc);
+            check(img != null, "model: img element found");
+            javax.swing.text.html.ImageView imageV = new javax.swing.text.html.ImageView(img);
+            check(imageV.getElement() == img, "model: element identity");
+            check("ALT".equals(imageV.getAltText()), "model: alt text");
+            check(imageV.getImageURL() == null, "model: relative src without base yields null url");
+            check(imageV.getNoImageIcon() != null, "model: no-image icon available");
+            check(imageV.getLoadingImageIcon() != null, "model: loading icon available");
+            check(imageV.getLoadsSynchronously() == false, "model: loads asynchronously by default");
+            imageV.setLoadsSynchronously(true);
+            check(imageV.getLoadsSynchronously() == true, "model: setLoadsSynchronously round-trip");
+            check(imageV.getAttributes().getAttributeCount() == 0, "model: view attributes empty");
+            imageV.setSize(100f, 100f);
+            // The exact span depends on the LAF's border/metric stack (observed
+            // 59x53 on x86, 61x59 on a riscv64 build whose freetype/font stack
+            // differs), so anchor on the contract: the span derives from the
+            // no-image icon plus decorations, never from the width/height attrs.
+            javax.swing.Icon fallback = imageV.getNoImageIcon();
+            float px = imageV.getPreferredSpan(javax.swing.text.View.X_AXIS);
+            float py = imageV.getPreferredSpan(javax.swing.text.View.Y_AXIS);
+            check(px >= fallback.getIconWidth() && px - fallback.getIconWidth() < 32,
+                  "model: preferred X derives from the no-image icon, not the width attr (got " + px + ")");
+            check(py >= fallback.getIconHeight() && py - fallback.getIconHeight() < 32,
+                  "model: preferred Y derives from the no-image icon, not the height attr (got " + py + ")");
+            check(imageV.getAlignment(javax.swing.text.View.X_AXIS) == 0.5f, "model: alignment X 0.5");
+            check(imageV.getAlignment(javax.swing.text.View.Y_AXIS) == 1.0f, "model: alignment Y 1.0");
+            check("ALT".equals(imageV.getToolTipText(1f, 1f, new java.awt.Rectangle(0, 0, 50, 50))),
+                  "model: tooltip falls back to alt text");
+            check(imageV.getImage() == null, "model: image not loaded for a missing file without sync load");
+            javax.swing.text.html.HTMLDocument dnos = deepLoad("<html><body>nosrc<img alt='NO'>x</body></html>");
+            javax.swing.text.Element nos = deepFindImg(dnos);
+            javax.swing.text.html.ImageView ivn = new javax.swing.text.html.ImageView(nos);
+            check(ivn.getImageURL() == null, "model: no src -> null url");
+            check("NO".equals(ivn.getAltText()), "model: no src -> alt text kept");
+            ivn.setSize(50f, 50f);
+            javax.swing.Icon fb2 = ivn.getNoImageIcon();
+            float nx = ivn.getPreferredSpan(javax.swing.text.View.X_AXIS);
+            float ny = ivn.getPreferredSpan(javax.swing.text.View.Y_AXIS);
+            check(nx >= fb2.getIconWidth() && nx - fb2.getIconWidth() < 32,
+                  "model: src-less preferred X derives from the icon (got " + nx + ")");
+            check(ny >= fb2.getIconHeight() && ny - fb2.getIconHeight() < 32,
+                  "model: src-less preferred Y derives from the icon (got " + ny + ")");
+            javax.swing.text.html.HTMLDocument dabs = deepLoad("<html><head><base href='http://ex.com/dir/'></head><body><img src='sub/x.png'></body></html>");
+            javax.swing.text.Element baseImg = deepFindImg(dabs);
+            java.net.URL u = new javax.swing.text.html.ImageView(baseImg).getImageURL();
+            check(u != null && "http://ex.com/dir/sub/x.png".equals(u.toString()), "model: src resolved against base");
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
+        }
     }
 
     public static void main(String[] args) throws Exception {

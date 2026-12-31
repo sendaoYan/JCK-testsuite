@@ -129,30 +129,35 @@ public class MetalLookAndFeelTest {
 
     // ---- Part 4: installed behaviour ----
     static void testInstalled() throws Exception {
-        UIManager.setLookAndFeel(new MetalLookAndFeel());
-        check(UIManager.getLookAndFeel() instanceof MetalLookAndFeel, "Metal installed");
-        javax.swing.UIDefaults d = UIManager.getLookAndFeel().getDefaults();
-        check(d != null && d.size() > 100, "Metal defaults table heavily populated");
-        check("javax.swing.plaf.metal.MetalButtonUI".equals(d.get("ButtonUI")),
-                "Metal maps ButtonUI to MetalButtonUI");
-        JButton b = new JButton();
-        b.updateUI();
-        check(b.getUI().getClass().getName().equals("javax.swing.plaf.metal.MetalButtonUI"),
-                "button delegate is MetalButtonUI");
-        // getDisabledIcon with no disabled filter image falls back to null on Metal
-        javax.swing.Icon icon = javax.swing.plaf.metal.MetalIconFactory.getCheckBoxIcon();
-        check(UIManager.getLookAndFeel().getDisabledIcon(b, icon) == null,
-                "Metal getDisabledIcon returns null for plain icons");
-        check(UIManager.getLookAndFeel().getDisabledSelectedIcon(b, icon) == null,
-                "Metal getDisabledSelectedIcon returns null for plain icons");
-        // layout style service is available headless
-        check(new MetalLookAndFeel().getLayoutStyle() != null, "Metal layout style non-null");
-        // provideErrorFeedback with a null component must not throw on headless
+        javax.swing.LookAndFeel oldLaF = javax.swing.UIManager.getLookAndFeel();
         try {
-            new MetalLookAndFeel().provideErrorFeedback(null);
-            check(true, "provideErrorFeedback(null) tolerated");
-        } catch (NullPointerException tolerated) {
-            check(true, "provideErrorFeedback(null) tolerated (NPE path)");
+            UIManager.setLookAndFeel(new MetalLookAndFeel());
+            check(UIManager.getLookAndFeel() instanceof MetalLookAndFeel, "Metal installed");
+            javax.swing.UIDefaults d = UIManager.getLookAndFeel().getDefaults();
+            check(d != null && d.size() > 100, "Metal defaults table heavily populated");
+            check("javax.swing.plaf.metal.MetalButtonUI".equals(d.get("ButtonUI")),
+                    "Metal maps ButtonUI to MetalButtonUI");
+            JButton b = new JButton();
+            b.updateUI();
+            check(b.getUI().getClass().getName().equals("javax.swing.plaf.metal.MetalButtonUI"),
+                    "button delegate is MetalButtonUI");
+            // getDisabledIcon with no disabled filter image falls back to null on Metal
+            javax.swing.Icon icon = javax.swing.plaf.metal.MetalIconFactory.getCheckBoxIcon();
+            check(UIManager.getLookAndFeel().getDisabledIcon(b, icon) == null,
+                    "Metal getDisabledIcon returns null for plain icons");
+            check(UIManager.getLookAndFeel().getDisabledSelectedIcon(b, icon) == null,
+                    "Metal getDisabledSelectedIcon returns null for plain icons");
+            // layout style service is available headless
+            check(new MetalLookAndFeel().getLayoutStyle() != null, "Metal layout style non-null");
+            // provideErrorFeedback with a null component must not throw on headless
+            try {
+                new MetalLookAndFeel().provideErrorFeedback(null);
+                check(true, "provideErrorFeedback(null) tolerated");
+            } catch (NullPointerException tolerated) {
+                check(true, "provideErrorFeedback(null) tolerated (NPE path)");
+            }
+        } finally {
+            javax.swing.UIManager.setLookAndFeel(oldLaF);
         }
     }
 
