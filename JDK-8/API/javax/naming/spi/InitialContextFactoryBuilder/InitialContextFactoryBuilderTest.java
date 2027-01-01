@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.naming.spi.InitialContextFactoryBuilder conformance: interface hierarchy and members.
- * @run main InitialContextFactoryBuilderTest
+ * @run main/othervm InitialContextFactoryBuilderTest
  */
 
 

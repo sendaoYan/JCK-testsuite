@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.naming.spi.InitialContextFactoryBuilder conformance: white-box structure + black-box behavior.
- * @run main InitialContextFactoryBuilderTest
+ * @run main/othervm InitialContextFactoryBuilderTest
  */
 
 import java.lang.reflect.Method;

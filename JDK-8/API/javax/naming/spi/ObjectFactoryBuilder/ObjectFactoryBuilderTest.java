@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.naming.spi.ObjectFactoryBuilder conformance: interface hierarchy and members.
- * @run main ObjectFactoryBuilderTest
+ * @run main/othervm ObjectFactoryBuilderTest
  */
 
 

@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.util.prefs.InvalidPreferencesFormatException conformance: white-box + black-box.
- * @run main InvalidPreferencesFormatExceptionTest
+ * @run main/othervm InvalidPreferencesFormatExceptionTest
  */
 
 import java.io.Externalizable;
@@ -105,6 +105,17 @@ public class InvalidPreferencesFormatExceptionTest {
         String pfr = System.getProperty("java.io.tmpdir") + "/jck-prefs-" + java.util.UUID.randomUUID();
         System.setProperty(userProp, pfr);
         System.setProperty(sysProp, pfr + "-sys");
+        // FileSystemPreferences appends ".java/.userPrefs" to userRoot and
+        // ".systemPrefs" to systemRoot. Pre-create both backing-store dirs:
+        // a missing system dir silently falls back to ${java.home}/.systemPrefs.
+        if (!new java.io.File(pfr, ".java/.userPrefs").mkdirs()
+                && !new java.io.File(pfr, ".java/.userPrefs").isDirectory()) {
+            throw new RuntimeException("cannot create prefs user root");
+        }
+        if (!new java.io.File(pfr + "-sys", ".systemPrefs").mkdirs()
+                && !new java.io.File(pfr + "-sys", ".systemPrefs").isDirectory()) {
+            throw new RuntimeException("cannot create prefs system root");
+        }
         try {
         try { testContracts(); } catch (Exception e) { throw new RuntimeException(e); }
         testWhiteBox();

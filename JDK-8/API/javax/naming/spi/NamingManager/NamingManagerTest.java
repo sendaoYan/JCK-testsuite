@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.naming.spi.NamingManager conformance: getObjectInstance/getInitialContext.
- * @run main NamingManagerTest
+ * @run main/othervm NamingManagerTest
  */
 
 

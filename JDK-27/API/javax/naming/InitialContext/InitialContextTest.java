@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.naming.InitialContext conformance: white-box structure + black-box behavior.
- * @run main InitialContextTest
+ * @run main/othervm InitialContextTest
  */
 
 import java.lang.reflect.Constructor;

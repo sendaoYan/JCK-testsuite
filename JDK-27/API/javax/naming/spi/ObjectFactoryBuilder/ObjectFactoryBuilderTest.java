@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.naming.spi.ObjectFactoryBuilder conformance: white-box structure + black-box behavior.
- * @run main ObjectFactoryBuilderTest
+ * @run main/othervm ObjectFactoryBuilderTest
  */
 
 import java.lang.reflect.Method;
