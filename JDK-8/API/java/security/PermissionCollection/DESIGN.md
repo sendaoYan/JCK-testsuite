@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.PermissionCollection`。
-- JCK runtime-8b `api/java_security/PermissionCollection/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 空集合 implies 任何权限 false；implies(null) false（不抛）。

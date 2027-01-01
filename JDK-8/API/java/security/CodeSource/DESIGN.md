@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.CodeSource`。
-- JCK runtime-8b `api/java_security/CodeSource/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 证书↔签名者双向转换：Certificate[] 构造→getCodeSigners（certPath 含证书、timestamp null）；CodeSigner[] 构造→getCertificates。

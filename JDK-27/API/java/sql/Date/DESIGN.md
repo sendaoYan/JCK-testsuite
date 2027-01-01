@@ -21,7 +21,6 @@
 
 - Oracle Java SE 8 javadoc `java/sql/Date.html`。
 - OpenJDK 8u 源码 `~/git/jdk8u-dev/jdk/src/share/classes/java/sql/Date.java`（valueOf 边界、时间方法抛 IAE、toInstant 抛 UOE）。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_sql/Date`（等价类 + 序列化）。
 
 ## 4. 测试用例设计（映射到 DateTest.java 方法）
 

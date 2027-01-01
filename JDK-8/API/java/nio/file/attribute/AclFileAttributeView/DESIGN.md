@@ -18,7 +18,7 @@ OpenJDK 回归库与实现源码中的典型用法（自写措辞归纳，不拷
 - jdk/test/jdk/java/nio/file/attribute/AclFileAttributeView/Basic.java（在支持 ACL 的平台上往返）；
 - sun.nio.fs.UnixAclFileAttributeView/LinuxFileStore.supportsFileAttributeView 支持矩阵探测。
 
-版权红线：仅借鉴思路，代码自写；jck8b 严禁拷贝。
+版权红线：仅借鉴思路，代码自写。
 
 ## 4. 测试用例设计 + 自动化实现
 

@@ -13,7 +13,6 @@
 ## 3. 参考来源
 
 - Oracle Java SE 8 javadoc（java/lang/ref/WeakReference.html）。
-- JCK runtime-8b `tests/api/java_lang/ref/WeakReference/`。
 
 ## 4. 测试用例设计（映射到 WeakReferenceTest.java）
 

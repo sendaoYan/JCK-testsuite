@@ -18,7 +18,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/AbstractSequentialList.html`。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/AbstractSequentialList.java`
   （`get` 用 `listIterator(index).next()`；`add(E)` 用 `add(size(), e)`；`remove` 用 `listIterator(index).remove()`）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/AbstractSequentialList`。
 
 ## 4. 测试用例设计（映射到 AbstractSequentialListTest.java 方法）
 

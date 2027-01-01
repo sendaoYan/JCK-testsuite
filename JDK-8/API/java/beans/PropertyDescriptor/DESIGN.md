@@ -16,7 +16,6 @@
 ## 3. 参考来源
 - Java SE 8/27 javadoc（`java/beans/PropertyDescriptor.html`）。
 - OpenJDK `test/jdk/java/beans/PropertyDescriptor`（含 MethodProperty 等回归）。
-- JCK runtime-8b `api/java_beans/PropertyDescriptor`。
 
 ## 4. 测试用例设计
 | 优先级 | 测试点 | 用例方法 |

@@ -19,7 +19,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/atomic/AtomicLong.html`）。
 - OpenJDK `test/jdk/java/util/concurrent/atomic/`。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicLong`。
 
 ## 4. 测试用例设计（映射到 AtomicLongTest.java）
 

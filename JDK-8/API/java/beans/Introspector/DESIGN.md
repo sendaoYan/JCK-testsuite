@@ -15,7 +15,6 @@
 ## 3. 参考来源
 - Java SE 8/27 javadoc（`java/beans/Introspector.html`）。
 - OpenJDK 回归 `~/git/jdk8u-dev` / `~/git/jdk` 的 `test/jdk/java/beans/Introspector`。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_beans/Introspector`。
 
 ## 4. 测试用例设计
 | 优先级 | 测试点 | 用例方法 |

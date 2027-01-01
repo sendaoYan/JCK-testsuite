@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.KeyPair`。
-- JCK runtime-8b `api/java_security/KeyPair/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 生成 RSA 密钥对非空、格式 X.509/PKCS#8、getEncoded 非平凡。

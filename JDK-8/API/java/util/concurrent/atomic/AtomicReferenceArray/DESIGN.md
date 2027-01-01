@@ -15,7 +15,6 @@
 ## 3. 开源/源码实际用法调研
 
 - OpenJDK 回归 `test/jdk/java/util/concurrent/atomic/AtomicReferenceArrayTest.java`（含函数式更新）。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicReferenceArray`。
 
 ## 4. 测试用例设计（映射到 AtomicReferenceArrayTest.java）
 

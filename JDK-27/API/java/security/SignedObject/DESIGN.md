@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.SignedObject`。
-- JCK runtime-8b `api/java_security/SignedObject/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 构造器：null 对象合法（getObject null）；null key→InvalidKeyException；null signingEngine→NPE。

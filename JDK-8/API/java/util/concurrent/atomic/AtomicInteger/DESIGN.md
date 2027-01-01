@@ -22,7 +22,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/atomic/AtomicInteger.html`）。
 - OpenJDK `test/jdk/java/util/concurrent/atomic/`（AtomicInteger 回归、CAS/溢出边界）。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicInteger`。
 
 ## 4. 测试用例设计（映射到 AtomicIntegerTest.java）
 

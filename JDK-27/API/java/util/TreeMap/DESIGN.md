@@ -26,7 +26,6 @@
 
 - **Oracle javadoc** `java/util/TreeMap.html`（JDK-8 与 JDK-27）：NavigableMap/SequencedMap 契约。
 - **OpenJDK 回归** `~/git/jdk8u-dev/jdk/test/java/util/TreeMap` + `~/git/jdk/test/jdk/java/util/TreeMap`。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/TreeMap`。
 
 ## 4. 测试用例设计（映射到 TreeMapTest.java 方法）
 

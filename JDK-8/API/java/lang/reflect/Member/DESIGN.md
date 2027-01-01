@@ -19,7 +19,6 @@
 - Oracle Java SE 8 javadoc：`java/lang/reflect/Member.html`。
 - OpenJDK 8 源码：`~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/Member.java`。
 - OpenJDK 回归测试：`~/git/jdk8u-dev/jdk/test/java/lang/reflect/`。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/reflect/`。
 
 ## 4. 测试用例设计（MemberTest.java，7 → 32 断言）
 

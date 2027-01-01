@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：RunnableScheduledFuture、ScheduledThreadPoolExecutor（decorateTask、removeOnCancelPolicy）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/ScheduledThreadPoolExecutor/`。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/ScheduledExecutor/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`RunnableScheduledFutureTest.java`（PASS 26 断言）。

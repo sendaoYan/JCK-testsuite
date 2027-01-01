@@ -30,7 +30,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/Vector.html`：默认容量 10、扩容规则、synchronized。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/Vector.java`（构造器 IAE、
   copyInto 越界 AIOOBE、capacityIncrement 语义）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/Vector`。
 
 ## 4. 测试用例设计（映射到 VectorTest.java 方法）
 

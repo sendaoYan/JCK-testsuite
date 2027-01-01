@@ -50,4 +50,4 @@ vh.setRelease(arr, 0, 5);
 ### 参考来源补充
 - Oracle javadoc java.lang.invoke.VarHandle（内存序表、访问模式兼容性矩阵、WMTE/CCE 判定规则）。
 - OpenJDK 源码 `src/java.base/share/classes/java/lang/invoke/VarHandle.java`、`VarHandleGuards`、`MethodHandle.java`（asType 消息格式）。
-- OpenJDK 回归 `test/jdk/java/lang/invoke/VarHandles/`（access-mode 矩阵分段思路）；JCK runtime-8b `tests/api/java_langinvoke/VarHandle` 伞形结构借鉴，代码自写。
+- OpenJDK 回归 `test/jdk/java/lang/invoke/VarHandles/`（access-mode 矩阵分段思路）。

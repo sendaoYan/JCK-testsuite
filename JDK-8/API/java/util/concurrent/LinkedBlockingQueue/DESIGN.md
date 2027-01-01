@@ -20,7 +20,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/LinkedBlockingQueue.html`）。
 - OpenJDK 8 `test/jdk/java/util/concurrent/` 与 JSR-166 TCK（`LinkedBlockingQueueTest.java`）。
-- JCK runtime-8b `api/java_util_concurrent/LinkedBlockingQueue`。
 - 本仓库双侧行为探针实测：异常消息、drainTo(self)、序列化容量保留、迭代器预取时序、中断确定性。
 
 ## 4. 测试用例设计（映射到 LinkedBlockingQueueTest.java，共 133 断言）

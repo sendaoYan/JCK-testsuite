@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.CodeSigner`。
-- JCK runtime-8b `api/java_security/CodeSigner/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 构造器 null signerCertPath→NPE；null timestamp 合法（getTimestamp 返回 null）。

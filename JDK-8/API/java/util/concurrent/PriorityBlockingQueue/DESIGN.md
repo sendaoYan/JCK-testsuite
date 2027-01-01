@@ -21,7 +21,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/PriorityBlockingQueue.html`）。
 - OpenJDK 8 `test/jdk/java/util/concurrent/` 与 JSR-166 TCK。
-- JCK runtime-8b `api/java_util_concurrent/PriorityBlockingQueue`。
 - 本仓库双侧行为探针实测：put 无 InterruptedException 声明（反射+行为双断言）、迭代器无序、序列化 comparator 保持/不可序列化 comparator 抛 NotSerializableException。
 
 ## 4. 测试用例设计（映射到 PriorityBlockingQueueTest.java，共 116 断言）

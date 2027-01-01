@@ -18,7 +18,7 @@ OpenJDK 回归库与实现源码中的典型用法（自写措辞归纳，不拷
 - jdk/test/jdk/java/nio/file/attribute/PosixFileAttributeView/Basic.java：readAttributes 全字段核对；
 - sun.nio.fs.UnixFileAttributes：st_uid/st_gid/st_mode 读取与防御拷贝。
 
-版权红线：仅借鉴思路，代码自写；jck8b 严禁拷贝。
+版权红线：仅借鉴思路，代码自写。
 
 ## 4. 测试用例设计 + 自动化实现
 

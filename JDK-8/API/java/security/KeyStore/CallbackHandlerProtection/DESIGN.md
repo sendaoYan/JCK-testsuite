@@ -9,7 +9,6 @@ ProtectionParameter 实现，包装 `javax.security.auth.callback.CallbackHandle
 ## 3. 参考来源
 - javadoc `java.security.KeyStore.CallbackHandlerProtection`。
 - OpenJDK `test/jdk/java/security/KeyStore/CallbackHandlerProtection/`。
-- JCK runtime-8b `api/java_security/KeyStore/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 构造：null handler → NullPointerException；正常构造 getCallbackHandler 身份往返；计数 handler 记录 handle 调用次数。

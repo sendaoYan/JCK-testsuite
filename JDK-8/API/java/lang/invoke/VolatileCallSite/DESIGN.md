@@ -15,8 +15,6 @@ Object r = site.dynamicInvoker().invoke(); // b，volatile 可见
 - Oracle javadoc（27）：https://docs.oracle.com/en/java/javase/27/docs/api/java.lang.invoke/java/lang/invoke/VolatileCallSite.html
 - OpenJDK 8u 源码：/data/yansendao/git/jdk8u-dev/jdk/src/share/classes/java/lang/invoke/VolatileCallSite.java
 - OpenJDK 27 源码：/data/yansendao/git/jdk/src/java.base/share/classes/java/lang/invoke/VolatileCallSite.java
-- JCK runtime-8b：/data/yansendao/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/invoke/VolatileCallSite
-（只列路径，不拷内容；JCK 仅作覆盖面对照，代码全部自写。）
 
 ## 4. 测试用例设计（含易错规范细节）
 

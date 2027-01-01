@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：java.util.concurrent.BrokenBarrierException（构造器矩阵、无 cause 构造器说明）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/CyclicBarrier/`（broken 屏障触发路径）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/BrokenBarrierException/`（API + serial 子目录，确认序列化契约属权威覆盖范围）。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`BrokenBarrierExceptionTest.java`（PASS 34 断言）。

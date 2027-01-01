@@ -13,7 +13,6 @@
 - Oracle javadoc（Java 8 `AnnotatedParameterizedType`、`ParameterizedType`）。
 - OpenJDK 源码：`~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/AnnotatedParameterizedType.java`、`sun/reflect/annotation/AnnotatedParameterizedTypeImpl.java`。
 - OpenJDK 回归：`~/git/jdk/test/jdk/java/lang/annotation/typeUse/`、`~/git/jdk/test/jdk/java/lang/reflect/`。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/annotation/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 fixture：`@A/@B(TYPE_USE)`、字段 `List<String>`/`List<@A String>`/`@B List<String>`/`List rawList`/`Map<@A String, @B List<@A Integer>>`/三层嵌套 `Map<String, Map<String, List<@A String>>>`/`Map.Entry<String,Integer>`；方法返回 `Map<@A String, @B List<Integer>>`、参数 `List<@A String>`。

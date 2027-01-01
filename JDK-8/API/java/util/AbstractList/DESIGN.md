@@ -20,7 +20,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/AbstractList.html`。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/AbstractList.java`
   （默认 `add(int,E)`/`set`/`remove(int)` 抛 UOE；`subList` 范围检查 from<0/from>to/from>size）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/AbstractList`。
 
 ## 4. 测试用例设计（映射到 AbstractListTest.java 方法）
 

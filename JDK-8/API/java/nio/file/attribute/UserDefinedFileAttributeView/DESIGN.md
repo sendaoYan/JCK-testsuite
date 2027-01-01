@@ -20,7 +20,7 @@ OpenJDK 回归库与实现源码中的典型用法（自写措辞归纳，不拷
 - sun.nio.fs.LinuxUserDefinedFileAttributeView：getxattr/setxattr/listxattr/removexattr 封装
   （ERANGE→"Insufficient space in buffer"、ENODATA→missing attribute）。
 
-版权红线：仅借鉴思路，代码自写；jck8b 严禁拷贝。
+版权红线：仅借鉴思路，代码自写。
 
 ## 4. 测试用例设计 + 自动化实现
 

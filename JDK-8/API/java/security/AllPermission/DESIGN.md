@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.AllPermission`。
-- JCK runtime-8b `api/java_security/AllPermission/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - getName "<all permissions>"、getActions "<all actions>"；implies 任意权限 true。

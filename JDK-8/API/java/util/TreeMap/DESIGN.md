@@ -31,8 +31,6 @@
   null key NPE、`Map.Entry` 快照 setValue UOE、clone 浅拷贝、序列化。
 - **OpenJDK 回归** `~/git/jdk8u-dev/jdk/test/java/util/TreeMap`（`NullAtAndBelow` 7177585、
   `HeadTailTypeError` 8006469、`SubMap` 等）：空表首尾、范围视图类型错误、子视图一致性。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/TreeMap`：
-  构造器等价类、边界值表、范围视图伞形套件、序列化 round-trip。
 
 ## 4. 测试用例设计（映射到 TreeMapTest.java 方法）
 

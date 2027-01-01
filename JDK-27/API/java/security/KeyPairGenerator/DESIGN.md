@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.KeyPairGenerator`（initialize 负值→InvalidParameterException；spec 非法→InvalidAlgorithmParameterException）。
 - OpenJDK `test/jdk/java/security/KeyPairGenerator/`。
-- JCK runtime-8b `api/java_security/KeyPairGenerator/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 工厂矩阵：bogus→NSAE；null→NPE；null Provider/String→IAE；bogus provider→NoSuchProviderException。

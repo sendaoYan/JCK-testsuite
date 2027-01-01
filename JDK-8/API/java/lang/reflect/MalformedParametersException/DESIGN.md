@@ -15,7 +15,6 @@
 - Oracle Java SE 8 javadoc（java/lang/reflect/MalformedParametersException.html）。
 - OpenJDK 8 源码 `~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/MalformedParametersException.java`、`java/lang/reflect/Parameter.java`（抛出点）。
 - OpenJDK 8 回归 `~/git/jdk8u-dev/jdk/test/java/lang/reflect/Parameter/`。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/reflect/MalformedParametersException/`。
 
 ## 4. 测试用例设计（映射到 MalformedParametersExceptionTest.java）
 

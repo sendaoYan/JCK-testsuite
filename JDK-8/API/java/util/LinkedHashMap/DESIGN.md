@@ -26,7 +26,6 @@
   null 允许。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/LinkedHashMap.java`（构造器
   IAE/NPE、afterNodeAccess 重排、removeEldestEntry 钩子）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/LinkedHashMap`。
 
 ## 4. 测试用例设计（映射到 LinkedHashMapTest.java 方法）
 

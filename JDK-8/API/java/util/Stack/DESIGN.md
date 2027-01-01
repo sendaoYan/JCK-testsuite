@@ -21,7 +21,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/Stack.html`：search 1-based、equals 判等、LIFO。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/Stack.java`（search 实现基于
   `Vector.lastIndexOf`，因此 equals 判等且 null 安全）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/Stack`。
 
 ## 4. 测试用例设计（映射到 StackTest.java 方法）
 

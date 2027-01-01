@@ -24,7 +24,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/PriorityQueue.html`：容量 ≥1、null 拒绝、heap 语义。
 - **OpenJDK 回归** `~/git/jdk8u-dev/jdk/test/java/util/PriorityQueue`（`RemoveContains`、`AddNull`、
   `NoElement` 等）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/PriorityQueue`。
 
 ## 4. 测试用例设计（映射到 PriorityQueueTest.java 方法）
 

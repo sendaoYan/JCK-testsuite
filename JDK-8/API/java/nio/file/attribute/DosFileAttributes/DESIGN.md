@@ -18,7 +18,7 @@ OpenJDK 回归库与实现源码中的典型用法（自写措辞归纳，不拷
 - jdk/test/jdk/java/nio/file/attribute/DosFileAttributeView/Basic.java：四布尔往返（Windows 平台）；
 - sun.nio.fs.LinuxDosFileAttributeView：DOSATTRIB xattr 模拟实现（Linux 侧）。
 
-版权红线：仅借鉴思路，代码自写；jck8b 严禁拷贝。
+版权红线：仅借鉴思路，代码自写。
 
 ## 4. 测试用例设计 + 自动化实现
 

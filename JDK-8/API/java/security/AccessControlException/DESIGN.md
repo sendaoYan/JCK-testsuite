@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.AccessControlException`。
-- JCK runtime-8b `api/java_security/AccessControlException/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - (String) 构造器：getPermission()==null、getCause()==null。

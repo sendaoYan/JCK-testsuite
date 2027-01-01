@@ -13,7 +13,6 @@
 - Oracle javadoc（Java 8 `AnnotatedWildcardType`、`WildcardType`、JLS 4.5.1）。
 - OpenJDK 源码：`~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/AnnotatedWildcardType.java`、`sun/reflect/annotation/AnnotatedWildcardTypeImpl.java`（隐式界补全逻辑）。
 - OpenJDK 回归：`~/git/jdk/test/jdk/java/lang/annotation/typeUse/`（通配符界用例）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/annotation/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 fixture：`@A/@B(TYPE_USE)`；字段 `List<? extends @A Number>`/`List<? super @B Integer>`/`List<?>`/`List<@A ?>`/`Map<? extends @A String, ? super @B Long>`/`List<List<? super @B Integer>>`；方法返回 `List<? extends @A Number>`、参数 `List<? super @B Long>`。

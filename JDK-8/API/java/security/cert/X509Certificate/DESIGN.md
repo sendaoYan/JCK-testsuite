@@ -9,7 +9,6 @@ X.509 证书抽象类（extends Certificate）。getVersion/getSerialNumber/getS
 ## 3. 参考来源
 - javadoc `java.security.cert.X509Certificate`。
 - OpenJDK `test/jdk/java/security/cert/`。
-- JCK runtime-8b `api/java_security/cert/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 嵌入固定 DER 自签证书（RSA2048/SHA256withRSA/serial 0x0f17ae3a），解析后断言 version=3、serial、sigAlgName/SigAlgOID、公钥算法 RSA、有效期、DN（用 X500Principal RFC2253 无空格）、basicConstraints=-1。

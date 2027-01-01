@@ -26,7 +26,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/EnumMap.html`：键序 = 枚举声明序、key 非 null、value 可 null。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/EnumMap.java`（typeCheck NPE、
   构造器校验、数组实现）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/EnumMap`。
 
 ## 4. 测试用例设计（映射到 EnumMapTest.java 方法）
 

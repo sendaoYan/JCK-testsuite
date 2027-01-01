@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.DigestInputStream`。
-- JCK runtime-8b `api/java_security/DigestInputStream/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 默认 on：read(byte[]) 累积；read(byte[],off,len) 只累积读取字节。

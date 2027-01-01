@@ -20,7 +20,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/locks/ReentrantLock.html`）。
 - OpenJDK `test/jdk/java/util/concurrent/locks/`（ReentrantLock 回归）。
-- JCK runtime-8b `api/java_util_concurrent_locks/ReentrantLock`。
 
 ## 4. 测试用例设计（映射到 ReentrantLockTest.java）
 

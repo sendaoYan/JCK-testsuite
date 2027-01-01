@@ -19,7 +19,6 @@
 
 - Oracle Java SE 8 javadoc（java/lang/reflect/Array.html）。
 - OpenJDK 8 `~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/Array.java`（native 校验逻辑）。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/reflect/Array/`。
 
 ## 4. 测试用例设计（映射到 ArrayTest.java）
 

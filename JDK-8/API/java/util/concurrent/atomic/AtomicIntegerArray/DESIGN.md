@@ -18,7 +18,6 @@
 ## 3. 开源/源码实际用法调研
 
 - Netty/高性能计数器用 Atomic*Array 做分片；OpenJDK 回归 `test/jdk/java/util/concurrent/atomic/AtomicIntegerArrayTest.java`。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicIntegerArray`：越界 + 构造器拷贝。
 
 ## 4. 测试用例设计（映射到 AtomicIntegerArrayTest.java）
 

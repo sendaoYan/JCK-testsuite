@@ -18,7 +18,6 @@
 
 - Oracle Java SE 8 javadoc（java/lang/ref/Reference.html）。
 - OpenJDK 8 `~/git/jdk8u-dev/jdk/src/share/classes/java/lang/ref/Reference.java`。
-- JCK runtime-8b `tests/api/java_lang/ref/Reference/`。
 
 ## 4. 测试用例设计（映射到 ReferenceTest.java）
 

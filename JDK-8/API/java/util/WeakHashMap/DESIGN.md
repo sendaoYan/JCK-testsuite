@@ -22,7 +22,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/WeakHashMap.html`：弱引用 key、null 允许、GC 时机不确定。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/WeakHashMap.java`（构造器
   IAE/NPE、非 Cloneable/Serializable）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/WeakHashMap`。
 
 ## 4. 测试用例设计（映射到 WeakHashMapTest.java 方法）
 

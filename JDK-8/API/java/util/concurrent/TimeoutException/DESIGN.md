@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：TimeoutException（"Exception thrown when a blocking operation times out"）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/FutureTask/`（timed get 超时路径）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/TimeoutException/`（含 serial）。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`TimeoutExceptionTest.java`（PASS 26 断言）。

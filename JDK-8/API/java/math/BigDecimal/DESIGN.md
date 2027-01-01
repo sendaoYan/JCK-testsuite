@@ -24,7 +24,6 @@ BigDecimal rounded = total.setScale(0, RoundingMode.HALF_EVEN); // 银行家舍�
 ## 3. 开源代码实际用法调研
 来源（JDK 自带权威测试，未用 WebSearch，按回退规则标注）：
 - `~/git/jdk8u-dev/jdk/test/java/math/BigDecimal/`（官方回归：舍入矩阵、divide 非终止、scale 边界）。
-- `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_math/BigDecimal`（JCK 边界矩阵）。
 - `~/git/jdk8u-dev/jdk/src/share/classes/java/math/BigDecimal.java`（异常契约与舍入语义）。
 
 ## 4. 测试用例设计 + 自动化实现

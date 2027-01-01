@@ -18,7 +18,6 @@
 
 - JDK 源码 `java.util.concurrent` 大量内部用 AtomicBoolean 表达"已初始化/已关闭"标志。
 - OpenJDK 回归 `test/jdk/java/util/concurrent/atomic/`：CAS 两分支 + lazySet 可见性。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicBoolean`：构造器/访问器/序列化。
 
 ## 4. 测试用例设计（映射到 AtomicBooleanTest.java）
 

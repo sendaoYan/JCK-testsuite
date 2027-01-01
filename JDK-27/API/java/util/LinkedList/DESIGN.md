@@ -21,7 +21,6 @@
 
 - **Oracle javadoc** `java/util/LinkedList.html`（JDK-8 与 JDK-27）。
 - **OpenJDK 回归** `~/git/jdk8u-dev/jdk/test/java/util/LinkedList` + `~/git/jdk/test/jdk/java/util/LinkedList`。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/LinkedList`。
 
 ## 4. 测试用例设计（映射到 LinkedListTest.java 方法）
 

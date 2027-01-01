@@ -8,7 +8,6 @@ PermissionCollection 实现，聚合多个权限类。add/implies/elements。
 
 ## 3. 参考来源
 - javadoc `java.security.Permissions`。
-- JCK runtime-8b `api/java_security/Permissions/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 继承 PermissionCollection。

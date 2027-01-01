@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.UnresolvedPermission`。
-- JCK runtime-8b `api/java_security/UnresolvedPermission/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - getters：getUnresolvedType=type、getUnresolvedName=name、getUnresolvedActions=actions、getActions=""、getName()==type（构造器 super(type)）。

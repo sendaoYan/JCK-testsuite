@@ -22,7 +22,6 @@
 
 - **Oracle javadoc** `java/util/ArrayDeque.html`（JDK-8 与 JDK-27）。
 - **OpenJDK 回归** `~/git/jdk8u-dev/jdk/test/java/util/ArrayDeque` + `~/git/jdk/test/jdk/java/util/ArrayDeque`。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/ArrayDeque`。
 
 ## 4. 测试用例设计（映射到 ArrayDequeTest.java 方法）
 

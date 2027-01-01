@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.SecurityPermission`。
-- JCK runtime-8b `api/java_security/SecurityPermission/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 继承 BasicPermission；getName/getActions(空)。

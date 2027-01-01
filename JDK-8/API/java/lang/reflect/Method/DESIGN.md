@@ -20,7 +20,6 @@
 
 - Oracle Java SE 8 javadoc（java/lang/reflect/Method.html）。
 - OpenJDK 8 `~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/Method.java`。
-- JCK runtime-8b `tests/api/java_lang/reflect/Method/`。
 
 ## 4. 测试用例设计（映射到 MethodTest.java）
 

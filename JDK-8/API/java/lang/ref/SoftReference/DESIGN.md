@@ -13,7 +13,6 @@
 ## 3. 参考来源
 
 - Oracle Java SE 8 javadoc（java/lang/ref/SoftReference.html）。
-- JCK runtime-8b `tests/api/java_lang/ref/SoftReference/`。
 
 ## 4. 测试用例设计（映射到 SoftReferenceTest.java）
 

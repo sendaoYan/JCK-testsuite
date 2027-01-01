@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.KeyStore.Entry`。
 - OpenJDK `test/jdk/java/security/KeyStore/Entry`。
-- JCK runtime-8b `api/java_security/KeyStore/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 结构：反射确认恰好 1 个声明方法且带 default 修饰；三种具体条目 instanceof Entry。

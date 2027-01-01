@@ -20,7 +20,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/CompletableFuture.html`）。
 - OpenJDK `test/jdk/java/util/concurrent/`（CompletableFuture 回归）。
-- JCK runtime-8b `api/java_util_concurrent/CompletableFuture`。
 
 ## 4. 测试用例设计（映射到 CompletableFutureTest.java）
 

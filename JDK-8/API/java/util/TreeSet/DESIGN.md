@@ -26,7 +26,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/TreeSet.html`：NavigableSet 契约、范围视图 write-through、
   null 元素 NPE、clone 浅拷贝、序列化。
 - **OpenJDK 回归** `~/git/jdk8u-dev/jdk/test/java/util/TreeSet`（`NullPermitted`、`SubSetClear` 等）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/TreeSet`。
 
 ## 4. 测试用例设计（映射到 TreeSetTest.java 方法）
 

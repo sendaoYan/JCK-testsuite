@@ -19,7 +19,6 @@
 
 - Oracle Java SE 8 javadoc（java/net/DatagramPacket.html）。
 - OpenJDK `~/git/jdk8u-dev/jdk/test/java/net/DatagramPacket/`（Constructor、CheckBoundaries、Offset、Unresolved、ReuseBuf）。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_net/DatagramPacket/`（CtorTests、set*Tests、SocketAddressTests）。
 
 ## 4. 测试用例设计（映射到 DatagramPacketTest.java）
 

@@ -23,7 +23,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/regex/Pattern.html`）。
 - OpenJDK 回归 `~/git/jdk8u-dev/jdk/test/java/util/regex`（RegExTest 等）。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/Pattern`。
 - JDK-27 同目录 DESIGN.md（JDK-27 特有 API 已剔除：namedGroups/asMatchPredicate/splitWithDelimiters）。
 
 ## 4. 测试用例设计（映射到 PatternTest.java）

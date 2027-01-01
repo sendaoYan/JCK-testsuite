@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：Executor（用法范例、实现注意）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/Executors/`（direct executor 与线程池路径）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/Executors/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`ExecutorTest.java`（PASS 18 断言）。

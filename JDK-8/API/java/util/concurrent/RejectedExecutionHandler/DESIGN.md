@@ -15,7 +15,6 @@
 ## 3. 参考来源
 - Oracle javadoc：RejectedExecutionHandler；ThreadPoolExecutor 四策略类 + setRejectedExecutionHandler。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/ThreadPoolExecutor/`（DiscardOldest 空队列/关闭分支、CallerRuns 调用线程断言）；JDK-8065320（Abort 消息格式）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/ThreadPoolExecutor/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`RejectedExecutionHandlerTest.java`（PASS 61 断言）。

@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.cert.Certificate`。
-- JCK runtime-8b `api/java_security/cert/Certificate/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 抽象类 + Serializable。

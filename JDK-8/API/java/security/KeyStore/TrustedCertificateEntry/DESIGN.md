@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.KeyStore.TrustedCertificateEntry`。
 - OpenJDK `test/jdk/java/security/KeyStore/TrustedCertificateEntry/`。
-- JCK runtime-8b `api/java_security/KeyStore/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 构造 null → NullPointerException("invalid null input")；getTrustedCertificate 返回的证书与重解析实例值相等；默认属性集空；toString 非空；identity 相等。

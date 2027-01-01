@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.MessageDigest`（异常契约：getInstance→NoSuchAlgorithmException/NoSuchProviderException，digest 短缓冲→DigestException）。
 - OpenJDK `test/jdk/java/security/MessageDigest/`（KnownAnswer、TestDigest 系列）。
-- JCK runtime-8b `api/java_security/MessageDigest/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 工厂矩阵：bogus→NSAE；null 算法→NPE；null Provider/String→IAE；bogus provider→NoSuchProviderException。

@@ -16,7 +16,6 @@
 ## 3. 开源/源码实际用法调研
 
 - 经典并发教材 ABA 示例（无锁栈）；OpenJDK 回归 `test/jdk/java/util/concurrent/atomic/AtomicStampedReferenceTest.java`。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicStampedReference`。
 
 ## 4. 测试用例设计（映射到 AtomicStampedReferenceTest.java）
 

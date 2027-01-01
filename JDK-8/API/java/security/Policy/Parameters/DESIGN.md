@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.Policy.Parameters`、`java.security.URIParameter`。
-- JCK runtime-8b `api/java_security/Policy/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 零声明方法（纯标记）；零父接口；非注解；嵌套于 Policy。

@@ -19,7 +19,6 @@
 ## 3. 开源/源码实际用法调研
 
 - JDK 源码 `java.net.SocketInputStream` 等历史用例；OpenJDK 回归 `test/jdk/java/util/concurrent/atomic/AtomicIntegerFieldUpdaterTest.java`（校验矩阵）。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicIntegerFieldUpdater`。
 
 ## 4. 测试用例设计（映射到 AtomicIntegerFieldUpdaterTest.java）
 

@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.BasicPermission`。
-- JCK runtime-8b `api/java_security/BasicPermission/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 抽象类层级；构造器 + getName/getActions。

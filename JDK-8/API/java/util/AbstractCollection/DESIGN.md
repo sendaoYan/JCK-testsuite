@@ -21,7 +21,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/AbstractCollection.html`。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/AbstractCollection.java`
   （默认 `add` 抛 UOE；`addAll/containsAll/removeAll/retainAll` 均 `Objects.requireNonNull(c)`）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/AbstractCollection`。
 
 ## 4. 测试用例设计（映射到 AbstractCollectionTest.java 方法）
 

@@ -9,7 +9,6 @@ load/store 的参数化标记接口。唯一方法 `getProtectionParameter()` �
 ## 3. 参考来源
 - javadoc `java.security.KeyStore.LoadStoreParameter`、`DomainLoadStoreParameter`。
 - OpenJDK `test/jdk/java/security/KeyStore/`。
-- JCK runtime-8b `api/java_security/KeyStore/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 结构：恰好 1 个声明方法；自定义实现固定身份返回。

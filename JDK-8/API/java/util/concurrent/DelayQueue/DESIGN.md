@@ -21,7 +21,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/DelayQueue.html`）与 `Delayed` 接口文档。
 - OpenJDK 8 `test/jdk/java/util/concurrent/` 与 JSR-166 TCK。
-- JCK runtime-8b `api/java_util_concurrent/DelayQueue`。
 - 本仓库双侧行为探针实测：peek 未到期返回堆顶非 null、不可序列化、put(Object) 桥接存在、getDelay 单位换算向零截断。
 
 ## 4. 测试用例设计（映射到 DelayQueueTest.java，共 105 断言）

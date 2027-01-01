@@ -20,7 +20,6 @@
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/AbstractQueue.java`
   （`add` 在 `offer` 返回 false 时抛 IllegalStateException；`remove/element` 空时抛
   NoSuchElementException；`addAll` 先 `requireNonNull`、`if (c == this) throw IAE`）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/AbstractQueue`。
 
 ## 4. 测试用例设计（映射到 AbstractQueueTest.java 方法）
 

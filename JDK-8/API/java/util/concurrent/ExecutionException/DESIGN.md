@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：ExecutionException（构造器 + "the cause cannot be represented by ..." 说明）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/FutureTask/`、`tck/FutureTaskTest.java`。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/ExecutionException/`（含 serial）。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`ExecutionExceptionTest.java`（PASS 32 断言）。

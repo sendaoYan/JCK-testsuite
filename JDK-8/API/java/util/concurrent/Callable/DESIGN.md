@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：Callable（@FunctionalInterface、throws Exception 说明）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/Executors/Throws.java`（受检异常透传）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/Executors/`（Callable 适配路径）。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`CallableTest.java`（PASS 23 断言）。

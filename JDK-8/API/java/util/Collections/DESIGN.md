@@ -27,7 +27,6 @@
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/Collections.java`
   （`sort(list, null)` 委托 `list.sort(null)` 走自然序；`copy` dest 不足抛 IOBE；`min/max` 空集合抛 NSEE；
   checked* 通过类型检查包装器抛 CCE）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/Collections`。
 
 ## 4. 测试用例设计（映射到 CollectionsTest.java 方法）
 

@@ -16,7 +16,6 @@
 ## 3. 开源/源码实际用法调研
 
 - 经典无锁链表删除标记示例；OpenJDK 回归 `test/jdk/java/util/concurrent/atomic/AtomicMarkableReferenceTest.java`。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicMarkableReference`。
 
 ## 4. 测试用例设计（映射到 AtomicMarkableReferenceTest.java）
 

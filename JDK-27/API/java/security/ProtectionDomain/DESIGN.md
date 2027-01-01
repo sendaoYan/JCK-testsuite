@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.ProtectionDomain`。
-- JCK runtime-8b `api/java_security/ProtectionDomain/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 2-arg：getClassLoader null、getPrincipals 空数组、getCodeSource/getPermissions 返回传入值。

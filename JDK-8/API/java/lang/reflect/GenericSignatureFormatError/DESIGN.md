@@ -15,7 +15,6 @@
 - Oracle Java SE 8 javadoc（java/lang/reflect/GenericSignatureFormatError.html）。
 - OpenJDK 8 源码 `~/git/jdk8u-dev/jdk/src/share/classes/sun/reflect/generics/parser/SignatureParser.java`（抛出点与消息格式）。
 - OpenJDK 8 回归 `~/git/jdk8u-dev/jdk/test/java/lang/reflect/Generics/MalformedSignatureTest.java`（同构触发手法，代码自写）。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/reflect/GenericSignatureFormatError/`。
 
 ## 4. 测试用例设计（映射到 GenericSignatureFormatErrorTest.java）
 

@@ -22,7 +22,6 @@
 
 - Oracle Java SE 8 javadoc（java/net/Socket.html）。
 - OpenJDK `~/git/jdk8u-dev/jdk/test/java/net/Socket/`（AddressTest、TestAfterClose、TestClose、NullHost、SetSoLinger、TrafficClass）。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_net/Socket/`。
 
 ## 4. 测试用例设计（映射到 SocketTest.java）
 

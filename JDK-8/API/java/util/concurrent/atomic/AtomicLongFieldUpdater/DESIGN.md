@@ -13,7 +13,6 @@
 ## 3. 开源/源码实际用法调研
 
 - OpenJDK 回归 `test/jdk/java/util/concurrent/atomic/AtomicLongFieldUpdaterTest.java`。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicLongFieldUpdater`。
 
 ## 4. 测试用例设计（映射到 AtomicLongFieldUpdaterTest.java）
 

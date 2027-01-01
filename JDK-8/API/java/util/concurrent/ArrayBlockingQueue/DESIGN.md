@@ -20,7 +20,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/ArrayBlockingQueue.html`）。
 - OpenJDK 8 `test/jdk/java/util/concurrent/`（ArrayBlockingQueue 回归）。
-- JCK runtime-8b `api/java_util_concurrent/ArrayBlockingQueue`。
 - 本仓库双侧（JDK-8 / JDK-27）行为探针实测：异常消息、drainTo(self)、序列化容量保留、中断确定性。
 
 ## 4. 测试用例设计（映射到 ArrayBlockingQueueTest.java，共 135 断言）

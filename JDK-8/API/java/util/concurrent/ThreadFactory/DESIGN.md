@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：ThreadFactory；Executors.defaultThreadFactory。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/ThreadPoolExecutor/`（工厂注入路径）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/Thread/`（线程工厂相关）。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`ThreadFactoryTest.java`（PASS 23 断言）。

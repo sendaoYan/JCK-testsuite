@@ -20,7 +20,6 @@
 
 - **Oracle javadoc** `java/util/HashSet.html`（JDK-8 与 JDK-27）。
 - **OpenJDK 回归** `~/git/jdk8u-dev/jdk/test/java/util/HashSet` + `~/git/jdk/test/jdk/java/util/HashSet`。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/HashSet`。
 
 ## 4. 测试用例设计（映射到 HashSetTest.java 方法）
 

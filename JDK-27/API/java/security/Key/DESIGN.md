@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.Key`。
-- JCK runtime-8b `api/java_security/Key/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 接口 extends Serializable；Key.serialVersionUID 定义。

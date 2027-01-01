@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：CancellationException（extends IllegalStateException 说明）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/FutureTask/`（cancel 后 get 的取消路径）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/CancellationException/`（含 serial）。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`CancellationExceptionTest.java`（PASS 27 断言）。

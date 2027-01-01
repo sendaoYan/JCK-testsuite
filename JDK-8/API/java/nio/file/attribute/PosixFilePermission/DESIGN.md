@@ -18,7 +18,7 @@ OpenJDK 回归库与实现源码中的典型用法（自写措辞归纳，不拷
 - jdk/test/jdk/java/nio/file/attribute/PosixFileAttributeView/Basic.java 中权限集断言以本枚举常量表达；
 - sun.nio.fs.UnixConstants：底层 S_IRUSR 等位与枚举映射。
 
-版权红线：仅借鉴思路，代码自写；jck8b 严禁拷贝。
+版权红线：仅借鉴思路，代码自写。
 
 ## 4. 测试用例设计 + 自动化实现
 

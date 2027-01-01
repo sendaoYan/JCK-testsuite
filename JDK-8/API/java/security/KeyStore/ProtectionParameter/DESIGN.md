@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.KeyStore.ProtectionParameter`。
 - OpenJDK `test/jdk/java/security/KeyStore/`。
-- JCK runtime-8b `api/java_security/KeyStore/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 结构：0 个声明方法（纯标记）；匿名实现合法且 identity 相等；数组协变 `ProtectionParameter[]` 可装两种实现。

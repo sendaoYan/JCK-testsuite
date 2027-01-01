@@ -15,7 +15,6 @@
 ## 3. 开源/源码实际用法调研
 
 - JDK 微基准 `test/micro/.../atomic/`；Dropwizard metrics 等用 LongAdder（同族），DoubleAdder 用于 double 指标。
-- JCK runtime-8b `api/java_util_concurrent_atomic/DoubleAdder`。
 
 ## 4. 测试用例设计（映射到 DoubleAdderTest.java）
 

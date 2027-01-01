@@ -13,7 +13,7 @@
 
 ## 3. 开源/源码实际用法调研
 
-- JDK 微基准与流计数；JCK runtime-8b `api/java_util_concurrent_atomic/LongAccumulator`。
+- JDK 微基准与流计数。
 
 ## 4. 测试用例设计（映射到 LongAccumulatorTest.java）
 

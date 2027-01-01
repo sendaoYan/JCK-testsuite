@@ -19,7 +19,6 @@
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/AbstractSet.java`
   （`hashCode` 为元素 hashCode 之和；`removeAll` 当 this.size() <= other.size() 迭代 this，
   否则迭代 other）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/AbstractSet`。
 
 ## 4. 测试用例设计（映射到 AbstractSetTest.java 方法）
 

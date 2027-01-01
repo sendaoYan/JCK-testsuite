@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.AlgorithmParameterGenerator`。
-- JCK runtime-8b `api/java_security/AlgorithmParameterGenerator/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 标准算法：DiffieHellman（SunJCE）、DSA（SUN）；AES/DES/RSA 无 AlgorithmParameterGenerator 实现。

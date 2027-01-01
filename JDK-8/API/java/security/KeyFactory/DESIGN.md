@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.KeyFactory`（无效 spec→InvalidKeySpecException）。
 - OpenJDK `test/jdk/java/security/KeyFactory/`。
-- JCK runtime-8b `api/java_security/KeyFactory/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 工厂矩阵：bogus→NSAE；null→NPE；null Provider/String→IAE；bogus provider→NoSuchProviderException。

@@ -18,8 +18,6 @@
 
 - Oracle Java SE 8 javadoc（java/net/InetSocketAddress.html）。
 - OpenJDK `~/git/jdk8u-dev/jdk/test/java/net/InetSocketAddress/`。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_net/InetSocketAddress/`
-  （CtorTests、UnresolvedTests、EqualsTests、serial）。
 
 ## 4. 测试用例设计（映射到 InetSocketAddressTest.java）
 

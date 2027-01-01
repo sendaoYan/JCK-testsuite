@@ -19,7 +19,6 @@ Fn f = (Fn) cs.dynamicInvoker().invokeExact();
 - Oracle javadoc（Java 8 API 规范）：`java.lang.invoke.LambdaMetafactory`
 - OpenJDK 源码：`src/java.base/share/classes/java/lang/invoke/LambdaMetafactory.java`
 - OpenJDK 回归：`~/git/jdk/test/jdk/java/lang/invoke/lambda/`（学等价类划分，代码自写）
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/invoke`
 
 ## 4. 测试用例设计（`LambdaMetafactoryTest.java`）
 

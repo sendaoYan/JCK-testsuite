@@ -22,7 +22,6 @@ Hibernate Validator 参数校验消息——这些都要求编译期加 `-parame
 - Oracle Java SE 8 javadoc：`java/lang/reflect/Parameter.html`。
 - OpenJDK 8 源码：`~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/Parameter.java`。
 - OpenJDK 回归测试：`~/git/jdk/test/jdk/java/lang/reflect/Parameter/`（含 `-parameters` 编译矩阵）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/reflect/Parameter/`。
 
 ## 4. 测试用例设计（ParameterTest.java，12 → 47 断言）
 

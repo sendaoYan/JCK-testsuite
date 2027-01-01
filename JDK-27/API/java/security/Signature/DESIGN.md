@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.Signature`（状态机：未 init 调用 sign/update/verify→SignatureException）。
 - OpenJDK `test/jdk/java/security/Signature/`（SignatureTest、SignWithOutput 系列）。
-- JCK runtime-8b `api/java_security/Signature/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 工厂矩阵：bogus→NSAE；null→NPE；null Provider/String→IAE；bogus provider→NoSuchProviderException。

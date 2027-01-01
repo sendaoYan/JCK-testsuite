@@ -18,7 +18,6 @@
 
 - JDK 源码：`java.util.concurrent` 节点链接（FutureTask 状态机用 int，链表头用引用 CAS）。
 - OpenJDK 回归：`test/jdk/java/util/concurrent/atomic/AtomicReferenceTest.java`（含函数式更新与 identity 语义）。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicReference`。
 
 ## 4. 测试用例设计（映射到 AtomicReferenceTest.java）
 

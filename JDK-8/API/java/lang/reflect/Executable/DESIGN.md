@@ -20,7 +20,6 @@ Hibernate Validator `ExecutableParameterNameProvider`）、文档/签名渲染�
 - Oracle Java SE 8 javadoc：`java/lang/reflect/Executable.html`。
 - OpenJDK 8 源码：`~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/Executable.java`。
 - OpenJDK 回归测试：`~/git/jdk8u-dev/jdk/test/java/lang/reflect/`、`~/git/jdk/test/jdk/java/lang/reflect/Parameter/`。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/reflect/Executable/`。
 
 ## 4. 测试用例设计（ExecutableTest.java，12 → 57 断言）
 

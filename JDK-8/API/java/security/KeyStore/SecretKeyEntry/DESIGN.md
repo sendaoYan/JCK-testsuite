@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.KeyStore.SecretKeyEntry`。
 - OpenJDK `test/jdk/java/security/KeyStore/SecretKeyEntry/`。
-- JCK runtime-8b `api/java_security/KeyStore/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 构造 null → NullPointerException("invalid null input")；getSecretKey 身份往返；默认属性集为空；toString 含算法名（"Secret key entry with algorithm AES"）。

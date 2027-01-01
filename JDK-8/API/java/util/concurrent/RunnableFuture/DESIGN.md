@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：RunnableFuture（"A Future that is Runnable"）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/FutureTask/`（run/cancel 幂等路径）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/FutureTask/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`RunnableFutureTest.java`（PASS 22 断言）。

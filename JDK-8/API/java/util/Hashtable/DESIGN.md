@@ -28,7 +28,6 @@
   Enumeration 遗留、fail-fast 弱保证。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/Hashtable.java`（逐方法核对
   `Objects.requireNonNull` 与 Enumerator fail-fast 差异）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/Hashtable`。
 
 ## 4. 测试用例设计（映射到 HashtableTest.java 方法）
 

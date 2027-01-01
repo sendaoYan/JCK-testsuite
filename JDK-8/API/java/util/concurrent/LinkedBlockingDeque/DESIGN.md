@@ -20,7 +20,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/LinkedBlockingDeque.html`）与 `BlockingDeque` 接口文档。
 - OpenJDK 8 `test/jdk/java/util/concurrent/` 与 JSR-166 TCK。
-- JCK runtime-8b `api/java_util_concurrent/LinkedBlockingDeque`。
 - 本仓库双侧行为探针实测：12 方法两态矩阵、"Deque full" 精确消息、桥接等价、序列化容量保留、中断确定性。
 
 ## 4. 测试用例设计（映射到 LinkedBlockingDequeTest.java，共 185 断言）

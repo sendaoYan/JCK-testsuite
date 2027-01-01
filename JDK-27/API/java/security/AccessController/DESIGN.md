@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.AccessController`。
-- JCK runtime-8b `api/java_security/AccessController/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - getContext 非空；doPrivileged(action) 返回结果。

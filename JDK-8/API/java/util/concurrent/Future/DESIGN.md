@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：Future（cancel/get/isDone 语义、状态转换）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/FutureTask/`、`tck/FutureTaskTest.java`。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/FutureTask/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`FutureTest.java`（PASS 44 断言）。

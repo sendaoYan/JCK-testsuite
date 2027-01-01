@@ -15,7 +15,6 @@ DatagramSocketImplFactory 安装点。
 
 - Oracle Java SE 8 javadoc（java/net/DatagramSocket.html：状态机与异常契约）。
 - OpenJDK `~/git/jdk8u-dev/jdk/test/java/net/DatagramSocket/`（许多 bind/connect/close 负例回归）。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_net/DatagramSocket/`。
 - 双 JDK 探针实测（/tmp/probe-g，2026-11-05）：消息/默认值双侧对照后入库。
 
 ## 四、测试用例设计（DatagramSocketTest.java，200 断言）

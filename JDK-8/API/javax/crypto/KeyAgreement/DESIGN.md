@@ -17,7 +17,6 @@ byte[] secret = a.generateSecret();
 ## 3. 参考来源
 - Oracle Java SE 8 javadoc `javax/crypto/KeyAgreement.html`。
 - OpenJDK 回归 `~/git/jdk8u-dev/jdk/test/javax/crypto/KeyAgreement`、`~/git/jdk/test/jdk/javax/crypto/KeyAgreement`。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/javax_crypto/KeyAgreement`。
 
 ## 4. 测试用例设计
 - DH 两方协商：init/doPhase/generateSecret，双方 secret 逐字节相同；未 init/未 doPhase/secret 已消费 → IllegalStateException；generateSecret(byte[],off) 偏移写入 + 返回长度 + ShortBufferException；generateSecret(String) 未知算法 → NoSuchAlgorithmException。

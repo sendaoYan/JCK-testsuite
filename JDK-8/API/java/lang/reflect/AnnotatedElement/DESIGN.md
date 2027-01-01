@@ -15,7 +15,6 @@
 - Oracle javadoc（Java 8 `java.lang.reflect.AnnotatedElement`）：继承/直接存在/关联语义定义、`@Repeatable` 展平规则。
 - OpenJDK 源码：`~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/AnnotatedElement.java`（默认方法实现：`getDeclaredAnnotationsByType` 先查容器）；`sun/reflect/annotation/AnnotationSupport.java`（展平算法）。
 - OpenJDK 回归：`~/git/jdk/test/jdk/java/lang/reflect/AnnotatedElement/TestAnnotatedElementDefaults.java`、`~/git/jdk/test/jdk/java/lang/annotation/Repeatable/`、`Inherited/`。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/annotation/`（Repeatable/Inherited 边界矩阵）。
 
 ## 4. 测试用例设计 + 易错规范细节
 注解 fixture 全部自造：`@Tag`/`@Tags`（`@Repeatable` 容器对）、`@InhMark`（`@Inherited`）、`@PlainMark`、`@Ord1..3`（顺序探针）、参数注解 `@Tag("p1")`。

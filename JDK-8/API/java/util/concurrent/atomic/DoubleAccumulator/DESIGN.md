@@ -14,7 +14,7 @@
 
 ## 3. 开源/源码实际用法调研
 
-- JDK 微基准与流式统计；JCK runtime-8b `api/java_util_concurrent_atomic/DoubleAccumulator`。
+- JDK 微基准与流式统计。
 
 ## 4. 测试用例设计（映射到 DoubleAccumulatorTest.java）
 

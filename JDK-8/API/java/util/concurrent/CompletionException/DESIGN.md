@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：CompletionException（"a RuntimeException counterpart of ExecutionException"、构造器语义）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/CompletableFuture/`（join 包装路径）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/CompletionException/`（含 serial）。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`CompletionExceptionTest.java`（PASS 32 断言）。

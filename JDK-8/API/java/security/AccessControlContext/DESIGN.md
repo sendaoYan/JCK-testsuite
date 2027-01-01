@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.AccessControlContext`。
-- JCK runtime-8b `api/java_security/AccessControlContext/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - getDomainCombiner 默认 null；2-arg 构造器传 null combiner 亦 null。

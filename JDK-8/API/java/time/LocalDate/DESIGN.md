@@ -20,7 +20,6 @@ LocalDateTime ldt = d.atTime(10, 15);
 
 ## 3. 开源代码实际用法调研
 - `~/git/jdk8u-dev/jdk/test/java/time/tck/java/time/TCKLocalDate.java`（of/plus/with/until 契约）。
-- `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_time`（LocalDate 边界矩阵）。
 - `~/git/jdk8u-dev/jdk/src/share/classes/java/time/LocalDate.java`（月末钳制、异常类型）。
 
 ## 4. 测试用例设计

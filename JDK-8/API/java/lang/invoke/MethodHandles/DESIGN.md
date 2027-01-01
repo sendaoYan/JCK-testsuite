@@ -20,7 +20,6 @@
 
 - Oracle Java SE 8 javadoc（java/lang/invoke/MethodHandles.html + Lookup）。
 - OpenJDK 8 `~/git/jdk8u-dev/jdk/src/share/classes/java/lang/invoke/MethodHandles.java`。
-- JCK runtime-8b `tests/api/java_lang/invoke/MethodHandles/`。
 
 ## 4. 测试用例设计（映射到 MethodHandlesTest.java）
 

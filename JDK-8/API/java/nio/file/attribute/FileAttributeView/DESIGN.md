@@ -17,7 +17,7 @@ OpenJDK 回归库与实现源码中的典型用法（自写措辞归纳，不拷
 - jdk/test/jdk/java/nio/file/attribute/* 各视图回归用例中的类型协作；
 - Files.getFileAttributeView 泛型边界设计（上界本接口）。
 
-版权红线：仅借鉴思路，代码自写；jck8b 严禁拷贝。
+版权红线：仅借鉴思路，代码自写。
 
 ## 4. 测试用例设计 + 自动化实现
 

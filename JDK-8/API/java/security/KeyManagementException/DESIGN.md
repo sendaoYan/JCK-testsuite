@@ -9,7 +9,6 @@ GeneralSecurityException 子类异常（serialVersionUID=947674216157062695）�
 ## 3. 参考来源
 - Oracle javadoc `java.security.KeyManagementException`（构造器/层级/抛出场景）。
 - OpenJDK `test/jdk/java/security/`（各引擎负例回归中该异常的真实抛出路径）。
-- JCK runtime-8b `api/java_security/`（异常构造矩阵与序列化稳定性）。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 构造矩阵：全构造器 + getMessage/getCause 精确往返；(Throwable) 单参时 message == cause.toString()、cause 为同一对象。

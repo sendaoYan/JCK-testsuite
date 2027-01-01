@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.Permission`。
-- JCK runtime-8b `api/java_security/Permission/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 构造器：null name 合法（getName()==null）；空 name 合法。

@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.Timestamp`。
-- JCK runtime-8b `api/java_security/Timestamp/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 构造器 null timestamp→NPE；null signerCertPath→NPE（两个 null 都拒绝）。

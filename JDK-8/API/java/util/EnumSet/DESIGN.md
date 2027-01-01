@@ -27,7 +27,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/EnumSet.html`：位向量实现、迭代序=声明序、null 拒绝。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/EnumSet.java`（工厂参数校验、
   range IAE、of 去重）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/EnumSet`。
 
 ## 4. 测试用例设计（映射到 EnumSetTest.java 方法）
 

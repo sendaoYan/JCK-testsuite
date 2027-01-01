@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.KeyStore.Builder`。
 - OpenJDK `test/jdk/java/security/KeyStore/Builder/`。
-- JCK runtime-8b `api/java_security/KeyStore/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 调用顺序契约：先 `getProtectionParameter` 后 `getKeyStore` → IllegalStateException("getKeyStore() must be called first")；getKeyStore 后保护参数与别名无关恒定。

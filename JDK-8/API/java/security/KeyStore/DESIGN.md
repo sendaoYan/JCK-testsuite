@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.KeyStore`（getInstance→KeyStoreException）。
 - OpenJDK `test/jdk/java/security/KeyStore/`。
-- JCK runtime-8b `api/java_security/KeyStore/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 工厂矩阵：bogus→KeyStoreException；null→NPE；null Provider/String→IAE；bogus provider→NoSuchProviderException。

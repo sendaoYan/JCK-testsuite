@@ -21,7 +21,6 @@
 - **Oracle Java SE 8 javadoc** `java/util/LinkedHashSet.html`：插入序、null 允许。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/LinkedHashSet.java`（构造器
   IAE/NPE、基于 LinkedHashMap 实现）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/LinkedHashSet`。
 
 ## 4. 测试用例设计（映射到 LinkedHashSetTest.java 方法）
 

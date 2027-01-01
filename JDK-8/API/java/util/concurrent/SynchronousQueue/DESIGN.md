@@ -20,7 +20,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/SynchronousQueue.html`）。
 - OpenJDK 8 `test/jdk/java/util/concurrent/` 与 JSR-166 TCK。
-- JCK runtime-8b `api/java_util_concurrent/SynchronousQueue`。
 - 本仓库双侧行为探针实测：untimed offer 与等待消费者的竞态窗口（须有界 yield 重试循环）、异常消息、drainTo(self)、序列化语义保持。
 
 ## 4. 测试用例设计（映射到 SynchronousQueueTest.java，共 88 断言）

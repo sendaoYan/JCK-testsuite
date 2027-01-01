@@ -25,7 +25,6 @@
   与普通 Map 的 equals 契约可能违背。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/IdentityHashMap.java`
   （containsValue 用 ==；remove(K,V)/replace(K,old,new) **未覆写**，走 Map 默认 equals）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/IdentityHashMap`。
 
 ## 4. 测试用例设计（映射到 IdentityHashMapTest.java 方法）
 

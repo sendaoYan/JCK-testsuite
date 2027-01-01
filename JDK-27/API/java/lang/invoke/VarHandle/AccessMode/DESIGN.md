@@ -35,4 +35,4 @@ if (vh.isAccessModeSupported(am)) ...
 - AccessMode 无 toDisplayName() 方法（javap 核实）；显示名即 Enum.toString()==name，方法名走 methodName()。
 
 ### 参考来源补充
-- Oracle javadoc java.lang.invoke.VarHandle.AccessMode；OpenJDK `src/java.base/share/classes/java/lang/invoke/VarHandle.java`（AccessMode 枚举声明序、methodName 实现）；JCK runtime-8b `tests/api/java_langinvoke`（枚举全集锁定思路），代码自写。
+- Oracle javadoc java.lang.invoke.VarHandle.AccessMode；OpenJDK `src/java.base/share/classes/java/lang/invoke/VarHandle.java`（AccessMode 枚举声明序、methodName 实现）。

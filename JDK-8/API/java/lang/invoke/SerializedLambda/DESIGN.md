@@ -18,7 +18,6 @@ sl.getImplMethodName(); sl.getCapturedArg(0);   // 反射捕获，不落盘
 - Oracle javadoc：`java.lang.invoke.SerializedLambda`
 - OpenJDK 源码：`src/java.base/share/classes/java/lang/invoke/SerializedLambda.java`
 - OpenJDK 回归：`~/git/jdk/test/jdk/java/lang/invoke/lambda/`（序列化用例划分，代码自写）
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/invoke`
 
 ## 4. 测试用例设计（`SerializedLambdaTest.java`）
 

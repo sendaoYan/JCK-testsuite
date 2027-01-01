@@ -22,7 +22,6 @@
   `AbstractMap.SimpleImmutableEntry`。
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/AbstractMap.java`
   （默认 `put` 抛 UOE；`SimpleEntry` 不判空、允许 null key/value；`SimpleImmutableEntry.setValue` 抛 UOE）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/AbstractMap`。
 
 ## 4. 测试用例设计（映射到 AbstractMapTest.java 方法）
 

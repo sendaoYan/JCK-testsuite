@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：Delayed（getDelay/compareTo 语义、与 DelayQueue 的关系）。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/DelayQueue/`（自定义 Delayed 驱动）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/DelayQueue/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`DelayedTest.java`（PASS 31 断言）。

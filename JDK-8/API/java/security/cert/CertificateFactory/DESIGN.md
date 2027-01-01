@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.cert.CertificateFactory`。
 - OpenJDK `test/jdk/java/security/cert/CertificateFactory/`。
-- JCK runtime-8b `api/java_security/cert/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 工厂矩阵：bogus→CertificateException；null→NPE；null Provider/String→IAE；bogus provider→NoSuchProviderException。

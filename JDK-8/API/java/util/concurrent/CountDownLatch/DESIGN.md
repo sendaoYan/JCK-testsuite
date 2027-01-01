@@ -16,7 +16,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/CountDownLatch.html`）。
 - OpenJDK `test/jdk/java/util/concurrent/`（CountDownLatch 回归）。
-- JCK runtime-8b `api/java_util_concurrent/CountDownLatch`。
 - 实测探针：temurin 8u372 与 temurin 27.0.1 双侧行为一致。
 
 ## 4. 测试用例设计（映射到 CountDownLatchTest.java，PASS 45 断言）

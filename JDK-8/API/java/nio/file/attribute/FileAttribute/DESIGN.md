@@ -18,7 +18,7 @@ OpenJDK 回归库与实现源码中的典型用法（自写措辞归纳，不拷
 - jdk/test/jdk/java/nio/file/Files/CreateFile.java 等：自定义 FileAttribute 传入路径；
 - sun.nio.fs.UnixFileSystemProvider.createFile：按 attr.name() 前缀分发、未知视图→UnsupportedOperationException。
 
-版权红线：仅借鉴思路，代码自写；jck8b 严禁拷贝。
+版权红线：仅借鉴思路，代码自写。
 
 ## 4. 测试用例设计 + 自动化实现
 

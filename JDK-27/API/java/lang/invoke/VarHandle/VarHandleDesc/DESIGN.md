@@ -38,4 +38,4 @@ vh.set(p, 8);
 - describeConstable().get() 的相等性是 VarHandleDesc 值语义（equals 覆写 final），而 VarHandle 本体无 equals——两者不可混用同一断言方式。
 
 ### 参考来源补充
-- Oracle javadoc java.lang.invoke.VarHandle.VarHandleDesc 与 java.lang.constant.DynamicConstantDesc；OpenJDK `src/java.base/share/classes/java/lang/invoke/VarHandle.java`（VarHandleDesc.toString/resolveConstantDesc 实现）；OpenJDK 回归 `test/jdk/java/lang/invoke/constant/`（condy 名义描述动态解析思路）；JCK runtime-8b `tests/api/java_langinvoke`（负例分段思路），代码自写。
+- Oracle javadoc java.lang.invoke.VarHandle.VarHandleDesc 与 java.lang.constant.DynamicConstantDesc；OpenJDK `src/java.base/share/classes/java/lang/invoke/VarHandle.java`（VarHandleDesc.toString/resolveConstantDesc 实现）；OpenJDK 回归 `test/jdk/java/lang/invoke/constant/`（condy 名义描述动态解析思路）。

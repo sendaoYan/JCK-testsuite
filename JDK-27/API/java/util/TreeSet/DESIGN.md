@@ -23,7 +23,6 @@
 
 - **Oracle javadoc** `java/util/TreeSet.html`（JDK-8 与 JDK-27）。
 - **OpenJDK 回归** `~/git/jdk8u-dev/jdk/test/java/util/TreeSet` + `~/git/jdk/test/jdk/java/util/TreeSet`。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/TreeSet`。
 
 ## 4. 测试用例设计（映射到 TreeSetTest.java 方法）
 

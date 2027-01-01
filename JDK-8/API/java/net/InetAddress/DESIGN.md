@@ -22,7 +22,6 @@
 
 - Oracle Java SE 8 javadoc（java/net/InetAddress.html）。
 - OpenJDK `~/git/jdk8u-dev/jdk/test/java/net/InetAddress/`（IPv4Formats、BadDottedIPAddress、GetLoopbackAddress、HashSpread）。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_net/InetAddressTest.java` + InetAddress/。
 
 ## 4. 测试用例设计（映射到 InetAddressTest.java）
 

@@ -29,9 +29,6 @@
   `KeySetRemove`(4286765)、`NullKeyAtResize`(7173432)、`OverrideIsEmpty`(8019381)、`ReplaceExisting`(8025173)、
   `SetValue`(4627516)、`ToString`(4189821)、`ToArray`(8336669)、`PutNullKey`(8046085)、`HashMapCloneLeak`(7042126)、
   `Bug8186171Test`(8186171)。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/HashMap`（26 文件 + `serial/`）：
-  边界值表驱动（`ConstrTests` 的 invalidCapacity/negInvalidLoad）、等价类矩阵（`ContainsKeyValueTests`）、
-  视图伞形套件（`EntrySetTests`/`KeySetTests`/`ValuesTests`、Iterator/Spliterator/Stream 通用套件）。
 
 ## 4. 测试用例设计（映射到 HashMapTest.java 方法）
 

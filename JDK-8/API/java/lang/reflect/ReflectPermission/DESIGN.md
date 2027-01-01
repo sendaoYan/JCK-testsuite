@@ -16,7 +16,6 @@
 - Oracle Java SE 8 javadoc（java/lang/reflect/ReflectPermission.html：目标名清单与继承说明）。
 - OpenJDK 8 源码 `~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/ReflectPermission.java`、`java/security/BasicPermission.java`（名字校验与 implies 实现）。
 - OpenJDK 8 回归 `~/git/jdk8u-dev/jdk/test/java/lang/reflect/`。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/reflect/ReflectPermission/`。
 
 ## 4. 测试用例设计（映射到 ReflectPermissionTest.java）
 

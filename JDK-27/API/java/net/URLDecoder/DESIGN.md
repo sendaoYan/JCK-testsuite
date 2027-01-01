@@ -17,7 +17,6 @@
 - Oracle Java SE 8 javadoc（java/net/URLDecoder.html）。
 - OpenJDK `~/git/jdk8u-dev/jdk/test/java/net/URLDecoder/`（URLDecoderArgs、B6463990、EncodeDecode）、
   `~/git/jdk8u-dev/jdk/test/java/net/URLEncoder/DecodeNonEncoded.java`。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_net/URLDecoder/`。
 
 ## 4. 测试用例设计（映射到 URLDecoderTest.java）
 

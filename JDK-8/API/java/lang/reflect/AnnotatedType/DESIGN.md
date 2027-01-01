@@ -13,7 +13,6 @@
 - Oracle javadoc（Java 8 `AnnotatedType`、`Class.getAnnotatedSuperclass/getAnnotatedInterfaces`、`Executable.getAnnotatedReceiverType`）：null 语义（Object 自身/接口/注解类型 → null superclass）。
 - OpenJDK 源码：`~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/AnnotatedType.java`、`sun/reflect/annotation/AnnotatedTypeFactory.java`。
 - OpenJDK 回归：`~/git/jdk/test/jdk/java/lang/annotation/typeUse/`、`~/git/jdk/test/jdk/java/lang/reflect/AnnotatedElement/`。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/annotation/`（类型注解边界用例）。
 
 ## 4. 测试用例设计 + 易错规范细节
 fixture：`@A(TYPE_USE, TYPE)`、`Super/SubAnno extends @A Super/SubPlain/SubGen extends ArrayList<@A String>`、接口族 `Iface1/Iface2/SubIface/ImplTwo implements @A Iface1, Iface2`、注解类型 `@AnnoDecl`、`enum Color`、`Receiver<T>` 泛型类。

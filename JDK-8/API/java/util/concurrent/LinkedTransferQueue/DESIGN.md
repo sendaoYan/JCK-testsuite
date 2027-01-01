@@ -21,7 +21,6 @@
 
 - Oracle Java SE 8 javadoc（`java/util/concurrent/LinkedTransferQueue.html`）与 `TransferQueue` 接口文档。
 - OpenJDK 8 `test/jdk/java/util/concurrent/` 与 JSR-166 TCK。
-- JCK runtime-8b `api/java_util_concurrent/LinkedTransferQueue`。
 - 本仓库双侧行为探针实测：hasWaitingConsumer 的注册竞态窗口、timed tryTransfer 超时后元素确实不驻留、序列化语义。
 
 ## 4. 测试用例设计（映射到 LinkedTransferQueueTest.java，共 121 断言）

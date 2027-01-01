@@ -17,7 +17,6 @@
 ## 3. 开源/源码实际用法调研
 
 - JDK 源码历史用例；OpenJDK 回归 `test/jdk/java/util/concurrent/atomic/AtomicReferenceFieldUpdaterTest.java`（含 CCE 弱类型契约）。
-- JCK runtime-8b `api/java_util_concurrent_atomic/AtomicReferenceFieldUpdater`。
 
 ## 4. 测试用例设计（映射到 AtomicReferenceFieldUpdaterTest.java）
 

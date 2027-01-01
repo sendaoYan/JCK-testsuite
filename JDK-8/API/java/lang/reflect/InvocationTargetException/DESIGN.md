@@ -16,7 +16,6 @@
 - Oracle Java SE 8 javadoc（java/lang/reflect/InvocationTargetException.html：构造器与 target 语义）。
 - OpenJDK 8 源码 `~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/InvocationTargetException.java`。
 - OpenJDK 8 回归 `~/git/jdk8u-dev/jdk/test/java/lang/reflect/`（Generics/exceptionCauseTest 同构场景）。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/reflect/InvocationTargetException/`。
 
 ## 4. 测试用例设计（映射到 InvocationTargetExceptionTest.java）
 

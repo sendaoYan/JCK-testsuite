@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.KeyStore.PrivateKeyEntry`。
 - OpenJDK `test/jdk/java/security/KeyStore/PrivateKeyEntry/`。
-- JCK runtime-8b `api/java_security/KeyStore/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 构造校验链（顺序敏感）：null key/chain → NPE("invalid null input")；零长链 → IAE("invalid zero-length input chain")；链含 null 元素 → NPE；证书 type 混合 → IAE("chain does not contain certificates of the same type")；私钥算法 ≠ chain[0] 公钥算法 → IAE("private key algorithm does not match…"）。

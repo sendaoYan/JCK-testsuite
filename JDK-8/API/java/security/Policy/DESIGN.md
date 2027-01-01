@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.Policy`。
-- JCK runtime-8b `api/java_security/Policy/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - UNSUPPORTED_EMPTY_COLLECTION：implies 任何权限 false；implies(null) NPE；elements 空；add → SecurityException；**JDK-8 上 isReadOnly()==false**（JDK-27 为 true，需分叉）。

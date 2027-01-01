@@ -17,7 +17,7 @@ OpenJDK 回归库与实现源码中的典型用法（自写措辞归纳，不拷
 - jdk/test/jdk/java/nio/file/attribute/UserPrincipalLookupService/Basic.java：正反例矩阵；
 - sun.nio.fs.UnixUserPrincipalLookupService：getpwnam/getgrnam 封装与异常映射。
 
-版权红线：仅借鉴思路，代码自写；jck8b 严禁拷贝。
+版权红线：仅借鉴思路，代码自写。
 
 ## 4. 测试用例设计 + 自动化实现
 

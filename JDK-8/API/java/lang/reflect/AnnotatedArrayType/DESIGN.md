@@ -13,7 +13,6 @@
 - Oracle javadoc（Java 8 `AnnotatedArrayType`、JLS 9.7.4 数组维度注解绑定规则）。
 - OpenJDK 源码：`~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/AnnotatedArrayType.java`、`sun/reflect/annotation/AnnotatedArrayTypeImpl.java`。
 - OpenJDK 回归：`~/git/jdk/test/jdk/java/lang/annotation/typeUse/`（数组维度用例）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/annotation/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 fixture：`@A/@B(TYPE_USE)`、8 种原生数组字段、`@A String[]`、`String @A [] @B []`、三层 `String @A [] @B [] @A []`、`List<@A String>[]`、`@B List<String>[]`、`String[][]`、方法 `int @A [] returnsAnnotatedArray()`/参数 `String @B []`。

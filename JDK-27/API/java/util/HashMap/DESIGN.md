@@ -31,9 +31,6 @@
   `KeySetRemove`(4286765)、`NullKeyAtResize`(7173432)、`OverrideIsEmpty`(8019381)、`ReplaceExisting`(8025173)、
   `SetValue`(4627516)、`ToString`(4189821)、`ToArray`(8336669)、`PutNullKey`(8046085)、`HashMapCloneLeak`(7042126)、
   `Bug8186171Test`(8186171)。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/HashMap`（26 文件 + `serial/`）：
-  边界值表驱动（`ConstrTests` 的 invalidCapacity/negInvalidLoad）、等价类矩阵（`ContainsKeyValueTests`）、
-  视图伞形套件（`EntrySetTests`/`KeySetTests`/`ValuesTests`、Iterator/Spliterator/Stream 通用套件）。
 - **JDK 源码实际用法**：`java.util.Collections` 包装类委托默认方法（`Collections.java` `getOrDefault`/`computeIfAbsent`/`merge`/
   `computeIfAbsent` 带 synchronized）——同步/不可变包装必须转发所有默认方法，否则绕过包装约束；`test/jdk/java/util/
   SequencedCollection/BasicMap.java` 对 `map.reversed()` 视图依次调 putIfAbsent/computeIfAbsent/merge 验证联动；

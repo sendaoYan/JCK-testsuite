@@ -25,7 +25,6 @@
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/Arrays.java`
   （`copyOfRange` 仅 from<0 或 from>length 抛 AIOOBE、from>to 抛 IAE，to>length 允许并补零；
   `sort(Object[])` 对非 Comparable 元素抛 CCE）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/Arrays`。
 
 ## 4. 测试用例设计（映射到 ArraysTest.java 方法）
 

@@ -31,7 +31,6 @@
 - **OpenJDK 源码** `~/git/jdk8u-dev/jdk/src/share/classes/java/util/Properties.java`
   （构造器不判空；`getProperty` 只认 String；`enumerate` 对非 String key 抛 CCE；`store0` 对非 String
   key/value 抛 CCE；`storeToXML` 经 `jdk.internal.util.xml.PropertiesDefaultHandler` 静默跳过非 String 条目）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/Properties`。
 
 ## 4. 测试用例设计（映射到 PropertiesTest.java 方法）
 

@@ -24,8 +24,6 @@
 
 - Oracle Java SE 8 javadoc（java/net/URI.html）。
 - OpenJDK `~/git/jdk8u-dev/jdk/test/java/net/URI/`（Test.java、RelativeEncoding.java、URItoURLTest.java）。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_net/URI/`（CtorTests、componentsTests、
-  rawTests、operationsTests、compareTests、equalsTests、createTests、serial）。
 
 ## 4. 测试用例设计（映射到 URITest.java）
 

@@ -8,7 +8,6 @@
 
 ## 3. 参考来源
 - javadoc `java.security.DigestOutputStream`。
-- JCK runtime-8b `api/java_security/DigestOutputStream/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 默认 on：write(byte[]) 累积；write(int) 逐字节累积。

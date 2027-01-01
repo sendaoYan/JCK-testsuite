@@ -13,7 +13,6 @@
 - Oracle javadoc（Java 8 `AnnotatedTypeVariable`、`TypeVariable.getAnnotatedBounds`、JLS 4.4/9.7.4）。
 - OpenJDK 源码：`~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/AnnotatedTypeVariable.java`、`TypeVariable.java`、`sun/reflect/annotation/TypeVariableImpl.java`。
 - OpenJDK 回归：`~/git/jdk/test/jdk/java/lang/annotation/typeUse/`（界注解用例）。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/annotation/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 fixture：`@A(TYPE_USE)`、`@Bound(TYPE_USE, TYPE_PARAMETER)`；`Holder<T>{T value; Holder(T); T get()}`、`AnnotatedUse<T>{@A T tagged}`、`Bounded<T extends @Bound Number & Comparable<T>>`、`Free<T>`；方法 `<T extends Number> typeVar`/`<T extends @Bound Number> annotatedBound`。

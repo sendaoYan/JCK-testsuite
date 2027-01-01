@@ -16,7 +16,7 @@ OpenJDK 回归库与实现源码中的典型用法（自写措辞归纳，不拷
 - jdk/test/jdk/java/nio/file/attribute/PosixFileAttributeView/Basic.java 的 setGroup 部分；
 - sun.nio.fs.UnixUserPrincipals$Group：与 User 类型不同、名字相同亦不等。
 
-版权红线：仅借鉴思路，代码自写；jck8b 严禁拷贝。
+版权红线：仅借鉴思路，代码自写。
 
 ## 4. 测试用例设计 + 自动化实现
 

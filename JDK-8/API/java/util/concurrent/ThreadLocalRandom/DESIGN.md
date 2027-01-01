@@ -16,7 +16,6 @@
 ## 3. 开源/源码实际用法调研
 
 - JDK 源码 `SplittableRandom`/并发集合随机化用例；OpenJDK 回归 `test/jdk/java/util/concurrent/ThreadLocalRandom/`（含 setSeed UOE 与 IAE 消息）。
-- JCK runtime-8b `api/java_util_concurrent/ThreadLocalRandom`。
 
 ## 4. 测试用例设计（映射到 ThreadLocalRandomTest.java）
 

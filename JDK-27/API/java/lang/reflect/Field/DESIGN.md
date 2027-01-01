@@ -21,7 +21,6 @@
 
 - Oracle Java SE 8 javadoc（java/lang/reflect/Field.html）。
 - OpenJDK 8 `~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/Field.java`。
-- JCK runtime-8b `tests/api/java_lang/reflect/Field/`。
 
 ## 4. 测试用例设计（映射到 FieldTest.java）
 

@@ -16,7 +16,6 @@
 - Oracle Java SE 8 javadoc（java/lang/reflect/InvocationHandler.html：args 无参为 null、装箱规则）。
 - OpenJDK 8 源码 `~/git/jdk8u-dev/jdk/src/share/classes/java/lang/reflect/InvocationHandler.java`。
 - OpenJDK 8 回归 `~/git/jdk8u-dev/jdk/test/java/lang/reflect/Proxy/`。
-- JCK runtime-8b `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_lang/reflect/Proxy/`。
 
 ## 4. 测试用例设计（映射到 InvocationHandlerTest.java）
 

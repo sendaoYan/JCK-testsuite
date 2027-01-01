@@ -25,7 +25,6 @@ boolean prime = n.isProbablePrime(50);                  // 素性测试
 ## 3. 开源代码实际用法调研
 来源（JDK 自带权威测试，未用 WebSearch，按回退规则标注）：
 - `~/git/jdk8u-dev/jdk/test/java/math/BigInteger/`（官方回归：divide/bit ops/modPow 边界）。
-- `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_math/BigInteger`（JCK 边界矩阵）。
 - `~/git/jdk8u-dev/jdk/src/share/classes/java/math/BigInteger.java`（异常契约：ArithmeticException/
   NumberFormatException/IllegalArgumentException 的精确类型）。
 

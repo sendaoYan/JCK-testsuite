@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.Security`。
 - OpenJDK `test/jdk/java/security/Security/`。
-- JCK runtime-8b `api/java_security/Security/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - getProviders() 非空；getProviders(String filter) 用 "MessageDigest.SHA-256"（跨 JDK 稳定，SHA256 别名在 JDK-8 缺失）；getProviders(Map filter) 用 "MessageDigest.SHA-256"/"Cipher.AES"。

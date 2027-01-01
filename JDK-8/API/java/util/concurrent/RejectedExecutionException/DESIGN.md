@@ -11,7 +11,6 @@
 ## 3. 参考来源
 - Oracle javadoc：RejectedExecutionException；ThreadPoolExecutor.AbortPolicy。
 - OpenJDK：`~/git/jdk8u-dev/jdk/test/java/util/concurrent/ThreadPoolExecutor/`（拒绝路径）；JDK-8065320 引入的消息格式。
-- JCK runtime-8b：`~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/concurrent/RejectedExecutionException/`（含 serial）。
 
 ## 4. 测试用例设计 + 易错规范细节
 实现：`RejectedExecutionExceptionTest.java`（PASS 28 断言）。

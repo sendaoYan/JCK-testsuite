@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.cert.CertPath`。
 - OpenJDK `test/jdk/java/security/cert/`。
-- JCK runtime-8b `api/java_security/cert/CertPath/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 抽象类层级；getType "X.509"；getCertificates 数量与元素。

@@ -26,7 +26,6 @@
 
 - **Oracle Java SE 8 javadoc** `java/util/LinkedList.html`。
 - **OpenJDK 回归** `~/git/jdk8u-dev/jdk/test/java/util/LinkedList`（`AddAll`、`Remove`、`ComodifiedRemove` 等）。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/LinkedList`。
 
 ## 4. 测试用例设计（映射到 LinkedListTest.java 方法）
 

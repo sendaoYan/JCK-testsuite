@@ -9,7 +9,6 @@
 ## 3. 参考来源
 - javadoc `java.security.Provider`。
 - OpenJDK `test/jdk/java/security/Provider/`。
-- JCK runtime-8b `api/java_security/Provider/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 抽象类 + extends Properties 层级；子类构造 + getName/getVersion/getInfo。

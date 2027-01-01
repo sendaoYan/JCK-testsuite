@@ -20,7 +20,6 @@
 
 - **Oracle javadoc** `java/util/PriorityQueue.html`（JDK-8 与 JDK-27）。
 - **OpenJDK 回归** `~/git/jdk8u-dev/jdk/test/java/util/PriorityQueue` + `~/git/jdk/test/jdk/java/util/PriorityQueue`。
-- **JCK runtime-8b** `~/JDK/testsuite/jck8b/JCK-runtime-8b/tests/api/java_util/PriorityQueue`。
 
 ## 4. 测试用例设计（映射到 PriorityQueueTest.java 方法）
 

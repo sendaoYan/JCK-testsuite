@@ -9,7 +9,6 @@ ProtectionParameter + Destroyable 实现：`getPassword()`、`destroy()`、`isDe
 ## 3. 参考来源
 - javadoc `java.security.KeyStore.PasswordProtection`。
 - OpenJDK `test/jdk/java/security/KeyStore/PasswordProtection/`。
-- JCK runtime-8b `api/java_security/KeyStore/`。
 
 ## 4. 测试用例设计 + 易错规范细节
 - 防御性拷贝：构造后改源数组不影响内部；`getPassword()` 返回内部数组（两次调用 `==`，读侧不拷贝——与 PasswordCallback 的克隆语义相反，易混）。
