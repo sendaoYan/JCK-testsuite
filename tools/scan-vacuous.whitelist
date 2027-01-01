@@ -1,0 +1,9 @@
+# scan-vacuous.sh 白名单：已知合法的 check(true, ...) 命中（人工核验过，非真空/静默 PASS）。
+# 每行一个子串；扫描器对 P0 capability-silent-pass 命中做 grep -vFf 过滤。
+# 机制说明：有些 check(true, "…unavailable/unsupported…") 出现在 catch 块内，是「预期异常已抛出」
+# 的合法标记（而非「环境缺能力→静默通过」）。把这类固定子串登记在此，门禁即可自动 PASS。
+#
+# 增删白名单必须：人工逐条核验 + 注明理由。
+
+# catch 块内「预期 HeadlessException 已抛出」标记（AccessibleAppletTest 黑盒测试）
+headless -> HeadlessException (accessible context unavailable)

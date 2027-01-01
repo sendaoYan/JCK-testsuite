@@ -30,3 +30,6 @@ work/
 
 # Oracle javadoc-derived PDFs (281MB, re-downloadable, no license header)
 spec-docs/pdf/
+
+# local editor config
+.vscode/
