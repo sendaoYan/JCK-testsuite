@@ -148,11 +148,13 @@ public class EventTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
-            Event e = new Event() { public EventRequest request() { return null; } public VirtualMachine virtualMachine() { return vm; } public String toString() { return "e"; } };
+            vm = launchTarget();
+            final VirtualMachine fvm = vm;
+            Event e = new Event() { public EventRequest request() { return null; } public VirtualMachine virtualMachine() { return fvm; } public String toString() { return "e"; } };
             check(e.request() == null, "request null in anon impl");
-            check(e.virtualMachine() == vm, "virtualMachine");
+            check(e.virtualMachine() == fvm, "virtualMachine");
 
         } finally { cleanup(vm); }
 

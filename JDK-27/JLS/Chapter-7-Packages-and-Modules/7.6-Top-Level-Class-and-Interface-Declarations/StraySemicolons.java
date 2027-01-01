@@ -16,8 +16,13 @@ public class StraySemicolons {
         // Stray ";" tokens at the type-declaration level are legal and have no
         // effect on the compilation unit: both top-level types still exist and
         // are independently instantiable.
-        check(new StraySemicolons() != null, "primary top-level type instantiable");
-        check(new AlsoHere() != null, "secondary top-level type instantiable");
+        StraySemicolons a = new StraySemicolons();
+        AlsoHere b = new AlsoHere();
+        Class<?> ca = a.getClass();
+        Class<?> cb = b.getClass();
+        check(ca != cb, "two distinct top-level types declared");
+        check("StraySemicolons".equals(ca.getSimpleName()), "primary top-level type named StraySemicolons");
+        check("AlsoHere".equals(cb.getSimpleName()), "secondary top-level type named AlsoHere");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

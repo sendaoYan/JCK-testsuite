@@ -77,13 +77,21 @@ public class AtomicReferenceArrayTest {
         int spins = 0;
         while (!a.weakCompareAndSet(0, "d", "e") && spins < 100_000) spins++;
         check("e".equals(a.get(0)), "weakCompareAndSet(index) eventually succeeds uncontended");
-        check(a.weakCompareAndSetPlain(0, "e", "f") && "f".equals(a.get(0)), "weakCompareAndSetPlain(index) success");
+        int tries = 0;
+        while (!a.weakCompareAndSetPlain(0, "e", "f") && ++tries < 1000) {}
+        check(tries < 1000 && "f".equals(a.get(0)), "weakCompareAndSetPlain(index) eventually succeeds");
         a.set(0, "x");
-        check(a.weakCompareAndSetVolatile(0, "x", "y") && "y".equals(a.get(0)), "weakCompareAndSetVolatile(index) success");
+        tries = 0;
+        while (!a.weakCompareAndSetVolatile(0, "x", "y") && ++tries < 1000) {}
+        check(tries < 1000 && "y".equals(a.get(0)), "weakCompareAndSetVolatile(index) eventually succeeds");
         a.set(0, "x");
-        check(a.weakCompareAndSetAcquire(0, "x", "z") && "z".equals(a.get(0)), "weakCompareAndSetAcquire(index) success");
+        tries = 0;
+        while (!a.weakCompareAndSetAcquire(0, "x", "z") && ++tries < 1000) {}
+        check(tries < 1000 && "z".equals(a.get(0)), "weakCompareAndSetAcquire(index) eventually succeeds");
         a.set(0, "x");
-        check(a.weakCompareAndSetRelease(0, "x", "w") && "w".equals(a.get(0)), "weakCompareAndSetRelease(index) success");
+        tries = 0;
+        while (!a.weakCompareAndSetRelease(0, "x", "w") && ++tries < 1000) {}
+        check(tries < 1000 && "w".equals(a.get(0)), "weakCompareAndSetRelease(index) eventually succeeds");
     }
 
     static void testUpdateAccessors() {

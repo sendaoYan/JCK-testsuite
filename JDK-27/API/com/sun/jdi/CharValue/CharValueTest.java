@@ -151,8 +151,9 @@ public class CharValueTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             CharValue v = vm.mirrorOf('x');
             check(v.value() == 'x', "value");
             check("char".equals(v.type().name()), "type name");

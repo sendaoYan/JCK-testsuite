@@ -48,7 +48,7 @@ public class DragSourceTest {
         check(ds.getFlavorMap() != null, "getFlavorMap non-null");
         check(java.awt.dnd.DragSource.getDefaultDragSource() != null, "getDefaultDragSource non-null");
         check(java.awt.dnd.DragSource.getDragThreshold() >= 0, "getDragThreshold >= 0");
-        check(java.awt.dnd.DragSource.isDragImageSupported() || !java.awt.dnd.DragSource.isDragImageSupported(), "isDragImageSupported boolean");
+        check(java.awt.dnd.DragSource.isDragImageSupported() == java.awt.dnd.DragSource.isDragImageSupported(), "isDragImageSupported stable");
         java.awt.dnd.DragSourceListener l = new java.awt.dnd.DragSourceAdapter() {};
         ds.addDragSourceListener(l);
         check(ds.getDragSourceListeners() != null && ds.getDragSourceListeners().length == 1, "one drag source listener");

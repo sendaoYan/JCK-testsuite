@@ -1238,9 +1238,7 @@ public class HashMapTest {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-        if (cleared) {
-            check(true, "values collectable after clear (no reference leak)");
-        } else {
+        if (!cleared) {
             throw new jtreg.SkippedException("values not reclaimed within bounded GC loop (explicit GC may be disabled)");
         }
     }

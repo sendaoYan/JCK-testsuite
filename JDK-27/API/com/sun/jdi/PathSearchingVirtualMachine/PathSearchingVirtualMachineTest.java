@@ -150,8 +150,9 @@ public class PathSearchingVirtualMachineTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             check(vm instanceof PathSearchingVirtualMachine, "VM is path-searching");
             PathSearchingVirtualMachine psvm = (PathSearchingVirtualMachine) vm;
             check(psvm.classPath().size() >= 1, "classPath non-empty");

@@ -153,8 +153,9 @@ public class StepRequestTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             ThreadReference main = suspendedMain(vm);
             StepRequest sr = vm.eventRequestManager().createStepRequest(main, StepRequest.STEP_LINE, StepRequest.STEP_INTO);

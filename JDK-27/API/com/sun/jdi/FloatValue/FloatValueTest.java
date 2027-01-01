@@ -151,8 +151,9 @@ public class FloatValueTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             FloatValue v = vm.mirrorOf(1.5f);
             check(v.value() == 1.5f, "value");
             check("float".equals(v.type().name()), "type name");

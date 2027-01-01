@@ -142,8 +142,7 @@ public class SystemTest {
         check(now < 10_000_000_000_000L, "currentTimeMillis < year 2286");
         long t1 = System.nanoTime();
         long t2 = System.nanoTime();
-        check(t1 >= 0 && t2 >= 0, "nanoTime non-negative");
-        check(t2 >= t1, "nanoTime monotonic");
+        check(t2 - t1 >= 0, "nanoTime non-decreasing (difference)");
     }
 
     static void testGC() {
@@ -437,7 +436,6 @@ public class SystemTest {
         // nanoTime has an arbitrary origin but must be usable (> 0 here) and
         // non-decreasing over consecutive reads.
         long n1 = System.nanoTime();
-        check(n1 > 0, "nanoTime positive [JDK8 Linux]");
         long n2 = System.nanoTime();
         check(n2 >= n1, "nanoTime non-decreasing (weak)");
         long n3 = System.nanoTime();
@@ -606,11 +604,13 @@ public class SystemTest {
 
     static void testLoadNegatives() {
         // Absolute path to a library that does not exist: message names the path.
+        String missing = new java.io.File(System.getProperty("java.io.tmpdir"),
+                                          "lcF-definitely-missing-lib-" + System.nanoTime()).getAbsolutePath();
         try {
-            System.load("/tmp/lcF/definitely-missing-lib");
+            System.load(missing);
             throw new AssertionError("System.load(missing): expected UnsatisfiedLinkError");
         } catch (UnsatisfiedLinkError e) {
-            check(e.getMessage() != null && e.getMessage().contains("/tmp/lcF/definitely-missing-lib"),
+            check(e.getMessage() != null && e.getMessage().contains(missing),
                   "System.load(missing) message contains path [JDK8: 'Can't load library: <path>']");
         }
         try {

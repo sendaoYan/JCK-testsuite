@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 3.8 / JLS 15.18.1: string concatenation converts each operand to
+ * @summary JLS 15.18.1: string concatenation converts each operand to
  *          a String (null becomes "null", primitives are widened) and appends
  *          the pieces in order. The compiler may implement + with
  *          StringBuilder.append (Java 8) or an invokedynamic bootstrap (Java

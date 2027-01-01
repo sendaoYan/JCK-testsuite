@@ -9,6 +9,7 @@
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.concurrent.TimeUnit;
 
 public class NoClassDefFoundErrorTest {
     static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
@@ -25,14 +26,15 @@ public class NoClassDefFoundErrorTest {
         Process p = new ProcessBuilder(cmd).directory(dir.toFile())
             .redirectErrorStream(true).start();
         String out = new String(p.getInputStream().readAllBytes());
-        if (p.waitFor() != 0) throw new AssertionError("javac failed: " + out);
+        if (!p.waitFor(30, TimeUnit.SECONDS)) { p.destroyForcibly(); throw new AssertionError("child did not exit"); }
+        if (p.exitValue() != 0) throw new AssertionError("javac failed: " + out);
     }
 
     static String run(Path dir, String mainClass) throws Exception {
         Process p = new ProcessBuilder(javaBin(), "-cp", dir.toString(), mainClass)
             .redirectErrorStream(true).start();
         String out = new String(p.getInputStream().readAllBytes());
-        p.waitFor();
+        if (!p.waitFor(30, TimeUnit.SECONDS)) { p.destroyForcibly(); throw new AssertionError("child did not exit"); }
         return out;
     }
 

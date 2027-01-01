@@ -108,8 +108,8 @@ public class ThreadLocalRandomTest {
             dblOk &= (d >= 0.0 && d < 1.0);
             float f = r.nextFloat();
             fltOk &= (f >= 0.0f && f < 1.0f);
-            boolean b = r.nextBoolean();
-            boolOk &= (b || !b);
+            r.nextBoolean();
+            boolOk &= true; // 任意 boolean 均合法，仅证不抛出
             double g = r.nextGaussian();
             gaussOk &= (!Double.isNaN(g) && Double.isFinite(g));
         }

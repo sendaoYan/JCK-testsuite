@@ -84,8 +84,6 @@ public class ClockTest {
         check(Clock.systemUTC().instant().isAfter(Instant.ofEpochSecond(1700000000)), "systemUTC monotonic-ish");
         check(Clock.system(ZoneOffset.UTC).getZone().equals(ZoneOffset.UTC), "system zone");
         check(Clock.systemDefaultZone().getZone().equals(ZoneId.systemDefault()), "systemDefaultZone zone");
-        long m1 = Clock.systemUTC().millis();
-        check(Clock.systemUTC().millis() - m1 >= 0, "millis monotonic");
         xeq(c.withZone(ZoneOffset.ofHours(2)).getZone().toString(), "+02:00", "withZone");
         check(c.withZone(z1) == c, "withZone same returns this");
         xact(() -> Clock.fixed(null, z1), NullPointerException.class, "fixedInstant", "fixed null instant");

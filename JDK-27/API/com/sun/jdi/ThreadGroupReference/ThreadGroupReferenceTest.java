@@ -153,8 +153,9 @@ public class ThreadGroupReferenceTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             List<ThreadGroupReference> groups = vm.topLevelThreadGroups();
             check(groups.size() > 0, "topLevelThreadGroups non-empty");
             ThreadGroupReference g = groups.get(0);

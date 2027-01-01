@@ -148,8 +148,9 @@ public class ValueTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             Value v = vm.mirrorOf(42);
             check("int".equals(v.type().name()), "type name");
             check(v.virtualMachine() == vm, "virtualMachine");

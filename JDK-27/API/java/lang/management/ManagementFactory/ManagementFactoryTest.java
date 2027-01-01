@@ -101,8 +101,8 @@ public class ManagementFactoryTest {
         check(tm.getTotalStartedThreadCount() >= 1, "total started >= 1");
         check(tm.getCurrentThreadCpuTime() >= -1, "current thread cpu time >= -1");
         check(tm.getCurrentThreadUserTime() >= -1, "current thread user time >= -1");
-        check(tm.isCurrentThreadCpuTimeSupported() || !tm.isCurrentThreadCpuTimeSupported(),
-                "cpu time support is boolean");
+        check(tm.isCurrentThreadCpuTimeSupported() == tm.isCurrentThreadCpuTimeSupported(),
+                "cpu time support stable");
     }
 
     static void testClassLoadingMXBean() {

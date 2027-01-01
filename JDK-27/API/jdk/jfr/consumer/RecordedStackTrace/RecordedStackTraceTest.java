@@ -58,7 +58,7 @@ public class RecordedStackTraceTest {
         RecordedStackTrace st = ev.getStackTrace();
         check(st != null, "stack trace present");
         check(st.getFrames() != null && st.getFrames().size() >= 1, "has frames");
-        check(st.isTruncated() || !st.isTruncated(), "isTruncated callable");
+        check(st.isTruncated() == st.isTruncated(), "isTruncated stable");
     }
 
     // ---- deepening: with/without stack trace settings matrix ----

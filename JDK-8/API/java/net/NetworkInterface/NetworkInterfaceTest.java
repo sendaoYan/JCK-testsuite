@@ -145,11 +145,11 @@ public class NetworkInterfaceTest {
             boolean p2p = ni.isPointToPoint();
             boolean virt = ni.isVirtual();
             boolean mc = ni.supportsMulticast();
-            check(up || !up, "isUp callable");
-            check(loop || !loop, "isLoopback callable");
-            check(p2p || !p2p, "isPointToPoint callable");
-            check(virt || !virt, "isVirtual callable");
-            check(mc || !mc, "supportsMulticast callable");
+            check(ni.isUp() == up, "isUp stable");
+            check(ni.isLoopback() == loop, "isLoopback stable");
+            check(ni.isPointToPoint() == p2p, "isPointToPoint stable");
+            check(ni.isVirtual() == virt, "isVirtual stable");
+            check(ni.supportsMulticast() == mc, "supportsMulticast stable");
             if (loop) loopbackCount++;
             count++;
         }

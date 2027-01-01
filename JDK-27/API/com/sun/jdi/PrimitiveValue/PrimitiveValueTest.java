@@ -155,8 +155,9 @@ public class PrimitiveValueTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             PrimitiveValue pv = vm.mirrorOf(123);
             check(pv.intValue() == 123, "intValue");
             check(pv.longValue() == 123L, "longValue");

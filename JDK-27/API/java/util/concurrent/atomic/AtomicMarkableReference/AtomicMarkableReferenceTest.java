@@ -58,8 +58,10 @@ public class AtomicMarkableReferenceTest {
         check(!ref.compareAndSet("done", "x", true, true), "compareAndSet wrong mark returns false");
         check("done".equals(ref.getReference()) && !ref.isMarked(), "wrong mark leaves state unchanged");
 
-        // weakCompareAndSet success
-        check(ref.weakCompareAndSet("done", "weak", false, true), "weakCompareAndSet success");
+        // weakCompareAndSet success (may fail spuriously, retry bounded)
+        int tries = 0;
+        while (!ref.weakCompareAndSet("done", "weak", false, true) && ++tries < 1000) {}
+        check(tries < 1000 && "weak".equals(ref.getReference()) && ref.isMarked(), "weakCompareAndSet eventually succeeds");
         check("weak".equals(ref.getReference()) && ref.isMarked(), "weakCompareAndSet applied");
         // weakCompareAndSet failure on stale reference
         check(!ref.weakCompareAndSet("done", "x", true, true), "weakCompareAndSet stale reference returns false");

@@ -46,13 +46,16 @@ public class HostnameVerifierTest {
         // set/get round trip with restore
         HostnameVerifier prev = HttpsURLConnection.getDefaultHostnameVerifier();
         HostnameVerifier mine = (h, s) -> h.endsWith(".example.com");
-        HttpsURLConnection.setDefaultHostnameVerifier(mine);
-        check(HttpsURLConnection.getDefaultHostnameVerifier() == mine, "setDefaultHostnameVerifier installed");
-        check(HttpsURLConnection.getDefaultHostnameVerifier().verify("a.example.com", null),
-                "installed verifier consulted");
-        check(!HttpsURLConnection.getDefaultHostnameVerifier().verify("a.example.org", null),
-                "installed verifier negative path");
-        HttpsURLConnection.setDefaultHostnameVerifier(prev);
+        try {
+            HttpsURLConnection.setDefaultHostnameVerifier(mine);
+            check(HttpsURLConnection.getDefaultHostnameVerifier() == mine, "setDefaultHostnameVerifier installed");
+            check(HttpsURLConnection.getDefaultHostnameVerifier().verify("a.example.com", null),
+                    "installed verifier consulted");
+            check(!HttpsURLConnection.getDefaultHostnameVerifier().verify("a.example.org", null),
+                    "installed verifier negative path");
+        } finally {
+            HttpsURLConnection.setDefaultHostnameVerifier(prev);
+        }
         check(HttpsURLConnection.getDefaultHostnameVerifier() == prev, "default verifier restored");
         check(expect(() -> { HttpsURLConnection.setDefaultHostnameVerifier(null); return "ok"; })
                 .equals("IllegalArgumentException"), "setDefaultHostnameVerifier(null) -> IllegalArgumentException");

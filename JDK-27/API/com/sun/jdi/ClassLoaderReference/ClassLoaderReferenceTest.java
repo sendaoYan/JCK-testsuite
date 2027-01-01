@@ -149,8 +149,9 @@ public class ClassLoaderReferenceTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             ClassLoaderReference cl = target.classLoader();
             check(cl != null, "non-null");

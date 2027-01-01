@@ -162,8 +162,9 @@ public class ObjectReferenceTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ObjectReference or = vm.mirrorOf("hello");
             check("java.lang.String".equals(or.referenceType().name()), "referenceType");
             check(or.uniqueID() > 0, "uniqueID");

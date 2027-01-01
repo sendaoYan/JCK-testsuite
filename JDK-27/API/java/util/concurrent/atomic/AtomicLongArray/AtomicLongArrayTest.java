@@ -85,13 +85,21 @@ public class AtomicLongArrayTest {
         int spins = 0;
         while (!a.weakCompareAndSet(0, 99L, 100L) && spins < 100_000) spins++;
         check(a.get(0) == 100L, "weakCompareAndSet(index) eventually succeeds uncontended");
-        check(a.weakCompareAndSetPlain(0, 100L, 101L) && a.get(0) == 101L, "weakCompareAndSetPlain(index) success");
+        int tries = 0;
+        while (!a.weakCompareAndSetPlain(0, 100L, 101L) && ++tries < 1000) {}
+        check(tries < 1000 && a.get(0) == 101L, "weakCompareAndSetPlain(index) eventually succeeds");
         a.set(0, 100L);
-        check(a.weakCompareAndSetVolatile(0, 100L, 102L) && a.get(0) == 102L, "weakCompareAndSetVolatile(index) success");
+        tries = 0;
+        while (!a.weakCompareAndSetVolatile(0, 100L, 102L) && ++tries < 1000) {}
+        check(tries < 1000 && a.get(0) == 102L, "weakCompareAndSetVolatile(index) eventually succeeds");
         a.set(0, 100L);
-        check(a.weakCompareAndSetAcquire(0, 100L, 103L) && a.get(0) == 103L, "weakCompareAndSetAcquire(index) success");
+        tries = 0;
+        while (!a.weakCompareAndSetAcquire(0, 100L, 103L) && ++tries < 1000) {}
+        check(tries < 1000 && a.get(0) == 103L, "weakCompareAndSetAcquire(index) eventually succeeds");
         a.set(0, 100L);
-        check(a.weakCompareAndSetRelease(0, 100L, 104L) && a.get(0) == 104L, "weakCompareAndSetRelease(index) success");
+        tries = 0;
+        while (!a.weakCompareAndSetRelease(0, 100L, 104L) && ++tries < 1000) {}
+        check(tries < 1000 && a.get(0) == 104L, "weakCompareAndSetRelease(index) eventually succeeds");
     }
 
     static void testUpdateAccessors() {

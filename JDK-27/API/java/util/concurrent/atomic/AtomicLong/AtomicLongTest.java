@@ -75,13 +75,21 @@ public class AtomicLongTest {
         int spins = 0;
         while (!a.weakCompareAndSet(99L, 100L) && spins < 100_000) spins++;
         check(a.get() == 100L, "weakCompareAndSet eventually succeeds uncontended");
-        check(a.weakCompareAndSetPlain(100L, 101L) && a.get() == 101L, "weakCompareAndSetPlain success");
+        int tries = 0;
+        while (!a.weakCompareAndSetPlain(100L, 101L) && ++tries < 1000) {}
+        check(tries < 1000 && a.get() == 101L, "weakCompareAndSetPlain eventually succeeds");
         a.set(100L);
-        check(a.weakCompareAndSetVolatile(100L, 102L) && a.get() == 102L, "weakCompareAndSetVolatile success");
+        tries = 0;
+        while (!a.weakCompareAndSetVolatile(100L, 102L) && ++tries < 1000) {}
+        check(tries < 1000 && a.get() == 102L, "weakCompareAndSetVolatile eventually succeeds");
         a.set(100L);
-        check(a.weakCompareAndSetAcquire(100L, 103L) && a.get() == 103L, "weakCompareAndSetAcquire success");
+        tries = 0;
+        while (!a.weakCompareAndSetAcquire(100L, 103L) && ++tries < 1000) {}
+        check(tries < 1000 && a.get() == 103L, "weakCompareAndSetAcquire eventually succeeds");
         a.set(100L);
-        check(a.weakCompareAndSetRelease(100L, 104L) && a.get() == 104L, "weakCompareAndSetRelease success");
+        tries = 0;
+        while (!a.weakCompareAndSetRelease(100L, 104L) && ++tries < 1000) {}
+        check(tries < 1000 && a.get() == 104L, "weakCompareAndSetRelease eventually succeeds");
     }
 
     static void testUpdateAndNumber() {

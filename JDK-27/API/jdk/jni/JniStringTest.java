@@ -33,10 +33,11 @@ public class JniStringTest {
 
     static boolean gccAvailable() {
         try {
-            Process p = new ProcessBuilder("gcc", "--version").start();
-            try { p.getInputStream().close(); } catch (Exception ignore) { }
+            Process p = new ProcessBuilder("gcc", "--version").redirectErrorStream(true).start();
             try { p.getOutputStream().close(); } catch (Exception ignore) { }
-            try { p.getErrorStream().close(); } catch (Exception ignore) { }
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[1024];
+            while (in.read(buf) != -1) { }
             return p.waitFor() == 0;
         } catch (Exception e) {
             return false;

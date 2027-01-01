@@ -130,7 +130,7 @@ public class RecordingFileTest {
             try { rf3.readEventTypes(); check(false, "readEventTypes after close should throw"); }
             catch (java.io.IOException expected) { check(true, "readEventTypes after close -> IOException"); }
             boolean more = rf3.hasMoreEvents(); // tolerated after close
-            check(!more || more, "hasMoreEvents after close tolerated");
+            check(rf3.hasMoreEvents() == more, "hasMoreEvents after close stable");
             rf3.close();
             check(true, "close idempotent");
         } finally {

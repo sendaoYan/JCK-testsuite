@@ -149,8 +149,9 @@ public class ThreadStartRequestTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ThreadStartRequest tsr = vm.eventRequestManager().createThreadStartRequest();
             tsr.addThreadFilter(vm.allThreads().get(0));
             tsr.addPlatformThreadsOnlyFilter();

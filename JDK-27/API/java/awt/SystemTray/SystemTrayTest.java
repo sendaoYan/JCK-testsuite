@@ -40,7 +40,7 @@ public class SystemTrayTest {
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() {
         boolean supported = SystemTray.isSupported();
-        check(supported || !supported, "isSupported returns a boolean");
+        check(SystemTray.isSupported() == supported, "isSupported stable");
 
         if (supported) {
             SystemTray tray = SystemTray.getSystemTray();

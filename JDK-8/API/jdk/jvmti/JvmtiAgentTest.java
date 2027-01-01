@@ -35,10 +35,11 @@ public class JvmtiAgentTest {
 
     static boolean gccAvailable() {
         try {
-            Process p = new ProcessBuilder("gcc", "--version").start();
-            try { p.getInputStream().close(); } catch (Exception ignore) { }
+            Process p = new ProcessBuilder("gcc", "--version").redirectErrorStream(true).start();
             try { p.getOutputStream().close(); } catch (Exception ignore) { }
-            try { p.getErrorStream().close(); } catch (Exception ignore) { }
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[1024];
+            while (in.read(buf) != -1) { }
             return p.waitFor() == 0;
         } catch (Exception e) {
             return false;
@@ -49,7 +50,28 @@ public class JvmtiAgentTest {
     // Embedded C agent (identical to jvmtiagent.c in this directory)
     // ------------------------------------------------------------------
     static final String AGENT_SRC =
-        "/* JVMTI agent: on-load lifecycle + core function observations. */\n" +
+        "/*\n" +
+        " * JVMTI agent: on-load lifecycle + core function observations.\n" +
+        " *\n" +
+        " * Loaded by a child JVM through -agentpath:<this.so>=<outfile>.  The agent\n" +
+        " * writes its observations to <outfile> as key=value lines (one per call):\n" +
+        " *\n" +
+        " *   version=<jint>            GetVersionNumber in the on-load phase\n" +
+        " *   onload=yes                Agent_OnLoad was entered and returned JNI_OK\n" +
+        " *   class.signature=...       GetClassSignature at the AgentProbe ClassPrepare\n" +
+        " *   class.status=<jint>       GetClassStatus at the AgentProbe ClassPrepare\n" +
+        " *   thread.name=...           GetThreadInfo on the current thread (live phase)\n" +
+        " *   thread.priority=<jint>    GetThreadInfo priority\n" +
+        " *   unload=yes                Agent_OnUnload was entered at VM shutdown\n" +
+        " *\n" +
+        " * GetCurrentThread / GetThreadInfo are deliberately called from the\n" +
+        " * ClassPrepare callback rather than Agent_OnLoad: the OnLoad phase runs\n" +
+        " * before the VM is \"live\", where GetCurrentThread reports WRONG_PHASE.\n" +
+        " *\n" +
+        " * Compiled at run time against the JDK under test's own jvmti.h; see\n" +
+        " * JvmtiAgentTest.java for the Java side.  C89/C99-portable, no JVM link\n" +
+        " * dependency (jvmti symbols resolve at load time).\n" +
+        " */\n" +
         "#include <jvmti.h>\n" +
         "#include <stdio.h>\n" +
         "#include <string.h>\n" +
@@ -70,6 +92,7 @@ public class JvmtiAgentTest {
         "    jthread current = NULL;\n" +
         "    jvmtiThreadInfo info;\n" +
         "    char number[64];\n" +
+        "    (void)env; (void)thread;\n" +
         "\n" +
         "    if ((*jvmti)->GetClassSignature(jvmti, klass, &signature, NULL)\n" +
         "            != JVMTI_ERROR_NONE) return;\n" +
@@ -91,6 +114,9 @@ public class JvmtiAgentTest {
         "            emit(\"thread.name\", info.name == NULL ? \"<null>\" : info.name);\n" +
         "            snprintf(number, sizeof number, \"%d\", (int)info.priority);\n" +
         "            emit(\"thread.priority\", number);\n" +
+        "            /* JVMTI requires the caller to Deallocate the name it allocated. */\n" +
+        "            if (info.name != NULL)\n" +
+        "                (*jvmti)->Deallocate(jvmti, (unsigned char*)info.name);\n" +
         "        }\n" +
         "    }\n" +
         "}\n" +
@@ -100,6 +126,7 @@ public class JvmtiAgentTest {
         "    jint version = 0;\n" +
         "    jvmtiEventCallbacks callbacks;\n" +
         "    char number[64];\n" +
+        "    (void)reserved;\n" +
         "\n" +
         "    if (options != NULL && options[0] != '\\0') {\n" +
         "        strncpy(g_outpath, options, sizeof g_outpath - 1);\n" +
@@ -126,6 +153,7 @@ public class JvmtiAgentTest {
         "}\n" +
         "\n" +
         "JNIEXPORT void JNICALL Agent_OnUnload(JavaVM* vm) {\n" +
+        "    (void)vm;\n" +
         "    emit(\"unload\", \"yes\");\n" +
         "}\n";
 

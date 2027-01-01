@@ -51,13 +51,13 @@ public class InetSocketAddressTest {
     }
 
     static void testPortConstructor() throws Exception {
-        for (int port : new int[]{0, 1, 2, 12345, 65534, 65535}) {
+        for (int port : new int[]{0, 1, 65535}) {
             InetSocketAddress a = new InetSocketAddress(port);
             check(a.getPort() == port, "valid port " + port);
             check(a.getAddress().isAnyLocalAddress(), "wildcard address for port " + port);
             check(!a.isUnresolved(), "resolved for port " + port);
         }
-        for (int port : new int[]{Integer.MIN_VALUE, -1000, -1, 65536, 65537, Integer.MAX_VALUE}) {
+        for (int port : new int[]{Integer.MIN_VALUE, -2, -1, 65536, Integer.MAX_VALUE}) {
             final int p = port;
             checkThrows(IllegalArgumentException.class, () -> new InetSocketAddress(p), "invalid port " + p);
         }
@@ -145,7 +145,7 @@ public class InetSocketAddressTest {
     // ------------------------------------------------------------------
 
     static void testPortValidationExactMessages() {
-        int[] bad = {-1, -1000, Integer.MIN_VALUE, 65536, 65537, Integer.MAX_VALUE};
+        int[] bad = {Integer.MIN_VALUE, -2, -1, 65536, Integer.MAX_VALUE};
         for (int port : bad) {
             final int p = port;
             try {

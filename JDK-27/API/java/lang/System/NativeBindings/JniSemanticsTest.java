@@ -39,10 +39,11 @@ public class JniSemanticsTest {
 
     static boolean gccAvailable() {
         try {
-            Process p = new ProcessBuilder("gcc", "--version").start();
-            try { p.getInputStream().close(); } catch (Exception ignore) { }
+            Process p = new ProcessBuilder("gcc", "--version").redirectErrorStream(true).start();
             try { p.getOutputStream().close(); } catch (Exception ignore) { }
-            try { p.getErrorStream().close(); } catch (Exception ignore) { }
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[1024];
+            while (in.read(buf) != -1) { }
             return p.waitFor() == 0;
         } catch (Exception e) {
             return false;
@@ -55,22 +56,25 @@ public class JniSemanticsTest {
     static final String C_SRC =
         "#include <jni.h>\n" +
         "#include <stdlib.h>\n" +
+        "#include <stdint.h>\n" +
         "\n" +
         "static JavaVM* g_vm = 0;\n" +
         "static jint g_onload = 0;\n" +
         "static jobject g_global = 0;\n" +
         "static jweak g_weak = 0;\n" +
         "\n" +
-        "static jint regMul(JNIEnv* env, jclass clz, jint a, jint b) {\n" +
+        "static jint JNICALL regMul(JNIEnv* env, jclass clz, jint a, jint b) {\n" +
+        "    (void)env; (void)clz;\n" +
         "    return a * b;\n" +
         "}\n" +
         "\n" +
         "/* Called by the VM during System.load; negotiates JNI 1.8 and\n" +
         "   registers one method dynamically, without Java_ name lookup. */\n" +
-        "JNIEXPORT jint JNI_OnLoad(JavaVM* vm, void* reserved) {\n" +
+        "JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* reserved) {\n" +
         "    JNIEnv* env;\n" +
         "    JNINativeMethod m[1];\n" +
         "    jclass clz;\n" +
+        "    (void)reserved;\n" +
         "    g_vm = vm;\n" +
         "    if ((*vm)->GetEnv(vm, (void**)&env, JNI_VERSION_1_8) != JNI_OK) return JNI_ERR;\n" +
         "    clz = (*env)->FindClass(env, \"JniSemanticsTest\");\n" +
@@ -84,25 +88,28 @@ public class JniSemanticsTest {
         "}\n" +
         "\n" +
         "/* ---- primitive round trips ---- */\n" +
-        "JNIEXPORT jint JNICALL Java_JniSemanticsTest_primAdd(JNIEnv* e, jclass c, jint a, jint b) { return a + b; }\n" +
-        "JNIEXPORT jlong JNICALL Java_JniSemanticsTest_primLong(JNIEnv* e, jclass c, jlong a) { return a; }\n" +
-        "JNIEXPORT jdouble JNICALL Java_JniSemanticsTest_primDouble(JNIEnv* e, jclass c, jdouble a) { return a * 2.0; }\n" +
-        "JNIEXPORT jboolean JNICALL Java_JniSemanticsTest_primBool(JNIEnv* e, jclass c, jboolean b) { return b == JNI_TRUE ? JNI_FALSE : JNI_TRUE; }\n" +
-        "JNIEXPORT jbyte JNICALL Java_JniSemanticsTest_primByte(JNIEnv* e, jclass c, jbyte b) { return b; }\n" +
-        "JNIEXPORT jshort JNICALL Java_JniSemanticsTest_primShort(JNIEnv* e, jclass c, jshort s) { return s; }\n" +
-        "JNIEXPORT jchar JNICALL Java_JniSemanticsTest_primChar(JNIEnv* e, jclass c, jchar ch) { return ch; }\n" +
-        "JNIEXPORT jfloat JNICALL Java_JniSemanticsTest_primFloat(JNIEnv* e, jclass c, jfloat f) { return f * 0.5f; }\n" +
+        "JNIEXPORT jint JNICALL Java_JniSemanticsTest_primAdd(JNIEnv* e, jclass c, jint a, jint b) { (void)e; (void)c; return a + b; }\n" +
+        "JNIEXPORT jlong JNICALL Java_JniSemanticsTest_primLong(JNIEnv* e, jclass c, jlong a) { (void)e; (void)c; return a; }\n" +
+        "JNIEXPORT jdouble JNICALL Java_JniSemanticsTest_primDouble(JNIEnv* e, jclass c, jdouble a) { (void)e; (void)c; return a * 2.0; }\n" +
+        "JNIEXPORT jboolean JNICALL Java_JniSemanticsTest_primBool(JNIEnv* e, jclass c, jboolean b) { (void)e; (void)c; return b == JNI_TRUE ? JNI_FALSE : JNI_TRUE; }\n" +
+        "JNIEXPORT jbyte JNICALL Java_JniSemanticsTest_primByte(JNIEnv* e, jclass c, jbyte b) { (void)e; (void)c; return b; }\n" +
+        "JNIEXPORT jshort JNICALL Java_JniSemanticsTest_primShort(JNIEnv* e, jclass c, jshort s) { (void)e; (void)c; return s; }\n" +
+        "JNIEXPORT jchar JNICALL Java_JniSemanticsTest_primChar(JNIEnv* e, jclass c, jchar ch) { (void)e; (void)c; return ch; }\n" +
+        "JNIEXPORT jfloat JNICALL Java_JniSemanticsTest_primFloat(JNIEnv* e, jclass c, jfloat f) { (void)e; (void)c; return f * 0.5f; }\n" +
         "\n" +
         "/* ---- strings (modified UTF-8) ---- */\n" +
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_utfLength(JNIEnv* e, jclass c, jstring s) {\n" +
+        "    (void)c;\n" +
         "    return (*e)->GetStringUTFLength(e, s);\n" +
         "}\n" +
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_utf16Length(JNIEnv* e, jclass c, jstring s) {\n" +
+        "    (void)c;\n" +
         "    return (*e)->GetStringLength(e, s);\n" +
         "}\n" +
         "JNIEXPORT jstring JNICALL Java_JniSemanticsTest_echoUtf(JNIEnv* e, jclass c, jstring s) {\n" +
         "    const char* u;\n" +
         "    jstring r;\n" +
+        "    (void)c;\n" +
         "    if (s == 0) return 0;\n" +
         "    u = (*e)->GetStringUTFChars(e, s, 0);\n" +
         "    if (u == 0) return 0;\n" +
@@ -116,6 +123,7 @@ public class JniSemanticsTest {
         "    jsize n = (*e)->GetArrayLength(e, a);\n" +
         "    jintArray r = (*e)->NewIntArray(e, n);\n" +
         "    jint* tmp;\n" +
+        "    (void)c;\n" +
         "    if (r == 0) return 0;\n" +
         "    if (n == 0) return r;\n" +
         "    tmp = (jint*)malloc((size_t)n * sizeof(jint));\n" +
@@ -129,6 +137,7 @@ public class JniSemanticsTest {
         "    jsize i;\n" +
         "    jsize n = (*e)->GetArrayLength(e, a);\n" +
         "    jint* p = (*e)->GetIntArrayElements(e, a, 0);\n" +
+        "    (void)c;\n" +
         "    if (p == 0) return;\n" +
         "    for (i = 0; i < n; i++) p[i] = p[i] + 1;\n" +
         "    (*e)->ReleaseIntArrayElements(e, a, p, 0);\n" +
@@ -136,11 +145,17 @@ public class JniSemanticsTest {
         "JNIEXPORT void JNICALL Java_JniSemanticsTest_setRange(JNIEnv* e, jclass c, jintArray a, jint start, jint len, jint val) {\n" +
         "    jint buf[16];\n" +
         "    jsize i;\n" +
+        "    (void)c;\n" +
+        "    /* len > 16 would overflow the fixed stack buffer, so it is rejected.\n" +
+        "       A negative len is deliberately forwarded to SetIntArrayRegion, which the\n" +
+        "       JNI spec requires to throw ArrayIndexOutOfBoundsException (asserted on\n" +
+        "       the Java side). */\n" +
         "    if (len > 16) return;\n" +
         "    for (i = 0; i < len; i++) buf[i] = val;\n" +
         "    (*e)->SetIntArrayRegion(e, a, start, len, buf);\n" +
         "}\n" +
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_arrayLen(JNIEnv* e, jclass c, jobject a) {\n" +
+        "    (void)c;\n" +
         "    return (*e)->GetArrayLength(e, a);\n" +
         "}\n" +
         "\n" +
@@ -148,53 +163,75 @@ public class JniSemanticsTest {
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_readX(JNIEnv* e, jclass c, jobject p) {\n" +
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jfieldID f = (*e)->GetFieldID(e, k, \"x\", \"I\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return 0; }\n" +
         "    return (*e)->GetIntField(e, p, f);\n" +
         "}\n" +
         "JNIEXPORT void JNICALL Java_JniSemanticsTest_writeX(JNIEnv* e, jclass c, jobject p, jint v) {\n" +
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jfieldID f = (*e)->GetFieldID(e, k, \"x\", \"I\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return; }\n" +
         "    (*e)->SetIntField(e, p, f, v);\n" +
         "}\n" +
         "JNIEXPORT jlong JNICALL Java_JniSemanticsTest_readStamp(JNIEnv* e, jclass c, jobject p) {\n" +
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jfieldID f = (*e)->GetFieldID(e, k, \"stamp\", \"J\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return 0; }\n" +
         "    return (*e)->GetLongField(e, p, f);\n" +
         "}\n" +
         "JNIEXPORT void JNICALL Java_JniSemanticsTest_writeStamp(JNIEnv* e, jclass c, jobject p, jlong v) {\n" +
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jfieldID f = (*e)->GetFieldID(e, k, \"stamp\", \"J\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return; }\n" +
         "    (*e)->SetLongField(e, p, f, v);\n" +
         "}\n" +
         "JNIEXPORT jboolean JNICALL Java_JniSemanticsTest_readSeen(JNIEnv* e, jclass c, jobject p) {\n" +
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jfieldID f = (*e)->GetFieldID(e, k, \"seen\", \"Z\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return JNI_FALSE; }\n" +
         "    return (*e)->GetBooleanField(e, p, f);\n" +
         "}\n" +
         "JNIEXPORT jdouble JNICALL Java_JniSemanticsTest_readWeight(JNIEnv* e, jclass c, jobject p) {\n" +
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jfieldID f = (*e)->GetFieldID(e, k, \"weight\", \"D\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return 0; }\n" +
         "    return (*e)->GetDoubleField(e, p, f);\n" +
         "}\n" +
         "JNIEXPORT jobject JNICALL Java_JniSemanticsTest_readTag(JNIEnv* e, jclass c, jobject p) {\n" +
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jfieldID f = (*e)->GetFieldID(e, k, \"tag\", \"Ljava/lang/String;\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return 0; }\n" +
         "    return (*e)->GetObjectField(e, p, f);\n" +
         "}\n" +
         "JNIEXPORT void JNICALL Java_JniSemanticsTest_writeTag(JNIEnv* e, jclass c, jobject p, jobject v) {\n" +
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jfieldID f = (*e)->GetFieldID(e, k, \"tag\", \"Ljava/lang/String;\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return; }\n" +
         "    (*e)->SetObjectField(e, p, f, v);\n" +
         "}\n" +
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_readCount(JNIEnv* e, jclass c, jclass k) {\n" +
         "    jfieldID f = (*e)->GetStaticFieldID(e, k, \"count\", \"I\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return 0; }\n" +
         "    return (*e)->GetStaticIntField(e, k, f);\n" +
         "}\n" +
         "JNIEXPORT void JNICALL Java_JniSemanticsTest_writeCount(JNIEnv* e, jclass c, jclass k, jint v) {\n" +
         "    jfieldID f = (*e)->GetStaticFieldID(e, k, \"count\", \"I\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return; }\n" +
         "    (*e)->SetStaticIntField(e, k, f, v);\n" +
         "}\n" +
         "JNIEXPORT jobject JNICALL Java_JniSemanticsTest_readNote(JNIEnv* e, jclass c, jclass k) {\n" +
         "    jfieldID f = (*e)->GetStaticFieldID(e, k, \"note\", \"Ljava/lang/String;\");\n" +
+        "    (void)c;\n" +
+        "    if (f == 0) { (*e)->ExceptionClear(e); return 0; }\n" +
         "    return (*e)->GetStaticObjectField(e, k, f);\n" +
         "}\n" +
         "/* GetFieldID failure: returns 0x3 when the field is missing, the pending\n" +
@@ -203,6 +240,7 @@ public class JniSemanticsTest {
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jfieldID f = (*e)->GetFieldID(e, k, \"noSuchFieldJck\", \"I\");\n" +
         "    jint pending = (*e)->ExceptionCheck(e) ? 1 : 0;\n" +
+        "    (void)c;\n" +
         "    if ((*e)->ExceptionCheck(e)) (*e)->ExceptionClear(e);\n" +
         "    return (f == 0 ? 2 : 0) | pending;\n" +
         "}\n" +
@@ -211,28 +249,38 @@ public class JniSemanticsTest {
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_callSum(JNIEnv* e, jclass c, jobject p, jint a, jint b) {\n" +
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jmethodID m = (*e)->GetMethodID(e, k, \"sum\", \"(II)I\");\n" +
+        "    (void)c;\n" +
+        "    if (m == 0) { (*e)->ExceptionClear(e); return 0; }\n" +
         "    return (*e)->CallIntMethod(e, p, m, a, b);\n" +
         "}\n" +
         "JNIEXPORT jstring JNICALL Java_JniSemanticsTest_callName(JNIEnv* e, jclass c, jobject p) {\n" +
         "    jclass k = (*e)->GetObjectClass(e, p);\n" +
         "    jmethodID m = (*e)->GetMethodID(e, k, \"name\", \"()Ljava/lang/String;\");\n" +
+        "    (void)c;\n" +
+        "    if (m == 0) { (*e)->ExceptionClear(e); return 0; }\n" +
         "    return (jstring)(*e)->CallObjectMethod(e, p, m);\n" +
         "}\n" +
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_callStaticMul(JNIEnv* e, jclass c, jclass k, jint a, jint b) {\n" +
         "    jmethodID m = (*e)->GetStaticMethodID(e, k, \"mul\", \"(II)I\");\n" +
+        "    (void)c;\n" +
+        "    if (m == 0) { (*e)->ExceptionClear(e); return 0; }\n" +
         "    return (*e)->CallStaticIntMethod(e, k, m, a, b);\n" +
         "}\n" +
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_callNonvirtualSum(JNIEnv* e, jclass c, jobject p, jclass k, jint a, jint b) {\n" +
         "    jmethodID m = (*e)->GetMethodID(e, k, \"sum\", \"(II)I\");\n" +
+        "    (void)c;\n" +
+        "    if (m == 0) { (*e)->ExceptionClear(e); return 0; }\n" +
         "    return (*e)->CallNonvirtualIntMethod(e, p, k, m, a, b);\n" +
         "}\n" +
         "JNIEXPORT jclass JNICALL Java_JniSemanticsTest_superclass(JNIEnv* e, jclass c, jclass k) {\n" +
+        "    (void)c;\n" +
         "    return (*e)->GetSuperclass(e, k);\n" +
         "}\n" +
         "/* JNI IsAssignableFrom(clazz1, clazz2) asks whether clazz1 objects can be\n" +
         "   stored in clazz2 variables, so the arguments are passed swapped with\n" +
         "   respect to the Java-facing (to, from) order. */\n" +
         "JNIEXPORT jboolean JNICALL Java_JniSemanticsTest_assignable(JNIEnv* e, jclass c, jclass to, jclass from) {\n" +
+        "    (void)c;\n" +
         "    return (*e)->IsAssignableFrom(e, from, to);\n" +
         "}\n" +
         "\n" +
@@ -240,8 +288,10 @@ public class JniSemanticsTest {
         "JNIEXPORT void JNICALL Java_JniSemanticsTest_throwIae(JNIEnv* e, jclass c, jstring msg) {\n" +
         "    jclass k = (*e)->FindClass(e, \"java/lang/IllegalArgumentException\");\n" +
         "    const char* m;\n" +
+        "    (void)c;\n" +
         "    if (k == 0) return;\n" +
         "    m = (*e)->GetStringUTFChars(e, msg, 0);\n" +
+        "    if (m == 0) return; /* OOM: pending exception propagates */\n" +
         "    (*e)->ThrowNew(e, k, m);\n" +
         "    (*e)->ReleaseStringUTFChars(e, msg, m);\n" +
         "}\n" +
@@ -250,6 +300,7 @@ public class JniSemanticsTest {
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_exceptionFlow(JNIEnv* e, jclass c) {\n" +
         "    jclass k = (*e)->FindClass(e, \"java/lang/IllegalStateException\");\n" +
         "    jint r;\n" +
+        "    (void)c;\n" +
         "    if (k == 0) return -1;\n" +
         "    (*e)->ThrowNew(e, k, \"jck\");\n" +
         "    r = ((*e)->ExceptionCheck(e) ? 2 : 0);\n" +
@@ -259,6 +310,7 @@ public class JniSemanticsTest {
         "}\n" +
         "JNIEXPORT jstring JNICALL Java_JniSemanticsTest_throwClearContinue(JNIEnv* e, jclass c) {\n" +
         "    jclass k = (*e)->FindClass(e, \"java/lang/UnsupportedOperationException\");\n" +
+        "    (void)c;\n" +
         "    if (k == 0) return 0;\n" +
         "    (*e)->ThrowNew(e, k, \"cleared\");\n" +
         "    (*e)->ExceptionClear(e);\n" +
@@ -267,44 +319,57 @@ public class JniSemanticsTest {
         "\n" +
         "/* ---- references ---- */\n" +
         "JNIEXPORT void JNICALL Java_JniSemanticsTest_keepGlobal(JNIEnv* e, jclass c, jobject o) {\n" +
+        "    (void)c;\n" +
         "    if (g_global != 0) (*e)->DeleteGlobalRef(e, g_global);\n" +
         "    g_global = (*e)->NewGlobalRef(e, o);\n" +
         "}\n" +
         "JNIEXPORT jobject JNICALL Java_JniSemanticsTest_readGlobal(JNIEnv* e, jclass c) {\n" +
+        "    (void)e; (void)c;\n" +
         "    return g_global;\n" +
         "}\n" +
         "JNIEXPORT void JNICALL Java_JniSemanticsTest_makeWeak(JNIEnv* e, jclass c, jobject o) {\n" +
+        "    (void)c;\n" +
         "    if (g_weak != 0) (*e)->DeleteWeakGlobalRef(e, g_weak);\n" +
         "    g_weak = (*e)->NewWeakGlobalRef(e, o);\n" +
         "}\n" +
         "JNIEXPORT jobject JNICALL Java_JniSemanticsTest_readWeak(JNIEnv* e, jclass c) {\n" +
+        "    (void)e; (void)c;\n" +
         "    return g_weak;\n" +
         "}\n" +
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_pushPopFrame(JNIEnv* e, jclass c) {\n" +
+        "    (void)c;\n" +
         "    if ((*e)->PushLocalFrame(e, 16) != 0) return -1;\n" +
         "    (*e)->NewStringUTF(e, \"frame-local\");\n" +
         "    return ((*e)->PopLocalFrame(e, 0) == 0) ? 0 : 1;\n" +
         "}\n" +
         "JNIEXPORT jobject JNICALL Java_JniSemanticsTest_frameCarry(JNIEnv* e, jclass c, jobject o) {\n" +
+        "    (void)c;\n" +
         "    if ((*e)->PushLocalFrame(e, 16) != 0) return 0;\n" +
         "    return (*e)->PopLocalFrame(e, o);\n" +
         "}\n" +
         "\n" +
         "/* ---- VM and registration management ---- */\n" +
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_onloadVersion(JNIEnv* e, jclass c) {\n" +
+        "    (void)e; (void)c;\n" +
         "    return g_onload;\n" +
         "}\n" +
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_envVersion(JNIEnv* e, jclass c) {\n" +
+        "    (void)c;\n" +
         "    return (*e)->GetVersion(e);\n" +
         "}\n" +
         "JNIEXPORT jint JNICALL Java_JniSemanticsTest_getVm(JNIEnv* e, jclass c, jlongArray out) {\n" +
         "    JavaVM* vm = 0;\n" +
         "    jint rc = (*e)->GetJavaVM(e, &vm);\n" +
-        "    if (rc == 0 && out != 0 && (*e)->GetArrayLength(e, out) >= 1)\n" +
-        "        (*e)->SetLongArrayRegion(e, out, 0, 1, (const jlong*)&vm);\n" +
+        "    jlong addr;\n" +
+        "    (void)c;\n" +
+        "    if (rc == 0 && out != 0 && (*e)->GetArrayLength(e, out) >= 1) {\n" +
+        "        addr = (jlong)(uintptr_t)vm;\n" +
+        "        (*e)->SetLongArrayRegion(e, out, 0, 1, &addr);\n" +
+        "    }\n" +
         "    return rc;\n" +
         "}\n" +
         "JNIEXPORT void JNICALL Java_JniSemanticsTest_unregisterAll(JNIEnv* e, jclass c) {\n" +
+        "    (void)c;\n" +
         "    (*e)->UnregisterNatives(e, c);\n" +
         "}\n";
 

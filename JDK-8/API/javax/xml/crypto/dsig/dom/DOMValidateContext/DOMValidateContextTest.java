@@ -138,7 +138,7 @@ public class DOMValidateContextTest {
         vc.put("k", "v");
         check("v".equals(vc.get("k")), "put/get round-trip");
         check(vc.get("missing") == null, "missing mapping null");
-        check(!vc.iterator().hasNext() || vc.iterator().hasNext(), "id iterator accessible");
+        check(vc.iterator().hasNext() == vc.iterator().hasNext(), "id iterator stable");
 
         // --- dual delivery channels: selector vs context key, both validate a real signature ---
         Document sd = signedDoc(kp);

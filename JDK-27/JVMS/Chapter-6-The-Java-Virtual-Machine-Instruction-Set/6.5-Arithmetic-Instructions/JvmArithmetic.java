@@ -1,6 +1,7 @@
 /*
  * @test
- * @summary JVMS 6.3: arithmetic on the JVM.  Integer and long arithmetic are
+ * @summary JVMS 6.5: arithmetic instructions (iadd, ladd, fadd, dadd, idiv,
+ *          ldiv, fdiv, ddiv, irem, lrem).  Integer and long arithmetic are
  *          two's-complement and wrap on overflow; floating-point arithmetic
  *          follows IEEE 754, producing Infinity and NaN and distinguishing
  *          positive and negative zero.

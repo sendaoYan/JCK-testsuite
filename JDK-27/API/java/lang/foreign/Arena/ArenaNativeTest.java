@@ -21,10 +21,11 @@ public class ArenaNativeTest {
 
     static boolean gccAvailable() {
         try {
-            Process p = new ProcessBuilder("gcc", "--version").start();
-            try { p.getInputStream().close(); } catch (Exception ignore) { }
+            Process p = new ProcessBuilder("gcc", "--version").redirectErrorStream(true).start();
             try { p.getOutputStream().close(); } catch (Exception ignore) { }
-            try { p.getErrorStream().close(); } catch (Exception ignore) { }
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[1024];
+            while (in.read(buf) != -1) { }
             return p.waitFor() == 0;
         } catch (Exception e) {
             return false;
@@ -37,11 +38,21 @@ public class ArenaNativeTest {
             """;
 
     static Path so;
+    static Path scratchDir;
+
+    static void deleteTree(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder()).forEach(f -> {
+                try { Files.delete(f); } catch (Exception ignore) { }
+            });
+        } catch (Exception ignore) { }
+    }
 
     static void compileLib() throws Exception {
-        Path dir = Paths.get(System.getProperty("user.dir"));
-        Path src = dir.resolve("ArenaNativeTest_jckffm.c");
-        so = dir.resolve("libArenaNativeTest_jckffm.so");
+        scratchDir = Files.createTempDirectory("jck-arena");
+        Path src = scratchDir.resolve("ArenaNativeTest_jckffm.c");
+        so = scratchDir.resolve("libArenaNativeTest_jckffm.so");
         Files.writeString(src, C_SRC);
         Process p = new ProcessBuilder("gcc", "-shared", "-fPIC",
                 "-o", so.toString(), src.toString()).inheritIO().start();
@@ -204,16 +215,20 @@ public class ArenaNativeTest {
         if (!gccAvailable()) {
             throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
         }
-        compileLib();
-        System.load(so.toString());
-        link();
-        testCrossLanguageExchange();
-        testConfinedCloseKillsForNative();
-        testConfinedWrongThread();
-        testSharedCrossThreadNative();
-        testGlobalAndAuto();
-        testAlignmentHonored();
-        testLibraryLookupLifetime();
-        System.out.println("PASS (" + passed + " assertions)");
+        try {
+            compileLib();
+            System.load(so.toString());
+            link();
+            testCrossLanguageExchange();
+            testConfinedCloseKillsForNative();
+            testConfinedWrongThread();
+            testSharedCrossThreadNative();
+            testGlobalAndAuto();
+            testAlignmentHonored();
+            testLibraryLookupLifetime();
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(scratchDir);
+        }
     }
 }

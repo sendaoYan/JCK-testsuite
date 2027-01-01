@@ -86,13 +86,21 @@ public class AtomicIntegerArrayTest {
         int spins = 0;
         while (!a.weakCompareAndSet(0, 99, 100) && spins < 100_000) spins++;
         check(a.get(0) == 100, "weakCompareAndSet(index) eventually succeeds uncontended");
-        check(a.weakCompareAndSetPlain(0, 100, 101) && a.get(0) == 101, "weakCompareAndSetPlain(index) success");
+        int tries = 0;
+        while (!a.weakCompareAndSetPlain(0, 100, 101) && ++tries < 1000) {}
+        check(tries < 1000 && a.get(0) == 101, "weakCompareAndSetPlain(index) eventually succeeds");
         a.set(0, 100);
-        check(a.weakCompareAndSetVolatile(0, 100, 102) && a.get(0) == 102, "weakCompareAndSetVolatile(index) success");
+        tries = 0;
+        while (!a.weakCompareAndSetVolatile(0, 100, 102) && ++tries < 1000) {}
+        check(tries < 1000 && a.get(0) == 102, "weakCompareAndSetVolatile(index) eventually succeeds");
         a.set(0, 100);
-        check(a.weakCompareAndSetAcquire(0, 100, 103) && a.get(0) == 103, "weakCompareAndSetAcquire(index) success");
+        tries = 0;
+        while (!a.weakCompareAndSetAcquire(0, 100, 103) && ++tries < 1000) {}
+        check(tries < 1000 && a.get(0) == 103, "weakCompareAndSetAcquire(index) eventually succeeds");
         a.set(0, 100);
-        check(a.weakCompareAndSetRelease(0, 100, 104) && a.get(0) == 104, "weakCompareAndSetRelease(index) success");
+        tries = 0;
+        while (!a.weakCompareAndSetRelease(0, 100, 104) && ++tries < 1000) {}
+        check(tries < 1000 && a.get(0) == 104, "weakCompareAndSetRelease(index) eventually succeeds");
     }
 
     static void testUpdateAccessors() {

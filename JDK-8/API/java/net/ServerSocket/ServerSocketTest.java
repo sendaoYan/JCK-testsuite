@@ -288,8 +288,8 @@ public class ServerSocketTest {
             // REUSEADDR before bind: Linux default reads true, Windows reads
             // false; the value is platform-specific, so only assert readability.
             boolean reuseDefault = ss.getReuseAddress();
-            check(reuseDefault || !reuseDefault,
-                    "default REUSEADDR readable before bind (value platform-dependent: " + reuseDefault + ")");
+            check(ss.getReuseAddress() == reuseDefault,
+                    "default REUSEADDR stable before bind");
             ss.setReuseAddress(true);
             check(ss.getReuseAddress(), "REUSEADDR round trip true");
             ss.setReuseAddress(false);

@@ -152,8 +152,9 @@ public class WatchpointRequestTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             Field f = target.fieldByName("VALUE");
             WatchpointRequest wr = vm.eventRequestManager().createModificationWatchpointRequest(f);

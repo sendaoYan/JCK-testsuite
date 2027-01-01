@@ -44,7 +44,7 @@ public class EventTest {
         e.message = "hello";
         e.count = 42;
         e.end();
-        check(e.shouldCommit() || !e.shouldCommit(), "shouldCommit callable");
+        check(e.shouldCommit() == e.shouldCommit(), "shouldCommit stable");
         e.commit();
         check(true, "committed without exception");
         check(TestEvent.class.getAnnotation(Name.class) != null, "Name annotation present");

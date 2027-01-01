@@ -52,9 +52,12 @@ public class RepaintManagerTest {
         check(original == RepaintManager.currentManager((javax.swing.JComponent) probe),
                 "currentManager(Component) and (JComponent) agree");
         RepaintManager custom = new RepaintManager();
-        RepaintManager.setCurrentManager(custom);
-        check(RepaintManager.currentManager(probe) == custom, "setCurrentManager visible via currentManager");
-        RepaintManager.setCurrentManager(original);
+        try {
+            RepaintManager.setCurrentManager(custom);
+            check(RepaintManager.currentManager(probe) == custom, "setCurrentManager visible via currentManager");
+        } finally {
+            RepaintManager.setCurrentManager(original);
+        }
         check(RepaintManager.currentManager(probe) == original, "currentManager restored");
     }
 

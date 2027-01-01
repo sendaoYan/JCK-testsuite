@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 4.1: class file version -- magic 0xCAFEBABE, supported major/minor range (major 52 accepted, too-high/too-low rejected with UnsupportedClassVersionError, nonzero minor for major<56 rejected)
+ * @summary JVMS 4.1: class file version -- magic 0xCAFEBABE, supported major/minor range (major 52 accepted, too-high/too-low rejected with UnsupportedClassVersionError, nonzero minor for major 46..52 rejected)
  * @run main ClassVersionTest
  */
 
@@ -75,7 +75,9 @@ public class ClassVersionTest {
         Throwable t2 = loadError("V", versionOnly(44, 0));
         check(t2 instanceof UnsupportedClassVersionError, "major 44 -> UnsupportedClassVersionError: " + t2);
 
-        // For a class file with major_version in 45..55, minor_version must be 0.
+        // For a class file with major_version 46..52 (JDK 8 supports 45.0 through
+        // 52.0), minor_version must be 0. Only major 45 is the historical
+        // exception: it allows any minor_version 0..65535 (45.0..45.65535).
         Throwable t3 = loadError("V", versionOnly(52, 1));
         check(t3 instanceof UnsupportedClassVersionError, "nonzero minor for major 52 -> UnsupportedClassVersionError: " + t3);
 

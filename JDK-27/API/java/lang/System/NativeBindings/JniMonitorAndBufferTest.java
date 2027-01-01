@@ -38,10 +38,11 @@ public class JniMonitorAndBufferTest {
 
     static boolean gccAvailable() {
         try {
-            Process p = new ProcessBuilder("gcc", "--version").start();
-            try { p.getInputStream().close(); } catch (Exception ignore) { }
+            Process p = new ProcessBuilder("gcc", "--version").redirectErrorStream(true).start();
             try { p.getOutputStream().close(); } catch (Exception ignore) { }
-            try { p.getErrorStream().close(); } catch (Exception ignore) { }
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[1024];
+            while (in.read(buf) != -1) { }
             return p.waitFor() == 0;
         } catch (Exception e) {
             return false;
@@ -64,12 +65,14 @@ public class JniMonitorAndBufferTest {
         "/* ---- monitor operations (JNI spec \"Monitor Operations\") ---- */\n" +
         "\n" +
         "JNIEXPORT jint JNICALL Java_JniMonitorAndBufferTest_monitorEnterExit(JNIEnv* e, jclass c, jobject o) {\n" +
+        "    (void)c;\n" +
         "    if ((*e)->MonitorEnter(e, o) != 0) return -1;\n" +
         "    if ((*e)->MonitorExit(e, o) != 0) return -2;\n" +
         "    return 0;\n" +
         "}\n" +
         "\n" +
         "JNIEXPORT jint JNICALL Java_JniMonitorAndBufferTest_monitorEnterTwiceExitOnce(JNIEnv* e, jclass c, jobject o) {\n" +
+        "    (void)c;\n" +
         "    if ((*e)->MonitorEnter(e, o) != 0) return -1;\n" +
         "    if ((*e)->MonitorEnter(e, o) != 0) return -2;\n" +
         "    if ((*e)->MonitorExit(e, o) != 0) return -3;\n" +
@@ -77,10 +80,12 @@ public class JniMonitorAndBufferTest {
         "}\n" +
         "\n" +
         "JNIEXPORT jint JNICALL Java_JniMonitorAndBufferTest_monitorExitOnce(JNIEnv* e, jclass c, jobject o) {\n" +
+        "    (void)c;\n" +
         "    return (*e)->MonitorExit(e, o);\n" +
         "}\n" +
         "\n" +
         "JNIEXPORT jint JNICALL Java_JniMonitorAndBufferTest_monitorEnterNull(JNIEnv* e, jclass c) {\n" +
+        "    (void)c;\n" +
         "    (*e)->MonitorEnter(e, 0); /* NULL object */\n" +
         "    {\n" +
         "        jint pending = (*e)->ExceptionCheck(e) ? 1 : 0;\n" +
@@ -95,23 +100,30 @@ public class JniMonitorAndBufferTest {
         "    jclass k = (*e)->FindClass(e, \"JniMonitorAndBufferTest\");\n" +
         "    jmethodID signal;\n" +
         "    jmethodID await;\n" +
-        "    if (k == 0) return;\n" +
+        "    (void)c;\n" +
+        "    if (k == 0) { (*e)->ExceptionClear(e); return; }\n" +
         "    signal = (*e)->GetStaticMethodID(e, k, \"signalEntered\", \"(Ljava/util/concurrent/CountDownLatch;)V\");\n" +
         "    await  = (*e)->GetStaticMethodID(e, k, \"awaitRelease\", \"(Ljava/util/concurrent/CountDownLatch;)V\");\n" +
-        "    if (signal == 0 || await == 0) return;\n" +
+        "    if (signal == 0 || await == 0) { (*e)->ExceptionClear(e); return; }\n" +
         "    if ((*e)->MonitorEnter(e, o) != 0) return;\n" +
+        "    /* CallStaticVoidMethod may leave a pending exception; check and clear after\n" +
+        "       each callback so the monitor is always released. */\n" +
         "    (*e)->CallStaticVoidMethod(e, k, signal, entered);\n" +
+        "    if ((*e)->ExceptionCheck(e)) (*e)->ExceptionClear(e);\n" +
         "    (*e)->CallStaticVoidMethod(e, k, await, release);\n" +
+        "    if ((*e)->ExceptionCheck(e)) (*e)->ExceptionClear(e);\n" +
         "    (*e)->MonitorExit(e, o);\n" +
         "}\n" +
         "\n" +
         "/* ---- NIO direct buffers (JNI spec \"NIO Support\") ---- */\n" +
         "\n" +
         "JNIEXPORT jlong JNICALL Java_JniMonitorAndBufferTest_directBufferCapacity(JNIEnv* e, jclass c, jobject buf) {\n" +
+        "    (void)c;\n" +
         "    return (jlong)(*e)->GetDirectBufferCapacity(e, buf);\n" +
         "}\n" +
         "\n" +
         "JNIEXPORT jlong JNICALL Java_JniMonitorAndBufferTest_directBufferAddress(JNIEnv* e, jclass c, jobject buf) {\n" +
+        "    (void)c;\n" +
         "    return (jlong)(intptr_t)(*e)->GetDirectBufferAddress(e, buf);\n" +
         "}\n" +
         "\n" +
@@ -120,35 +132,53 @@ public class JniMonitorAndBufferTest {
         "   deliberately NOT probed with NULL here because that path dereferences the\n" +
         "   handle and crashes the VM - a documented do-not-call. */\n" +
         "JNIEXPORT jlong JNICALL Java_JniMonitorAndBufferTest_directBufferCapacityNull(JNIEnv* e, jclass c) {\n" +
+        "    (void)c;\n" +
         "    return (jlong)(*e)->GetDirectBufferCapacity(e, 0);\n" +
         "}\n" +
         "\n" +
         "/* Wraps freshly malloc'd memory into a direct ByteBuffer with a known byte\n" +
-        "   pattern (byte i == i % 251). */\n" +
+        "   pattern (byte i == i % 251).  The caller frees the block via\n" +
+        "   freeDirectByteBuffer once the ByteBuffer is no longer needed. */\n" +
         "JNIEXPORT jobject JNICALL Java_JniMonitorAndBufferTest_newDirectByteBuffer(JNIEnv* e, jclass c, jint cap) {\n" +
-        "    unsigned char* buf = (unsigned char*)malloc((size_t)cap);\n" +
+        "    unsigned char* buf;\n" +
         "    jint i;\n" +
+        "    (void)c;\n" +
+        "    if (cap <= 0) return 0; /* reject non-positive capacity (avoids size_t wrap) */\n" +
+        "    buf = (unsigned char*)malloc((size_t)cap);\n" +
         "    if (buf == 0) return 0;\n" +
         "    for (i = 0; i < cap; i++) buf[i] = (unsigned char)(i % 251);\n" +
         "    return (*e)->NewDirectByteBuffer(e, buf, (jlong)cap);\n" +
         "}\n" +
         "\n" +
+        "/* Releases the malloc'd block behind a buffer returned by newDirectByteBuffer. */\n" +
+        "JNIEXPORT void JNICALL Java_JniMonitorAndBufferTest_freeDirectByteBuffer(JNIEnv* e, jclass c, jobject buf) {\n" +
+        "    void* addr = (*e)->GetDirectBufferAddress(e, buf);\n" +
+        "    (void)c;\n" +
+        "    if (addr != 0) free(addr);\n" +
+        "}\n" +
+        "\n" +
         "/* ---- object arrays (JNI spec \"Operations on Arrays\") ---- */\n" +
         "\n" +
         "JNIEXPORT jint JNICALL Java_JniMonitorAndBufferTest_objectArrayLength(JNIEnv* e, jclass c, jobjectArray arr) {\n" +
+        "    (void)c;\n" +
         "    return (*e)->GetArrayLength(e, arr);\n" +
         "}\n" +
         "\n" +
         "/* Returns element 0 and overwrites element 1 with a native-built string. */\n" +
         "JNIEXPORT jobject JNICALL Java_JniMonitorAndBufferTest_objectArrayReadWrite(JNIEnv* e, jclass c, jobjectArray arr) {\n" +
         "    jobject first = (*e)->GetObjectArrayElement(e, arr, 0);\n" +
-        "    jstring w = (*e)->NewStringUTF(e, \"written-by-native\");\n" +
+        "    jstring w;\n" +
+        "    (void)c;\n" +
+        "    if ((*e)->ExceptionCheck(e)) return 0;\n" +
+        "    w = (*e)->NewStringUTF(e, \"written-by-native\");\n" +
+        "    if (w == 0) return first; /* OOM: pending exception propagates */\n" +
         "    (*e)->SetObjectArrayElement(e, arr, 1, w);\n" +
         "    return first;\n" +
         "}\n" +
         "\n" +
         "/* Out-of-bounds read must leave a pending ArrayIndexOutOfBoundsException. */\n" +
         "JNIEXPORT jint JNICALL Java_JniMonitorAndBufferTest_objectArrayOOB(JNIEnv* e, jclass c, jobjectArray arr) {\n" +
+        "    (void)c;\n" +
         "    (*e)->GetObjectArrayElement(e, arr, -1);\n" +
         "    {\n" +
         "        jint pending = (*e)->ExceptionCheck(e) ? 1 : 0;\n" +
@@ -158,10 +188,12 @@ public class JniMonitorAndBufferTest {
         "}\n" +
         "\n" +
         "JNIEXPORT jobjectArray JNICALL Java_JniMonitorAndBufferTest_newObjectArray(JNIEnv* e, jclass c, jclass elemCls, jobject fill, jint len) {\n" +
+        "    (void)c;\n" +
         "    return (*e)->NewObjectArray(e, len, elemCls, fill);\n" +
         "}\n" +
         "\n" +
         "JNIEXPORT jboolean JNICALL Java_JniMonitorAndBufferTest_isSameObject(JNIEnv* e, jclass c, jobject a, jobject b) {\n" +
+        "    (void)c;\n" +
         "    return (*e)->IsSameObject(e, a, b);\n" +
         "}\n";
 
@@ -177,6 +209,7 @@ public class JniMonitorAndBufferTest {
     native static long directBufferAddress(Object buf);
     native static long directBufferCapacityNull();
     native static Object newDirectByteBuffer(int cap);
+    native static void freeDirectByteBuffer(Object buf);
     native static int objectArrayLength(Object[] arr);
     native static Object objectArrayReadWrite(Object[] arr);
     native static int objectArrayOOB(Object[] arr);
@@ -345,14 +378,21 @@ public class JniMonitorAndBufferTest {
 
         check(directBufferCapacityNull() == -1, "GetDirectBufferCapacity(NULL) returns -1 (no NPE)");
 
+        check(newDirectByteBuffer(0) == null, "NewDirectByteBuffer(0) rejected");
+        check(newDirectByteBuffer(-8) == null, "NewDirectByteBuffer(negative) rejected");
+
         ByteBuffer wrapped = (ByteBuffer) newDirectByteBuffer(16);
-        check(wrapped.isDirect(), "NewDirectByteBuffer returns a direct buffer");
-        check(wrapped.capacity() == 16, "NewDirectByteBuffer capacity");
-        check(directBufferCapacity(wrapped) == 16, "wrapped buffer capacity round-trip");
-        check(directBufferAddress(wrapped) != 0, "wrapped buffer address non-null");
-        check((wrapped.get(0) & 0xFF) == 0, "wrapped byte 0 == 0");
-        check((wrapped.get(1) & 0xFF) == 1, "wrapped byte 1 == 1");
-        check((wrapped.get(15) & 0xFF) == 15, "wrapped byte 15 == 15");
+        try {
+            check(wrapped.isDirect(), "NewDirectByteBuffer returns a direct buffer");
+            check(wrapped.capacity() == 16, "NewDirectByteBuffer capacity");
+            check(directBufferCapacity(wrapped) == 16, "wrapped buffer capacity round-trip");
+            check(directBufferAddress(wrapped) != 0, "wrapped buffer address non-null");
+            check((wrapped.get(0) & 0xFF) == 0, "wrapped byte 0 == 0");
+            check((wrapped.get(1) & 0xFF) == 1, "wrapped byte 1 == 1");
+            check((wrapped.get(15) & 0xFF) == 15, "wrapped byte 15 == 15");
+        } finally {
+            freeDirectByteBuffer(wrapped);
+        }
     }
 
     // ------------------------------------------------------------------

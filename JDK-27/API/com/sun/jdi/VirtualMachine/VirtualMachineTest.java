@@ -193,8 +193,9 @@ public class VirtualMachineTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             check(vm.name() != null && vm.name().length() > 0, "name non-empty");
             check(vm.version() != null && vm.version().contains("27"), "version contains 27");
             check(vm.description() != null && vm.description().length() > 0, "description non-empty");

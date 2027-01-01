@@ -98,8 +98,7 @@ public class RandomTest {
         check(f >= 0.0f && f < 1.0f, "nextFloat in [0,1)");
         long l = r.nextLong();
         check(true, "nextLong callable"); // full 64-bit range, no meaningful bound
-        boolean bool = r.nextBoolean();
-        check(bool || !bool, "nextBoolean returns a boolean");
+        r.nextBoolean(); // callable, no assertion: any boolean is a valid return
 
         byte[] bytes = new byte[16];
         r.nextBytes(bytes);

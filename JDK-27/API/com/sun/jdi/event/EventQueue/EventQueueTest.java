@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary com.sun.jdi.event.EventQueue conformance: white-box structure + black-box behavior.
+ * @key headful
  * @modules jdk.compiler
  * @run main EventQueueTest
  */
@@ -148,8 +149,9 @@ public class EventQueueTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             EventQueue q = vm.eventQueue();
             check(q != null, "non-null");
             check(q.virtualMachine() == vm, "virtualMachine");

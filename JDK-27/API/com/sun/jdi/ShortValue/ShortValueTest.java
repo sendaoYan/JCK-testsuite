@@ -151,8 +151,9 @@ public class ShortValueTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ShortValue v = vm.mirrorOf((short) 5);
             check(v.value() == (short) 5, "value");
             check("short".equals(v.type().name()), "type name");

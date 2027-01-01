@@ -151,8 +151,9 @@ public class BreakpointRequestTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             Method add = target.methodsByName("add").get(0);
             BreakpointRequest br = vm.eventRequestManager().createBreakpointRequest(add.location());

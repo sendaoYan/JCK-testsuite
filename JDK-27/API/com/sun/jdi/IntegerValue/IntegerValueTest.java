@@ -151,8 +151,9 @@ public class IntegerValueTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             IntegerValue v = vm.mirrorOf(123);
             check(v.value() == 123, "value");
             check("int".equals(v.type().name()), "type name");

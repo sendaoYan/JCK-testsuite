@@ -154,8 +154,9 @@ public class ExceptionRequestTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             ReferenceType rte = vm.classesByName("java.lang.RuntimeException").get(0);
             ExceptionRequest exr = vm.eventRequestManager().createExceptionRequest(rte, true, false);

@@ -40,6 +40,7 @@ static void JNICALL onClassPrepare(jvmtiEnv* jvmti, JNIEnv* env,
     jthread current = NULL;
     jvmtiThreadInfo info;
     char number[64];
+    (void)env; (void)thread;
 
     if ((*jvmti)->GetClassSignature(jvmti, klass, &signature, NULL)
             != JVMTI_ERROR_NONE) return;
@@ -61,6 +62,9 @@ static void JNICALL onClassPrepare(jvmtiEnv* jvmti, JNIEnv* env,
             emit("thread.name", info.name == NULL ? "<null>" : info.name);
             snprintf(number, sizeof number, "%d", (int)info.priority);
             emit("thread.priority", number);
+            /* JVMTI requires the caller to Deallocate the name it allocated. */
+            if (info.name != NULL)
+                (*jvmti)->Deallocate(jvmti, (unsigned char*)info.name);
         }
     }
 }
@@ -70,6 +74,7 @@ JNIEXPORT jint JNICALL Agent_OnLoad(JavaVM* vm, char* options, void* reserved) {
     jint version = 0;
     jvmtiEventCallbacks callbacks;
     char number[64];
+    (void)reserved;
 
     if (options != NULL && options[0] != '\0') {
         strncpy(g_outpath, options, sizeof g_outpath - 1);
@@ -96,5 +101,6 @@ JNIEXPORT jint JNICALL Agent_OnLoad(JavaVM* vm, char* options, void* reserved) {
 }
 
 JNIEXPORT void JNICALL Agent_OnUnload(JavaVM* vm) {
+    (void)vm;
     emit("unload", "yes");
 }

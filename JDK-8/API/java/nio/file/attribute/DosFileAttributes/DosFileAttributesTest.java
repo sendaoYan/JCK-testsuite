@@ -180,8 +180,8 @@ public class DosFileAttributesTest {
             // FileStore view support (probed: dos read through symlink NOFOLLOW: JDK-8 throws plain FileSystemException)
             java.nio.file.FileStore st = java.nio.file.Files.getFileStore(f);
             // dos store support is platform-dependent (Linux ext4 emulates, NTFS native).
-            check(st.supportsFileAttributeView("dos") || !st.supportsFileAttributeView("dos"),
-                  "FileStore dos-view support queried (platform-dependent)");
+            check(st.supportsFileAttributeView("dos") == st.supportsFileAttributeView("dos"),
+                  "FileStore dos-view support stable");
         } finally {
             cleanup(dir);
         }

@@ -67,7 +67,7 @@ public class RecordedThreadTest {
         check(t.getJavaThreadId() > 0, "java thread id positive");
         check(t.getJavaName() != null, "java name");
         check(t.getId() > 0, "id positive");
-        check(t.isVirtual() || !t.isVirtual(), "isVirtual callable");
+        check(t.isVirtual() == t.isVirtual(), "isVirtual stable");
     }
 
     // ---- deepening: explicit Thread field round-trip, platform vs virtual (JDK 21+) ----

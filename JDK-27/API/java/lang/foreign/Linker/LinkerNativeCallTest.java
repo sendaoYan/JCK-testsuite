@@ -13,7 +13,6 @@ import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodType;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
@@ -24,10 +23,11 @@ public class LinkerNativeCallTest {
 
     static boolean gccAvailable() {
         try {
-            Process p = new ProcessBuilder("gcc", "--version").start();
-            try { p.getInputStream().close(); } catch (Exception ignore) { }
+            Process p = new ProcessBuilder("gcc", "--version").redirectErrorStream(true).start();
             try { p.getOutputStream().close(); } catch (Exception ignore) { }
-            try { p.getErrorStream().close(); } catch (Exception ignore) { }
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[1024];
+            while (in.read(buf) != -1) { }
             return p.waitFor() == 0;
         } catch (Exception e) {
             return false;
@@ -67,10 +67,21 @@ public class LinkerNativeCallTest {
     // exposing the C libraries loaded with the runtime (strlen et al.).
     static final String[] LIBC_NAMES = {"libc.so.6", "libc.so", "libc.dylib"};
 
+    static Path scratchDir;
+
+    static void deleteTree(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder()).forEach(f -> {
+                try { Files.delete(f); } catch (Exception ignore) { }
+            });
+        } catch (Exception ignore) { }
+    }
+
     static Path compileLib() throws Exception {
-        Path dir = Paths.get(System.getProperty("user.dir"));
-        Path src = dir.resolve("LinkerNativeCallTest_jckffm.c");
-        Path so = dir.resolve("libLinkerNativeCallTest_jckffm.so");
+        scratchDir = Files.createTempDirectory("jck-linker");
+        Path src = scratchDir.resolve("LinkerNativeCallTest_jckffm.c");
+        Path so = scratchDir.resolve("libLinkerNativeCallTest_jckffm.so");
         Files.writeString(src, C_SRC);
         ProcessBuilder pb = new ProcessBuilder("gcc", "-shared", "-fPIC",
                 "-o", so.toString(), src.toString());
@@ -366,26 +377,30 @@ public class LinkerNativeCallTest {
         if (!gccAvailable()) {
             throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
         }
-        LINKER = Linker.nativeLinker();
-        System.load(compileLib().toString());
-        OWN = SymbolLookup.loaderLookup();
-        check(OWN.find("jck_carrier_sum").isPresent(), "self-compiled library symbols visible via loaderLookup");
+        try {
+            LINKER = Linker.nativeLinker();
+            System.load(compileLib().toString());
+            OWN = SymbolLookup.loaderLookup();
+            check(OWN.find("jck_carrier_sum").isPresent(), "self-compiled library symbols visible via loaderLookup");
 
-        testStrlen();
-        testStrcmpSign();
-        testAbsFamily();
-        testStrtod();
-        testStrchrAddressReturn();
-        testMemsetMixedCarriers();
-        testVariadicSprintf();
-        testUnboundForm();
-        testNullTargetRejected();
-        testHeapSegmentRejected();
-        testCarrierMatrix();
-        testErrnoCapture();
-        testFirstVariadicValidation();
-        testCriticalOption();
+            testStrlen();
+            testStrcmpSign();
+            testAbsFamily();
+            testStrtod();
+            testStrchrAddressReturn();
+            testMemsetMixedCarriers();
+            testVariadicSprintf();
+            testUnboundForm();
+            testNullTargetRejected();
+            testHeapSegmentRejected();
+            testCarrierMatrix();
+            testErrnoCapture();
+            testFirstVariadicValidation();
+            testCriticalOption();
 
-        System.out.println("PASS (" + passed + " assertions)");
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(scratchDir);
+        }
     }
 }

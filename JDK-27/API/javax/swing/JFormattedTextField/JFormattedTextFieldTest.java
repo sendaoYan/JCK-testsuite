@@ -49,7 +49,7 @@ public class JFormattedTextFieldTest {
         JFormattedTextField obj = new JFormattedTextField(Integer.valueOf(7));
         check(Integer.valueOf(7).equals(obj.getValue()), "object ctor");
 
-        JFormattedTextField num = new JFormattedTextField(NumberFormat.getIntegerInstance());
+        JFormattedTextField num = new JFormattedTextField(NumberFormat.getIntegerInstance(java.util.Locale.US));
         num.setValue(Long.valueOf(123));
         check("123".equals(num.getText()), "formatted text");
         check(num.isEditValid(), "isEditValid true");

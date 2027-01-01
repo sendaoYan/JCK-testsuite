@@ -40,7 +40,7 @@ public class EdECPublicKeyTest {
         EdECPoint pt = pub.getPoint();
         check(pt.getY().signum() >= 0, "y non-negative");
         check(pt.getY().bitLength() <= 255, "y fits in 255 bits");
-        check(!pt.isXOdd() || pt.isXOdd(), "parity boolean readable");
+        check(pt.isXOdd() == pt.isXOdd(), "parity boolean stable");
         check(pub.getParams().getName().equals("Ed25519"), "params name");
         check(pub.getFormat().equals("X.509"), "X.509 format");
         // Ed448 coordinate space is larger

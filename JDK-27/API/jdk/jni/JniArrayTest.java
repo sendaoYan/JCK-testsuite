@@ -34,10 +34,11 @@ public class JniArrayTest {
 
     static boolean gccAvailable() {
         try {
-            Process p = new ProcessBuilder("gcc", "--version").start();
-            try { p.getInputStream().close(); } catch (Exception ignore) { }
+            Process p = new ProcessBuilder("gcc", "--version").redirectErrorStream(true).start();
             try { p.getOutputStream().close(); } catch (Exception ignore) { }
-            try { p.getErrorStream().close(); } catch (Exception ignore) { }
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[1024];
+            while (in.read(buf) != -1) { }
             return p.waitFor() == 0;
         } catch (Exception e) {
             return false;
@@ -48,7 +49,7 @@ public class JniArrayTest {
     // Native library source (canonical copy of jniarray.c)
     // ------------------------------------------------------------------
     static final String C_SRC =
-                "/*\n" +
+        "/*\n" +
         " * Canonical native source for JniArrayTest (JNI primitive-array matrix).\n" +
         " *\n" +
         " * Covers: NewLongArray / NewDoubleArray / NewByteArray, Get/SetLongArrayRegion,\n" +
@@ -71,6 +72,7 @@ public class JniArrayTest {
         "    jsize n = (*e)->GetArrayLength(e, a);\n" +
         "    jlongArray r = (*e)->NewLongArray(e, n);\n" +
         "    jlong* tmp;\n" +
+        "    (void)c;\n" +
         "    if (r == 0) return 0;\n" +
         "    if (n == 0) return r;\n" +
         "    tmp = (jlong*)malloc((size_t)n * sizeof(jlong));\n" +
@@ -85,6 +87,7 @@ public class JniArrayTest {
         "    jsize n = (*e)->GetArrayLength(e, a);\n" +
         "    jlong* p = (*e)->GetLongArrayElements(e, a, 0);\n" +
         "    jsize i;\n" +
+        "    (void)c;\n" +
         "    if (p == 0) return;\n" +
         "    for (i = 0; i < n; i++) p[i] += 1;\n" +
         "    (*e)->ReleaseLongArrayElements(e, a, p, 0);\n" +
@@ -94,6 +97,7 @@ public class JniArrayTest {
         "    jsize n = (*e)->GetArrayLength(e, a);\n" +
         "    jdoubleArray r = (*e)->NewDoubleArray(e, n);\n" +
         "    jdouble* tmp;\n" +
+        "    (void)c;\n" +
         "    if (r == 0) return 0;\n" +
         "    if (n == 0) return r;\n" +
         "    tmp = (jdouble*)malloc((size_t)n * sizeof(jdouble));\n" +
@@ -107,9 +111,11 @@ public class JniArrayTest {
         "JNIEXPORT jbyteArray JNICALL Java_JniArrayTest_copyBytes(JNIEnv* e, jclass c, jbyteArray a) {\n" +
         "    jsize n = (*e)->GetArrayLength(e, a);\n" +
         "    jbyteArray r = (*e)->NewByteArray(e, n);\n" +
-        "    jbyte* p = (*e)->GetByteArrayElements(e, a, 0);\n" +
+        "    jbyte* p;\n" +
+        "    (void)c;\n" +
         "    if (r == 0) return 0;\n" +
         "    if (n == 0) return r;\n" +
+        "    p = (*e)->GetByteArrayElements(e, a, 0);\n" +
         "    if (p == 0) return 0;\n" +
         "    (*e)->SetByteArrayRegion(e, r, 0, n, p);\n" +
         "    (*e)->ReleaseByteArrayElements(e, a, p, JNI_ABORT);\n" +
@@ -119,6 +125,7 @@ public class JniArrayTest {
         "/* NewLongArray of a given length; the length is read back via GetArrayLength. */\n" +
         "JNIEXPORT jint JNICALL Java_JniArrayTest_newLongArrayLen(JNIEnv* e, jclass c, jint n) {\n" +
         "    jlongArray a = (*e)->NewLongArray(e, n);\n" +
+        "    (void)c;\n" +
         "    if (a == 0) return -1;\n" +
         "    return (*e)->GetArrayLength(e, a);\n" +
         "}\n" +
@@ -130,6 +137,7 @@ public class JniArrayTest {
         "    jint* p = (*e)->GetPrimitiveArrayCritical(e, a, 0);\n" +
         "    jint sum = 0;\n" +
         "    jsize i;\n" +
+        "    (void)c;\n" +
         "    if (p == 0) return -1;\n" +
         "    for (i = 0; i < n; i++) sum += p[i];\n" +
         "    (*e)->ReleasePrimitiveArrayCritical(e, a, p, 0);\n" +
@@ -140,6 +148,7 @@ public class JniArrayTest {
         "    jsize n = (*e)->GetArrayLength(e, a);\n" +
         "    jint* p = (*e)->GetPrimitiveArrayCritical(e, a, 0);\n" +
         "    jsize i;\n" +
+        "    (void)c;\n" +
         "    if (p == 0) return;\n" +
         "    for (i = 0; i < n; i++) p[i] += 1;\n" +
         "    (*e)->ReleasePrimitiveArrayCritical(e, a, p, 0);\n" +

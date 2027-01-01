@@ -1,16 +1,22 @@
 // JVMS 6.5 per-opcode stack-manipulation boundary matrix for dup_x1/dup_x2/
-// dup2_x1/dup2_x2, including the forms that involve a category-2 (long/double)
-// value. Each method arranges a distinct stack shape, applies the instruction,
-// then folds the duplicated values into one unique integer to prove the exact
-// post-instruction ordering. The verifier's form selection is:
+// dup2_x1/dup2_x2, including every documented form (category-2 long/double
+// operands included). Each method arranges a distinct stack shape, applies the
+// instruction, then folds the post-instruction stack into one integer that
+// encodes the exact bottom-to-top ordering: each operand is a single decimal
+// digit and its position is weighted by 10, 100, 1000, ... before being summed.
+// Because the weights differ per position, the encoded value is unique to the
+// stack order -- unlike a plain iadd/ladd/dadd sum, which is commutative and
+// would not prove which value ended up where. The verifier's form selection:
 //
-//   dup_x1   (only): [v2,v1] -> [v1,v2,v1]           (both cat-1)
-//   dup_x2   form 1: [v3,v2,v1] -> [v1,v3,v2,v1]     (all cat-1)
-//   dup_x2   form 2: [v2,v1] -> [v1,v2,v1]           (v2 cat-2, v1 cat-1)
-//   dup2_x1  form 2: [v2,v1] -> [v1,v2,v1]           (v1 cat-2, v2 cat-1)
-//   dup2_x2  form 2: [v3,v2,v1] -> [v1,v3,v2,v1]     (v1 cat-2)
-//   dup2_x2  form 3: [v3,v2,v1] -> [v2,v1,v3,v2,v1]  (v3 cat-2)
-//   dup2_x2  form 4: [v2,v1] -> [v1,v2,v1]           (both cat-2)
+//   dup_x1   (only): [v2,v1] -> [v1,v2,v1]                (both cat-1)
+//   dup_x2   form 1: [v3,v2,v1] -> [v1,v3,v2,v1]          (all cat-1)
+//   dup_x2   form 2: [v2,v1] -> [v1,v2,v1]                (v2 cat-2, v1 cat-1)
+//   dup2_x1  form 1: [v3,v2,v1] -> [v2,v1,v3,v2,v1]       (all cat-1)
+//   dup2_x1  form 2: [v2,v1] -> [v1,v2,v1]                (v1 cat-2, v2 cat-1)
+//   dup2_x2  form 1: [v4,v3,v2,v1] -> [v2,v1,v4,v3,v2,v1] (all cat-1)
+//   dup2_x2  form 2: [v3,v2,v1] -> [v1,v3,v2,v1]          (v1 cat-2)
+//   dup2_x2  form 3: [v3,v2,v1] -> [v2,v1,v3,v2,v1]       (v3 cat-2)
+//   dup2_x2  form 4: [v2,v1] -> [v1,v2,v1]                (both cat-2)
 
 super public class StackDupXOps
     version 71:0
@@ -23,105 +29,261 @@ super public class StackDupXOps
         return;
     }
 
-    // dup_x1: [3,7] -> [7,3,7], sum 17
+    // dup_x1: [3,7] -> [7,3,7] (bottom-to-top), encoded 7*100 + 3*10 + 7 == 737
     public static Method dupX1Form1:"()I"
-        stack 3 locals 0
+        stack 4 locals 3
     {
         iconst_3;
         bipush 7;
         dup_x1;
+        istore_0;    // top 7
+        istore_1;    // mid 3
+        istore_2;    // bottom 7
+        iload_2;
+        bipush 100;
+        imul;
+        iload_1;
+        bipush 10;
+        imul;
         iadd;
+        iload_0;
         iadd;
         ireturn;
     }
 
-    // dup_x2 form 1: [2,3,5] -> [5,2,3,5], sum 15
+    // dup_x2 form 1: [2,3,5] -> [5,2,3,5] (bottom-to-top), encoded 5235
     public static Method dupX2Form1:"()I"
-        stack 4 locals 0
+        stack 5 locals 4
     {
         iconst_2;
         iconst_3;
         iconst_5;
         dup_x2;
+        istore_0;    // top 5
+        istore_1;    // 3
+        istore_2;    // 2
+        istore_3;    // bottom 5
+        iload_3;
+        sipush 1000;
+        imul;
+        iload_2;
+        bipush 100;
+        imul;
         iadd;
+        iload_1;
+        bipush 10;
+        imul;
         iadd;
+        iload_0;
         iadd;
         ireturn;
     }
 
-    // dup_x2 form 2 (long below, int top): [1L,7] -> [7,1L,7], sum 15
+    // dup_x2 form 2 (long below, int top): [1L,7] -> [7,1L,7], encoded 717
     public static Method dupX2Form2:"()I"
-        stack 5 locals 0
+        stack 5 locals 3
     {
         lconst_1;
         bipush 7;
         dup_x2;
-        i2l;
-        ladd;
-        l2i;
+        istore_0;    // top 7
+        l2i;         // 1L -> 1
+        istore_1;    // mid 1
+        istore_2;    // bottom 7
+        iload_2;
+        bipush 100;
+        imul;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_0;
         iadd;
         ireturn;
     }
 
-    // dup2_x1 form 2 (long top, int below): [7,1L] -> [1L,7,1L], sum 9
+    // dup2_x1 form 1 (all cat-1): [2,3,5] -> [3,5,2,3,5], encoded 35235
+    public static Method dup2X1Form1:"()I"
+        stack 6 locals 5
+    {
+        iconst_2;
+        iconst_3;
+        iconst_5;
+        dup2_x1;
+        istore_0;    // top 5
+        istore_1;    // 3
+        istore_2;    // 2
+        istore_3;    // 5
+        istore 4;    // bottom 3
+        iload 4;
+        sipush 10000;
+        imul;
+        iload_3;
+        sipush 1000;
+        imul;
+        iadd;
+        iload_2;
+        bipush 100;
+        imul;
+        iadd;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_0;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x1 form 2 (long top, int below): [7,1L] -> [1L,7,1L], encoded 171
     public static Method dup2X1Form2:"()I"
-        stack 5 locals 0
+        stack 5 locals 3
     {
         bipush 7;
         lconst_1;
         dup2_x1;
-        l2i;
+        l2i;         // top 1L -> 1
+        istore_0;    // top 1
+        istore_1;    // mid 7
+        l2i;         // bottom 1L -> 1
+        istore_2;    // bottom 1
+        iload_2;
+        bipush 100;
+        imul;
+        iload_1;
+        bipush 10;
+        imul;
         iadd;
-        i2l;
-        ladd;
-        l2i;
+        iload_0;
+        iadd;
         ireturn;
     }
 
-    // dup2_x2 form 2 (long top, two ints below): [2,3,1L] -> [1L,2,3,1L], sum 7
+    // dup2_x2 form 1 (all cat-1): [2,3,4,5] -> [4,5,2,3,4,5], encoded 452345
+    public static Method dup2X2Form1:"()I"
+        stack 7 locals 6
+    {
+        iconst_2;
+        iconst_3;
+        iconst_4;
+        iconst_5;
+        dup2_x2;
+        istore_0;    // top 5
+        istore_1;    // 4
+        istore_2;    // 3
+        istore_3;    // 2
+        istore 4;    // 5
+        istore 5;    // bottom 4
+        iload 5;
+        ldc int 100000;
+        imul;
+        iload 4;
+        sipush 10000;
+        imul;
+        iadd;
+        iload_3;
+        sipush 1000;
+        imul;
+        iadd;
+        iload_2;
+        bipush 100;
+        imul;
+        iadd;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_0;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x2 form 2 (long top, two ints below): [2,3,1L] -> [1L,2,3,1L], encoded 1231
     public static Method dup2X2Form2:"()I"
-        stack 6 locals 0
+        stack 6 locals 4
     {
         iconst_2;
         iconst_3;
         lconst_1;
         dup2_x2;
-        l2i;
+        l2i;         // top 1L -> 1
+        istore_0;    // top 1
+        istore_1;    // 3
+        istore_2;    // 2
+        l2i;         // bottom 1L -> 1
+        istore_3;    // bottom 1
+        iload_3;
+        sipush 1000;
+        imul;
+        iload_2;
+        bipush 100;
+        imul;
         iadd;
+        iload_1;
+        bipush 10;
+        imul;
         iadd;
-        i2l;
-        ladd;
-        l2i;
+        iload_0;
+        iadd;
         ireturn;
     }
 
-    // dup2_x2 form 3 (long below, two ints top): [1L,2,5] -> [2,5,1L,2,5], sum 15
+    // dup2_x2 form 3 (long below, two ints top): [1L,2,5] -> [2,5,1L,2,5], encoded 25125
     public static Method dup2X2Form3:"()I"
-        stack 6 locals 0
+        stack 6 locals 5
     {
         lconst_1;
         iconst_2;
         iconst_5;
         dup2_x2;
+        istore_0;    // top 5
+        istore_1;    // 2
+        l2i;         // 1L -> 1
+        istore_2;    // 1
+        istore_3;    // 5
+        istore 4;    // bottom 2
+        iload 4;
+        sipush 10000;
+        imul;
+        iload_3;
+        sipush 1000;
+        imul;
         iadd;
-        i2l;
-        ladd;
-        l2i;
+        iload_2;
+        bipush 100;
+        imul;
         iadd;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_0;
         iadd;
         ireturn;
     }
 
-    // dup2_x2 form 4 (both doubles): [1.0,3.0] -> [3.0,1.0,3.0], sum 7
+    // dup2_x2 form 4 (both doubles): [1.0,3.0] -> [3.0,1.0,3.0], encoded 313
     public static Method dup2X2Form4:"()I"
-        stack 6 locals 0
+        stack 6 locals 3
     {
         dconst_1;
         ldc2_w double 3.0d;
         dup2_x2;
-        dadd;
-        dadd;
-        d2i;
+        d2i;         // top 3.0 -> 3
+        istore_0;    // top 3
+        d2i;         // 1.0 -> 1
+        istore_1;    // mid 1
+        d2i;         // bottom 3.0 -> 3
+        istore_2;    // bottom 3
+        iload_2;
+        bipush 100;
+        imul;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_0;
+        iadd;
         ireturn;
     }
 }

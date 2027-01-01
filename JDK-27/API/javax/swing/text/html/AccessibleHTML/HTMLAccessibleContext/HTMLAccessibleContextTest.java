@@ -129,7 +129,7 @@ public class HTMLAccessibleContextTest {
             check(true, "add/removeFocusListener callable");
 
             // contains + requestFocus callable (no exact geometry asserted)
-            check(comp.contains(new Point(1, 1)) || !comp.contains(new Point(1, 1)), "contains returns boolean");
+            check(comp.contains(new Point(1, 1)) == comp.contains(new Point(1, 1)), "contains stable");
             comp.requestFocus();
             check(true, "requestFocus callable");
         } finally {

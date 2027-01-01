@@ -27,7 +27,9 @@ public class AtomicLongFieldUpdaterTest {
         check(u.compareAndSet(c, 5L, 7L), "compareAndSet true");
         check(u.get(c) == 7L, "compareAndSet applied");
         check(!u.compareAndSet(c, 5L, 9L), "compareAndSet false");
-        check(u.weakCompareAndSet(c, 7L, 8L), "weakCompareAndSet");
+        int tries = 0;
+        while (!u.weakCompareAndSet(c, 7L, 8L) && ++tries < 1000) {}
+        check(tries < 1000 && u.get(c) == 8L, "weakCompareAndSet eventually succeeds");
         check(u.getAndIncrement(c) == 8L, "getAndIncrement returns old");
         check(u.get(c) == 9L, "incremented");
         check(u.incrementAndGet(c) == 10L, "incrementAndGet");

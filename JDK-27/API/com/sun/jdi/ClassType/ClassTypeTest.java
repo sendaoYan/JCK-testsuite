@@ -156,8 +156,9 @@ public class ClassTypeTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             ClassType ct = (ClassType) target;
             check(!ct.isEnum(), "not enum");

@@ -41,7 +41,7 @@ public class EventTypeTest {
         check(t.getCategoryNames() != null, "categories");
         check(t.getAnnotationElements() != null, "annotation elements");
         check(t.getSettingDescriptors() != null, "setting descriptors");
-        check(t.isEnabled() || !t.isEnabled(), "isEnabled callable");
+        check(t.isEnabled() == t.isEnabled(), "isEnabled stable");
     }
 
     public static void main(String[] args) throws Exception {

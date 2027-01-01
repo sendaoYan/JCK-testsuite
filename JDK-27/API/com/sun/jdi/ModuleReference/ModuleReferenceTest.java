@@ -149,8 +149,9 @@ public class ModuleReferenceTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             List<ModuleReference> mods = vm.allModules();
             check(mods.size() > 0, "allModules non-empty");
             ModuleReference base = null;

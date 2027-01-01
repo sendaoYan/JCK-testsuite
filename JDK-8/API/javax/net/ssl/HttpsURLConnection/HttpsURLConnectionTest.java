@@ -43,10 +43,13 @@ public class HttpsURLConnectionTest {
         javax.net.ssl.SSLContext ctx = javax.net.ssl.SSLContext.getInstance("TLS");
         ctx.init(null, null, null);
         javax.net.ssl.SSLSocketFactory sf = ctx.getSocketFactory();
-        javax.net.ssl.HttpsURLConnection.setDefaultSSLSocketFactory(sf);
-        check(javax.net.ssl.HttpsURLConnection.getDefaultSSLSocketFactory() == sf, "default SSLSocketFactory set");
-        // restore
-        javax.net.ssl.HttpsURLConnection.setDefaultSSLSocketFactory(prevF);
+        try {
+            javax.net.ssl.HttpsURLConnection.setDefaultSSLSocketFactory(sf);
+            check(javax.net.ssl.HttpsURLConnection.getDefaultSSLSocketFactory() == sf, "default SSLSocketFactory set");
+        } finally {
+            // restore
+            javax.net.ssl.HttpsURLConnection.setDefaultSSLSocketFactory(prevF);
+        }
         check(javax.net.ssl.HttpsURLConnection.getDefaultSSLSocketFactory() == prevF, "default SSLSocketFactory restored");
     }
     // ---- Part 3: contract deepening (local HTTPS round trip) ----

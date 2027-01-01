@@ -65,13 +65,21 @@ public class AtomicReferenceTest {
         int spins = 0;
         while (!r.weakCompareAndSet("d", "e") && spins < 100_000) spins++;
         check("e".equals(r.get()), "weakCompareAndSet eventually succeeds uncontended");
-        check(r.weakCompareAndSetPlain("e", "f") && "f".equals(r.get()), "weakCompareAndSetPlain success");
+        int tries = 0;
+        while (!r.weakCompareAndSetPlain("e", "f") && ++tries < 1000) {}
+        check(tries < 1000 && "f".equals(r.get()), "weakCompareAndSetPlain eventually succeeds");
         r.set("x");
-        check(r.weakCompareAndSetVolatile("x", "y") && "y".equals(r.get()), "weakCompareAndSetVolatile success");
+        tries = 0;
+        while (!r.weakCompareAndSetVolatile("x", "y") && ++tries < 1000) {}
+        check(tries < 1000 && "y".equals(r.get()), "weakCompareAndSetVolatile eventually succeeds");
         r.set("x");
-        check(r.weakCompareAndSetAcquire("x", "z") && "z".equals(r.get()), "weakCompareAndSetAcquire success");
+        tries = 0;
+        while (!r.weakCompareAndSetAcquire("x", "z") && ++tries < 1000) {}
+        check(tries < 1000 && "z".equals(r.get()), "weakCompareAndSetAcquire eventually succeeds");
         r.set("x");
-        check(r.weakCompareAndSetRelease("x", "w") && "w".equals(r.get()), "weakCompareAndSetRelease success");
+        tries = 0;
+        while (!r.weakCompareAndSetRelease("x", "w") && ++tries < 1000) {}
+        check(tries < 1000 && "w".equals(r.get()), "weakCompareAndSetRelease eventually succeeds");
     }
 
     static void testUpdateAccessors() {

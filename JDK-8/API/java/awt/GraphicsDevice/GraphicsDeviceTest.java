@@ -127,9 +127,9 @@ public class GraphicsDeviceTest {
 
         // availability probes: boolean only, values are platform-dependent
         boolean fs = def.isFullScreenSupported();
-        check(fs || !fs, "isFullScreenSupported returns boolean");
+        check(def.isFullScreenSupported() == fs, "isFullScreenSupported stable");
         boolean dc = def.isDisplayChangeSupported();
-        check(dc || !dc, "isDisplayChangeSupported returns boolean");
+        check(def.isDisplayChangeSupported() == dc, "isDisplayChangeSupported stable");
         if (dc) {
             def.setDisplayMode(def.getDisplayMode()); // idempotent reset, must not throw
             check(true, "setDisplayMode(current) accepted");
@@ -138,7 +138,7 @@ public class GraphicsDeviceTest {
         check(mem >= -1, "accelerated memory >= -1 (unknown sentinel)");
         for (GraphicsDevice.WindowTranslucency wt : GraphicsDevice.WindowTranslucency.values()) {
             boolean v = def.isWindowTranslucencySupported(wt);
-            check(v || !v, "isWindowTranslucencySupported(" + wt + ") returns boolean");
+            check(def.isWindowTranslucencySupported(wt) == v, "isWindowTranslucencySupported(" + wt + ") stable");
         }
 
         // full-screen window roundtrip on the default device

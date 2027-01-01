@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 13.4.27: adding a default value to an annotation element does not break pre-existing binaries.
+ * @summary JLS 13.5.8 (Annotation Interfaces): adding a default value to an annotation element does not break pre-existing binaries.
  * @modules jdk.compiler
  * @run main AnnotationElementDefaultAdded
  */
@@ -16,7 +16,7 @@ public class AnnotationElementDefaultAdded {
     static void check(boolean cond, String msg) { if (!cond) throw new AssertionError(msg); passed++; }
 
     public static void main(String[] args) throws Exception {
-        Path d = Files.createTempDirectory("jls13427-aeda");
+        Path d = Files.createTempDirectory("jls1358-aeda");
         try {
         write(d, "A.java", "import java.lang.annotation.Retention; import java.lang.annotation.RetentionPolicy; @Retention(RetentionPolicy.RUNTIME) @interface A { String value(); }");
         write(d, "Use.java", "@A(\"x\") class Use { }");

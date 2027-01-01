@@ -58,7 +58,7 @@ public class RecordedMethodTest {
         check(m.getName() != null, "method name");
         check(m.getDescriptor() != null, "descriptor");
         check(m.getType() != null, "declaring class");
-        check(m.isHidden() || !m.isHidden(), "isHidden callable");
+        check(m.isHidden() == m.isHidden(), "isHidden stable");
     }
 
     // ---- deepening: precise method identity from the committing frame ----

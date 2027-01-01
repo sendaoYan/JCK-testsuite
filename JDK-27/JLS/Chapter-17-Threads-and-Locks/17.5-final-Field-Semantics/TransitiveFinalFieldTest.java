@@ -1,8 +1,9 @@
 /*
  * @test
  * @summary JLS 17.5.1: when a final reference field is frozen, the final fields
- *          of the object it references are transitively frozen too, so a thread
- *          that sees a safely published object also sees those final fields.
+ *          of the object it references are transitively frozen too; a thread that
+ *          sees the object via an unsynchronized (data-race) publication also
+ *          sees those transitively-frozen final fields.
  * @run main TransitiveFinalFieldTest
  */
 
@@ -22,7 +23,7 @@ public class TransitiveFinalFieldTest {
         }
     }
 
-    static volatile Holder holder;   // safe publication
+    static Holder holder;   // plain field: no happens-before, only the final-field freeze
 
     public static void main(String[] args) throws Exception {
         final Holder[] seen = new Holder[1];

@@ -44,7 +44,7 @@ public class TaskbarTest {
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() {
         boolean supported = Taskbar.isTaskbarSupported();
-        check(supported || !supported, "isTaskbarSupported returns a boolean");
+        check(Taskbar.isTaskbarSupported() == supported, "isTaskbarSupported stable");
 
         if (supported) {
             Taskbar tb = Taskbar.getTaskbar();
@@ -57,10 +57,10 @@ public class TaskbarTest {
             }
             check(deterministic, "isSupported deterministic for all " + Taskbar.Feature.values().length + " features");
 
-            check(tb.isSupported(Taskbar.Feature.ICON_IMAGE) || !tb.isSupported(Taskbar.Feature.ICON_IMAGE),
-                  "isSupported(ICON_IMAGE) boolean");
-            check(tb.isSupported(Taskbar.Feature.PROGRESS_VALUE) || !tb.isSupported(Taskbar.Feature.PROGRESS_VALUE),
-                  "isSupported(PROGRESS_VALUE) boolean");
+            check(tb.isSupported(Taskbar.Feature.ICON_IMAGE) == tb.isSupported(Taskbar.Feature.ICON_IMAGE),
+                  "isSupported(ICON_IMAGE) stable");
+            check(tb.isSupported(Taskbar.Feature.PROGRESS_VALUE) == tb.isSupported(Taskbar.Feature.PROGRESS_VALUE),
+                  "isSupported(PROGRESS_VALUE) stable");
         } else {
             try {
                 Taskbar.getTaskbar();

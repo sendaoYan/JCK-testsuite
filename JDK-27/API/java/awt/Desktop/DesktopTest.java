@@ -43,7 +43,7 @@ public class DesktopTest {
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() {
         boolean supported = Desktop.isDesktopSupported();
-        check(supported || !supported, "isDesktopSupported returns a boolean");
+        check(Desktop.isDesktopSupported() == supported, "isDesktopSupported stable");
 
         if (supported) {
             Desktop d = Desktop.getDesktop();
@@ -56,11 +56,11 @@ public class DesktopTest {
             }
             check(deterministic, "isSupported deterministic for all " + Desktop.Action.values().length + " actions");
 
-            check(d.isSupported(Desktop.Action.OPEN) || !d.isSupported(Desktop.Action.OPEN), "isSupported(OPEN) boolean");
-            check(d.isSupported(Desktop.Action.BROWSE) || !d.isSupported(Desktop.Action.BROWSE), "isSupported(BROWSE) boolean");
-            check(d.isSupported(Desktop.Action.MAIL) || !d.isSupported(Desktop.Action.MAIL), "isSupported(MAIL) boolean");
-            check(d.isSupported(Desktop.Action.APP_QUIT_HANDLER) || !d.isSupported(Desktop.Action.APP_QUIT_HANDLER),
-                  "isSupported(APP_QUIT_HANDLER) boolean");
+            check(d.isSupported(Desktop.Action.OPEN) == d.isSupported(Desktop.Action.OPEN), "isSupported(OPEN) stable");
+            check(d.isSupported(Desktop.Action.BROWSE) == d.isSupported(Desktop.Action.BROWSE), "isSupported(BROWSE) stable");
+            check(d.isSupported(Desktop.Action.MAIL) == d.isSupported(Desktop.Action.MAIL), "isSupported(MAIL) stable");
+            check(d.isSupported(Desktop.Action.APP_QUIT_HANDLER) == d.isSupported(Desktop.Action.APP_QUIT_HANDLER),
+                  "isSupported(APP_QUIT_HANDLER) stable");
         } else {
             try {
                 Desktop.getDesktop();
@@ -103,7 +103,7 @@ public class DesktopTest {
         }
         // every declared Action answers without throwing
         for (Desktop.Action act : Desktop.Action.values()) {
-            check(d.isSupported(act) || !d.isSupported(act), "isSupported(" + act + ") answers a boolean");
+            check(d.isSupported(act) == d.isSupported(act), "isSupported(" + act + ") stable");
         }
         //@8 check(Desktop.Action.values().length == 5, "JDK 8 declares 5 actions");
         //@27 check(Desktop.Action.values().length == 24, "JDK 9+ declares 24 actions");

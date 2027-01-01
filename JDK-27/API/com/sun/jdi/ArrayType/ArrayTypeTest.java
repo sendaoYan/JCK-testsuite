@@ -151,8 +151,9 @@ public class ArrayTypeTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             ArrayType at = (ArrayType) vm.classesByName("int[]").get(0);
             check(at != null, "int[] found");

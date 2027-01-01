@@ -148,8 +148,9 @@ public class ClassObjectReferenceTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             ClassObjectReference co = target.classObject();
             check(co != null, "non-null");

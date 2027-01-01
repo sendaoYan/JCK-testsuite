@@ -151,8 +151,9 @@ public class DoubleValueTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             DoubleValue v = vm.mirrorOf(2.5);
             check(v.value() == 2.5, "value");
             check("double".equals(v.type().name()), "type name");

@@ -182,8 +182,9 @@ public class EventRequestManagerTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             EventRequestManager erm = vm.eventRequestManager();
             check(erm != null, "non-null");
             check(erm.virtualMachine() == vm, "virtualMachine");

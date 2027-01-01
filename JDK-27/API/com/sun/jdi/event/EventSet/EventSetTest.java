@@ -151,8 +151,9 @@ public class EventSetTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             check(PENDING != null, "event set");
             check(PENDING.suspendPolicy() == EventRequest.SUSPEND_ALL, "suspendPolicy");

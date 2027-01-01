@@ -149,8 +149,9 @@ public class TypeTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             Type t = vm.mirrorOf(42).type();
             check("int".equals(t.name()), "name");
             check("I".equals(t.signature()), "signature");

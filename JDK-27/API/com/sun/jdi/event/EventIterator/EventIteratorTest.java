@@ -148,8 +148,9 @@ public class EventIteratorTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             EventIterator it = PENDING.eventIterator();
             check(it.hasNext(), "hasNext");

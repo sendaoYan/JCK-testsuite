@@ -151,8 +151,9 @@ public class InterfaceTypeTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             InterfaceType it = (InterfaceType) vm.classesByName("java.lang.Runnable").get(0);
             check(it != null, "Runnable interface found");

@@ -27,7 +27,9 @@ public class AtomicIntegerFieldUpdaterTest {
         check(u.compareAndSet(c, 5, 7), "compareAndSet true");
         check(u.get(c) == 7, "compareAndSet applied");
         check(!u.compareAndSet(c, 5, 9), "compareAndSet false");
-        check(u.weakCompareAndSet(c, 7, 8), "weakCompareAndSet");
+        int tries = 0;
+        while (!u.weakCompareAndSet(c, 7, 8) && ++tries < 1000) {}
+        check(tries < 1000 && u.get(c) == 8, "weakCompareAndSet eventually succeeds");
         check(u.getAndIncrement(c) == 8, "getAndIncrement returns old");
         check(u.get(c) == 9, "incremented");
         check(u.incrementAndGet(c) == 10, "incrementAndGet");

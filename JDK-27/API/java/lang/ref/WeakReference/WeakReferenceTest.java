@@ -80,9 +80,7 @@ public class WeakReferenceTest {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
-        if (cleared) {
-            check(true, "weak referent reclaimed");
-        } else {
+        if (!cleared) {
             throw new jtreg.SkippedException("weak referent not reclaimed within bounded GC loop");
         }
     }

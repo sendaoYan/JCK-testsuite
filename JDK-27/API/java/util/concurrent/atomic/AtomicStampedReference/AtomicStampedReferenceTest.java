@@ -57,8 +57,10 @@ public class AtomicStampedReferenceTest {
         check(!ref.compareAndSet("done", "x", 999, 103), "compareAndSet wrong stamp returns false");
         check("done".equals(ref.getReference()) && ref.getStamp() == 102, "wrong stamp leaves state unchanged");
 
-        // weakCompareAndSet
-        check(ref.weakCompareAndSet("done", "weak", 102, 103), "weakCompareAndSet success");
+        // weakCompareAndSet (may fail spuriously, retry bounded)
+        int tries = 0;
+        while (!ref.weakCompareAndSet("done", "weak", 102, 103) && ++tries < 1000) {}
+        check(tries < 1000 && "weak".equals(ref.getReference()) && ref.getStamp() == 103, "weakCompareAndSet eventually succeeds");
         check("weak".equals(ref.getReference()) && ref.getStamp() == 103, "weakCompareAndSet applied");
         check(!ref.weakCompareAndSet("done", "x", 103, 104), "weakCompareAndSet stale reference returns false");
 

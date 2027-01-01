@@ -1,8 +1,9 @@
 /*
  * @test
- * @summary JLS 17.5 (Java SE 8): a thread that sees a safely published reference
- *          to a fully constructed object sees the correctly initialized values of
- *          its final fields.
+ * @summary JLS 17.5 (Java SE 8): a thread that sees a reference to a fully
+ *          constructed object -- even via an unsynchronized (data-race)
+ *          publication through a plain field -- sees the correctly initialized
+ *          value of its final field (final-field freeze).
  * @run main FinalFieldVisibility
  */
 
@@ -12,7 +13,7 @@ public class FinalFieldVisibility {
         Holder(int v) { value = v; }
     }
 
-    static volatile Holder holder;   // safe publication
+    static Holder holder;   // plain field: no happens-before, only the final-field freeze
 
     public static void main(String[] args) throws Exception {
         final Holder[] seen = new Holder[1];

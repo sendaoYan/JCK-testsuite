@@ -148,8 +148,8 @@ public class DosFileAttributeViewTest {
             java.nio.file.FileStore st = java.nio.file.Files.getFileStore(f);
             // dos view support at the store level is platform-dependent (Linux ext4
             // emulates it, Windows NTFS supports it natively).
-            check(st.supportsFileAttributeView("dos") || !st.supportsFileAttributeView("dos"),
-                  "FileStore dos-view support queried (platform-dependent)");
+            check(st.supportsFileAttributeView("dos") == st.supportsFileAttributeView("dos"),
+                  "FileStore dos-view support stable");
             check(st.supportsFileAttributeView("basic"), "FileStore basic-view support (contrast)");
         } finally {
             cleanup(dir);

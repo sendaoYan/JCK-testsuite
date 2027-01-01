@@ -189,11 +189,17 @@ public class DatagramSocketTest {
             failsMsg(IllegalArgumentException.class, "port out of range:" + bad,
                     "ctor(int,InetAddress) port " + bad, () -> new DatagramSocket(p, LO));
         }
-        DatagramSocket hi = new DatagramSocket(65535, LO);
+        // 65535 is the maximum valid port value; binding to it may fail if the
+        // port is already in use, which is not a contract violation.
         try {
-            check(hi.getLocalPort() == 65535, "port 65535 binds");
-            check(hi.getLocalAddress().isLoopbackAddress(), "bound to loopback addr");
-        } finally { hi.close(); }
+            DatagramSocket hi = new DatagramSocket(65535, LO);
+            try {
+                check(hi.getLocalPort() == 65535, "port 65535 binds");
+                check(hi.getLocalAddress().isLoopbackAddress(), "bound to loopback addr");
+            } finally { hi.close(); }
+        } catch (BindException e) {
+            passed++;
+        }
         DatagramSocket any = new DatagramSocket(0, null);
         try {
             check(any.isBound() && any.getLocalPort() > 0, "ctor(0,null) binds wildcard ephemeral");

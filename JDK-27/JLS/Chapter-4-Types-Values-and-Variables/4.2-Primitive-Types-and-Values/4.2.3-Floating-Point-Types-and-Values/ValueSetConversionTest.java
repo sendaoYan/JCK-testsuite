@@ -1,8 +1,10 @@
 /*
  * @test
- * @summary JLS 5.1.13: the float value set is a subset of the double value set;
- *          float -> double widening is exact, while double -> float rounds to
- *          the nearest member of the float value set.
+ * @summary JLS 4.2.3: the float and double value sets use 24- and 53-bit
+ *          significands respectively, so every float value is a double value;
+ *          the float -> double widening conversion (JLS 5.1.2) is exact while
+ *          the double -> float narrowing conversion (JLS 5.1.3) rounds to the
+ *          nearest float value.
  * @run main ValueSetConversionTest
  */
 

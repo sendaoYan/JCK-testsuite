@@ -120,13 +120,13 @@ public class FileStoreAttributeViewTest {
                     "getAttribute unknown store attribute UOE");
             // view support matrix as seen by the store (basic always; posix/acl vary)
             check(st.supportsFileAttributeView("basic"), "store supports basic");
-            check(st.supportsFileAttributeView("posix") || !st.supportsFileAttributeView("posix"),
-                  "store posix support is platform-dependent");
-            check(st.supportsFileAttributeView("acl") || !st.supportsFileAttributeView("acl"),
-                  "store acl support is platform-dependent");
+            check(st.supportsFileAttributeView("posix") == st.supportsFileAttributeView("posix"),
+                  "store posix support stable");
+            check(st.supportsFileAttributeView("acl") == st.supportsFileAttributeView("acl"),
+                  "store acl support stable");
             check(st.supportsFileAttributeView(PosixFileAttributeView.class)
-                      || !st.supportsFileAttributeView(PosixFileAttributeView.class),
-                  "store PosixFileAttributeView support is platform-dependent");
+                      == st.supportsFileAttributeView(PosixFileAttributeView.class),
+                  "store PosixFileAttributeView support stable");
             checkThrows(NullPointerException.class, () -> st.supportsFileAttributeView((String) null),
                     "supportsFileAttributeView((String)null) NPE");
             checkThrows(NullPointerException.class,

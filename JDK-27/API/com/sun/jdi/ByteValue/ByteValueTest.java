@@ -151,8 +151,9 @@ public class ByteValueTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ByteValue v = vm.mirrorOf((byte) 7);
             check(v.value() == (byte) 7, "value");
             check("byte".equals(v.type().name()), "type name");

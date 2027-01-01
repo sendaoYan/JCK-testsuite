@@ -166,8 +166,9 @@ public class ThreadReferenceTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             List<ThreadReference> threads = vm.allThreads();
             check(threads.size() > 0, "allThreads non-empty");
             ThreadReference main = null;

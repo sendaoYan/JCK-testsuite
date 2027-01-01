@@ -127,7 +127,9 @@ public class VarHandleTest {
               "getAndAdd");
         int oldOr = (int) avh.getAndBitwiseOr(arr, 1, 2);
         check(oldOr == 10 && (int) avh.get(arr, 1) == (10 | 2), "getAndBitwiseOr");
-        check(avh.weakCompareAndSet(arr, 1, 10 | 2, 0), "weakCompareAndSet");
+        int tries = 0;
+        while (!avh.weakCompareAndSet(arr, 1, 10 | 2, 0) && ++tries < 1000) {}
+        check(tries < 1000 && (int) avh.get(arr, 1) == 0, "weakCompareAndSet eventually succeeds");
         check((int) avh.get(arr, 1) == 0, "value after weak CAS");
 
         // toMethodHandle exposes an equivalent MethodHandle
@@ -237,12 +239,15 @@ public class VarHandleTest {
         // weak CAS variants: a matching pair same-thread deterministically updates; weak
         // semantics permit spurious failure, so only the resulting value is asserted
         expect = expect ^ 0x02;
-        avh.weakCompareAndSetPlain(a, 0, expect, 7);
-        check(a[0] == 7, "weakCompareAndSetPlain updates value");
-        avh.weakCompareAndSetAcquire(a, 0, 7, 8);
-        check(a[0] == 8, "weakCompareAndSetAcquire updates value");
-        avh.weakCompareAndSetRelease(a, 0, 8, 9);
-        check(a[0] == 9, "weakCompareAndSetRelease updates value");
+        int tries = 0;
+        while (!avh.weakCompareAndSetPlain(a, 0, expect, 7) && ++tries < 1000) {}
+        check(tries < 1000 && a[0] == 7, "weakCompareAndSetPlain updates value");
+        tries = 0;
+        while (!avh.weakCompareAndSetAcquire(a, 0, 7, 8) && ++tries < 1000) {}
+        check(tries < 1000 && a[0] == 8, "weakCompareAndSetAcquire updates value");
+        tries = 0;
+        while (!avh.weakCompareAndSetRelease(a, 0, 8, 9) && ++tries < 1000) {}
+        check(tries < 1000 && a[0] == 9, "weakCompareAndSetRelease updates value");
         avh.weakCompareAndSet(a, 0, 8, 10);
         check(a[0] == 9, "weakCompareAndSet mismatch leaves value");
         avh.weakCompareAndSetPlain(a, 0, 8, 10);
@@ -370,12 +375,15 @@ public class VarHandleTest {
                 "field CAE release");
         check((int) vh.compareAndExchange(o, 41, 43) == 42 && o.intField == 42,
                 "field CAE failure returns current");
-        vh.weakCompareAndSetPlain(o, 42, 50);
-        check(o.intField == 50, "field weakCompareAndSetPlain updates");
-        vh.weakCompareAndSetAcquire(o, 50, 51);
-        check(o.intField == 51, "field weakCompareAndSetAcquire updates");
-        vh.weakCompareAndSetRelease(o, 51, 52);
-        check(o.intField == 52, "field weakCompareAndSetRelease updates");
+        int tries = 0;
+        while (!vh.weakCompareAndSetPlain(o, 42, 50) && ++tries < 1000) {}
+        check(tries < 1000 && o.intField == 50, "field weakCompareAndSetPlain updates");
+        tries = 0;
+        while (!vh.weakCompareAndSetAcquire(o, 50, 51) && ++tries < 1000) {}
+        check(tries < 1000 && o.intField == 51, "field weakCompareAndSetAcquire updates");
+        tries = 0;
+        while (!vh.weakCompareAndSetRelease(o, 51, 52) && ++tries < 1000) {}
+        check(tries < 1000 && o.intField == 52, "field weakCompareAndSetRelease updates");
         check((int) vh.getAndSet(o, 60) == 52, "field getAndSet returns old");
         check((int) vh.getAndSetAcquire(o, 61) == 60, "field getAndSetAcquire returns old");
         check((int) vh.getAndSetRelease(o, 62) == 61, "field getAndSetRelease returns old");

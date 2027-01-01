@@ -150,8 +150,9 @@ public class ClassPrepareRequestTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             EventRequestManager erm = vm.eventRequestManager();
             ClassPrepareRequest cpr = erm.createClassPrepareRequest();
             cpr.addClassFilter("Target");

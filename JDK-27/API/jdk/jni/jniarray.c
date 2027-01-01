@@ -21,6 +21,7 @@ JNIEXPORT jlongArray JNICALL Java_JniArrayTest_copyLongs(JNIEnv* e, jclass c, jl
     jsize n = (*e)->GetArrayLength(e, a);
     jlongArray r = (*e)->NewLongArray(e, n);
     jlong* tmp;
+    (void)c;
     if (r == 0) return 0;
     if (n == 0) return r;
     tmp = (jlong*)malloc((size_t)n * sizeof(jlong));
@@ -35,6 +36,7 @@ JNIEXPORT void JNICALL Java_JniArrayTest_bumpLongs(JNIEnv* e, jclass c, jlongArr
     jsize n = (*e)->GetArrayLength(e, a);
     jlong* p = (*e)->GetLongArrayElements(e, a, 0);
     jsize i;
+    (void)c;
     if (p == 0) return;
     for (i = 0; i < n; i++) p[i] += 1;
     (*e)->ReleaseLongArrayElements(e, a, p, 0);
@@ -44,6 +46,7 @@ JNIEXPORT jdoubleArray JNICALL Java_JniArrayTest_copyDoubles(JNIEnv* e, jclass c
     jsize n = (*e)->GetArrayLength(e, a);
     jdoubleArray r = (*e)->NewDoubleArray(e, n);
     jdouble* tmp;
+    (void)c;
     if (r == 0) return 0;
     if (n == 0) return r;
     tmp = (jdouble*)malloc((size_t)n * sizeof(jdouble));
@@ -57,9 +60,11 @@ JNIEXPORT jdoubleArray JNICALL Java_JniArrayTest_copyDoubles(JNIEnv* e, jclass c
 JNIEXPORT jbyteArray JNICALL Java_JniArrayTest_copyBytes(JNIEnv* e, jclass c, jbyteArray a) {
     jsize n = (*e)->GetArrayLength(e, a);
     jbyteArray r = (*e)->NewByteArray(e, n);
-    jbyte* p = (*e)->GetByteArrayElements(e, a, 0);
+    jbyte* p;
+    (void)c;
     if (r == 0) return 0;
     if (n == 0) return r;
+    p = (*e)->GetByteArrayElements(e, a, 0);
     if (p == 0) return 0;
     (*e)->SetByteArrayRegion(e, r, 0, n, p);
     (*e)->ReleaseByteArrayElements(e, a, p, JNI_ABORT);
@@ -69,6 +74,7 @@ JNIEXPORT jbyteArray JNICALL Java_JniArrayTest_copyBytes(JNIEnv* e, jclass c, jb
 /* NewLongArray of a given length; the length is read back via GetArrayLength. */
 JNIEXPORT jint JNICALL Java_JniArrayTest_newLongArrayLen(JNIEnv* e, jclass c, jint n) {
     jlongArray a = (*e)->NewLongArray(e, n);
+    (void)c;
     if (a == 0) return -1;
     return (*e)->GetArrayLength(e, a);
 }
@@ -80,6 +86,7 @@ JNIEXPORT jint JNICALL Java_JniArrayTest_criticalSum(JNIEnv* e, jclass c, jintAr
     jint* p = (*e)->GetPrimitiveArrayCritical(e, a, 0);
     jint sum = 0;
     jsize i;
+    (void)c;
     if (p == 0) return -1;
     for (i = 0; i < n; i++) sum += p[i];
     (*e)->ReleasePrimitiveArrayCritical(e, a, p, 0);
@@ -90,6 +97,7 @@ JNIEXPORT void JNICALL Java_JniArrayTest_criticalBump(JNIEnv* e, jclass c, jintA
     jsize n = (*e)->GetArrayLength(e, a);
     jint* p = (*e)->GetPrimitiveArrayCritical(e, a, 0);
     jsize i;
+    (void)c;
     if (p == 0) return;
     for (i = 0; i < n; i++) p[i] += 1;
     (*e)->ReleasePrimitiveArrayCritical(e, a, p, 0);

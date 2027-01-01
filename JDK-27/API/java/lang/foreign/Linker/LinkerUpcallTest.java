@@ -14,7 +14,6 @@ import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 
@@ -24,10 +23,11 @@ public class LinkerUpcallTest {
 
     static boolean gccAvailable() {
         try {
-            Process p = new ProcessBuilder("gcc", "--version").start();
-            try { p.getInputStream().close(); } catch (Exception ignore) { }
+            Process p = new ProcessBuilder("gcc", "--version").redirectErrorStream(true).start();
             try { p.getOutputStream().close(); } catch (Exception ignore) { }
-            try { p.getErrorStream().close(); } catch (Exception ignore) { }
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[1024];
+            while (in.read(buf) != -1) { }
             return p.waitFor() == 0;
         } catch (Exception e) {
             return false;
@@ -45,10 +45,21 @@ public class LinkerUpcallTest {
             }
             """;
 
+    static Path scratchDir;
+
+    static void deleteTree(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder()).forEach(f -> {
+                try { Files.delete(f); } catch (Exception ignore) { }
+            });
+        } catch (Exception ignore) { }
+    }
+
     static Path compileLib() throws Exception {
-        Path dir = Paths.get(System.getProperty("user.dir"));
-        Path src = dir.resolve("LinkerUpcallTest_jckffm.c");
-        Path so = dir.resolve("libLinkerUpcallTest_jckffm.so");
+        scratchDir = Files.createTempDirectory("jck-upcall");
+        Path src = scratchDir.resolve("LinkerUpcallTest_jckffm.c");
+        Path so = scratchDir.resolve("libLinkerUpcallTest_jckffm.so");
         Files.writeString(src, C_SRC);
         ProcessBuilder pb = new ProcessBuilder("gcc", "-shared", "-fPIC",
                 "-o", so.toString(), src.toString());
@@ -278,20 +289,24 @@ public class LinkerUpcallTest {
         if (!gccAvailable()) {
             throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
         }
-        LINKER = Linker.nativeLinker();
-        System.load(compileLib().toString());
-        OWN = SymbolLookup.loaderLookup();
-        check(OWN.find("jck_apply_and_count").isPresent(), "callback library symbol visible");
+        try {
+            LINKER = Linker.nativeLinker();
+            System.load(compileLib().toString());
+            OWN = SymbolLookup.loaderLookup();
+            check(OWN.find("jck_apply_and_count").isPresent(), "callback library symbol visible");
 
-        testQsortAscending();
-        testQsortDescending();
-        testComparatorSeesElements();
-        testQsortEdges();
-        testApplyAndCount();
-        testStubReuse();
-        testDeadStub();
-        testStubTypeMismatch();
+            testQsortAscending();
+            testQsortDescending();
+            testComparatorSeesElements();
+            testQsortEdges();
+            testApplyAndCount();
+            testStubReuse();
+            testDeadStub();
+            testStubTypeMismatch();
 
-        System.out.println("PASS (" + passed + " assertions)");
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(scratchDir);
+        }
     }
 }

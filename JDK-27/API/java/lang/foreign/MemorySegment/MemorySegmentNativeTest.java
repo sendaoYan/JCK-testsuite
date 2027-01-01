@@ -12,7 +12,6 @@ import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.concurrent.TimeUnit;
 
 public class MemorySegmentNativeTest {
@@ -21,10 +20,11 @@ public class MemorySegmentNativeTest {
 
     static boolean gccAvailable() {
         try {
-            Process p = new ProcessBuilder("gcc", "--version").start();
-            try { p.getInputStream().close(); } catch (Exception ignore) { }
+            Process p = new ProcessBuilder("gcc", "--version").redirectErrorStream(true).start();
             try { p.getOutputStream().close(); } catch (Exception ignore) { }
-            try { p.getErrorStream().close(); } catch (Exception ignore) { }
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[1024];
+            while (in.read(buf) != -1) { }
             return p.waitFor() == 0;
         } catch (Exception e) {
             return false;
@@ -38,10 +38,21 @@ public class MemorySegmentNativeTest {
             int jck_is_null(const void *p) { return p == 0; }
             """;
 
+    static Path scratchDir;
+
+    static void deleteTree(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder()).forEach(f -> {
+                try { Files.delete(f); } catch (Exception ignore) { }
+            });
+        } catch (Exception ignore) { }
+    }
+
     static Path compileLib() throws Exception {
-        Path dir = Paths.get(System.getProperty("user.dir"));
-        Path src = dir.resolve("MemorySegmentNativeTest_jckffm.c");
-        Path so = dir.resolve("libMemorySegmentNativeTest_jckffm.so");
+        scratchDir = Files.createTempDirectory("jck-ms");
+        Path src = scratchDir.resolve("MemorySegmentNativeTest_jckffm.c");
+        Path so = scratchDir.resolve("libMemorySegmentNativeTest_jckffm.so");
         Files.writeString(src, C_SRC);
         Process p = new ProcessBuilder("gcc", "-shared", "-fPIC",
                 "-o", so.toString(), src.toString()).inheritIO().start();
@@ -193,16 +204,20 @@ public class MemorySegmentNativeTest {
         if (!gccAvailable()) {
             throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
         }
-        LINKER = Linker.nativeLinker();
-        System.load(compileLib().toString());
-        OWN = SymbolLookup.loaderLookup();
-        testRoundTrip();
-        testSlicingOffsets();
-        testIndexedAccess();
-        testReadOnly();
-        testNullSegment();
-        testHeapRejected();
-        testStringInterop();
-        System.out.println("PASS (" + passed + " assertions)");
+        try {
+            LINKER = Linker.nativeLinker();
+            System.load(compileLib().toString());
+            OWN = SymbolLookup.loaderLookup();
+            testRoundTrip();
+            testSlicingOffsets();
+            testIndexedAccess();
+            testReadOnly();
+            testNullSegment();
+            testHeapRejected();
+            testStringInterop();
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(scratchDir);
+        }
     }
 }

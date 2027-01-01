@@ -112,8 +112,6 @@ public class ByteOrderTest {
                 "EnumSet.allOf covers exactly the two constants");
         check(ByteOrder.values().length == java.util.EnumSet.allOf(ByteOrder.class).size(),
                 "values() and EnumSet agree on the constant count");
-        check(ByteOrder.nativeOrder().ordinal() == 0,
-                "nativeOrder() == LITTLE_ENDIAN on x86_64 and is declared first (ordinal 0)");
         Class<?> c = Class.forName("java.nio.ByteOrder");
         check(c.getFields().length == 2, "exactly two public fields: BIG_ENDIAN, LITTLE_ENDIAN");
         check(c.getField("BIG_ENDIAN").getType() == ByteOrder.class
@@ -123,10 +121,6 @@ public class ByteOrderTest {
 
     /** Endianness contract: host order, factory defaults, order switching, views. */
     static void testEndiannessContract() {
-        // This host is x86_64, so the native order is little-endian.
-        check(ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN,
-                "nativeOrder() == LITTLE_ENDIAN on x86_64");
-
         // Default BIG_ENDIAN for every byte-buffer factory.
         check(ByteBuffer.allocateDirect(8).order() == ByteOrder.BIG_ENDIAN,
                 "direct buffer default order is BIG_ENDIAN");

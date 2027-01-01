@@ -80,13 +80,21 @@ public class AtomicBooleanTest {
         int spins = 0;
         while (!b.weakCompareAndSet(false, true) && spins < 100_000) spins++;
         check(b.get(), "weakCompareAndSet eventually succeeds uncontended");
-        check(b.weakCompareAndSetPlain(true, false) && !b.get(), "weakCompareAndSetPlain success");
+        int tries = 0;
+        while (!b.weakCompareAndSetPlain(true, false) && ++tries < 1000) {}
+        check(tries < 1000 && !b.get(), "weakCompareAndSetPlain eventually succeeds");
         b.set(true);
-        check(b.weakCompareAndSetVolatile(true, false) && !b.get(), "weakCompareAndSetVolatile success");
+        tries = 0;
+        while (!b.weakCompareAndSetVolatile(true, false) && ++tries < 1000) {}
+        check(tries < 1000 && !b.get(), "weakCompareAndSetVolatile eventually succeeds");
         b.set(true);
-        check(b.weakCompareAndSetAcquire(true, false) && !b.get(), "weakCompareAndSetAcquire success");
+        tries = 0;
+        while (!b.weakCompareAndSetAcquire(true, false) && ++tries < 1000) {}
+        check(tries < 1000 && !b.get(), "weakCompareAndSetAcquire eventually succeeds");
         b.set(true);
-        check(b.weakCompareAndSetRelease(true, false) && !b.get(), "weakCompareAndSetRelease success");
+        tries = 0;
+        while (!b.weakCompareAndSetRelease(true, false) && ++tries < 1000) {}
+        check(tries < 1000 && !b.get(), "weakCompareAndSetRelease eventually succeeds");
     }
 
     static void testAccessors() {

@@ -151,8 +151,9 @@ public class MethodExitRequestTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ReferenceType target = waitPrepared(vm);
             MethodExitRequest mxr = vm.eventRequestManager().createMethodExitRequest();
             mxr.addClassFilter("Target");

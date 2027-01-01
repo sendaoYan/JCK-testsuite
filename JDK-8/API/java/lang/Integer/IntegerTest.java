@@ -194,16 +194,19 @@ public class IntegerTest {
     }
 
     static void testGetInteger() {
-        System.setProperty("jck.int.get", "42");
-        check(Integer.getInteger("jck.int.get") == 42, "getInteger(property)");
-        check(Integer.getInteger("jck.int.def", 7) == 7, "getInteger(default int)");
-        check(Integer.getInteger("jck.int.def", Integer.valueOf(9)) == 9,
-              "getInteger(default Integer)");
-        check(Integer.getInteger("jck.int.missing") == null, "getInteger(missing) == null");
-        System.setProperty("jck.int.bad", "not-a-number");
-        check(Integer.getInteger("jck.int.bad") == null, "getInteger(bad value) == null");
-        System.clearProperty("jck.int.get");
-        System.clearProperty("jck.int.bad");
+        try {
+            System.setProperty("jck.int.get", "42");
+            check(Integer.getInteger("jck.int.get") == 42, "getInteger(property)");
+            check(Integer.getInteger("jck.int.def", 7) == 7, "getInteger(default int)");
+            check(Integer.getInteger("jck.int.def", Integer.valueOf(9)) == 9,
+                  "getInteger(default Integer)");
+            check(Integer.getInteger("jck.int.missing") == null, "getInteger(missing) == null");
+            System.setProperty("jck.int.bad", "not-a-number");
+            check(Integer.getInteger("jck.int.bad") == null, "getInteger(bad value) == null");
+        } finally {
+            System.clearProperty("jck.int.get");
+            System.clearProperty("jck.int.bad");
+        }
     }
 
     static void testConversions() {

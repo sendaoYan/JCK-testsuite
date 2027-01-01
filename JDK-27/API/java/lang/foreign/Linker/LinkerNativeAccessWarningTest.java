@@ -21,10 +21,11 @@ public class LinkerNativeAccessWarningTest {
 
     static boolean gccAvailable() {
         try {
-            Process p = new ProcessBuilder("gcc", "--version").start();
-            try { p.getInputStream().close(); } catch (Exception ignore) { }
+            Process p = new ProcessBuilder("gcc", "--version").redirectErrorStream(true).start();
             try { p.getOutputStream().close(); } catch (Exception ignore) { }
-            try { p.getErrorStream().close(); } catch (Exception ignore) { }
+            java.io.InputStream in = p.getInputStream();
+            byte[] buf = new byte[1024];
+            while (in.read(buf) != -1) { }
             return p.waitFor() == 0;
         } catch (Exception e) {
             return false;
@@ -58,8 +59,17 @@ public class LinkerNativeAccessWarningTest {
 
     static Path scratch;
 
+    static void deleteTree(Path p) {
+        if (p == null || !Files.exists(p)) return;
+        try (java.util.stream.Stream<Path> s = Files.walk(p)) {
+            s.sorted(java.util.Comparator.reverseOrder()).forEach(f -> {
+                try { Files.delete(f); } catch (Exception ignore) { }
+            });
+        } catch (Exception ignore) { }
+    }
+
     static void compileChildAndLib() throws Exception {
-        scratch = Paths.get(System.getProperty("user.dir"));
+        scratch = Files.createTempDirectory("jck-naw");
         Files.writeString(scratch.resolve("NativeAccessChild.java"), CHILD_SRC);
         Path cSrc = scratch.resolve("LinkerNativeAccessWarningTest_jckffm.c");
         Path so = scratch.resolve("libLinkerNativeAccessWarningTest_jckffm.so");
@@ -109,36 +119,40 @@ public class LinkerNativeAccessWarningTest {
         if (!gccAvailable()) {
             throw new jtreg.SkippedException("no C compiler (gcc) available; native library cannot be built");
         }
-        compileChildAndLib();
-        String flag = "--enable-native-access=ALL-UNNAMED";
+        try {
+            compileChildAndLib();
+            String flag = "--enable-native-access=ALL-UNNAMED";
 
-        // System.load without the flag: warning block on stderr, still succeeds
-        ChildResult loadNo = runChild(null, "load");
-        check(loadNo.exit() == 0, "System.load succeeds without flag (exit 0)");
-        check(loadNo.stdout().contains("child-loaded"), "child load produced expected stdout");
-        check(loadNo.stderr().contains("WARNING"), "System.load without flag warns on stderr");
-        check(loadNo.stderr().contains("System"), "warning names System as the restricted callee");
-        check(loadNo.stderr().contains("native-access"), "warning suggests --enable-native-access");
+            // System.load without the flag: warning block on stderr, still succeeds
+            ChildResult loadNo = runChild(null, "load");
+            check(loadNo.exit() == 0, "System.load succeeds without flag (exit 0)");
+            check(loadNo.stdout().contains("child-loaded"), "child load produced expected stdout");
+            check(loadNo.stderr().contains("WARNING"), "System.load without flag warns on stderr");
+            check(loadNo.stderr().contains("System"), "warning names System as the restricted callee");
+            check(loadNo.stderr().contains("native-access"), "warning suggests --enable-native-access");
 
-        // System.load with the flag: no warnings at all
-        ChildResult loadYes = runChild(flag, "load");
-        check(loadYes.exit() == 0, "System.load succeeds with flag (exit 0)");
-        check(loadYes.stdout().contains("child-loaded"), "child load with flag produced expected stdout");
-        check(!loadYes.stderr().contains("WARNING"), "System.load with flag prints no warning");
+            // System.load with the flag: no warnings at all
+            ChildResult loadYes = runChild(flag, "load");
+            check(loadYes.exit() == 0, "System.load succeeds with flag (exit 0)");
+            check(loadYes.stdout().contains("child-loaded"), "child load with flag produced expected stdout");
+            check(!loadYes.stderr().contains("WARNING"), "System.load with flag prints no warning");
 
-        // Linker downcall without the flag: restricted-method warning
-        ChildResult ffmNo = runChild(null, "ffm");
-        check(ffmNo.exit() == 0, "downcall succeeds without flag (exit 0)");
-        check(ffmNo.stdout().contains("child-labs=7"), "child downcall computed labs(-7) == 7");
-        check(ffmNo.stderr().contains("WARNING"), "downcallHandle without flag warns on stderr");
-        check(ffmNo.stderr().contains("Linker"), "warning names Linker as the restricted callee");
+            // Linker downcall without the flag: restricted-method warning
+            ChildResult ffmNo = runChild(null, "ffm");
+            check(ffmNo.exit() == 0, "downcall succeeds without flag (exit 0)");
+            check(ffmNo.stdout().contains("child-labs=7"), "child downcall computed labs(-7) == 7");
+            check(ffmNo.stderr().contains("WARNING"), "downcallHandle without flag warns on stderr");
+            check(ffmNo.stderr().contains("Linker"), "warning names Linker as the restricted callee");
 
-        // Linker downcall with the flag: clean run
-        ChildResult ffmYes = runChild(flag, "ffm");
-        check(ffmYes.exit() == 0, "downcall succeeds with flag (exit 0)");
-        check(ffmYes.stdout().contains("child-labs=7"), "child downcall with flag computed labs(-7) == 7");
-        check(!ffmYes.stderr().contains("WARNING"), "downcallHandle with flag prints no warning");
+            // Linker downcall with the flag: clean run
+            ChildResult ffmYes = runChild(flag, "ffm");
+            check(ffmYes.exit() == 0, "downcall succeeds with flag (exit 0)");
+            check(ffmYes.stdout().contains("child-labs=7"), "child downcall with flag computed labs(-7) == 7");
+            check(!ffmYes.stderr().contains("WARNING"), "downcallHandle with flag prints no warning");
 
-        System.out.println("PASS (" + passed + " assertions)");
+            System.out.println("PASS (" + passed + " assertions)");
+        } finally {
+            deleteTree(scratch);
+        }
     }
 }

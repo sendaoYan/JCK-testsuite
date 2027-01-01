@@ -92,10 +92,6 @@ public class ByteOrderTest {
 
     /** Endianness contract: host order, factory defaults, order switching, views. */
     static void testEndiannessContract() {
-        // This host is x86_64, so the native order is little-endian.
-        check(ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN,
-                "nativeOrder() == LITTLE_ENDIAN on x86_64");
-
         // Default BIG_ENDIAN for every byte-buffer factory.
         check(ByteBuffer.allocateDirect(8).order() == ByteOrder.BIG_ENDIAN,
                 "direct buffer default order is BIG_ENDIAN");

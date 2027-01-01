@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary java.lang.AssertionError conformance: white-box structure + black-box behavior.
- * @run main AssertionErrorTest
+ * @run main/othervm -ea AssertionErrorTest
  */
 
 import java.io.ByteArrayOutputStream;

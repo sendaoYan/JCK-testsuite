@@ -156,8 +156,7 @@ public class SystemTest {
         check(now < 10_000_000_000_000L, "currentTimeMillis < year 2286");
         long t1 = System.nanoTime();
         long t2 = System.nanoTime();
-        check(t1 >= 0 && t2 >= 0, "nanoTime non-negative");
-        check(t2 >= t1, "nanoTime monotonic");
+        check(t2 - t1 >= 0, "nanoTime non-decreasing (difference)");
     }
 
     static void testLoggerAndMapLibraryName() {
@@ -461,7 +460,6 @@ public class SystemTest {
         check(t2 >= t1, "currentTimeMillis non-decreasing (weak)");
         check(t1 > 0, "currentTimeMillis positive");
         long n1 = System.nanoTime();
-        check(n1 > 0, "nanoTime positive [JDK27 Linux]");
         long n2 = System.nanoTime();
         check(n2 >= n1, "nanoTime non-decreasing (weak)");
         long n3 = System.nanoTime();

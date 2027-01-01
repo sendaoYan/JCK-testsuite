@@ -149,8 +149,9 @@ public class ThreadDeathRequestTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             ThreadDeathRequest tdr = vm.eventRequestManager().createThreadDeathRequest();
             tdr.addThreadFilter(vm.allThreads().get(0));
             tdr.addPlatformThreadsOnlyFilter();

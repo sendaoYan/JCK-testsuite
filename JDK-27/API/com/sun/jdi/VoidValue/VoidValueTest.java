@@ -149,8 +149,9 @@ public class VoidValueTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() throws Exception {
-        VirtualMachine vm = launchTarget();
+        VirtualMachine vm = null;
         try {
+            vm = launchTarget();
             VoidValue v = vm.mirrorOfVoid();
             check(v != null, "non-null");
             check("void".equals(v.type().name()), "type void");
