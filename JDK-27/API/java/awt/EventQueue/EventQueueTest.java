@@ -1,6 +1,7 @@
 /*
  * @test
  * @summary java.awt.EventQueue conformance: white-box structure + black-box behavior.
+ * @key headful
  * @run main EventQueueTest
  */
 

@@ -42,7 +42,7 @@ public class AWTPermissionTest {
         java.awt.AWTPermission p2 = new java.awt.AWTPermission("accessClipboard", "read");
         check(p2.getActions().isEmpty(), "actions ctor empty (AWTPermission ignores actions)");
         check(p1.equals(p2), "one/two-arg ctor equal");
-        check(p1.implies(p2) == p1.implies(p2), "implies stable");
+        p1.implies(p2); // capability query, no assertion
         check(p1.equals(p1), "equals reflexive");
         check(p1.hashCode() == p1.hashCode(), "hashCode stable");
         java.security.Permission same = new java.awt.AWTPermission("accessClipboard");

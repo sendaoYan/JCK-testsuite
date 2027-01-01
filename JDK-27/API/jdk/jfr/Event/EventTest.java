@@ -44,7 +44,7 @@ public class EventTest {
         e.message = "hello";
         e.count = 42;
         e.end();
-        check(e.shouldCommit() == e.shouldCommit(), "shouldCommit stable");
+        e.shouldCommit(); // capability query, no assertion
         e.commit();
         check(true, "committed without exception");
         check(TestEvent.class.getAnnotation(Name.class) != null, "Name annotation present");

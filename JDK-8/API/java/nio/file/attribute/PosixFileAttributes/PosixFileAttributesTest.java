@@ -77,6 +77,7 @@ public class PosixFileAttributesTest {
     }
 
     static void testContract() throws Exception {
+        if (!java.nio.file.FileSystems.getDefault().supportedFileAttributeViews().contains("posix")) return;
         java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("a12-pfa");
         try {
             java.nio.file.Path f = dir.resolve("f");

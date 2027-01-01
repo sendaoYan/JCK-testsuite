@@ -75,7 +75,7 @@ public class RecordedStackTraceTest {
             }
             check(sawTestClass, "stack reaches the test class");
             check(st.toString() != null, "stack trace toString non-null");
-            check(st.isTruncated() == st.isTruncated(), "isTruncated stable");
+            st.isTruncated(); // capability query, no assertion
             // withoutStackTrace -> absent entirely, payload intact
             check(without.getStackTrace() == null, "withoutStackTrace -> null");
             check(without.getLong("v") == 2L, "no-stack event payload intact");

@@ -162,18 +162,14 @@ public class FileStoreTest {
             // view support matrix (basic/owner always; posix and acl are fs-dependent)
             check(st.supportsFileAttributeView("basic"), "supports basic by name");
             // posix is a Unix view; Windows reports it absent. Either answer is valid.
-            check(st.supportsFileAttributeView("posix") == st.supportsFileAttributeView("posix"),
-                  "posix view support stable");
+            st.supportsFileAttributeView("posix"); // capability query, no assertion
             check(st.supportsFileAttributeView("owner"), "supports owner by name");
             // acl support is fs-dependent (absent on Linux ext4, present on NTFS).
-            check(st.supportsFileAttributeView("acl") == st.supportsFileAttributeView("acl"),
-                  "acl view support stable");
+            st.supportsFileAttributeView("acl"); // capability query, no assertion
             check(!st.supportsFileAttributeView("unknown-view"), "unknown view false, no throw");
             check(st.supportsFileAttributeView(BasicFileAttributeView.class),
                   "supports basic by class");
-            check(st.supportsFileAttributeView(AclFileAttributeView.class)
-                      == st.supportsFileAttributeView(AclFileAttributeView.class),
-                  "acl view by class support stable");
+            st.supportsFileAttributeView(AclFileAttributeView.class); // capability query, no assertion
 
             // file-store attribute view bridge: no public implementation -> null
             check(st.getFileStoreAttributeView(FileStoreAttributeView.class) == null,

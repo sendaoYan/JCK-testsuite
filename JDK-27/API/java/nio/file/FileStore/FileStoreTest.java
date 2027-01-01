@@ -161,17 +161,13 @@ public class FileStoreTest {
             if (java.io.File.separatorChar == '\\') {
                 check(st.supportsFileAttributeView("dos"), "dos view supported on Windows");
                 check(!st.supportsFileAttributeView("posix"), "posix view absent on Windows");
-                check(st.supportsFileAttributeView("acl") == st.supportsFileAttributeView("acl"),
-                      "acl view support stable");
+                st.supportsFileAttributeView("acl"); // capability query, no assertion
                 check(!st.supportsFileAttributeView("unknown-view"), "unknown view false, no throw");
                 check(st.supportsFileAttributeView(
                           java.nio.file.attribute.BasicFileAttributeView.class),
                       "supports basic by class");
-                check(st.supportsFileAttributeView(
-                          java.nio.file.attribute.AclFileAttributeView.class)
-                          == st.supportsFileAttributeView(
-                                  java.nio.file.attribute.AclFileAttributeView.class),
-                      "acl view by class support stable");
+                st.supportsFileAttributeView(
+                          java.nio.file.attribute.AclFileAttributeView.class); // capability query, no assertion
             } else {
                 check(st.supportsFileAttributeView("posix"), "supports posix by name (Linux)");
                 check(!st.supportsFileAttributeView("acl"), "acl view unsupported on this fs");

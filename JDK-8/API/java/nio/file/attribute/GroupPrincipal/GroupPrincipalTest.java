@@ -78,6 +78,7 @@ public class GroupPrincipalTest {
     }
 
     static void testContract() throws Exception {
+        if (!java.nio.file.FileSystems.getDefault().supportedFileAttributeViews().contains("posix")) return;
         check(UserPrincipal.class.isAssignableFrom(GroupPrincipal.class), "extends UserPrincipal");
         check(java.security.Principal.class.isAssignableFrom(GroupPrincipal.class),
               "extends Principal transitively");

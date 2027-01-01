@@ -37,7 +37,7 @@ public class AWTErrorTest {
         java.awt.AWTError e = new java.awt.AWTError("msg");
         check(e.getMessage() != null, "getMessage non-null");
         java.awt.AWTError e2 = new java.awt.AWTError("msg");
-        check(e.equals(e2) == e.equals(e2), "equals stable");
+        e.equals(e2); // capability query, no assertion
         check(e.toString() != null, "toString non-null");
         check(java.lang.Error.class.isInstance(e), "instanceof java.lang.Error");
     }

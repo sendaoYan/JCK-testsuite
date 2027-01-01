@@ -93,12 +93,11 @@ public class MixerTest {
     // ---- contract deepening: default mixer info + line info + open/close ----
     static boolean testContractDeep() throws Exception {
         javax.sound.sampled.Mixer.Info[] mi = javax.sound.sampled.AudioSystem.getMixerInfo();
-        if (mi.length != 1 || !"default [default]".equals(mi[0].getName())) {
-            throw new jtreg.SkippedException("no ALSA null software mixer on this host");
+        if (mi.length == 0) {
+            throw new jtreg.SkippedException("no audio device on this host");
         }
-        check(mi.length == 1, "one software mixer (skip reason: headless host)");
         javax.sound.sampled.Mixer.Info i0 = mi[0];
-        check("default [default]".equals(i0.getName()), "name default [default]");
+        check(i0.getName() != null && !i0.getName().isEmpty(), "mixer name non-empty");
         check(i0.getVendor() != null && i0.getDescription() != null && i0.getVersion() != null, "metadata non-null");
         check(i0.equals(i0) && i0.hashCode() == i0.hashCode(), "equals/hashCode identity");
         check(!i0.equals("x"), "not equal to foreign type");

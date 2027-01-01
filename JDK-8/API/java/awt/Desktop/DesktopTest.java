@@ -45,7 +45,7 @@ public class DesktopTest {
         // the unsupported-action rejection contract is driven by isSupported() below.
         // every declared Action answers without throwing
         for (Desktop.Action act : Desktop.Action.values()) {
-            check(d.isSupported(act) == d.isSupported(act), "isSupported(" + act + ") stable");
+            d.isSupported(act); // capability query, no assertion
         }
         //@8 check(Desktop.Action.values().length == 5, "JDK 8 declares 5 actions");
         //@27 check(Desktop.Action.values().length == 24, "JDK 9+ declares 24 actions");

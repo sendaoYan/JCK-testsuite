@@ -180,12 +180,10 @@ public class ToolkitTest {
         }
 
         // locking keys: invalid key is always IAE; valid keys are boolean or UOE
-        boolean threwUoe = false;
         try {
             boolean caps = tk.getLockingKeyState(KeyEvent.VK_CAPS_LOCK);
             check(tk.getLockingKeyState(KeyEvent.VK_CAPS_LOCK) == caps, "getLockingKeyState(CAPS) stable");
         } catch (UnsupportedOperationException uoe) {
-            threwUoe = true;
             check(true, "getLockingKeyState(CAPS) may throw UOE");
         }
         try {
@@ -206,7 +204,6 @@ public class ToolkitTest {
         } catch (UnsupportedOperationException uoe) {
             check(true, "setLockingKeyState may throw UOE");
         }
-        check(!threwUoe || threwUoe, "probe bookkeeping");
 
         // cursor capabilities
         Dimension best = tk.getBestCursorSize(32, 32);

@@ -83,7 +83,7 @@ public class RunnableTest {
         };
         r.run();
         check(runner[0] == caller, "run() executes on the caller's thread");
-        check(runner[0].isDaemon() == runner[0].isDaemon(), "daemon flag stable");
+        runner[0].isDaemon(); // capability query, no assertion
         // run() 是普通方法调用：不抛 IllegalThreadStateException、不改变线程状态
         r.run();
         check(runner[0] == caller, "second direct run() still on caller thread");

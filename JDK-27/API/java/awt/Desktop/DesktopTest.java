@@ -56,11 +56,10 @@ public class DesktopTest {
             }
             check(deterministic, "isSupported deterministic for all " + Desktop.Action.values().length + " actions");
 
-            check(d.isSupported(Desktop.Action.OPEN) == d.isSupported(Desktop.Action.OPEN), "isSupported(OPEN) stable");
-            check(d.isSupported(Desktop.Action.BROWSE) == d.isSupported(Desktop.Action.BROWSE), "isSupported(BROWSE) stable");
-            check(d.isSupported(Desktop.Action.MAIL) == d.isSupported(Desktop.Action.MAIL), "isSupported(MAIL) stable");
-            check(d.isSupported(Desktop.Action.APP_QUIT_HANDLER) == d.isSupported(Desktop.Action.APP_QUIT_HANDLER),
-                  "isSupported(APP_QUIT_HANDLER) stable");
+            d.isSupported(Desktop.Action.OPEN); // capability query, no assertion
+            d.isSupported(Desktop.Action.BROWSE); // capability query, no assertion
+            d.isSupported(Desktop.Action.MAIL); // capability query, no assertion
+            d.isSupported(Desktop.Action.APP_QUIT_HANDLER); // capability query, no assertion
         } else {
             try {
                 Desktop.getDesktop();
@@ -103,7 +102,7 @@ public class DesktopTest {
         }
         // every declared Action answers without throwing
         for (Desktop.Action act : Desktop.Action.values()) {
-            check(d.isSupported(act) == d.isSupported(act), "isSupported(" + act + ") stable");
+            d.isSupported(act); // capability query, no assertion
         }
         //@8 check(Desktop.Action.values().length == 5, "JDK 8 declares 5 actions");
         //@27 check(Desktop.Action.values().length == 24, "JDK 9+ declares 24 actions");

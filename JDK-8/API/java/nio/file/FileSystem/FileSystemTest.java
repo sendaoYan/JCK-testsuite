@@ -148,8 +148,7 @@ public class FileSystemTest {
         Set<String> views = fs.supportedFileAttributeViews();
         check(views.contains("basic"), "basic view");
         check(views.contains("owner"), "owner view");
-        check(views.contains("posix") == views.contains("posix"),
-              "posix view support stable");
+        views.contains("posix"); // capability query, no assertion
         check(views.contains("user"), "user view");
         check(!views.contains("nope-view"), "unknown view not reported");
 

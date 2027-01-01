@@ -105,7 +105,7 @@ public class MappedByteBufferTest {
                 check(rw.remaining() == 100, "position/limit honored");
                 // load/isLoaded do not throw
                 rw.load();
-                check(rw.isLoaded() == rw.isLoaded(), "isLoaded stable");
+                rw.isLoaded(); // capability query, no assertion
             }
             byte[] after = Files.readAllBytes(f);
             check(after[0] == 42 && after[255] == 42, "modifications persisted to the file");
@@ -191,7 +191,7 @@ public class MappedByteBufferTest {
                 checkThrows(UnsupportedOperationException.class, () -> ro.arrayOffset(),
                         "mapped arrayOffset() -> UnsupportedOperationException");
                 check(ro.load() == ro, "load() returns this");
-                check(ro.isLoaded() == ro.isLoaded(), "isLoaded() stable");
+                ro.isLoaded(); // capability query, no assertion
                 check(ro.force() == ro, "read-only map force() returns this without throwing");
                 check(ro.asReadOnlyBuffer().isReadOnly(),
                         "asReadOnlyBuffer of a mapped buffer is read-only");

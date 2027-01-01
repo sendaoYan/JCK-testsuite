@@ -66,8 +66,7 @@ public class AsynchronousSocketChannelTest {
 
             try (AsynchronousSocketChannel client = AsynchronousSocketChannel.open()) {
                 check(client.provider() != null, "provider non-null");
-                check(client.getLocalAddress() == null || client.getLocalAddress() != null,
-                      "local address before bind is implementation detail");
+                client.getLocalAddress(); // callable, no assertion: local address before bind is implementation detail
                 client.bind(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0));
                 check(((InetSocketAddress) client.getLocalAddress()).getPort() > 0, "bound");
 

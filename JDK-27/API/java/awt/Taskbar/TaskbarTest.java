@@ -57,10 +57,8 @@ public class TaskbarTest {
             }
             check(deterministic, "isSupported deterministic for all " + Taskbar.Feature.values().length + " features");
 
-            check(tb.isSupported(Taskbar.Feature.ICON_IMAGE) == tb.isSupported(Taskbar.Feature.ICON_IMAGE),
-                  "isSupported(ICON_IMAGE) stable");
-            check(tb.isSupported(Taskbar.Feature.PROGRESS_VALUE) == tb.isSupported(Taskbar.Feature.PROGRESS_VALUE),
-                  "isSupported(PROGRESS_VALUE) stable");
+            tb.isSupported(Taskbar.Feature.ICON_IMAGE); // capability query, no assertion
+            tb.isSupported(Taskbar.Feature.PROGRESS_VALUE); // capability query, no assertion
         } else {
             try {
                 Taskbar.getTaskbar();

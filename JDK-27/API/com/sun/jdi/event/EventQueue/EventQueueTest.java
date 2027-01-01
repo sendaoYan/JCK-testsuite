@@ -1,7 +1,6 @@
 /*
  * @test
  * @summary com.sun.jdi.event.EventQueue conformance: white-box structure + black-box behavior.
- * @key headful
  * @modules jdk.compiler
  * @run main EventQueueTest
  */
