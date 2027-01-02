@@ -55,6 +55,7 @@ public class UnknownFormatConversionExceptionTest {
     static void testConstructorsAndGetters() {
         java.util.UnknownFormatConversionException e = new java.util.UnknownFormatConversionException("q");
         check("q".equals(e.getConversion()), "getConversion");
+        check("Conversion = 'q'".equals(e.getMessage()), "getMessage format");
         expect(NullPointerException.class, () -> new java.util.UnknownFormatConversionException(null),
                "null conversion NPE");    }
 

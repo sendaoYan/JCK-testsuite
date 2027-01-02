@@ -55,6 +55,7 @@ public class DuplicateFormatFlagsExceptionTest {
     static void testConstructorsAndGetters() {
         java.util.DuplicateFormatFlagsException e = new java.util.DuplicateFormatFlagsException("+,");
         check("+,".equals(e.getFlags()), "getFlags returns ctor value");
+        check("Flags = '+,'".equals(e.getMessage()), "getMessage format Flags = '<f>'");
         check(e.getCause() == null, "no cause by default");
         java.util.DuplicateFormatFlagsException e2 = new java.util.DuplicateFormatFlagsException("-");
         check(!e.equals(e2), "distinct flags yield distinct state");    }

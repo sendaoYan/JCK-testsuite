@@ -55,6 +55,7 @@ public class IllegalFormatPrecisionExceptionTest {
     static void testConstructorsAndGetters() {
         java.util.IllegalFormatPrecisionException e = new java.util.IllegalFormatPrecisionException(3);
         check(e.getPrecision() == 3, "getPrecision");
+        check("3".equals(e.getMessage()), "getMessage is the precision");
         java.util.IllegalFormatPrecisionException neg = new java.util.IllegalFormatPrecisionException(-1);
         check(neg.getPrecision() == -1, "negative precision permitted in ctor");    }
 

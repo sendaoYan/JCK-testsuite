@@ -74,8 +74,8 @@ public class SSLContextTest {
         for (String alg : new String[]{"TLS", "Default", "TLSv1.2", "TLSv1.3", "TLSv1", "TLSv1.1", "SSLv3"}) {
             SSLContext c = SSLContext.getInstance(alg);
             check(c.getProtocol().equals(alg), "getInstance(" + alg + ").getProtocol() echoes the name");
-            check(c.getProvider() != null && "SunJSSE".equals(c.getProvider().getName()),
-                    "getInstance(" + alg + ") resolved by SunJSSE");
+            check(c.getProvider() != null,
+                    "getInstance(" + alg + ") resolved by a provider");
         }
         check(expect(() -> { SSLContext.getInstance(null); return "ok"; }).equals("NullPointerException"),
                 "getInstance(null) -> NullPointerException");

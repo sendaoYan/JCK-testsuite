@@ -55,6 +55,7 @@ public class MissingFormatWidthExceptionTest {
     static void testConstructorsAndGetters() {
         java.util.MissingFormatWidthException e = new java.util.MissingFormatWidthException("%-d");
         check("%-d".equals(e.getFormatSpecifier()), "getFormatSpecifier");
+        check("%-d".equals(e.getMessage()), "getMessage is the specifier");
         expect(NullPointerException.class, () -> new java.util.MissingFormatWidthException(null),
                "null specifier NPE");    }
 

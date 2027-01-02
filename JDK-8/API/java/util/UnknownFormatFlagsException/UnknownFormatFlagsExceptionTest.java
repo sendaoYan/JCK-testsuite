@@ -55,6 +55,7 @@ public class UnknownFormatFlagsExceptionTest {
     static void testConstructorsAndGetters() {
         java.util.UnknownFormatFlagsException e = new java.util.UnknownFormatFlagsException("#,");
         check("#,".equals(e.getFlags()), "getFlags");
+        check("Flags = #,".equals(e.getMessage()), "getMessage format");
         expect(NullPointerException.class, () -> new java.util.UnknownFormatFlagsException(null),
                "null flags NPE");    }
 

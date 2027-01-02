@@ -109,7 +109,7 @@ public class URISyntaxExceptionTest {
         // 序列化：serialVersionUID 稳定 + 字段/消息 round-trip
         check(ObjectStreamClass.lookup(URISyntaxException.class).getSerialVersionUID()
                 == 2137979680897488891L, "serialVersionUID");
-        check(ObjectStreamClass.lookup(URISyntaxException.class).getFields().length >= 2,
+        check(ObjectStreamClass.lookup(URISyntaxException.class).getFields().length == 2,
                 "two serial fields (input, index)");
         ByteArrayOutputStream bos = new ByteArrayOutputStream();
         ObjectOutputStream oos = new ObjectOutputStream(bos);
