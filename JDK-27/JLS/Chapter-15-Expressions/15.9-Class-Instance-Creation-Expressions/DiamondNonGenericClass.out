@@ -1,0 +1,2 @@
+DiamondNonGenericClass.java:9:26: compiler.err.cant.apply.diamond.1: java.lang.String, (compiler.misc.diamond.non.generic: java.lang.String)
+1 error

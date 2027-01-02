@@ -1,0 +1,2 @@
+QualifiedThisNotEnclosingSibling.java:12:27: compiler.err.not.encl.class: OuterForSibling.A
+1 error

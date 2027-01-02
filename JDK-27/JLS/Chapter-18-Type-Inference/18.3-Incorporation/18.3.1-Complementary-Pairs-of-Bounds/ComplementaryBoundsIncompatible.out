@@ -1,0 +1,2 @@
+ComplementaryBoundsIncompatible.java:16:9: compiler.err.cant.apply.symbol: kindname.method, m, T,java.util.List<T>, java.lang.String,java.util.ArrayList<java.lang.Integer>, kindname.class, ComplementaryBoundsIncompatible, (compiler.misc.incompatible.bounds: T, (compiler.misc.eq.bounds: java.lang.Integer), (compiler.misc.lower.bounds: java.lang.String))
+1 error

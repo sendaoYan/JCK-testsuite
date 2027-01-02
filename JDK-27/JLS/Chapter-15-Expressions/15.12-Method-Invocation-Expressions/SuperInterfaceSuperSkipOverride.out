@@ -1,0 +1,2 @@
+SuperInterfaceSuperSkipOverride.java:17:22: compiler.err.cant.resolve.location: kindname.class, Superinterface, , , (compiler.misc.location: kindname.class, Subclass3, null)
+1 error

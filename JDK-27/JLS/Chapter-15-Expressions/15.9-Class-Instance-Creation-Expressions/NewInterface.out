@@ -1,0 +1,2 @@
+NewInterface.java:10:16: compiler.err.abstract.cant.be.instantiated: java.lang.Runnable
+1 error

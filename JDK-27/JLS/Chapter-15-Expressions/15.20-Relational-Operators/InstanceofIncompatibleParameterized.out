@@ -1,0 +1,2 @@
+InstanceofIncompatibleParameterized.java:14:41: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.List<java.lang.Integer>, java.util.ArrayList<java.lang.String>)
+1 error

@@ -1,0 +1,2 @@
+StaticInterfaceMethodViaInstance.java:15:32: compiler.err.illegal.static.intf.meth.call: StaticIface
+1 error

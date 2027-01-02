@@ -1,0 +1,2 @@
+MatchAllOutsideRecordPatternFail.java:10:26: compiler.err.use.of.underscore.not.allowed.non.variable
+1 error

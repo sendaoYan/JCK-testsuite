@@ -1,0 +1,2 @@
+QualifiedThisInStaticContext.java:12:61: compiler.err.non-static.cant.be.ref: kindname.variable, this
+1 error

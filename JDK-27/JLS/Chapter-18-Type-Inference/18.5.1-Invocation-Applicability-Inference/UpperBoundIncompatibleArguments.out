@@ -1,0 +1,2 @@
+UpperBoundIncompatibleArguments.java:13:9: compiler.err.cant.apply.symbol: kindname.method, first, T,T, java.lang.String,java.lang.String, kindname.class, UpperBoundIncompatibleArguments, (compiler.misc.incompatible.bounds: T, (compiler.misc.upper.bounds: java.lang.Number), (compiler.misc.lower.bounds: java.lang.String))
+1 error

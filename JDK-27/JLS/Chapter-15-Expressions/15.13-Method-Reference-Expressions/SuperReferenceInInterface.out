@@ -1,0 +1,2 @@
+SuperReferenceInInterface.java:13:30: compiler.err.cant.resolve.location: kindname.variable, super, , , (compiler.misc.location: kindname.interface, SuperIface, null)
+1 error

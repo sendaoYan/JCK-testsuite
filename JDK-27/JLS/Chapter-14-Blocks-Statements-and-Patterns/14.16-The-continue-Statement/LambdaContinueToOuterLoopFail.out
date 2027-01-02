@@ -1,0 +1,2 @@
+LambdaContinueToOuterLoopFail.java:12:34: compiler.err.cont.outside.loop
+1 error

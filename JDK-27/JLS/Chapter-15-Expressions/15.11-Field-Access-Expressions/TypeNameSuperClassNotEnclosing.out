@@ -1,0 +1,2 @@
+TypeNameSuperClassNotEnclosing.java:13:35: compiler.err.not.encl.class: SuperBase
+1 error

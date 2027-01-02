@@ -1,0 +1,2 @@
+VarMethodRefFail.java:11:13: compiler.err.cant.infer.local.var.type: m, (compiler.misc.local.mref.missing.target)
+1 error

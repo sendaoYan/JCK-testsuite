@@ -1,0 +1,2 @@
+VarBracketIdFail.java:10:9: compiler.err.restricted.type.not.allowed.array: var
+1 error

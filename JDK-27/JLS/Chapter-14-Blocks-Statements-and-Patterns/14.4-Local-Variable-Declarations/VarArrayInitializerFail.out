@@ -1,0 +1,2 @@
+VarArrayInitializerFail.java:10:13: compiler.err.cant.infer.local.var.type: f, (compiler.misc.local.array.missing.target)
+1 error

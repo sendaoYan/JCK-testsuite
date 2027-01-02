@@ -1,0 +1,2 @@
+LocalInterfaceExtendsSealedFail.java:13:9: compiler.err.local.classes.cant.extend.sealed: (compiler.misc.local)
+1 error

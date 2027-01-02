@@ -1,0 +1,2 @@
+SwitchExpressionTrailingBareLabel.java:15:9: compiler.err.switch.expression.completes.normally
+1 error

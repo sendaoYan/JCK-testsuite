@@ -1,0 +1,2 @@
+AnonymousConstructorCheckedException.java:15:11: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+1 error

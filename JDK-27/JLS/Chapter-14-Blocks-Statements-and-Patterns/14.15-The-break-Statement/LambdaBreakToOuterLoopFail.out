@@ -1,0 +1,2 @@
+LambdaBreakToOuterLoopFail.java:12:34: compiler.err.break.outside.switch.loop
+1 error

@@ -1,0 +1,2 @@
+RecordPatternDuplicateVarFail.java:13:39: compiler.err.match.binding.exists
+1 error

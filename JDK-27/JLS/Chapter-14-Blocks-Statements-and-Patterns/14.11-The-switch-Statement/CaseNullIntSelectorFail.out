@@ -1,0 +1,2 @@
+CaseNullIntSelectorFail.java:12:18: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: compiler.misc.type.null, int)
+1 error

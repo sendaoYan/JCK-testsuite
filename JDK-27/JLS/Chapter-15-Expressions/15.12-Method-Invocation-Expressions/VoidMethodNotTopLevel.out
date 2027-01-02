@@ -1,0 +1,2 @@
+VoidMethodNotTopLevel.java:13:24: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: void, int)
+1 error

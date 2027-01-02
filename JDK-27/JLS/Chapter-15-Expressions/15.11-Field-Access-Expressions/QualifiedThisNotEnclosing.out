@@ -1,0 +1,2 @@
+QualifiedThisNotEnclosing.java:13:36: compiler.err.not.encl.class: EnclosingA
+1 error

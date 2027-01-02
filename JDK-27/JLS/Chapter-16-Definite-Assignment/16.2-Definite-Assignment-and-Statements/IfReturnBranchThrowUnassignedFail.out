@@ -1,0 +1,2 @@
+IfReturnBranchThrowUnassignedFail.java:18:41: compiler.err.var.might.not.have.been.initialized: x
+1 error

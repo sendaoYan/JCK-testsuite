@@ -1,0 +1,2 @@
+AnnotatedQualifiedTypeInvalid.java:17:9: compiler.err.type.annotation.inadmissible: (compiler.misc.type.annotation.1: @AnnotatedQualifiedTypeInvalid.A), java.util, @AnnotatedQualifiedTypeInvalid.A java.util.List<java.lang.String>
+1 error

@@ -1,0 +1,2 @@
+MethodReferenceBoundStatic.java:18:30: compiler.err.prob.found.req: (compiler.misc.invalid.mref: kindname.method, (compiler.misc.bad.static.method.in.bound.lookup: kindname.method, staticMethod()))
+1 error

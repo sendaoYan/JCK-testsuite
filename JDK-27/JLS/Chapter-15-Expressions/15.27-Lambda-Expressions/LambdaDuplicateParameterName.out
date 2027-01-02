@@ -1,0 +1,2 @@
+LambdaDuplicateParameterName.java:10:67: compiler.err.already.defined: kindname.variable, x, kindname.constructor, LambdaDuplicateParameterName()
+1 error

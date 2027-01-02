@@ -1,0 +1,2 @@
+ReturnInSwitchExpressionFail.java:12:26: compiler.err.return.outside.switch.expression
+1 error

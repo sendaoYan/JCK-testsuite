@@ -1,0 +1,2 @@
+CaseNullDefaultDominatedFail.java:12:24: compiler.err.unconditional.pattern.and.default
+1 error

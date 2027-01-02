@@ -1,0 +1,2 @@
+NoApplicableConstructor.java:12:16: compiler.err.cant.apply.symbol: kindname.constructor, Point, int, java.lang.String, kindname.class, Point, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.lang.String, int))
+1 error

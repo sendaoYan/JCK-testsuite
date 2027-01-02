@@ -1,0 +1,2 @@
+NonVoidMethodNoValueFail.java:10:9: compiler.err.prob.found.req: (compiler.misc.missing.ret.val: int)
+1 error

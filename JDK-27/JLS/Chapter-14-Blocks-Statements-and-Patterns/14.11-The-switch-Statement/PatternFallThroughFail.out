@@ -1,0 +1,2 @@
+PatternFallThroughFail.java:14:18: compiler.err.flows.through.to.pattern
+1 error

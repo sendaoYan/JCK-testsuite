@@ -1,0 +1,2 @@
+TopLevelVarPatternFail.java:10:26: compiler.err.restricted.type.not.allowed.here: var
+1 error

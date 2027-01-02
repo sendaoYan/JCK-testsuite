@@ -1,0 +1,2 @@
+SystemOutAssignFail.java:10:15: compiler.err.cant.assign.val.to.var: static final, out
+1 error

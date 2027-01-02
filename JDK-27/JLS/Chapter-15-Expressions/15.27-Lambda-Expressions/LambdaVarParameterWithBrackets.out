@@ -1,0 +1,2 @@
+LambdaVarParameterWithBrackets.java:10:39: compiler.err.restricted.type.not.allowed.array: var
+1 error

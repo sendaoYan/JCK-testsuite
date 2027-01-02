@@ -1,0 +1,2 @@
+ResourceDuplicateNameFail.java:10:52: compiler.err.already.defined: kindname.variable, a, kindname.method, m()
+1 error

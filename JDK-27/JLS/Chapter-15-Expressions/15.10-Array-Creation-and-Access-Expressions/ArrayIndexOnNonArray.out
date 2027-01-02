@@ -1,0 +1,2 @@
+ArrayIndexOnNonArray.java:9:34: compiler.err.array.req.but.found: int
+1 error

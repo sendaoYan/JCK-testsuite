@@ -1,0 +1,2 @@
+EnumConstantWrongEnumFail.java:14:20: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: EnumConstantWrongEnumFail.E2, EnumConstantWrongEnumFail.E)
+1 error

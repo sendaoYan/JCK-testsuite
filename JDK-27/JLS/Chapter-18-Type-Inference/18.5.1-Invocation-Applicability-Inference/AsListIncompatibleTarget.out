@@ -1,0 +1,2 @@
+AsListIncompatibleTarget.java:13:37: compiler.err.prob.found.req: (compiler.misc.incompatible.bounds: T, (compiler.misc.eq.bounds: java.lang.Integer), (compiler.misc.lower.bounds: java.lang.Double,java.lang.Integer))
+1 error

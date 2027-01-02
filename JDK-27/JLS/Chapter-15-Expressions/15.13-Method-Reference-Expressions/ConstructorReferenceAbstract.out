@@ -1,0 +1,2 @@
+ConstructorReferenceAbstract.java:14:34: compiler.err.abstract.cant.be.instantiated: AbstractTarget
+1 error

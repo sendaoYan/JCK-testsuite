@@ -1,0 +1,2 @@
+RecordPatternNonRecordFail.java:12:26: compiler.err.deconstruction.pattern.only.records: RecordPatternNonRecordFail.C
+1 error

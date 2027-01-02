@@ -1,0 +1,2 @@
+IntArgumentNotApplicableToByte.java:14:11: compiler.err.cant.apply.symbol: kindname.method, setColor, byte, int, kindname.class, Color, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.possible.loss.of.precision: int, byte))
+1 error

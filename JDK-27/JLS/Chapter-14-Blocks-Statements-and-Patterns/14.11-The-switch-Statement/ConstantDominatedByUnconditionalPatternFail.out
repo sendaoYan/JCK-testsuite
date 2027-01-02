@@ -1,0 +1,2 @@
+ConstantDominatedByUnconditionalPatternFail.java:13:18: compiler.err.pattern.dominated
+1 error

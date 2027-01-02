@@ -1,0 +1,2 @@
+MinusParenthesizedMinIntLiteral.java:10:15: compiler.err.int.number.too.large: 2147483648
+1 error

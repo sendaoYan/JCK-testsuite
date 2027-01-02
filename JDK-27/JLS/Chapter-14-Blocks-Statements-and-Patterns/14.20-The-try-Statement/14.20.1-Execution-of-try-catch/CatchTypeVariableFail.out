@@ -1,0 +1,2 @@
+CatchTypeVariableFail.java:11:18: compiler.err.type.found.req: (compiler.misc.type.parameter: T), (compiler.misc.type.req.class)
+1 error

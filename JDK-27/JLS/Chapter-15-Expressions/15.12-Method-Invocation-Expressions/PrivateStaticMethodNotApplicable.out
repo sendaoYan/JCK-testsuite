@@ -1,0 +1,2 @@
+PrivateStaticMethodNotApplicable.java:17:16: compiler.err.report.access: two(int), private, Doubler
+1 error

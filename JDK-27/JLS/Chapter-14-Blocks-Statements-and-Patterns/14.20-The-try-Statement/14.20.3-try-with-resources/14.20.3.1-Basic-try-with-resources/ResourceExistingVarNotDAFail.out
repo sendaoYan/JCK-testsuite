@@ -1,0 +1,2 @@
+ResourceExistingVarNotDAFail.java:16:14: compiler.err.var.might.not.have.been.initialized: a
+1 error

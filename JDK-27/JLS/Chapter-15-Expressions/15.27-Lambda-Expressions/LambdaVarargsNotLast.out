@@ -1,0 +1,2 @@
+LambdaVarargsNotLast.java:10:48: compiler.err.varargs.must.be.last
+1 error

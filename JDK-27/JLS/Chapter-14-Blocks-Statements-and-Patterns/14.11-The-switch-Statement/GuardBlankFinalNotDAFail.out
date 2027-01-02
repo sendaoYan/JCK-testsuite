@@ -1,0 +1,2 @@
+GuardBlankFinalNotDAFail.java:13:33: compiler.err.var.might.not.have.been.initialized: b
+1 error

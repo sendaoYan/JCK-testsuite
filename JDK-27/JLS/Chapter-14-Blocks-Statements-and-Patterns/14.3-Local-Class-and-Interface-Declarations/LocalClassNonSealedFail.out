@@ -1,0 +1,2 @@
+LocalClassNonSealedFail.java:10:9: compiler.err.sealed.or.non.sealed.local.classes.not.allowed
+1 error

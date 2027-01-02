@@ -1,0 +1,2 @@
+SwitchRuleNotStatementExpressionFail.java:11:25: compiler.err.not.stmt
+1 error

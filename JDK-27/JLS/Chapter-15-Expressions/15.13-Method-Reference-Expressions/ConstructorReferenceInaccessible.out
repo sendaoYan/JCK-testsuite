@@ -1,0 +1,2 @@
+ConstructorReferenceInaccessible.java:16:31: compiler.err.prob.found.req: (compiler.misc.invalid.mref: kindname.constructor, (compiler.misc.report.access: PrivateCtor(), private, PrivateCtor))
+1 error

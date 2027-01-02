@@ -1,0 +1,2 @@
+UnreachableAfterTryCatchThrowFail.java:16:13: compiler.err.unreachable.stmt
+1 error

@@ -1,0 +1,2 @@
+SuperFieldInInterface.java:10:32: compiler.err.cant.resolve.location: kindname.variable, super, , , (compiler.misc.location: kindname.interface, SuperFieldInInterface, null)
+1 error

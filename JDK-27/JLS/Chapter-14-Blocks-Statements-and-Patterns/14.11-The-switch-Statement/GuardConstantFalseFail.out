@@ -1,0 +1,2 @@
+GuardConstantFalseFail.java:10:33: compiler.err.guard.has.constant.expression.false
+1 error

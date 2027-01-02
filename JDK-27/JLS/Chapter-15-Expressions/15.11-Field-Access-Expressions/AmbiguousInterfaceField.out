@@ -1,0 +1,2 @@
+AmbiguousInterfaceField.java:13:22: compiler.err.ref.ambiguous: x, kindname.variable, x, FieldA, kindname.variable, x, FieldB
+1 error

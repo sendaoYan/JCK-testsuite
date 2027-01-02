@@ -1,0 +1,2 @@
+DuplicateNullLabelFail.java:12:18: compiler.err.duplicate.case.label
+1 error

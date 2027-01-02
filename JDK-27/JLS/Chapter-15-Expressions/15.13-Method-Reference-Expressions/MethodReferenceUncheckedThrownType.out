@@ -1,0 +1,2 @@
+MethodReferenceUncheckedThrownType.java:13:36: compiler.err.incompatible.thrown.types.in.mref: java.lang.ClassNotFoundException
+1 error

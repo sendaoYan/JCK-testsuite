@@ -1,0 +1,2 @@
+NestedPolyExpressionIncompatible.java:13:36: compiler.err.prob.found.req: (compiler.misc.cant.apply.diamond.1: (compiler.misc.diamond: java.util.ArrayList), (compiler.misc.incompatible.bounds: E, (compiler.misc.eq.bounds: java.lang.String), (compiler.misc.lower.bounds: java.lang.Integer)))
+1 error

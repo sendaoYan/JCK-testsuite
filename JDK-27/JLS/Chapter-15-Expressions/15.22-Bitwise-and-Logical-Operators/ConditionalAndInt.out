@@ -1,0 +1,2 @@
+ConditionalAndInt.java:9:28: compiler.err.operator.cant.be.applied.1: &&, int, boolean
+1 error

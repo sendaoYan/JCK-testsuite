@@ -1,0 +1,2 @@
+ResourceBracketIdFail.java:15:16: compiler.err.prob.found.req: (compiler.misc.try.not.applicable.to.type: (compiler.misc.inconvertible.types: ResourceBracketIdFail.R[], java.lang.AutoCloseable))
+1 error

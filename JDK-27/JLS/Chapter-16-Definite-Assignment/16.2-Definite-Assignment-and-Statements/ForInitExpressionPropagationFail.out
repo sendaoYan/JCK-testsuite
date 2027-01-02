@@ -1,0 +1,2 @@
+ForInitExpressionPropagationFail.java:15:14: compiler.err.var.might.not.have.been.initialized: x
+1 error

@@ -1,0 +1,2 @@
+ArrayCreationDimensionLossyLong.java:10:33: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: long, int)
+1 error

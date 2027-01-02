@@ -1,0 +1,2 @@
+LambdaForGenericFunctionType.java:18:22: compiler.err.prob.found.req: (compiler.misc.invalid.generic.lambda.target: ()java.util.List<T>, kindname.interface, ListFactory)
+1 error

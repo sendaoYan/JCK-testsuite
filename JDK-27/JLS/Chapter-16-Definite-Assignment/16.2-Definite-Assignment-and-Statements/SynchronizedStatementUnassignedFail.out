@@ -1,0 +1,2 @@
+SynchronizedStatementUnassignedFail.java:16:16: compiler.err.var.might.not.have.been.initialized: x
+1 error

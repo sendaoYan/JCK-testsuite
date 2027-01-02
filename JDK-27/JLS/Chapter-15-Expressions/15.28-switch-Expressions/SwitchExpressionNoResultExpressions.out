@@ -1,0 +1,4 @@
+SwitchExpressionNoResultExpressions.java:12:25: compiler.err.switch.expression.no.result.expressions
+SwitchExpressionNoResultExpressions.java:13:25: compiler.err.switch.expression.no.result.expressions
+SwitchExpressionNoResultExpressions.java:14:25: compiler.err.switch.expression.no.result.expressions
+3 errors

@@ -1,0 +1,2 @@
+RecordPatternAnnotatedFail.java:18:26: compiler.err.record.patterns.annotations.not.allowed
+1 error

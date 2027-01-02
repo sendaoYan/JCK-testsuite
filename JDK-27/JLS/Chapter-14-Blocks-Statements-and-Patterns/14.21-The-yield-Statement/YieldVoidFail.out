@@ -1,0 +1,2 @@
+YieldVoidFail.java:13:33: compiler.err.prob.found.req: (compiler.misc.incompatible.type.in.switch.expression: (compiler.misc.inconvertible.types: void, int))
+1 error

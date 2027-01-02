@@ -1,0 +1,2 @@
+TypeNameSuperNotEnclosing.java:13:33: compiler.err.not.encl.class: SuperTarget
+1 error

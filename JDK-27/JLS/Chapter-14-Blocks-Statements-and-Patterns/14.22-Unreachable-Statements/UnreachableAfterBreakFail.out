@@ -1,0 +1,2 @@
+UnreachableAfterBreakFail.java:12:17: compiler.err.unreachable.stmt
+1 error

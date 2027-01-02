@@ -1,0 +1,2 @@
+SuperReferenceAbstractMethod.java:17:30: compiler.err.abstract.cant.be.accessed.directly: kindname.method, m(), AbstractParent
+1 error

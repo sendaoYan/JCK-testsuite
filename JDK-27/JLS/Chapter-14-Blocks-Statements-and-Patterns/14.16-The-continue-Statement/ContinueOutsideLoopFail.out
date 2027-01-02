@@ -1,0 +1,2 @@
+ContinueOutsideLoopFail.java:10:9: compiler.err.cont.outside.loop
+1 error

@@ -1,0 +1,2 @@
+GuardVariableNotEffectivelyFinalFail.java:12:38: compiler.err.cant.ref.non.effectively.final.var: k, (compiler.misc.guard)
+1 error

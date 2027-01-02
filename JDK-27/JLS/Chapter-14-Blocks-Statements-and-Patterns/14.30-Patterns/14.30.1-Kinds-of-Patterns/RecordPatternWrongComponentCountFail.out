@@ -1,0 +1,2 @@
+RecordPatternWrongComponentCountFail.java:12:26: compiler.err.incorrect.number.of.nested.patterns: int,int, int
+1 error

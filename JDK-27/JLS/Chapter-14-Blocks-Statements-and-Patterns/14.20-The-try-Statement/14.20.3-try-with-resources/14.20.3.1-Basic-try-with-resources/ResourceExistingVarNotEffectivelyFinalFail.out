@@ -1,0 +1,2 @@
+ResourceExistingVarNotEffectivelyFinalFail.java:16:14: compiler.err.try.with.resources.expr.effectively.final.var: a
+1 error

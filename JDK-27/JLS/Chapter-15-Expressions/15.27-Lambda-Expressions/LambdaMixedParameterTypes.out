@@ -1,0 +1,2 @@
+LambdaMixedParameterTypes.java:10:47: compiler.err.invalid.lambda.parameter.declaration: (compiler.misc.implicit.and.explicit.not.allowed)
+1 error

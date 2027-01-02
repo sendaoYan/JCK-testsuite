@@ -1,0 +1,2 @@
+UnreachableAfterExhaustiveSwitchThrowFail.java:14:13: compiler.err.unreachable.stmt
+1 error

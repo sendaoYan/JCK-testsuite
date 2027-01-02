@@ -1,0 +1,2 @@
+GuardTrueTreatedAsUnguardedFail.java:13:18: compiler.err.duplicate.unconditional.pattern
+1 error

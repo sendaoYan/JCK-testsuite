@@ -1,0 +1,2 @@
+UnreachableCatchAlreadyCaughtFail.java:14:11: compiler.err.except.already.caught: java.lang.IllegalStateException
+1 error

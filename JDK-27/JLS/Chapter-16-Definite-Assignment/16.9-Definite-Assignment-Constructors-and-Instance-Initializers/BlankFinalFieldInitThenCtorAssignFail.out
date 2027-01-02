@@ -1,0 +1,2 @@
+BlankFinalFieldInitThenCtorAssignFail.java:16:9: compiler.err.var.might.already.be.assigned: f
+1 error

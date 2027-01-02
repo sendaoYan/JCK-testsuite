@@ -1,0 +1,2 @@
+ExplicitTypeArgumentOutOfBounds.java:13:13: compiler.err.cant.apply.symbol.noargs: kindname.method, m, kindname.class, ExplicitTypeArgumentOutOfBounds, (compiler.misc.explicit.param.do.not.conform.to.bounds: java.lang.String, java.lang.Number)
+1 error

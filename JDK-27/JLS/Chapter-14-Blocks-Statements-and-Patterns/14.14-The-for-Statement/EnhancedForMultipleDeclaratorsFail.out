@@ -1,0 +1,5 @@
+EnhancedForMultipleDeclaratorsFail.java:10:22: compiler.err.expected: ';'
+EnhancedForMultipleDeclaratorsFail.java:10:23: compiler.err.illegal.start.of.expr
+EnhancedForMultipleDeclaratorsFail.java:10:25: compiler.err.not.stmt
+EnhancedForMultipleDeclaratorsFail.java:10:26: compiler.err.expected: ';'
+4 errors

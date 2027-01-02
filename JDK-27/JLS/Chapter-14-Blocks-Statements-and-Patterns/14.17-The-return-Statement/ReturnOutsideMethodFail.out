@@ -1,0 +1,2 @@
+ReturnOutsideMethodFail.java:10:9: compiler.err.ret.outside.meth
+1 error

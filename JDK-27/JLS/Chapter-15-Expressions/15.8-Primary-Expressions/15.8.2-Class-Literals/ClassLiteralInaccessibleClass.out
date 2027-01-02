@@ -1,0 +1,2 @@
+ClassLiteralInaccessibleClass.java:14:40: compiler.err.report.access: ClassWithPrivateNested.P, private, ClassWithPrivateNested
+1 error

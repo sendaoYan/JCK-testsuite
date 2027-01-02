@@ -1,0 +1,2 @@
+AmbiguousConstructor.java:12:16: compiler.err.ref.ambiguous: P, kindname.constructor, P(int,long), P, kindname.constructor, P(long,int), P
+1 error

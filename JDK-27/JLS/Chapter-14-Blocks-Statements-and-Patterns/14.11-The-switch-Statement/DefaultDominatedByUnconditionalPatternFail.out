@@ -1,0 +1,2 @@
+DefaultDominatedByUnconditionalPatternFail.java:12:13: compiler.err.unconditional.pattern.and.default
+1 error

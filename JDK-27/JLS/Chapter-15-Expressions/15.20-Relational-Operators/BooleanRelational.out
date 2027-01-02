@@ -1,0 +1,2 @@
+BooleanRelational.java:9:34: compiler.err.operator.cant.be.applied.1: <, boolean, boolean
+1 error

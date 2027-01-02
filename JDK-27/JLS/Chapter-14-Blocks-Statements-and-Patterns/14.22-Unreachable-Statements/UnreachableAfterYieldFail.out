@@ -1,0 +1,2 @@
+UnreachableAfterYieldFail.java:13:21: compiler.err.unreachable.stmt
+1 error

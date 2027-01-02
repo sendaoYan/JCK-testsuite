@@ -1,0 +1,2 @@
+BlankFinalFieldAssignBeforeThisFail.java:16:13: compiler.err.var.might.already.be.assigned: f
+1 error

@@ -1,0 +1,2 @@
+UnaryComplementDouble.java:10:25: compiler.err.operator.cant.be.applied: ~, double
+1 error

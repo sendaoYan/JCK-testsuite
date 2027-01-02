@@ -1,0 +1,2 @@
+QualifiedNewNotInnerOfPrimaryType.java:13:15: compiler.err.cant.resolve.location: kindname.class, Inner, , , (compiler.misc.location: kindname.class, java.lang.Object, null)
+1 error

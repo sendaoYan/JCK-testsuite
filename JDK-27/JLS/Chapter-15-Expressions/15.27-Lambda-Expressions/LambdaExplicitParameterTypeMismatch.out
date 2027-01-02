@@ -1,0 +1,2 @@
+LambdaExplicitParameterTypeMismatch.java:13:35: compiler.err.prob.found.req: (compiler.misc.incompatible.arg.types.in.lambda: java.lang.String, java.lang.Object)
+1 error

@@ -1,0 +1,2 @@
+UnreachableAfterDoTrueFail.java:11:13: compiler.err.unreachable.stmt
+1 error

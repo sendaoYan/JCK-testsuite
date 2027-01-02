@@ -1,0 +1,2 @@
+ThrowCheckedUnreportedFail.java:11:9: compiler.err.unreported.exception.need.to.catch.or.throw: java.lang.Exception
+1 error

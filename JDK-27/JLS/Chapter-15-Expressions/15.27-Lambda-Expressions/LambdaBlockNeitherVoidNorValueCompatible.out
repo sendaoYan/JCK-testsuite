@@ -1,0 +1,2 @@
+LambdaBlockNeitherVoidNorValueCompatible.java:10:43: compiler.err.prob.found.req: (compiler.misc.incompatible.ret.type.in.lambda: (compiler.misc.unexpected.ret.val))
+1 error

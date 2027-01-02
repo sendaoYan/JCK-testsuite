@@ -1,0 +1,2 @@
+UnreachableCatchNeverThrownFail.java:14:11: compiler.err.except.never.thrown.in.try: java.io.IOException
+1 error
