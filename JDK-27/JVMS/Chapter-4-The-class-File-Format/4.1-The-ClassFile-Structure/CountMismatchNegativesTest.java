@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 4.1/4.11 malformed-count negatives: a methods_count larger
+ * @summary JVMS 4.1 malformed-count negatives: a methods_count larger
  *          than the number of method_info entries actually present, a
  *          constant_pool_count of 0, a method name_index of 0, and a method
  *          name_index equal to constant_pool_count (the first invalid index)
@@ -45,9 +45,8 @@ public class CountMismatchNegativesTest {
         try { load(name, b); return null; } catch (Throwable t) { return t; }
     }
 
-    static void expectCfe(Throwable t, String prefix, String what) {
+    static void expectCfe(Throwable t, String what) {
         check(t instanceof ClassFormatError, what + " -> ClassFormatError, got " + t);
-        check(t.getMessage().startsWith(prefix), what + " message prefix, got: " + t.getMessage());
     }
 
     // CP: 1,2=this, 3,4=Object, 5="m", 6="()V"  (count = 7, valid indices 1..6)
@@ -117,19 +116,19 @@ public class CountMismatchNegativesTest {
 
         // methods_count = 10 but only 3 entries present
         expectCfe(loadError("MethodsShort", methodsCountTooBig("MethodsShort")),
-                  "Truncated class file", "methods_count 10 with 3 entries");
+                  "methods_count 10 with 3 entries");
 
         // constant_pool_count = 0
         expectCfe(loadError("CpZero", cpCountZero()),
-                  "Illegal constant pool size 0", "constant_pool_count 0");
+                  "constant_pool_count 0");
 
         // method name_index = 0 (reserved, always invalid)
         expectCfe(loadError("NameZero", badNameIndex("NameZero", 0)),
-                  "Illegal constant pool index 0 for method name", "name_index 0");
+                  "name_index 0");
 
         // method name_index == constant_pool_count (first invalid index, 6 with count 6)
         expectCfe(loadError("NameEqCount", badNameIndex("NameEqCount", 6)),
-                  "Illegal constant pool index 6 for method name", "name_index == count");
+                  "name_index == count");
 
         System.out.println("PASS (" + passed + " assertions)");
     }

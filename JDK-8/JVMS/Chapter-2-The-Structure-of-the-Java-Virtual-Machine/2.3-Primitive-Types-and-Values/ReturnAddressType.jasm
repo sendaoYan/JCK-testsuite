@@ -9,9 +9,10 @@ super public class ReturnAddressType
         return;
     }
 
-    // JVMS 2.3.3: the returnAddress type is produced and consumed only by the
-    // jsr/ret opcodes.  Those opcodes are forbidden in class files of version
-    // 51.0 and above, so verification must reject this method.
+    // JVMS 2.3.3 / 4.9.1 / 4.10.1.9: the returnAddress type is produced and
+    // consumed only by jsr/jsr_w/ret.  Neither jsr nor jsr_w may appear in a
+    // class file of version 51.0 or above and 4.10.1.9 has no type rule for
+    // jsr/ret, so verification must reject this method.
     public static Method jsrReturnAddress:"()V"
         stack 1 locals 1
     {

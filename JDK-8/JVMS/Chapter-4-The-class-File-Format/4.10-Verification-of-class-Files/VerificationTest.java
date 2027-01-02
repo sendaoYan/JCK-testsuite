@@ -1,8 +1,8 @@
 /*
  * @test
- * @summary JVMS 4.10: the verifier rejects a method whose operand-stack type
- *          does not match its descriptor (aconst_null then ireturn), throwing
- *          VerifyError when the class is linked.
+ * @summary JVMS 4.10/4.10.1.9: the verifier rejects a method whose operand
+ *          stack top is a reference (null from aconst_null) where ireturn
+ *          requires an int, throwing VerifyError when the class is linked.
  * @compile BadVerify.jasm
  * @run main VerificationTest
  */

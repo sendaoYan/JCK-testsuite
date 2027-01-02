@@ -1,9 +1,11 @@
 /*
  * @test
- * @summary JLS 17.5.1 (Java SE 8): when a final reference field is frozen, the
- *          final fields of the object it references are transitively frozen too;
- *          a thread that sees the object via an unsynchronized (data-race)
- *          publication also sees those transitively-frozen final fields.
+ * @summary JLS 17.5 (Java SE 8): the freeze semantics of final fields apply
+ *          transitively: when a final reference field is frozen, the final
+ *          fields of the object it references are frozen too; a thread that
+ *          sees the object via an unsynchronized (data-race) publication
+ *          through a plain field also sees those transitively-frozen final
+ *          fields.
  * @run main TransitiveFinalFieldTest
  */
 

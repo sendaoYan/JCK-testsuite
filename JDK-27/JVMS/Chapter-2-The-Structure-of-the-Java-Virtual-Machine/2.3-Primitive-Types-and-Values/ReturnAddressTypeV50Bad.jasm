@@ -1,0 +1,24 @@
+// JVMS 2.3.3: a returnAddress cannot be used as an int operand.
+super public class ReturnAddressTypeV50Bad
+    version 50:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        iconst_0;
+        ireturn;
+    Lsub: stack_frame_type full;
+        iconst_1;
+        iadd;
+        ireturn;
+    }
+}

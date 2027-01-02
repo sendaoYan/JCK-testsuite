@@ -1,8 +1,7 @@
-// JVMS 4.10.1.9 / 5.4.4: invocation type safety lets invokevirtual reach a
-// private method only across a nestmate boundary; access control is then
-// enforced when the symbolic reference is resolved.  An unrelated class that
-// invokes another class's private method via invokevirtual passes verification
-// but fails resolution with IllegalAccessError when the instruction executes.
+// JVMS 4.10.1.9 / 5.4.4: the verifier performs no access checks; access
+// control happens at resolution (5.4.4).  An unrelated class that invokes
+// another class's private method via invokevirtual passes verification but
+// fails resolution with IllegalAccessError when the instruction executes.
 super public class PrivateMethodVictim
     version 71:0
 {

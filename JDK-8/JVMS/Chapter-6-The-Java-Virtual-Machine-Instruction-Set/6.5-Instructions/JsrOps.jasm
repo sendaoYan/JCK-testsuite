@@ -1,5 +1,5 @@
 super public class JsrOps
-    version 50:0
+    version 49:0
 {
     public Method "<init>":"()V"
         stack 1 locals 1
@@ -15,7 +15,7 @@ super public class JsrOps
         jsr Lsub;
         bipush 7;
         ireturn;
-    Lsub: stack_frame_type full;
+    Lsub:
         astore_1;
         ret 1;
     }
@@ -26,7 +26,7 @@ super public class JsrOps
         jsr_w Lsub;
         bipush 9;
         ireturn;
-    Lsub: stack_frame_type full;
+    Lsub:
         astore_1;
         ret 1;
     }

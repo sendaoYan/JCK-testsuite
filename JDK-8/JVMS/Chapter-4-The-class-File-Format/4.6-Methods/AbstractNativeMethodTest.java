@@ -12,14 +12,15 @@ public class AbstractNativeMethodTest {
     static void check(boolean c, String m) { if (c) passed++; else throw new AssertionError(m); }
 
     public static void main(String[] args) throws Exception {
+        Throwable t = null;
         try {
             Class.forName("AbstractNativeMethod");
-            check(false, "abstract native method must be rejected");
-        } catch (ClassFormatError e) {
-            String msg = String.valueOf(e.getMessage());
-            check(msg.toLowerCase().contains("illegal") || msg.toLowerCase().contains("modifier"),
-                    "rejection cites the illegal flag combination (got: " + msg + ")");
+        } catch (Throwable x) {
+            t = x;
         }
+        check(t instanceof ClassFormatError,
+                "abstract native method rejected with ClassFormatError: " + t);
+        if (t != null) System.out.println("rejected with: " + t);
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

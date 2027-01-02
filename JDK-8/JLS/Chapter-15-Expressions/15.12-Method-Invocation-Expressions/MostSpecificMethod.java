@@ -27,6 +27,9 @@ public class MostSpecificMethod {
 
     static String mo(Object... xs)     { return "Object..."; }
 
+    static String f(Object o) { return "Object"; }
+    static String f(String s) { return "String"; }
+
     public static void main(String[] args) {
         check(m(1).equals("int"), "exact int wins over long/Integer/Object");
         check(m(1L).equals("long"), "long wins over Object");
@@ -43,6 +46,10 @@ public class MostSpecificMethod {
         check(m(1, 2, 3).equals("int..."), "varargs int...");
 
         check(mo("a", "b").equals("Object..."), "varargs Object... with reference args");
+
+        check(f("x").equals("String"), "String overload more specific than Object");
+        check(f((String) null).equals("String"), "null resolves to the most specific overload");
+        check(f(1).equals("Object"), "non-String argument selects Object overload");
 
         System.out.println("PASS (" + passed + " assertions)");
     }

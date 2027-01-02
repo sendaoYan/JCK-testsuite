@@ -1,7 +1,8 @@
 /*
  * @test
- * @summary JLS 18.5.2 (Java SE 8): the diamond operator cannot be used with an
- *          anonymous class in Java SE 8; the type arguments cannot be inferred.
+ * @summary JLS 15.9.1 (Java SE 8): in a class instance creation expression that
+ *          declares an anonymous class, the class to instantiate may not end
+ *          with the diamond form <>; doing so is a compile-time error.
  * @compile/fail/ref=DiamondAnonymousClassFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US DiamondAnonymousClassFail.java
  */
 

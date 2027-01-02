@@ -1,0 +1,28 @@
+// JVMS 2.9: a static <clinit>()V is the class initialization method; it is
+// invoked implicitly by the Java Virtual Machine during initialization.
+super public class SpecialMethodsClinit
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    static Method "<clinit>":"()V"
+        stack 1 locals 0
+    {
+        bipush 42;
+        putstatic Field SpecialMethodsHolder.clinitValue:"I";
+        return;
+    }
+
+    public static Method getClinitValue:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field SpecialMethodsHolder.clinitValue:"I";
+        ireturn;
+    }
+}

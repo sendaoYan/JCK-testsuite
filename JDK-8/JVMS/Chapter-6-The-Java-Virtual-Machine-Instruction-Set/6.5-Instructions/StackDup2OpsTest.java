@@ -15,10 +15,12 @@ public class StackDup2OpsTest {
     }
 
     public static void main(String[] args) {
-        check(StackDup2Ops.dup2TwoInt() == 6, "dup2 two ints");
-        check(StackDup2Ops.dup2Long() == 2L, "dup2 one long");
-        check(StackDup2Ops.dup2x1() == 11, "dup2_x1 form 1");
-        check(StackDup2Ops.dup2x2() == 17, "dup2_x2 form 1");
+        // Expected values encode the resulting stack bottom-to-top as decimal
+        // digits, so any wrong order or wrong duplicate fails.
+        check(StackDup2Ops.dup2TwoInt() == 1212, "dup2 two ints: expected [1,2,1,2]");
+        check(StackDup2Ops.dup2Long() == 11L, "dup2 one long: expected [1L,1L]");
+        check(StackDup2Ops.dup2x1() == 23123, "dup2_x1 form 1: expected [2,3,1,2,3]");
+        check(StackDup2Ops.dup2x2() == 341234, "dup2_x2 form 1: expected [3,4,1,2,3,4]");
 
         System.out.println("PASS (" + passed + " assertions)");
     }

@@ -1,9 +1,10 @@
 /*
  * @test
- * @summary JVMS 3.8/4.7.6: the compiler synthesizes members for inner classes -
- *          a this$0 field referencing the enclosing instance, access$xxx
- *          methods for private member access, and the InnerClasses/enclosing
- *          class metadata.
+ * @summary JVMS 4.7.6/4.7.8 (InnerClasses and Synthetic) with JLS 8.1.3: the
+ *          compiler records inner-class metadata in the InnerClasses
+ *          attribute and synthesizes members for inner classes - a synthetic
+ *          this$0 field referencing the enclosing instance and synthetic
+ *          access$xxx methods for private member access.
  * @run main InnerClassSyntheticMembers
  */
 

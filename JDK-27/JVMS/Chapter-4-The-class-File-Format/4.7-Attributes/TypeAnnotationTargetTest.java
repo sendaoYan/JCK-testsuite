@@ -1,11 +1,13 @@
 /*
  * @test
  * @summary JVMS 4.7.20/4.7.21: a RUNTIME TYPE_USE/TYPE_PARAMETER annotation
- *          placed at each of the type-annotation target positions — type
+ *          placed at declaration type-annotation target positions — type
  *          parameter declaration, supertype, field type, method return type,
  *          formal parameter type, throws clause and receiver type — must be
  *          carried by RuntimeVisibleTypeAnnotations and readable back through
- *          java.lang.reflect at the matching position.
+ *          java.lang.reflect at the matching position.  Code-level targets
+ *          and non-empty type paths are covered by
+ *          TypeAnnotationCodeTargetsTest.
  * @run main TypeAnnotationTargetTest
  */
 

@@ -25,7 +25,8 @@ public class VerifierDataflowTest {
                 Class.forName(name);
                 throw new AssertionError(name + ": no VerifyError thrown");
             } catch (VerifyError e) {
-                check(true, name + ": VerifyError");
+                // Expected per JVMS 4.10: an uninitialized value was used.
+                passed++;
             } catch (AssertionError e) {
                 throw e;
             } catch (Throwable t) {

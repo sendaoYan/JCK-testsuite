@@ -1,0 +1,22 @@
+// JVMS 2.5.5: the run-time constant pool contains symbolic method references
+// that are resolved lazily at run time.  This class names a method that does
+// not exist; creating the class must succeed and executing the reference must
+// fail with NoSuchMethodError (JVMS 5.4.3.3).
+super public class RunTimeConstantPoolUnresolved
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method callMissing:"()V"
+        stack 0 locals 0
+    {
+        invokestatic Method RunTimeConstantPoolInterning.missingMethod:"()V";
+        return;
+    }
+}

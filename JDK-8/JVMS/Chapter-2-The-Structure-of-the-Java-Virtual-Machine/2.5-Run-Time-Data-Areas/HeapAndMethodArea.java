@@ -1,8 +1,11 @@
 /*
  * @test
- * @summary JVMS 2.5.3/2.5.4: objects and arrays live on the heap (multiple
- *          references may denote the same object), while the method area holds
- *          per-class data so a static field is shared by every instance.
+ * @summary Language-level smoke test: references to objects and arrays alias
+ *          the same heap object, and a static field holds per-class state
+ *          shared by every instance.  The JVMS 2.5.3/2.5.4 structure-specific
+ *          exceptional conditions (OutOfMemoryError when the heap or the
+ *          method area cannot satisfy an allocation) are covered by
+ *          HeapOomeTest and MetaspaceOomeTest.
  * @run main HeapAndMethodArea
  */
 

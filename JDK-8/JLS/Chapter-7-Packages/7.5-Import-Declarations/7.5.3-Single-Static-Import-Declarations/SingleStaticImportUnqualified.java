@@ -8,6 +8,4 @@
 
 import static Math.max;
 
-class T {
-    int x = max(1, 2);
-}
+class T {}

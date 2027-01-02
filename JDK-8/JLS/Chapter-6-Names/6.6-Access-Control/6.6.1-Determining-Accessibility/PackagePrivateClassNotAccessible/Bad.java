@@ -9,8 +9,4 @@ package ppc2;
 
 import ppc1.Hidden;
 
-class Bad {
-    void m() {
-        Hidden h = new Hidden();   // error: Hidden is not public in ppc1
-    }
-}
+class Bad {}

@@ -8,6 +8,4 @@
 
 import static java.lang.Math.noSuchMember;
 
-class T {
-    double d = noSuchMember;
-}
+class T {}

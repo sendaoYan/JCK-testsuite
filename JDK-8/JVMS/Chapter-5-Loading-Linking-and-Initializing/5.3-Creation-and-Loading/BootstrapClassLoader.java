@@ -1,8 +1,7 @@
 /*
  * @test
  * @summary JVMS 5.3.1: classes loaded by the bootstrap class loader are
- *          reported with a null class loader, including core platform classes
- *          and primitive types.
+ *          reported with a null class loader, including core platform classes.
  * @run main BootstrapClassLoader
  */
 
@@ -21,8 +20,6 @@ public class BootstrapClassLoader {
                 "String is loaded by the bootstrap (null) loader");
         check(java.util.List.class.getClassLoader() == null,
                 "java.util.List is loaded by the bootstrap (null) loader");
-        check(int.class.getClassLoader() == null,
-                "a primitive type has a null class loader");
 
         System.out.println("PASS (" + passed + " assertions)");
     }

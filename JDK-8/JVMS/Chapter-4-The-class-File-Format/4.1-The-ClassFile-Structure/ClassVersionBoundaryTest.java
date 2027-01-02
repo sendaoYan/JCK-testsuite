@@ -19,14 +19,12 @@ import java.nio.file.Path;
 
 public class ClassVersionBoundaryTest {
     // The class-file version this JDK emits and must therefore accept.
-    static final int SELF_MAJOR = 71;
+    static final int SELF_MAJOR = 52;
 
-    // The lowest class-file version this JVM accepts.  Both trees share
-    // major 45, but the minor floor differs: JDK 27 accepts 45.0 while JDK 8
-    // rejects 45.0-45.2 (the pre-1.1 Code attribute) with ClassFormatError
-    // and accepts only 45.3 and above.  The value is per-tree.
+    // The lowest supported major version is 45 (Java SE 8 supports 45.0
+    // through 52.0).  Major 45 accepts any minor version (45.0..45.65535);
+    // major 46..52 require minor 0.
     static final int MIN_MAJOR = 45;
-    static final int MIN_MINOR = 0;
 
     static int passed;
 
@@ -43,8 +41,11 @@ public class ClassVersionBoundaryTest {
     }
 
     // A minimal but well-formed class: public class <name> extends Object
-    // with a single <init>()V.  Only the name and version vary.
+    // with a single <init>()V.  Only the name and version vary.  Class files
+    // 45.0-45.2 use the pre-1.1 Code attribute layout (u1 max_stack, u1
+    // max_locals, u2 code_length), which HotSpot still accepts.
     static byte[] build(String name, int minor, int major) throws Exception {
+        boolean oldCode = (major == 45 && minor <= 2);
         ByteArrayOutputStream o = new ByteArrayOutputStream();
         DataOutputStream d = new DataOutputStream(o);
         d.writeInt(0xCAFEBABE); u2(d, minor); u2(d, major);
@@ -60,7 +61,11 @@ public class ClassVersionBoundaryTest {
         u1(d, 10); u2(d, 4); u2(d, 8); // 9 Methodref #4 #8
         u2(d, 0x0021); u2(d, 2); u2(d, 4); u2(d, 0); u2(d, 0); u2(d, 1);
         u2(d, 0x0001); u2(d, 5); u2(d, 6); u2(d, 1);
-        u2(d, 7); u4(d, 17); u2(d, 1); u2(d, 1); u4(d, 5);
+        if (oldCode) {
+            u2(d, 7); u4(d, 13); u1(d, 1); u1(d, 1); u2(d, 5);
+        } else {
+            u2(d, 7); u4(d, 17); u2(d, 1); u2(d, 1); u4(d, 5);
+        }
         d.write(new byte[] { 0x2A, (byte) 0xB7, 0x00, 0x09, (byte) 0xB1 });
         u2(d, 0); u2(d, 0);
         u2(d, 0);
@@ -113,8 +118,12 @@ public class ClassVersionBoundaryTest {
                 "rejects a far-future version 100.0");
         check(rejects("OldCls", 0, 44).equals("UnsupportedClassVersionError"),
                 "rejects a too-old version 44.0");
-        check(accepts("MinCls", MIN_MINOR, MIN_MAJOR),
-                "accepts the minimum version " + MIN_MAJOR + "." + MIN_MINOR);
+        check(rejects("MinorCls", 1, SELF_MAJOR).equals("UnsupportedClassVersionError"),
+                "rejects a nonzero minor version " + SELF_MAJOR + ".1");
+        check(accepts("MinCls", 0, MIN_MAJOR),
+                "accepts the minimum version " + MIN_MAJOR + ".0");
+        check(accepts("MinHiCls", 65535, MIN_MAJOR),
+                "accepts the maximum minor for major 45: " + MIN_MAJOR + ".65535");
         System.out.println("PASS (" + passed + " assertions)");
     }
 

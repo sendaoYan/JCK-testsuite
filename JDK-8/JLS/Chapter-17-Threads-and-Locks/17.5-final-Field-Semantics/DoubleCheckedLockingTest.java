@@ -1,9 +1,10 @@
 /*
  * @test
- * @summary JLS 17.5 (Java SE 8): the safe double-checked locking idiom (volatile
- *          field + synchronized re-check) returns a fully constructed object
- *          whose final fields are correctly visible, and constructs exactly one
- *          instance.
+ * @summary JLS 17.4.4 / 17.4.5 (Java SE 8): a volatile write happens-before a
+ *          subsequent volatile read of the same field, so the double-checked
+ *          locking idiom (volatile helper field + synchronized re-check)
+ *          safely publishes a fully constructed object and constructs exactly
+ *          one instance.
  * @run main DoubleCheckedLockingTest
  */
 

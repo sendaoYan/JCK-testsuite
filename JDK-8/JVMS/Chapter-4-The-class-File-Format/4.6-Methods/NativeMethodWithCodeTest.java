@@ -13,14 +13,15 @@ public class NativeMethodWithCodeTest {
     static void check(boolean c, String m) { if (c) passed++; else throw new AssertionError(m); }
 
     public static void main(String[] args) throws Exception {
+        Throwable t = null;
         try {
             Class.forName("NativeMethodWithCode");
-            check(false, "native method with a Code attribute must be rejected");
-        } catch (ClassFormatError e) {
-            check(e.getMessage() != null
-                            && e.getMessage().toLowerCase().contains("code"),
-                    "rejection names the Code attribute (got: " + e.getMessage() + ")");
+        } catch (Throwable x) {
+            t = x;
         }
+        check(t instanceof ClassFormatError,
+                "native method with a Code attribute rejected with ClassFormatError: " + t);
+        if (t != null) System.out.println("rejected with: " + t);
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

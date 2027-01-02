@@ -3,7 +3,8 @@
  * @summary JVMS 4.4.7: modified UTF-8 in CONSTANT_Utf8 — an overlong 3-byte
  *          encoding of U+0000 (0xE0 0x80 0x80) is malformed and rejected with
  *          ClassFormatError, while the 2-byte encoding 0xC0 0x80 (the only valid
- *          form of U+0000) is accepted.
+ *          form of U+0000) is accepted: a complete class file carrying it in a
+ *          CONSTANT_Utf8 entry loads without error.
  * @run main Utf8Mutf8EncodingTest
  */
 
@@ -22,19 +23,23 @@ public class Utf8Mutf8EncodingTest {
     static void u2(DataOutputStream d, int v) throws Exception { d.writeShort(v); }
     static void u4(DataOutputStream d, long v) throws Exception { d.writeInt((int) v); }
 
-    // Builds a complete, otherwise-valid class file whose class-name CONSTANT_Utf8
-    // carries the given raw bytes. cp: #1 Class->#2, #2 Utf8(name), #3 Class->#4,
-    // #4 Utf8("java/lang/Object").
-    static byte[] buildClass(byte[] nameBytes) throws Exception {
+    // Builds a complete, otherwise-valid class file named X whose extra,
+    // unreferenced CONSTANT_Utf8 entry #5 carries the given raw bytes.  The
+    // class name is the valid ASCII "X" so this_class matches the file name
+    // and a successful load proves the raw bytes were accepted as MUTF-8.
+    // cp: #1 Class->#2, #2 Utf8("X"), #3 Class->#4, #4 Utf8("java/lang/Object"),
+    // #5 Utf8(raw bytes).
+    static byte[] buildClass(byte[] rawUtf8) throws Exception {
         ByteArrayOutputStream o = new ByteArrayOutputStream();
         DataOutputStream d = new DataOutputStream(o);
         u4(d, 0xCAFEBABE); u2(d, 0); u2(d, 52);
-        u2(d, 5);                                   // cp_count = 5 (4 entries)
+        u2(d, 6);                                   // cp_count = 6 (5 entries)
         u1(d, 7); u2(d, 2);                         // #1 CONSTANT_Class -> #2
-        u1(d, 1); u2(d, nameBytes.length); d.write(nameBytes); // #2 CONSTANT_Utf8 (name)
+        u1(d, 1); u2(d, 1); d.write('X');           // #2 CONSTANT_Utf8 "X"
         u1(d, 7); u2(d, 4);                         // #3 CONSTANT_Class -> #4
         byte[] obj = "java/lang/Object".getBytes("US-ASCII");
         u1(d, 1); u2(d, obj.length); d.write(obj);  // #4 CONSTANT_Utf8
+        u1(d, 1); u2(d, rawUtf8.length); d.write(rawUtf8); // #5 CONSTANT_Utf8 (probe)
         u2(d, 0x0021);                              // ACC_PUBLIC | ACC_SUPER
         u2(d, 1); u2(d, 3);                         // this_class, super_class
         u2(d, 0); u2(d, 0); u2(d, 0); u2(d, 0);     // interfaces/fields/methods/attributes counts
@@ -65,10 +70,10 @@ public class Utf8Mutf8EncodingTest {
         check(t instanceof ClassFormatError, "overlong MUTF-8 encoding rejected: " + t);
 
         // Positive control: 0xC0 0x80 is the VALID modified UTF-8 encoding of U+0000
-        // (JVMS 4.4.7 encodes the null code point as this two-byte pair). It must not
-        // be rejected as an illegal UTF-8 string.
+        // (JVMS 4.4.7 encodes the null code point as this two-byte pair). It must be
+        // accepted and the class must load cleanly.
         Throwable ok = loadError(buildClass(new byte[]{(byte) 0xC0, (byte) 0x80}));
-        check(!(ok instanceof ClassFormatError), "U+0000 (0xC0 0x80) is valid MUTF-8 and must parse, got: " + ok);
+        check(ok == null, "U+0000 (0xC0 0x80) is valid MUTF-8 and the class must load, got: " + ok);
 
         System.out.println("PASS (" + passed + " assertions)");
     }

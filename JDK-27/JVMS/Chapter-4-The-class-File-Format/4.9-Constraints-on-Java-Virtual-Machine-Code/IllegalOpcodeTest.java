@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 4.x: JVMS 4.9: an instruction whose opcode is undefined is rejected by the verifier with VerifyError
+ * @summary JVMS 4.9.1: an instruction whose opcode is undefined is rejected by the verifier with VerifyError
  * @compile IllegalOpcode.jasm
  * @run main IllegalOpcodeTest
  */

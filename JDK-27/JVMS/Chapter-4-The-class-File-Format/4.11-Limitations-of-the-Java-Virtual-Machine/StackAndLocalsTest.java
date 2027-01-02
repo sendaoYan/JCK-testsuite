@@ -70,7 +70,6 @@ public class StackAndLocalsTest {
         // negative: max_stack = 0 but iconst_1 pushes one entry
         Throwable t1 = loadError("StackBad", build("StackBad", 0, 1, true, new int[]{0x04, 0xAC}));
         check(t1 instanceof VerifyError, "max_stack 0 with push -> VerifyError, got " + t1);
-        check(t1.getMessage().startsWith("Operand stack overflow"), "message: " + t1.getMessage());
 
         // positive: max_locals = 65535 while the code uses none
         Class<?> c2 = load("LocalsMax", build("LocalsMax", 0, 65535, false, new int[]{0xB1}));
@@ -81,7 +80,6 @@ public class StackAndLocalsTest {
         Throwable t2 = loadError("LocalsBad",
                 build("LocalsBad", 1, 0, false, new int[]{0x01, 0x4C, 0xB1}));
         check(t2 instanceof VerifyError, "max_locals 0 with astore_1 -> VerifyError, got " + t2);
-        check(t2.getMessage().startsWith("Local variable table overflow"), "message: " + t2.getMessage());
 
         System.out.println("PASS (" + passed + " assertions)");
     }

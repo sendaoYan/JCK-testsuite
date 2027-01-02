@@ -85,28 +85,55 @@ super public class MiscOps
         return;
     }
 
-    // dup_x1: [v2, v1] -> [v1, v2, v1]; with 1,2 on the stack returns 5
+    // dup_x1: [v2, v1] -> [v1, v2, v1]; input 1,2 yields [2,1,2].
+    // The result is encoded bottom-to-top as a decimal number
+    // (bottom*100 + mid*10 + top) so the exact stack order is checked.
     public static Method dupX1:"()I"
-        stack 3 locals 1
+        stack 3 locals 3
     {
         iconst_1;
         iconst_2;
         dup_x1;
+        istore_0;
+        istore_1;
+        istore_2;
+        iload_2;
+        bipush 100;
+        imul;
+        iload_1;
+        bipush 10;
+        imul;
         iadd;
+        iload_0;
         iadd;
         ireturn;
     }
 
-    // dup_x2: [v3, v2, v1] -> [v1, v3, v2, v1]; with 1,2,3 returns 9
+    // dup_x2 form 1: [v3, v2, v1] -> [v1, v3, v2, v1]; input 1,2,3 yields
+    // [3,1,2,3].  Encoded bottom-to-top as bottom*1000 + ... + top.
     public static Method dupX2:"()I"
-        stack 4 locals 1
+        stack 4 locals 4
     {
         iconst_1;
         iconst_2;
         iconst_3;
         dup_x2;
+        istore_0;
+        istore_1;
+        istore_2;
+        istore_3;
+        iload_3;
+        sipush 1000;
+        imul;
+        iload_2;
+        bipush 100;
+        imul;
         iadd;
+        iload_1;
+        bipush 10;
+        imul;
         iadd;
+        iload_0;
         iadd;
         ireturn;
     }

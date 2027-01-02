@@ -1,0 +1,24 @@
+// JVMS 2.9: an instance initialization method may be invoked only by the
+// invokespecial instruction, and only on an uninitialized instance.
+super public class SpecialMethodsInitVirtual
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // invokevirtual of <init> is forbidden (JVMS 4.9.1, 4.10.1.9).
+    public static Method bad:"()V"
+        stack 2 locals 1
+    {
+        new SpecialMethodsInitVirtual;
+        dup;
+        invokevirtual Method SpecialMethodsInitVirtual."<init>":"()V";
+        pop;
+        return;
+    }
+}

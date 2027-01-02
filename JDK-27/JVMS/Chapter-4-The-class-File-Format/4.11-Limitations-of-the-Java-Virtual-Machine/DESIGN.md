@@ -24,7 +24,7 @@ URLClassLoader.defineClass 加载）；所有生成类只用 Utf8/Class 单槽 C
 | NameLengthTest | 字段/方法名恰 65535 字节 UTF-8 → 加载成功且反射可见；空名 → ClassFormatError |
 | DimensionsTest | 描述符 255 个 '[' → 加载成功 + getComponentType 链 255 层到 int + Array.newInstance 造 255 维实例；256 个 '['（可写出）→ ClassFormatError |
 | StackAndLocalsTest | max_stack=65535/max_locals=65535 远超实际用量 → 接受；max_stack=0 但 iconst 压栈 → VerifyError；max_locals=0 但 astore_1 → VerifyError（4.9 约束） |
-| CountMismatchNegativesTest | methods_count 声明 10 实给 3 → ClassFormatError；constant_pool_count=0 → ClassFormatError；name_index=0 → ClassFormatError；name_index==count（首个无效索引）→ ClassFormatError；fields_count=0 → 正常加载（正值对照） |
+| CountMismatchNegativesTest（已移至 4.1-The-ClassFile-Structure，属 4.1 结构约束） | methods_count 声明 10 实给 3 → ClassFormatError；constant_pool_count=0 → ClassFormatError；name_index=0 → ClassFormatError；name_index==count（首个无效索引）→ ClassFormatError；fields_count=0 → 正常加载（正值对照） |
 
 ## 3. 异常锁定表（JDK-8 jdk8u372-b07 与 JDK-27 27.0.1.0.2 实测一致）
 

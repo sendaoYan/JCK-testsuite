@@ -1,10 +1,14 @@
 /*
  * @test
- * @summary JVMS 5.5 / JLS 12.4.1 (Java SE 8): reading a constant variable does
- *          not initialize an interface, but reading a non-constant field does;
- *          initializing an interface does not initialize its superinterfaces;
- *          initializing a class initializes a superinterface that declares a
- *          default method but not one that declares no default methods.
+ * @summary JVMS 5.5 / JLS 12.4.1 (Java SE 8): reading a non-constant field
+ *          initializes an interface (JVMS 5.5 getstatic trigger); reading a
+ *          constant variable does not initialize an interface, but that
+ *          sub-check verifies the JLS 4.7.2 / 12.4.1 constant-variable rule
+ *          (javac inlines the value, so no getstatic is emitted) rather than
+ *          a JVMS 5.5 rule; initializing an interface does not initialize its
+ *          superinterfaces; initializing a class initializes a superinterface
+ *          that declares a default method but not one that declares no
+ *          default methods.
  * @run main InterfaceInitTest
  */
 
@@ -29,7 +33,9 @@ public class InterfaceInitTest {
     }
 
     public static void main(String[] args) {
-        // 1. Constant variable access inlines the value; interface not initialized.
+        // 1. Constant variable access inlines the value (JLS 4.7.2 / 12.4.1);
+        //    the interface is not initialized.  This is a JLS rule, not a
+        //    JVMS 5.5 getstatic trigger: no getstatic is emitted.
         if (I.CONST != 42) throw new AssertionError("CONST value");
         if (iInit) throw new AssertionError("constant access initialized I");
 

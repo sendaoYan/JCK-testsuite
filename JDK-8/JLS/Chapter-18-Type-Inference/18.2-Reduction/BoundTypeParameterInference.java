@@ -1,7 +1,9 @@
 /*
  * @test
  * @summary JLS 18.2 (Java SE 8): a declared type-parameter bound (e.g. T extends
- *          Number) constrains the inferred type argument.
+ *          Number) constrains the inferred type argument; within the bound the
+ *          most specific argument type is inferred (the incompatible case is
+ *          checked by BoundTypeParameterInferenceFail).
  * @run main BoundTypeParameterInference
  */
 

@@ -1,6 +1,7 @@
 /*
  * @test
- * @summary JLS 18.5.3 (Java SE 8): a lambda's parameter types may be given
+ * @summary JLS 15.27.3 (Java SE 8): a lambda expression is compatible with a
+ *          target functional interface type; its parameter types may be given
  *          explicitly or left to be inferred from the target type.
  * @run main LambdaExplicitTypeParams
  */

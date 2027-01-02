@@ -65547,7 +65547,6 @@ super public class BigCode
         nop;
         nop;
         nop;
-        nop;
         return;
     }
 }

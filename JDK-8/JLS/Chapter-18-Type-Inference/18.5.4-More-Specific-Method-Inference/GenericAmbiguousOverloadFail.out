@@ -1,0 +1,2 @@
+GenericAmbiguousOverloadFail.java:17:9: compiler.err.ref.ambiguous: m, kindname.method, <T>m(T,java.util.List<T>), GenericAmbiguousOverloadFail, kindname.method, <T>m(T,java.util.Set<T>), GenericAmbiguousOverloadFail
+1 error

@@ -7,6 +7,4 @@
 
 import java.util;
 
-class T {
-    util.Random generator;   // error: java.util is a package, not a type
-}
+class T {}

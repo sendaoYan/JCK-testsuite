@@ -1,0 +1,25 @@
+// JVMS 2.3.3: in a version 50.0 class file jsr still pushes a returnAddress
+// value and ret returns to it (failover to verification by type inference is
+// allowed for version 50.0, JVMS 4.10.1).
+super public class ReturnAddressTypeV50
+    version 50:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method jsrRet:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        bipush 7;
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_1;
+        ret 1;
+    }
+}

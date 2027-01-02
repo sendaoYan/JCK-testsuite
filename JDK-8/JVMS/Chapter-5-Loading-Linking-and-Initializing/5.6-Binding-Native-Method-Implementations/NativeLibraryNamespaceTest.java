@@ -1,14 +1,14 @@
 /*
  * @test
  * @requires os.family == "linux"
- * @summary JVMS 5.6 / System.load javadoc: a native library is loaded into
- *          the name space of the class loader on whose behalf the load was
- *          initiated.  A library path already loaded on behalf of one loader
- *          cannot be loaded on behalf of a different loader - the attempt
- *          fails with UnsatisfiedLinkError reporting the library as already
- *          loaded - while the same loader may load the same path repeatedly
- *          and different loaders may each load their own copy of distinct
- *          paths.  loadLibrary also maps the bare library name to
+ * @summary System.load javadoc (java.lang.System.load) / ClassLoader library
+ *          name space API: a native library is loaded into the name space of
+ *          the class loader on whose behalf the load was initiated.  A library
+ *          path already loaded on behalf of one loader cannot be loaded on
+ *          behalf of a different loader - the attempt fails with
+ *          UnsatisfiedLinkError - while the same loader may load the same path
+ *          repeatedly and different loaders may each load their own copy of
+ *          distinct paths.  loadLibrary also maps the bare library name to
  *          lib<name>.so through java.library.path.
  * @library /lib
  * @modules jdk.compiler
@@ -150,26 +150,26 @@ public class NativeLibraryNamespaceTest {
 
             // libA is already loaded on behalf of the test's loader; a second
             // load on behalf of l1 is a namespace violation.
+            boolean threwA = false;
             try {
                 invokeLoad(lib1, pathA);
-                check(false, "loading on behalf of a second loader must fail");
             } catch (UnsatisfiedLinkError e) {
-                check(String.valueOf(e.getMessage()).contains("already loaded"),
-                        "cross-loader ULE reports the library as already loaded (got: " + e.getMessage() + ")");
+                threwA = true;
             }
+            check(threwA, "loading on behalf of a second loader fails with UnsatisfiedLinkError");
 
             // A distinct path is a distinct library: l1 may load its own copy.
             invokeLoad(lib1, pathB);
             check(true, "loader 1 loads a distinct library path");
 
             // The same path cannot be loaded on behalf of l2 either.
+            boolean threwB = false;
             try {
                 invokeLoad(lib2, pathB);
-                check(false, "second loader must not load loader 1's library");
             } catch (UnsatisfiedLinkError e) {
-                check(String.valueOf(e.getMessage()).contains("already loaded"),
-                        "second cross-loader ULE reports already loaded (got: " + e.getMessage() + ")");
+                threwB = true;
             }
+            check(threwB, "second loader loading loader 1's library fails with UnsatisfiedLinkError");
 
             // The same loader loading its own path again is idempotent.
             invokeLoad(lib1, pathB);

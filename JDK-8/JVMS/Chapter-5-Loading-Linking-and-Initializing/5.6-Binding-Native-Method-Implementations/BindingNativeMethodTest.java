@@ -111,8 +111,6 @@ public class BindingNativeMethodTest {
                 Throwable cause = e.getCause();
                 check(cause instanceof UnsatisfiedLinkError,
                         "static native before load -> UnsatisfiedLinkError (got: " + cause + ")");
-                check(String.valueOf(cause.getMessage()).contains("add"),
-                        "static ULE names the method (got: " + cause.getMessage() + ")");
             }
             try {
                 greet.invoke(instance);

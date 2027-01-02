@@ -1,8 +1,10 @@
 /*
  * @test
- * @summary JVMS 3.10: a switch on String compiles to a hashCode-then-equals
- *          dispatch and a switch on an enum compiles to an ordinal dispatch;
- *          both select the matching case and fall back to default.
+ * @summary JLS 14.11 (Java SE 8): a switch on String selects the matching
+ *          case by String equality and a switch on an enum selects by enum
+ *          constant identity, falling back to default when no case matches.
+ *          (The JVMS 3.10 tableswitch/lookupswitch bytecode shapes of int
+ *          switches are checked by SwitchShapeTest.)
  * @run main SwitchOnStringAndEnum
  */
 

@@ -19,7 +19,7 @@ URLClassLoader.defineClass 加载）；所有生成类只用 Utf8/Class 单槽 C
 | MethodsCountPositiveTest | methods_count=65535 个 abstract 方法加载成功（既有） |
 | FieldsCountPositiveTest | fields_count=65535 加载成功（既有） |
 | CodeLengthPositiveTest | code_length=65535 加载并执行（既有） |
-| CodeLengthLimitTest | code_length=65536 → ClassFormatError（既有, jasm） |
+| CodeLengthLimitTest | code_length=65536（65535 nop + return，最小越界值）→ ClassFormatError（既有, jasm） |
 | ParamCountPositiveTest / ManyArgsLimitTest | 255 参数正例 / 256 参数负例（既有, jasm） |
 | NameLengthTest | 字段/方法名恰 65535 字节 UTF-8 → 加载成功且反射可见；空名 → ClassFormatError |
 | DimensionsTest | 描述符 255 个 '[' → 加载成功 + getComponentType 链 255 层到 int + Array.newInstance 造 255 维实例；256 个 '['（可写出）→ ClassFormatError |

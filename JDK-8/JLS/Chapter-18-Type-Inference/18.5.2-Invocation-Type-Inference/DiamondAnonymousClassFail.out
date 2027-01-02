@@ -1,2 +1,0 @@
-DiamondAnonymousClassFail.java:13:39: compiler.err.cant.apply.diamond.1: java.util.ArrayList<E>, (compiler.misc.diamond.and.anon.class: java.util.ArrayList<E>)
-1 error

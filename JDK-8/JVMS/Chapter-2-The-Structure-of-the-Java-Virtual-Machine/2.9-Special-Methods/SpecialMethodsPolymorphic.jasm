@@ -1,0 +1,38 @@
+// JVMS 2.9: the only signature polymorphic methods in Java SE 8 are invoke and
+// invokeExact of java.lang.invoke.MethodHandle.  invokevirtual on such a method
+// may use a descriptor that the class does not declare; method resolution
+// succeeds and the call is typed by the descriptor in the instruction.
+super public class SpecialMethodsPolymorphic
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // (II)I is not the declared descriptor of invokeExact; resolution still
+    // succeeds because invokeExact is signature polymorphic.
+    public static Method invokeExactInt:"(Ljava/lang/invoke/MethodHandle;II)I"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        iload_2;
+        invokevirtual Method java/lang/invoke/MethodHandle.invokeExact:"(II)I";
+        ireturn;
+    }
+
+    // invoke is also signature polymorphic and performs asType conversion, so
+    // an (int)int handle can be invoked as (I)J.
+    public static Method invokeWiden:"(Ljava/lang/invoke/MethodHandle;I)J"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        invokevirtual Method java/lang/invoke/MethodHandle.invoke:"(I)J";
+        lreturn;
+    }
+}

@@ -17,6 +17,9 @@ public class IndyOpsTest {
 
     public static void main(String[] args) {
         check("indy".equals(IndyOps.call()), "invokedynamic bootstrap -> target");
+        check("indy".equals(IndyOps.call()), "second invokedynamic call -> target");
+        check(IndyBootstrap.calls == 1,
+                "bootstrap method ran exactly once for the call site, ran " + IndyBootstrap.calls);
 
         System.out.println("PASS (" + passed + " assertions)");
     }

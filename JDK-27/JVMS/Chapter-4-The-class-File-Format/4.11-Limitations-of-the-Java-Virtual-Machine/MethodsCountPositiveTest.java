@@ -5,9 +5,7 @@
  */
 
 import java.io.ByteArrayOutputStream;
-import java.io.DataInputStream;
 import java.io.DataOutputStream;
-import java.io.InputStream;
 import java.net.URL;
 import java.net.URLClassLoader;
 import java.nio.file.Files;
@@ -24,12 +22,6 @@ public class MethodsCountPositiveTest {
         u1(d, 1); byte[] b = s.getBytes("UTF-8"); u2(d, b.length); d.write(b);
     }
 
-    static byte[] readAll(InputStream in) throws Exception {
-        ByteArrayOutputStream o = new ByteArrayOutputStream();
-        byte[] buf = new byte[4096]; int n;
-        while ((n = in.read(buf)) >= 0) o.write(buf, 0, n);
-        return o.toByteArray();
-    }
 
     static Class<?> load(String name, byte[] b) throws Exception {
         Path dir = Files.createTempDirectory("cls");
@@ -41,10 +33,6 @@ public class MethodsCountPositiveTest {
         } finally {
             deleteRecursively(dir);
         }
-    }
-
-    static Throwable loadError(String name, byte[] b) throws Exception {
-        try { load(name, b); return null; } catch (Throwable t) { return t; }
     }
 
 

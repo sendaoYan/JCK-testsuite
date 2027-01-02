@@ -1,9 +1,11 @@
 /*
  * @test
- * @summary JVMS 3.9: the compiler emits newarray/anewarray/multianewarray for
- *          array creation and invokes the clone logic for array copies; a
- *          primitive array is defaulted to zero, a reference array to null, and
- *          an array keeps its component type at run time.
+ * @summary JVMS 3.9 / JLS 10.7,13.1 (Java SE 8): an array created by
+ *          newarray/anewarray/multianewarray is defaulted to zero or null,
+ *          keeps its component type at run time, and clone() produces a
+ *          distinct shallow copy.  The emitted newarray/anewarray/
+ *          multianewarray/arraylength instruction shapes are checked by
+ *          ArrayShapeTest.
  * @run main ArrayCreationAndClone
  */
 

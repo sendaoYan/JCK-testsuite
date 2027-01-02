@@ -16,13 +16,30 @@ public class CmpOpsTest {
         if (CmpOps.fcmpl(1.0f, 2.0f) != -1) throw new AssertionError("fcmpl <");
         if (CmpOps.fcmpl(2.0f, 1.0f) != 1) throw new AssertionError("fcmpl >");
         if (CmpOps.fcmpl(2.0f, 2.0f) != 0) throw new AssertionError("fcmpl ==");
-        if (CmpOps.fcmpl(Float.NaN, 1.0f) != -1) throw new AssertionError("fcmpl NaN");
-        if (CmpOps.fcmpg(Float.NaN, 1.0f) != 1) throw new AssertionError("fcmpg NaN");
+        if (CmpOps.fcmpl(0.0f, -0.0f) != 0) throw new AssertionError("fcmpl +0.0 vs -0.0");
+        if (CmpOps.fcmpl(Float.NaN, 1.0f) != -1) throw new AssertionError("fcmpl NaN left");
+        if (CmpOps.fcmpl(1.0f, Float.NaN) != -1) throw new AssertionError("fcmpl NaN right");
+
+        if (CmpOps.fcmpg(1.0f, 2.0f) != -1) throw new AssertionError("fcmpg <");
+        if (CmpOps.fcmpg(2.0f, 1.0f) != 1) throw new AssertionError("fcmpg >");
+        if (CmpOps.fcmpg(2.0f, 2.0f) != 0) throw new AssertionError("fcmpg ==");
+        if (CmpOps.fcmpg(-0.0f, 0.0f) != 0) throw new AssertionError("fcmpg -0.0 vs +0.0");
+        if (CmpOps.fcmpg(Float.NaN, 1.0f) != 1) throw new AssertionError("fcmpg NaN left");
+        if (CmpOps.fcmpg(1.0f, Float.NaN) != 1) throw new AssertionError("fcmpg NaN right");
 
         if (CmpOps.dcmpl(1.0, 2.0) != -1) throw new AssertionError("dcmpl <");
         if (CmpOps.dcmpl(2.0, 1.0) != 1) throw new AssertionError("dcmpl >");
-        if (CmpOps.dcmpl(Double.NaN, 1.0) != -1) throw new AssertionError("dcmpl NaN");
-        if (CmpOps.dcmpg(Double.NaN, 1.0) != 1) throw new AssertionError("dcmpg NaN");
+        if (CmpOps.dcmpl(2.0, 2.0) != 0) throw new AssertionError("dcmpl ==");
+        if (CmpOps.dcmpl(0.0, -0.0) != 0) throw new AssertionError("dcmpl +0.0 vs -0.0");
+        if (CmpOps.dcmpl(Double.NaN, 1.0) != -1) throw new AssertionError("dcmpl NaN left");
+        if (CmpOps.dcmpl(1.0, Double.NaN) != -1) throw new AssertionError("dcmpl NaN right");
+
+        if (CmpOps.dcmpg(1.0, 2.0) != -1) throw new AssertionError("dcmpg <");
+        if (CmpOps.dcmpg(2.0, 1.0) != 1) throw new AssertionError("dcmpg >");
+        if (CmpOps.dcmpg(2.0, 2.0) != 0) throw new AssertionError("dcmpg ==");
+        if (CmpOps.dcmpg(-0.0, 0.0) != 0) throw new AssertionError("dcmpg -0.0 vs +0.0");
+        if (CmpOps.dcmpg(Double.NaN, 1.0) != 1) throw new AssertionError("dcmpg NaN left");
+        if (CmpOps.dcmpg(1.0, Double.NaN) != 1) throw new AssertionError("dcmpg NaN right");
 
         if (!CmpOps.ldStr().equals("hi")) throw new AssertionError("ldc String");
 

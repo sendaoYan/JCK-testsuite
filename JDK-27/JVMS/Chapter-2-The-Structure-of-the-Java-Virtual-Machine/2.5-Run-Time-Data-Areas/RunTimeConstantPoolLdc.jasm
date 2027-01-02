@@ -1,0 +1,21 @@
+// JVMS 4.4.3 / ldc: a string literal in another class file is a
+// CONSTANT_String entry; resolving it through ldc must yield the same
+// interned String instance as a Java literal.
+super public class RunTimeConstantPoolLdc
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method abc:"()Ljava/lang/String;"
+        stack 1 locals 0
+    {
+        ldc "abc";
+        areturn;
+    }
+}

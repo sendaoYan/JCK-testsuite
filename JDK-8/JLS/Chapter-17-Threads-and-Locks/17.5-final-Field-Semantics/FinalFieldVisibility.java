@@ -7,6 +7,8 @@
  * @run main FinalFieldVisibility
  */
 
+import java.util.concurrent.CountDownLatch;
+
 public class FinalFieldVisibility {
     static final class Holder {
         final int value;
@@ -16,24 +18,54 @@ public class FinalFieldVisibility {
     static Holder holder;   // plain field: no happens-before, only the final-field freeze
 
     public static void main(String[] args) throws Exception {
-        final Holder[] seen = new Holder[1];
+        final int N = 100_000;
+        final CountDownLatch start = new CountDownLatch(1);
+        final int[] checked = new int[1];
+        final int[] bad = new int[1];
+
+        Thread writer = new Thread(() -> {
+            try {
+                start.await();
+            } catch (InterruptedException e) {
+                throw new AssertionError(e);
+            }
+            for (int i = 0; i < N; i++) {
+                holder = new Holder(42);
+            }
+        });
 
         Thread reader = new Thread(() -> {
+            try {
+                start.await();
+            } catch (InterruptedException e) {
+                throw new AssertionError(e);
+            }
             Holder h;
             while ((h = holder) == null) {
                 Thread.yield();
             }
-            seen[0] = h;
+            for (int i = 0; i < N; i++) {
+                Holder cur = holder;
+                if (cur != null) {
+                    checked[0]++;
+                    if (cur.value != 42) bad[0]++;
+                }
+            }
         });
 
+        writer.start();
         reader.start();
-        holder = new Holder(42);
-        reader.join(5000);
+        start.countDown();
+        writer.join(30000);
+        reader.join(30000);
 
-        if (reader.isAlive()) throw new AssertionError("reader did not observe holder");
-        if (seen[0].value != 42)
-            throw new AssertionError("final field value == " + seen[0].value + ", expected 42");
+        if (writer.isAlive() || reader.isAlive())
+            throw new AssertionError("worker did not finish");
+        if (checked[0] == 0)
+            throw new AssertionError("reader never observed a published holder");
+        if (bad[0] != 0)
+            throw new AssertionError("observed " + bad[0] + " bad final field values");
 
-        System.out.println("PASS");
+        System.out.println("PASS (" + checked[0] + " observations)");
     }
 }

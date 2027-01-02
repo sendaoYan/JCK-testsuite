@@ -1,0 +1,2 @@
+BoundTypeParameterInferenceFail.java:13:20: compiler.err.cant.apply.symbol: kindname.method, first, T,T, int,java.lang.String, kindname.class, BoundTypeParameterInferenceFail, (compiler.misc.incompatible.upper.lower.bounds: T, java.lang.Number, java.lang.String,java.lang.Integer)
+1 error

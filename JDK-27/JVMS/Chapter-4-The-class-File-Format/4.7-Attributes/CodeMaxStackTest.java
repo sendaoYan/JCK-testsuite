@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 4.x: JVMS 4.7.3: max_stack smaller than the actual operand stack depth is rejected by the verifier with VerifyError
+ * @summary JVMS 4.7.3: max_stack smaller than the actual operand stack depth is rejected by the verifier with VerifyError
  * @compile CodeMaxStack.jasm
  * @run main CodeMaxStackTest
  */

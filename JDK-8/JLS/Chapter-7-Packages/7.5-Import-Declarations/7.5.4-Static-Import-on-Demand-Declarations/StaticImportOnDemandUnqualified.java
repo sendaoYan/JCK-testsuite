@@ -8,6 +8,4 @@
 
 import static Math.*;
 
-class T {
-    double d = sqrt(4.0);
-}
+class T {}

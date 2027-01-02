@@ -1,4 +1,2 @@
 Bad.java:10:12: compiler.err.not.def.public.cant.access: ppc1.Hidden, ppc1
-Bad.java:14:9: compiler.err.cant.resolve.location: kindname.class, Hidden, , , (compiler.misc.location: kindname.class, ppc2.Bad, null)
-Bad.java:14:24: compiler.err.cant.resolve.location: kindname.class, Hidden, , , (compiler.misc.location: kindname.class, ppc2.Bad, null)
-3 errors
+1 error

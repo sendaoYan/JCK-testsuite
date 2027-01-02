@@ -87,8 +87,6 @@ public class DimensionsTest {
         // negative: 256 dimensions, encodable but rejected at load
         Throwable t = loadError("Dims256", build("Dims256", 256));
         check(t instanceof ClassFormatError, "256 dims -> ClassFormatError, got " + t);
-        check(t.getMessage().startsWith("Array type descriptor has more than 255 dimensions"),
-              "message: " + t.getMessage());
 
         System.out.println("PASS (" + passed + " assertions)");
     }

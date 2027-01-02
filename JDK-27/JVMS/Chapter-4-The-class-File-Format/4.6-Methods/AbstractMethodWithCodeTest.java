@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 4.x: JVMS 4.6: an abstract or native method must not have a Code attribute; one that does is rejected with ClassFormatError
+ * @summary JVMS 4.6: an abstract or native method must not have a Code attribute; one that does is rejected with ClassFormatError
  * @compile AbstractMethodWithCode.jasm
  * @run main AbstractMethodWithCodeTest
  */

@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 4.1: class-file version boundaries.  A JVM must accept its
+ * @summary JVMS 4.1 / 5.3.5: class-file version boundaries.  A JVM must accept its
  *          own class-file version and the minimum supported version, and it
  *          must reject both a too-recent and a too-old major version with
  *          UnsupportedClassVersionError.  Each candidate class body is
@@ -19,14 +19,14 @@ import java.nio.file.Path;
 
 public class ClassVersionBoundaryTest {
     // The class-file version this JDK emits and must therefore accept.
-    static final int SELF_MAJOR = 52;
+    static final int SELF_MAJOR = 71;
 
     // The lowest class-file version this JVM accepts.  Both trees share
     // major 45, but the minor floor differs: JDK 27 accepts 45.0 while JDK 8
     // rejects 45.0-45.2 (the pre-1.1 Code attribute) with ClassFormatError
     // and accepts only 45.3 and above.  The value is per-tree.
     static final int MIN_MAJOR = 45;
-    static final int MIN_MINOR = 3;
+    static final int MIN_MINOR = 0;
 
     static int passed;
 

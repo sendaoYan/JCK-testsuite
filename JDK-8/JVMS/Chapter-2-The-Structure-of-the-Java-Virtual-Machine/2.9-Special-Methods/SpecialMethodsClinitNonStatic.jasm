@@ -1,0 +1,23 @@
+// JVMS 2.9: in a class file of version 51.0 or above, a method named <clinit>
+// is the class initialization method only if ACC_STATIC is set.  This method
+// is not static, so it is an ordinary method of no consequence: the JVM never
+// invokes it, and initializing the class leaves the holder field untouched.
+super public class SpecialMethodsClinitNonStatic
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    Method "<clinit>":"()V"
+        stack 1 locals 1
+    {
+        bipush 99;
+        putstatic Field SpecialMethodsHolder.nonStaticClinitValue:"I";
+        return;
+    }
+}

@@ -30,8 +30,10 @@ public class MiscOpsTest {
         MiscOps.sastore(sa, 0, (short) 42);
         if (sa[0] != 42) throw new AssertionError("sastore");
 
-        if (MiscOps.dupX1() != 5) throw new AssertionError("dup_x1");
-        if (MiscOps.dupX2() != 9) throw new AssertionError("dup_x2");
+        // dup_x1 on [1,2] gives [2,1,2] -> 212; dup_x2 on [1,2,3] gives
+        // [3,1,2,3] -> 3123 (encoded bottom-to-top).
+        if (MiscOps.dupX1() != 212) throw new AssertionError("dup_x1 order: expected [2,1,2]");
+        if (MiscOps.dupX2() != 3123) throw new AssertionError("dup_x2 order: expected [3,1,2,3]");
 
         System.out.println("PASS");
     }

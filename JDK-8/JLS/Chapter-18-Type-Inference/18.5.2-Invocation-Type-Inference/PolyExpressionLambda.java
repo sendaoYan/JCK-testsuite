@@ -1,8 +1,9 @@
 /*
  * @test
- * @summary JLS 18.5.3 (Java SE 8): a lambda is a poly expression; its parameter
- *          and return types are inferred from the target functional interface
- *          type, including when passed to a generic method.
+ * @summary JLS 18.5.1 / 18.5.2 (Java SE 8): a lambda is a poly expression; its
+ *          parameter and return types are inferred from the target functional
+ *          interface type during applicability and invocation type inference,
+ *          including when passed to a generic method.
  * @run main PolyExpressionLambda
  */
 
@@ -24,8 +25,9 @@ public class PolyExpressionLambda {
         check(len == 3, "lambda typed by generic method parameter");
 
         List<String> l = new ArrayList<>();
+        l.add("a");
         l.replaceAll(s -> s.toUpperCase());
-        check(l.isEmpty(), "no-op replaceAll");
+        check(l.size() == 1 && "A".equals(l.get(0)), "replaceAll lambda inferred from List<String>");
 
         System.out.println("PASS (" + passed + " assertions)");
     }

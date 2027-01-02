@@ -1,9 +1,11 @@
 /*
  * @test
- * @summary JVMS 3.2: the compiler folds constant expressions (arithmetic and
- *          string concatenation of compile-time constants) so a folded int
- *          constant is usable as a switch case label and a folded string is
- *          the same interned literal.
+ * @summary JLS 15.28 (Java SE 8): the compiler folds constant expressions
+ *          (arithmetic and string concatenation of compile-time constants) so
+ *          a folded int constant is usable as a switch case label and a
+ *          folded string is the same interned literal.  (The JVMS 3.2
+ *          instruction shapes for local variables and control constructs are
+ *          checked by CompileShapeTest.)
  * @run main ConstantFolding
  */
 

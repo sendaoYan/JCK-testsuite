@@ -1,0 +1,24 @@
+// JVMS 2.3.3 / 6.5: in a version 50.0 class file, jsr pushes a returnAddress
+// that is stored with astore and consumed by ret to return to the caller.
+super public class ReturnAddressTypeV50
+    version 50:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method jsrSub:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        bipush 7;
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_1;
+        ret 1;
+    }
+}

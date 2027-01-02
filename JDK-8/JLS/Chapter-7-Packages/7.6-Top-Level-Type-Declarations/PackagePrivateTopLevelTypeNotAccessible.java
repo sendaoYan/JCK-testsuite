@@ -10,6 +10,4 @@ package other;
 
 import p.PackagePrivate;
 
-class T {
-    PackagePrivate pp;   // error: p.PackagePrivate is not public
-}
+class T {}

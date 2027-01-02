@@ -9,6 +9,4 @@ package p;
 
 import q.Secret.*;
 
-class T {
-    Inner i;   // error: q.Secret is not accessible
-}
+class T {}

@@ -84,11 +84,12 @@ public class DimensionsTest {
         for (int i = 1; i < 255; i++) a = Array.newInstance(a.getClass(), 1);
         check(ft.isInstance(a), "255-deep instance created via Array.newInstance chain");
 
-        // negative: 256 dimensions, encodable but rejected at load
+        // negative: 256 dimensions, encodable but rejected at load.  JVMS 4.11
+        // requires rejection with ClassFormatError; the message text is not
+        // specified, so it is only printed.
         Throwable t = loadError("Dims256", build("Dims256", 256));
         check(t instanceof ClassFormatError, "256 dims -> ClassFormatError, got " + t);
-        check(t.getMessage().startsWith("Array type descriptor has more than 255 dimensions"),
-              "message: " + t.getMessage());
+        if (t != null) System.out.println("rejected with: " + t);
 
         System.out.println("PASS (" + passed + " assertions)");
     }

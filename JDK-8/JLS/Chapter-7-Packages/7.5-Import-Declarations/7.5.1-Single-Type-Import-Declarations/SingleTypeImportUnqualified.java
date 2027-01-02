@@ -7,5 +7,3 @@
  */
 
 import Foo;
-
-class T {}

@@ -1,0 +1,26 @@
+// JVMS 2.3.3: a returnAddress value is not an int and cannot be used as an
+// int operand.  jsr leaves the returnAddress on the operand stack inside the
+// subroutine; iadd then sees a returnAddress where an int is required.
+super public class ReturnAddressTypeIntOperand
+    version 50:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        iconst_0;
+        ireturn;
+    Lsub: stack_frame_type full;
+        iconst_1;
+        iadd;
+        ireturn;
+    }
+}

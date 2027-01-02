@@ -9,57 +9,121 @@ super public class StackDup2Ops
         return;
     }
 
-    // dup2 on two category-1 values: [1,2] -> [1,2,1,2], sum 6
+    // dup2 on two category-1 values: [1,2] -> [1,2,1,2].
+    // Encoded bottom-to-top as a decimal number (1*1000 + 2*100 + 1*10 + 2).
     public static Method dup2TwoInt:"()I"
-        stack 4 locals 0
+        stack 4 locals 4
     {
         iconst_1;
         iconst_2;
         dup2;
+        istore_0;
+        istore_1;
+        istore_2;
+        istore_3;
+        iload_3;
+        sipush 1000;
+        imul;
+        iload_2;
+        bipush 100;
+        imul;
         iadd;
+        iload_1;
+        bipush 10;
+        imul;
         iadd;
+        iload_0;
         iadd;
         ireturn;
     }
 
-    // dup2 on a category-2 value: [1L] -> [1L,1L], sum 2
+    // dup2 on a category-2 value: [1L] -> [1L,1L]; encoded as 11L
+    // (bottom*10 + top).
     public static Method dup2Long:"()J"
-        stack 4 locals 0
+        stack 4 locals 4
     {
         lconst_1;
         dup2;
+        lstore_0;
+        lstore_2;
+        lload_2;
+        ldc2_w long 10;
+        lmul;
+        lload_0;
         ladd;
         lreturn;
     }
 
-    // dup2_x1 (form 1, all category-1): [1,2,3] -> [2,3,1,2,3], sum 11
+    // dup2_x1 (form 1, all category-1): [1,2,3] -> [2,3,1,2,3].
+    // Encoded bottom-to-top as a decimal number.
     public static Method dup2x1:"()I"
-        stack 5 locals 0
+        stack 5 locals 5
     {
         iconst_1;
         iconst_2;
         iconst_3;
         dup2_x1;
+        istore_0;
+        istore_1;
+        istore_2;
+        istore_3;
+        istore 4;
+        iload 4;
+        sipush 10000;
+        imul;
+        iload_3;
+        sipush 1000;
+        imul;
         iadd;
+        iload_2;
+        bipush 100;
+        imul;
         iadd;
+        iload_1;
+        bipush 10;
+        imul;
         iadd;
+        iload_0;
         iadd;
         ireturn;
     }
 
-    // dup2_x2 (form 1, all category-1): [1,2,3,4] -> [3,4,1,2,3,4], sum 17
+    // dup2_x2 (form 1, all category-1): [1,2,3,4] -> [3,4,1,2,3,4].
+    // Encoded bottom-to-top as a decimal number.
     public static Method dup2x2:"()I"
-        stack 6 locals 0
+        stack 6 locals 6
     {
         iconst_1;
         iconst_2;
         iconst_3;
         iconst_4;
         dup2_x2;
+        istore_0;
+        istore_1;
+        istore_2;
+        istore_3;
+        istore 4;
+        istore 5;
+        iload 5;
+        ldc int 100000;
+        imul;
+        iload 4;
+        sipush 10000;
+        imul;
         iadd;
+        iload_3;
+        sipush 1000;
+        imul;
         iadd;
+        iload_2;
+        bipush 100;
+        imul;
         iadd;
+        iload_1;
+        bipush 10;
+        imul;
         iadd;
+        iload_0;
         iadd;
         ireturn;
     }

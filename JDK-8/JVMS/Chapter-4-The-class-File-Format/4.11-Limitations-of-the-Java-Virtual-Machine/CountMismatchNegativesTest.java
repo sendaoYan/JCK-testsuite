@@ -1,13 +1,17 @@
 /*
  * @test
- * @summary JVMS 4.1/4.11 malformed-count negatives: a methods_count larger
+ * @summary JVMS 4.1/4.4/4.8 malformed-count negatives: a methods_count larger
  *          than the number of method_info entries actually present, a
  *          constant_pool_count of 0, a method name_index of 0, and a method
  *          name_index equal to constant_pool_count (the first invalid index)
- *          all make the class malformed and are rejected with
- *          ClassFormatError; a plain class with fields_count = 0 is well-formed
- *          and loads (positive control).  All counts are single-slot entries
- *          (Utf8), so no long/double slot-skipping is involved.
+ *          make the class file malformed and it is rejected with
+ *          ClassFormatError during format checking (4.8); a plain class with
+ *          fields_count = 0 is well-formed and loads (positive control).
+ *          Overstating methods_count necessarily makes the parser run past
+ *          the end of the file, so the JVM reports a truncated class file
+ *          rather than a separate consistency diagnostic.  All counts are
+ *          single-slot entries (Utf8), so no long/double slot-skipping is
+ *          involved.
  * @run main CountMismatchNegativesTest
  */
 
@@ -47,7 +51,9 @@ public class CountMismatchNegativesTest {
 
     static void expectCfe(Throwable t, String prefix, String what) {
         check(t instanceof ClassFormatError, what + " -> ClassFormatError, got " + t);
-        check(t.getMessage().startsWith(prefix), what + " message prefix, got: " + t.getMessage());
+        // The exception message text is implementation-specific and is not
+        // required by JVMS; print it for diagnostics only.
+        if (t != null) System.out.println(what + " rejected with: " + t);
     }
 
     // CP: 1,2=this, 3,4=Object, 5="m", 6="()V"  (count = 7, valid indices 1..6)

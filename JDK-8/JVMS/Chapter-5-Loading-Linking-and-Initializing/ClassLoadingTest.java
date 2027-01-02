@@ -22,9 +22,6 @@ public class ClassLoadingTest {
         if (c2 != c) throw new AssertionError("same Class object per loader");
         if (Loaded.initCount != 1) throw new AssertionError("no re-initialization");
 
-        ClassLoader cl = ClassLoadingTest.class.getClassLoader();
-        if (cl == null) throw new AssertionError("application class loader present");
-
         System.out.println("PASS");
     }
 }

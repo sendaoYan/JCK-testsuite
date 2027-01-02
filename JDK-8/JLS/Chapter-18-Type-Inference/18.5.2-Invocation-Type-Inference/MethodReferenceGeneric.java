@@ -1,7 +1,9 @@
 /*
  * @test
- * @summary JLS 18.5.3 (Java SE 8): a method reference to a generic method has its
- *          type arguments inferred from the target functional interface type.
+ * @summary JLS 18.5.2 / 18.2.1 (Java SE 8): a method reference to a generic
+ *          method is an inexact method reference; its type arguments are
+ *          inferred from the target functional interface type during
+ *          invocation type inference.
  * @run main MethodReferenceGeneric
  */
 

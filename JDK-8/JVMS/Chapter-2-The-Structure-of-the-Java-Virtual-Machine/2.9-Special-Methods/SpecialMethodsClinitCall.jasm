@@ -1,0 +1,28 @@
+// JVMS 2.9 / 4.9.1: a class or interface initialization method is never
+// invoked directly from a Java Virtual Machine instruction.  A Methodref whose
+// name begins with '<' must be <init> (JVMS 4.4.2), so a reference naming
+// <clinit> makes the class file malformed (ClassFormatError).
+super public class SpecialMethodsClinitCall
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    static Method "<clinit>":"()V"
+        stack 0 locals 0
+    {
+        return;
+    }
+
+    public static Method bad:"()V"
+        stack 0 locals 0
+    {
+        invokestatic Method SpecialMethodsClinitCall."<clinit>":"()V";
+        return;
+    }
+}

@@ -1,0 +1,22 @@
+// JVMS 2.9: invokespecial may invoke an instance initialization method only on
+// an uninitialized instance.  Here the argument is already initialized (it was
+// passed in as a parameter), so the verifier must reject the call.
+super public class SpecialMethodsInitOnInitialized
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"(LSpecialMethodsInitOnInitialized;)V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method SpecialMethodsInitOnInitialized."<init>":"()V";
+        return;
+    }
+}

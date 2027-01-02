@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 4.x: JVMS 4.9: a store/load of a local whose index exceeds max_locals-1 is rejected by the verifier with VerifyError
+ * @summary JVMS 4.9.1: a store/load of a local whose index exceeds max_locals-1 is rejected by the verifier with VerifyError
  * @compile LocalVariableOverflow.jasm
  * @run main LocalVariableOverflowTest
  */

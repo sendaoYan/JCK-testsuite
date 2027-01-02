@@ -4,8 +4,9 @@
  *          exercised by OperandStackVerify — load-store, conversion,
  *          comparison, conditional-branch, switch, array-store/length/new,
  *          invoke, return, stack-manipulation, monitor and field-access
- *          operand-type errors and stack underflow must all be rejected with
- *          VerifyError when the class is linked.
+ *          operand-type errors (e.g. lstore on an int, iload on a long local)
+ *          and stack underflow must all be rejected with VerifyError when the
+ *          class is linked.
  * @compile FamilyNegativeVerify.jasm
  * @run main FamilyNegativeVerifyTest
  */
@@ -21,7 +22,7 @@ public class FamilyNegativeVerifyTest {
     // One class per verifier failure; each is loaded and expected to fail
     // linking with VerifyError.
     static final String[] BAD_CLASSES = {
-        "IloadOnLongLocal", "LstoreOutOfRange", "D2iOnLong",
+        "IloadOnLongLocal", "LstoreOnInt", "D2iOnLong",
         "FcmplOnLong", "DcmpgUnderflow", "IfAcmpeqOnInt",
         "TableswitchUnderflow", "LookupswitchOnLong",
         "IastoreOnLongArray", "ArraylengthOnInt", "NewarrayLongCount",
