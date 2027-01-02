@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.swing.plaf.nimbus.NimbusStyle conformance: white-box structure + black-box behavior.
- * @run main NimbusStyleTest
+ * @run main/othervm NimbusStyleTest
  */
 
 import java.awt.EventQueue;

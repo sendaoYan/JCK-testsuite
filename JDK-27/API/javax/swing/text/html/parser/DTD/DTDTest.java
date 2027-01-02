@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.swing.text.html.parser.DTD conformance: white-box structure + black-box behavior.
- * @run main DTDTest
+ * @run main/othervm DTDTest
  */
 
 import java.lang.reflect.Modifier;

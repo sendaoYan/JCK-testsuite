@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.swing.plaf.synth conformance: SynthLookAndFeel metadata + load(InputStream), Region constants, ColorType/SynthConstants values, SynthContext, SynthStyle (headless).
- * @run main SynthLookAndFeelContractTest
+ * @run main/othervm SynthLookAndFeelContractTest
  */
 
 import java.awt.Color;

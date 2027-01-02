@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.swing.plaf.nimbus.NimbusLookAndFeel conformance: type shape via reflection (headless-safe).
- * @run main NimbusLookAndFeelTest
+ * @run main/othervm NimbusLookAndFeelTest
  */
 
 import java.lang.reflect.Method;

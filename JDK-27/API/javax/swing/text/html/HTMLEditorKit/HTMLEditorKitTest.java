@@ -1,7 +1,7 @@
 /*
  * @test
  * @summary javax.swing.text.html.HTMLEditorKit conformance: white-box structure + black-box behavior.
- * @run main HTMLEditorKitTest
+ * @run main/othervm HTMLEditorKitTest
  */
 
 import java.awt.Cursor;
