@@ -14,23 +14,24 @@ public class ExceptionHandlerVerificationTest {
     static int passed;
     static void check(boolean c, String m) { if (c) passed++; else throw new AssertionError(m); }
 
-    static void expectVerify(String name, String msgPart) throws Exception {
+    // JVMS 4.10.1.6 requires illegal exception handlers to be rejected with
+    // VerifyError.  The VerifyError message text is not specified by the JVMS
+    // and drifts across JDK builds (e.g. "Bad <init> method call" on 8u372 vs
+    // "Stack map does not match ..." on 8u502), so only the exception type is
+    // asserted, not the message.
+    static void expectVerify(String name) throws Exception {
         try {
             Class.forName(name);
             throw new AssertionError(name + ": no VerifyError thrown");
         } catch (VerifyError e) {
             passed++;
-            if (e.getMessage() != null) {
-                check(e.getMessage().contains(msgPart),
-                        name + " message contains '" + msgPart + "', got: " + e.getMessage());
-            }
         }
     }
 
     public static void main(String[] args) throws Exception {
-        expectVerify("ExcHandlerCatchString", "Catch type is not a subclass of Throwable");
-        expectVerify("ExcHandlerNoFrame", "Expecting a stackmap frame");
-        expectVerify("ExcHandlerInitReturn", "Bad <init> method call");
+        expectVerify("ExcHandlerCatchString");
+        expectVerify("ExcHandlerNoFrame");
+        expectVerify("ExcHandlerInitReturn");
 
         // Positive: legal Exception handler verifies and runs.
         Class<?> good = Class.forName("ExcHandlerGood");

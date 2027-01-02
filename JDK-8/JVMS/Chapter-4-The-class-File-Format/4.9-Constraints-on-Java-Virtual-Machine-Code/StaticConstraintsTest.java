@@ -116,12 +116,14 @@ public class StaticConstraintsTest {
         try { load(b); return null; } catch (Throwable t) { return t; }
     }
 
-    static void expectVerify(byte[] bytes, String msgPart, String what) throws Exception {
+    // JVMS 4.9.1 static constraints: malformed code operands are rejected with
+    // VerifyError.  The VerifyError message text is not specified by the JVMS
+    // and drifts across JDK builds (e.g. "low must be less than or equal to
+    // high in tableswitch" on 8u372 vs "Bad instruction" on 8u502), so only
+    // the exception type is asserted, not the message.
+    static void expectVerify(byte[] bytes, String what) throws Exception {
         Throwable t = loadError(bytes);
         check(t instanceof VerifyError, what + " -> VerifyError, got " + t);
-        check(t != null && t.getMessage() != null && t.getMessage().contains(msgPart),
-                what + " message contains '" + msgPart + "', got: "
-                + (t == null ? null : t.getMessage()));
     }
 
     static void expectLoads(byte[] bytes, String what) throws Exception {
@@ -134,15 +136,13 @@ public class StaticConstraintsTest {
         {
             Cp c = new Cp();
             byte[] code = { (byte) 0xA8, 0, 4, (byte) 0xB1, 0x4B, (byte) 0xA9, 0 };
-            expectVerify(c.build("()V", code, 1, 1, 52),
-                    "Bad instruction: a8", "jsr at version 52.0");
+            expectVerify(c.build("()V", code, 1, 1, 52), "jsr at version 52.0");
         }
         {
             Cp c = new Cp();
             byte[] code = cat(new byte[]{(byte) 0xC9}, u4b(5),
                     new byte[]{(byte) 0xB1, 0x4B, (byte) 0xA9, 0});
-            expectVerify(c.build("()V", code, 1, 1, 52),
-                    "Bad instruction: c9", "jsr_w at version 52.0");
+            expectVerify(c.build("()V", code, 1, 1, 52), "jsr_w at version 52.0");
         }
         {
             Cp c = new Cp();
@@ -157,9 +157,7 @@ public class StaticConstraintsTest {
             Cp c = new Cp();
             byte[] code = cat(new byte[]{0x03, (byte) 0xAA, 0, 0},
                     u4b(15), u4b(1), u4b(0), new byte[]{(byte) 0xB1});
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "low must be less than or equal to high in tableswitch",
-                    "tableswitch low > high");
+            expectVerify(c.build("()V", code, 1, 0, 52), "tableswitch low > high");
         }
 
         // lookupswitch unsorted and npairs mismatch.
@@ -168,15 +166,13 @@ public class StaticConstraintsTest {
             byte[] code = cat(new byte[]{0x03, (byte) 0xAB, 0, 0},
                     u4b(27), u4b(2), u4b(5), u4b(27), u4b(2), u4b(27),
                     new byte[]{(byte) 0xB1});
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "Bad lookupswitch instruction", "unsorted lookupswitch");
+            expectVerify(c.build("()V", code, 1, 0, 52), "unsorted lookupswitch");
         }
         {
             Cp c = new Cp();
             byte[] code = cat(new byte[]{0x03, (byte) 0xAB, 0, 0},
                     u4b(19), u4b(2), u4b(5), u4b(19));
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "Bad instruction", "lookupswitch npairs mismatch");
+            expectVerify(c.build("()V", code, 1, 0, 52), "lookupswitch npairs mismatch");
         }
 
         // ldc/ldc2_w operand types.
@@ -184,15 +180,13 @@ public class StaticConstraintsTest {
             Cp c = new Cp();
             int lng = c.lng(1L);
             byte[] code = { 0x12, (byte) lng, 0x58, (byte) 0xB1 };
-            expectVerify(c.build("()V", code, 2, 0, 52),
-                    "Illegal type at constant pool entry", "ldc of CONSTANT_Long");
+            expectVerify(c.build("()V", code, 2, 0, 52), "ldc of CONSTANT_Long");
         }
         {
             Cp c = new Cp();
             int u = c.utf8("notAConstant");
             byte[] code = { 0x12, (byte) u, 0x57, (byte) 0xB1 };
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "Illegal type at constant pool entry", "ldc of CONSTANT_Utf8");
+            expectVerify(c.build("()V", code, 1, 0, 52), "ldc of CONSTANT_Utf8");
         }
         {
             // JDK-8 observed behavior: ldc2_w on a CONSTANT_Integer entry is
@@ -211,8 +205,7 @@ public class StaticConstraintsTest {
             Cp c = new Cp();
             int mr = c.methodref("java/lang/Object", "toString", "()Ljava/lang/String;");
             byte[] code = { 0x01, (byte) 0xB4, (byte) (mr >> 8), (byte) mr, 0x57, (byte) 0xB1 };
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "Illegal type at constant pool entry", "getfield with Methodref");
+            expectVerify(c.build("()V", code, 1, 0, 52), "getfield with Methodref");
         }
 
         // invoke operand types.
@@ -220,9 +213,7 @@ public class StaticConstraintsTest {
             Cp c = new Cp();
             int im = c.imethodref("java/lang/Runnable", "run", "()V");
             byte[] code = { (byte) 0xB8, (byte) (im >> 8), (byte) im, (byte) 0xB1 };
-            expectVerify(c.build("()V", code, 0, 0, 51),
-                    "Illegal type at constant pool entry",
-                    "invokestatic InterfaceMethodref at 51.0");
+            expectVerify(c.build("()V", code, 0, 0, 51), "invokestatic InterfaceMethodref at 51.0");
             expectLoads(c.build("()V", code, 0, 0, 52),
                     "invokestatic InterfaceMethodref at 52.0");
         }
@@ -230,9 +221,7 @@ public class StaticConstraintsTest {
             Cp c = new Cp();
             int im = c.imethodref("java/lang/Runnable", "run", "()V");
             byte[] code = { 0x01, (byte) 0xB6, (byte) (im >> 8), (byte) im, (byte) 0xB1 };
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "Illegal type at constant pool entry",
-                    "invokevirtual with InterfaceMethodref");
+            expectVerify(c.build("()V", code, 1, 0, 52), "invokevirtual with InterfaceMethodref");
         }
 
         // invokeinterface count and fourth byte.
@@ -240,17 +229,13 @@ public class StaticConstraintsTest {
             Cp c = new Cp();
             int im = c.imethodref("java/lang/Runnable", "run", "()V");
             byte[] code = { 0x01, (byte) 0xB9, (byte) (im >> 8), (byte) im, 2, 0, (byte) 0xB1 };
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "Inconsistent args count operand in invokeinterface",
-                    "invokeinterface count too large");
+            expectVerify(c.build("()V", code, 1, 0, 52), "invokeinterface count too large");
         }
         {
             Cp c = new Cp();
             int im = c.imethodref("java/lang/Runnable", "run", "()V");
             byte[] code = { 0x01, (byte) 0xB9, (byte) (im >> 8), (byte) im, 1, 1, (byte) 0xB1 };
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "Fourth operand byte of invokeinterface must be zero",
-                    "invokeinterface fourth byte nonzero");
+            expectVerify(c.build("()V", code, 1, 0, 52), "invokeinterface fourth byte nonzero");
         }
         {
             Cp c = new Cp();
@@ -265,8 +250,7 @@ public class StaticConstraintsTest {
             Cp c = new Cp();
             int arr = c.clazz("[I");
             byte[] code = { (byte) 0xBB, (byte) (arr >> 8), (byte) arr, 0x57, (byte) 0xB1 };
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "Illegal new instruction", "new of array class [I");
+            expectVerify(c.build("()V", code, 1, 0, 52), "new of array class [I");
         }
 
         // anewarray dimension limit: 255 dimensions is the legal maximum;
@@ -312,18 +296,14 @@ public class StaticConstraintsTest {
             int arr = c.clazz("[[Ljava/lang/Object;");
             byte[] code = cat(new byte[]{0x04, 0x04, 0x04, (byte) 0xC5,
                     (byte) (arr >> 8), (byte) arr, 3, 0x57, (byte) 0xB1});
-            expectVerify(c.build("()V", code, 3, 0, 52),
-                    "Illegal dimension in multianewarray instruction: 3",
-                    "multianewarray dimensions 3 on 2-dim type");
+            expectVerify(c.build("()V", code, 3, 0, 52), "multianewarray dimensions 3 on 2-dim type");
         }
         {
             Cp c = new Cp();
             int arr = c.clazz("[[Ljava/lang/Object;");
             byte[] code = cat(new byte[]{(byte) 0xC5,
                     (byte) (arr >> 8), (byte) arr, 0, 0x57, (byte) 0xB1});
-            expectVerify(c.build("()V", code, 0, 0, 52),
-                    "Illegal dimension in multianewarray instruction: 0",
-                    "multianewarray dimensions 0");
+            expectVerify(c.build("()V", code, 0, 0, 52), "multianewarray dimensions 0");
         }
         {
             Cp c = new Cp();
@@ -344,8 +324,7 @@ public class StaticConstraintsTest {
         for (int atype : new int[]{0, 3, 12}) {
             Cp c = new Cp();
             byte[] code = { 0x04, (byte) 0xBC, (byte) atype, 0x57, (byte) 0xB1 };
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "Illegal newarray instruction", "newarray atype " + atype);
+            expectVerify(c.build("()V", code, 1, 0, 52), "newarray atype " + atype);
         }
         {
             Cp c = new Cp();
@@ -357,8 +336,7 @@ public class StaticConstraintsTest {
         {
             Cp c = new Cp();
             byte[] code = { 0x10 }; // bipush without its operand
-            expectVerify(c.build("()V", code, 1, 0, 52),
-                    "Bad instruction", "truncated bipush at end of code");
+            expectVerify(c.build("()V", code, 1, 0, 52), "truncated bipush at end of code");
         }
 
         System.out.println("PASS (" + passed + " assertions)");

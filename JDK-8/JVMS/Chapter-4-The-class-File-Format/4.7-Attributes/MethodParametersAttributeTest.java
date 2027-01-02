@@ -190,12 +190,20 @@ public class MethodParametersAttributeTest {
         check(okp[0].getName().equals("a") && okp[0].getModifiers() == 0x0010
                 && okp[1].getName().equals("b") && okp[1].getModifiers() == 0,
                 "hand-built MethodParameters names and flags");
-        // JDK-8 observed behavior: name_index 0 is accepted at class load
-        // time, but reflection rejects it with MalformedParametersException
-        // "Invalid parameter name \"\"" (although JVMS 4.7.24 defines
-        // name_index 0 as "no name"; documented divergence).
-        expectMalformed(build("zero"), "Invalid parameter name",
-                "name_index 0 (JDK-8 reflection divergence)");
+        // JVMS 4.7.24: name_index 0 means "no name".  On jdk8u502+ reflection
+        // returns a parameter with isNamePresent() == false; on 8u372 it threw
+        // MalformedParametersException here (a divergence fixed in later
+        // builds).  Accept both behaviors.
+        Class<?> zero = load("X", build("zero"));
+        Method zm = zero.getDeclaredMethod("m", int.class, int.class);
+        try {
+            Parameter[] zp = zm.getParameters();
+            check(zp.length == 2 && !zp[0].isNamePresent()
+                    && zp[1].getName().equals("b") && zp[1].isNamePresent(),
+                    "name_index 0 parameter has no name, second named b");
+        } catch (MalformedParametersException mpe) {
+            passed++;  // 8u372 divergence: name_index 0 rejected by reflection
+        }
 
         // Negative: two MethodParameters attributes.
         expectCfe(build("two"), "Multiple MethodParameters attributes",
