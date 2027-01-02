@@ -1,0 +1,21 @@
+// JVMS 2.6.2: the same two-long computation with max_stack = 4 verifies.
+super public class OperandStackDepthOk
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method ok:"()J"
+        stack 4 locals 0
+    {
+        lconst_0;
+        lconst_1;
+        ladd;
+        lreturn;
+    }
+}

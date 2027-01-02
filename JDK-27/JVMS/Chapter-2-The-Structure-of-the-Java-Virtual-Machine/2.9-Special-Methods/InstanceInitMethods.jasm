@@ -1,0 +1,116 @@
+// JVMS 2.9.1: an instance initialization method is defined in a class (not
+// an interface), is named <init> and is void.  Other methods named <init>
+// are rejected by format checking (4.6, 4.8); an instance initialization
+// method may be invoked only by invokespecial on an uninitialized instance.
+
+super public class InitNonVoid
+    version 71:0
+{
+    // non-void <init> is not an instance initialization method.
+    public Method "<init>":"()I"
+        stack 1 locals 1
+    {
+        iconst_0;
+        ireturn;
+    }
+}
+
+public interface InitInInterface
+    version 71:0
+{
+    // an interface cannot declare an instance initialization method.
+    public Method "<init>":"()V"
+        stack 0 locals 1
+    {
+        return;
+    }
+}
+
+super public class InitInvokestatic
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // <init> may not be invoked by invokestatic.
+    public static Method bad:"()V"
+        stack 0 locals 0
+    {
+        invokestatic Method InitInvokestatic."<init>":"()V";
+        return;
+    }
+}
+
+super public class InitInvokevirtual
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // <init> may not be invoked by invokevirtual.
+    public static Method bad:"(LInitInvokevirtual;)V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokevirtual Method InitInvokevirtual."<init>":"()V";
+        return;
+    }
+}
+
+super public class InitStatic
+    version 71:0
+{
+    public static Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class InitFinal
+    version 71:0
+{
+    public final Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class InitSynchronized
+    version 71:0
+{
+    public synchronized Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class InitNative
+    version 71:0
+{
+    public native Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}

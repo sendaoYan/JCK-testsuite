@@ -1,0 +1,2 @@
+StaticInitializerBlankFinalReassignFail.java:14:14: compiler.err.var.might.already.be.assigned: V
+1 error

@@ -1,0 +1,33 @@
+// JVMS 3.11: the operand-stack sequence for a long field post-increment.
+// aload_0 dup getfield dup2_x1 lconst_1 ladd putfield lreturn leaves the old
+// long value on the stack for lreturn and stores the incremented value.
+
+super public class NextIndexSequence
+    version 71:0
+{
+    public Field index:"J";
+
+    public Method "<init>":"(J)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        aload_0;
+        lload_1;
+        putfield Field NextIndexSequence.index:"J";
+        return;
+    }
+
+    public Method nextIndex:"()J"
+        stack 7 locals 1
+    {
+        aload_0;
+        dup;
+        getfield Field NextIndexSequence.index:"J";
+        dup2_x1;
+        lconst_1;
+        ladd;
+        putfield Field NextIndexSequence.index:"J";
+        lreturn;
+    }
+}

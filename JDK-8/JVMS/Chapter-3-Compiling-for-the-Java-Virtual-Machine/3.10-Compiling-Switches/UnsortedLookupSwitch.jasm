@@ -1,0 +1,37 @@
+// JVMS 3.10: the match-offset pairs of a lookupswitch must be sorted in
+// increasing signed key order.  Here key 100 precedes key 0, so the class is
+// rejected with VerifyError when verified.
+super public class UnsortedLookupSwitch
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method pick:"(I)I"
+        stack 1 locals 1
+    {
+        iload_0;
+        lookupswitch{ //3
+            100: L100;
+            0: L0;
+            50: L50;
+            default: Ldef };
+    Ldef: stack_frame_type same;
+        iconst_m1;
+        ireturn;
+    L100: stack_frame_type same;
+        iconst_1;
+        ireturn;
+    L0: stack_frame_type same;
+        iconst_0;
+        ireturn;
+    L50: stack_frame_type same;
+        iconst_5;
+        ireturn;
+    }
+}

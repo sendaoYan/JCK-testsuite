@@ -1,0 +1,64 @@
+// JVMS 2.10: exception handlers are searched in exception table order.  Both
+// methods throw RuntimeException; the first entry that matches the thrown
+// type wins regardless of specificity.
+super public class ExceptionOrderTable
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // Exception (superclass) entry first, RuntimeException second.
+    // RuntimeException matches the first entry, so the result is 1.
+    public static Method exceptionFirst:"()I"
+        stack 2 locals 0
+    {
+        try t1, t2;
+        new class java/lang/RuntimeException;
+        dup;
+        invokespecial Method java/lang/RuntimeException."<init>":"()V";
+        athrow;
+        endtry t1, t2;
+        catch t1 class java/lang/Exception;
+    H1: stack_frame_type full;
+        stack_map class java/lang/Exception;
+        pop;
+        iconst_1;
+        ireturn;
+        catch t2 class java/lang/RuntimeException;
+    H2: stack_frame_type full;
+        stack_map class java/lang/RuntimeException;
+        pop;
+        iconst_2;
+        ireturn;
+    }
+
+    // RuntimeException first, Exception second: the first entry is chosen,
+    // so the result is 2.
+    public static Method runtimeFirst:"()I"
+        stack 2 locals 0
+    {
+        try t1, t2;
+        new class java/lang/RuntimeException;
+        dup;
+        invokespecial Method java/lang/RuntimeException."<init>":"()V";
+        athrow;
+        endtry t1, t2;
+        catch t1 class java/lang/RuntimeException;
+    H3: stack_frame_type full;
+        stack_map class java/lang/RuntimeException;
+        pop;
+        iconst_2;
+        ireturn;
+        catch t2 class java/lang/Exception;
+    H4: stack_frame_type full;
+        stack_map class java/lang/Exception;
+        pop;
+        iconst_1;
+        ireturn;
+    }
+}

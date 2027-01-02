@@ -1,0 +1,50 @@
+// JVMS 3.13: in a version 50.0 class file a finally clause may be compiled as
+// an embedded subroutine invoked by jsr and returned from by ret.  mode 0
+// completes normally, mode 1 throws RuntimeException inside the try block,
+// and mode 2 throws RuntimeException inside the try block while the finally
+// body throws a new IllegalStateException (which replaces the original).
+super public class FinallyJsrV50
+    version 50:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method run:"(I)V"
+        stack 3 locals 3
+    {
+        try t1;
+        iload_0;
+        ifeq Lnormal;
+        new class java/lang/RuntimeException;
+        dup;
+        invokespecial Method java/lang/RuntimeException."<init>":"()V";
+        athrow;
+    Lnormal:
+        endtry t1;
+        jsr Lfin;
+        return;
+        catch t1 class java/lang/Throwable;
+    Lhandler: stack_frame_type full;
+        astore_1;
+        jsr Lfin;
+        aload_1;
+        athrow;
+    Lfin: stack_frame_type full;
+        astore_2;
+        invokestatic Method FinallyCompilationTest.wrapItUp:"()V";
+        iload_0;
+        iconst_2;
+        if_icmpne Lret;
+        new class java/lang/IllegalStateException;
+        dup;
+        invokespecial Method java/lang/IllegalStateException."<init>":"()V";
+        athrow;
+    Lret: stack_frame_type full;
+        ret 2;
+    }
+}

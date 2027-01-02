@@ -1,0 +1,2 @@
+ExplicitTypeArgViolatesBound.java:15:13: compiler.err.cant.apply.symbol: kindname.method, m, T, java.lang.String, kindname.class, ExplicitTypeArgViolatesBound, (compiler.misc.explicit.param.do.not.conform.to.bounds: java.lang.String, java.lang.Number)
+1 error

@@ -1,0 +1,23 @@
+// JVMS 2.9: the class initialization method has the special name <clinit>,
+// takes no arguments and is void.  Other methods named <clinit> are of no
+// consequence and are never invoked by the JVM; a static <clinit>(I)V is
+// accepted in the class file and simply never runs.
+super public class SpecialMethodsClinitArgs
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    static Method "<clinit>":"(I)V"
+        stack 1 locals 1
+    {
+        bipush 77;
+        putstatic Field SpecialMethodsVariantsHolder.argsClinitValue:"I";
+        return;
+    }
+}

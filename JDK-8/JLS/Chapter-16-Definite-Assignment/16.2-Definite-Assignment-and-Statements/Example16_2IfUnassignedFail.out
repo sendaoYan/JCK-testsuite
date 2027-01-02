@@ -1,0 +1,2 @@
+Example16_2IfUnassignedFail.java:16:28: compiler.err.var.might.not.have.been.initialized: k
+1 error

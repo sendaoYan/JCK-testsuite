@@ -1,0 +1,23 @@
+// JVMS 2.6.1: the JVM does not require the first slot of a long/double to be
+// even.  Here the int parameter is in local 0 and the long occupies slots 1-2.
+super public class LongDoubleSlotsOdd
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method sum:"(IJ)J"
+        stack 4 locals 3
+    {
+        iload_0;
+        i2l;
+        lload_1;
+        ladd;
+        lreturn;
+    }
+}

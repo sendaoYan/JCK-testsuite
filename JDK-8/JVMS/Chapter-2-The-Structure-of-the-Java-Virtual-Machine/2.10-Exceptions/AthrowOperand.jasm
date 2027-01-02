@@ -1,0 +1,19 @@
+// JVMS athrow: if the operand is null, athrow throws NullPointerException.
+super public class AthrowOperand
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method throwNull:"()V"
+        stack 1 locals 0
+    {
+        aconst_null;
+        athrow;
+    }
+}

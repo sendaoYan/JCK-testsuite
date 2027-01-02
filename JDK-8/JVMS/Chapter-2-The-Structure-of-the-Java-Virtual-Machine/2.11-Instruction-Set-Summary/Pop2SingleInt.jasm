@@ -1,0 +1,21 @@
+// JVMS 2.11.6 / 2.11.1: pop2 removes either two category-1 values or one
+// category-2 value; a single int on the operand stack is not enough.
+super public class Pop2SingleInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"()V"
+        stack 2 locals 0
+    {
+        iconst_1;
+        pop2;
+        return;
+    }
+}

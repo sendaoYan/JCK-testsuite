@@ -1,0 +1,20 @@
+// JVMS 2.6.2: the operand stack is empty when the frame is created, so iadd
+// with no operands fails verification (operand stack underflow).
+super public class OperandStackIaddEmpty
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"()I"
+        stack 2 locals 0
+    {
+        iadd;
+        ireturn;
+    }
+}

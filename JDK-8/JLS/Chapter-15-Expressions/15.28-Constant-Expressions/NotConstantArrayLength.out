@@ -1,0 +1,2 @@
+NotConstantArrayLength.java:13:21: compiler.err.const.expr.req
+1 error

@@ -1,0 +1,30 @@
+// JVMS 2.11.8: each occurrence of an invokedynamic instruction has a unique
+// linkage state, bound by running the bootstrap method before the first
+// execution of that instruction.  callA and callB are two distinct lexical
+// occurrences referencing the same bootstrap method and the same name/type.
+
+super public class IndyLinkageState
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method callA:"()Ljava/lang/String;"
+        stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method IndyLinkageBootstrap.bsm:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"call":"()Ljava/lang/String;" { };
+        areturn;
+    }
+
+    public static Method callB:"()Ljava/lang/String;"
+        stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method IndyLinkageBootstrap.bsm:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"call":"()Ljava/lang/String;" { };
+        areturn;
+    }
+}

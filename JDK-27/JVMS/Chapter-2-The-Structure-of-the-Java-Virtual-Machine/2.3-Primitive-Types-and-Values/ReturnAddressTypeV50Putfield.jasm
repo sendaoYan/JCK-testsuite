@@ -1,0 +1,33 @@
+// JVMS 2.3.3: a returnAddress value cannot be modified by the running program
+// and is not a reference or int operand.  A version 50.0 subroutine that
+// stores the returnAddress with astore and then uses it as the value operand
+// of putfield (an int field) is rejected by verification.
+
+super public class ReturnAddressTypeV50Putfield
+    version 50:0
+{
+    public Field x:"I";
+
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"()V"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        return;
+    Lsub: stack_frame_type full;
+        astore_1;
+        new ReturnAddressTypeV50Putfield;
+        dup;
+        invokespecial Method ReturnAddressTypeV50Putfield."<init>":"()V";
+        aload_1;
+        putfield Field ReturnAddressTypeV50Putfield.x:"I";
+        ret 1;
+    }
+}

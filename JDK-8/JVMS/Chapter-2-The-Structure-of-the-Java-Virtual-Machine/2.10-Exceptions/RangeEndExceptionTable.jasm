@@ -1,0 +1,51 @@
+// JVMS 2.10/4.7.3: a handler range [start_pc, end_pc) is inclusive at start
+// and exclusive at end.  In atEnd the athrow instruction sits exactly at
+// end_pc and therefore is NOT covered by the handler, so the exception
+// propagates to the caller.
+super public class RangeEndExceptionTable
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method inRange:"()I"
+        stack 2 locals 0
+    {
+        try t1;
+        new class java/lang/RuntimeException;
+        dup;
+        invokespecial Method java/lang/RuntimeException."<init>":"()V";
+        athrow;
+        endtry t1;
+        catch t1 class java/lang/RuntimeException;
+    H1: stack_frame_type full;
+        stack_map class java/lang/RuntimeException;
+        pop;
+        iconst_1;
+        ireturn;
+    }
+
+    // The new/dup/invokespecial are inside [0,7); athrow is at offset 7,
+    // equal to end_pc, and is outside the covered range.
+    public static Method atEnd:"()I"
+        stack 2 locals 0
+    {
+        try t1;
+        new class java/lang/RuntimeException;
+        dup;
+        invokespecial Method java/lang/RuntimeException."<init>":"()V";
+        endtry t1;
+        athrow;
+        catch t1 class java/lang/RuntimeException;
+    H2: stack_frame_type full;
+        stack_map class java/lang/RuntimeException;
+        pop;
+        iconst_2;
+        ireturn;
+    }
+}

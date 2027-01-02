@@ -1,0 +1,25 @@
+// JVMS 2.6.1: local n+1 may be stored into; reading it back as an int is
+// valid as long as local n is not used afterwards.
+super public class LongDoubleSlotsStoreSecond
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // l2i keeps only the low 32 bits; istore_1 overwrites the second half,
+    // then iload_1 reads that int.
+    public static Method storeThenRead:"(J)I"
+        stack 2 locals 2
+    {
+        lload_0;
+        l2i;
+        istore_1;
+        iload_1;
+        ireturn;
+    }
+}

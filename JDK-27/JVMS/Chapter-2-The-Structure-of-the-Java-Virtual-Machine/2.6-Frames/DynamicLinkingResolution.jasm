@@ -1,0 +1,38 @@
+// JVMS 2.6.3: symbolic references are resolved lazily, loading classes as
+// necessary.  The reference to Missing is only resolved on the branch that
+// uses it; the class Missing does not exist at run time.
+
+super public class DynamicLinkingProbe
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // arg == 0 returns 1 without touching Missing; otherwise invokestatic
+    // resolves Missing.method()V and fails with NoClassDefFoundError.
+    public static Method probe:"(I)I"
+        stack 1 locals 1
+    {
+        iload_0;
+        ifne Lmissing;
+        iconst_1;
+        ireturn;
+    Lmissing: stack_frame_type same;
+        invokestatic Method Missing.method:"()V";
+        iconst_2;
+        ireturn;
+    }
+
+    // getstatic resolves Missing.field:I and fails with NoClassDefFoundError.
+    public static Method probeField:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field Missing.field:"I";
+        ireturn;
+    }
+}

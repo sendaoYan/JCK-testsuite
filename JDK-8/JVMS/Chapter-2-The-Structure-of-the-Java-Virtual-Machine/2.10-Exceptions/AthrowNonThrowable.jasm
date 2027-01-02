@@ -1,0 +1,22 @@
+// JVMS athrow: the operand must be a reference to Throwable (or a subclass);
+// a String operand fails verification.
+super public class AthrowNonThrowable
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"()V"
+        stack 2 locals 0
+    {
+        new class java/lang/String;
+        dup;
+        invokespecial Method java/lang/String."<init>":"()V";
+        athrow;
+    }
+}

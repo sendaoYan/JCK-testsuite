@@ -1,0 +1,2 @@
+TryFinallyFinalReassignFail.java:16:13: compiler.err.var.might.already.be.assigned: k
+1 error

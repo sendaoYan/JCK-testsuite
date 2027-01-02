@@ -1,0 +1,2 @@
+InstanceInitializerReadBeforeAssignFail.java:13:17: compiler.err.var.might.not.have.been.initialized: f
+1 error

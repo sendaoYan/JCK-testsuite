@@ -1,0 +1,22 @@
+// JVMS 2.6.2: values must be operated on according to their types; two int
+// values cannot be treated as a long.
+super public class OperandStackIntAsLong
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"()J"
+        stack 4 locals 0
+    {
+        iconst_1;
+        iconst_2;
+        ladd;
+        lreturn;
+    }
+}

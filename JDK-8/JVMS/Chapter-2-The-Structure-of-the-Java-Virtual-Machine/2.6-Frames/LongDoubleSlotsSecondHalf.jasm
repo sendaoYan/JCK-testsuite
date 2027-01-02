@@ -1,0 +1,20 @@
+// JVMS 2.6.1: a long occupies local variables n and n+1 and may only be
+// addressed through n; loading from n+1 is invalid.
+super public class LongDoubleSlotsSecondHalf
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"(J)I"
+        stack 1 locals 2
+    {
+        iload_1;
+        ireturn;
+    }
+}

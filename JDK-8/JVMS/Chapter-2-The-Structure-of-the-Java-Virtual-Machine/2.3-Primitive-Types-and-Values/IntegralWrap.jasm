@@ -1,0 +1,40 @@
+// JVMS 2.3.1: integral arithmetic wraps modulo 2^N; iadd and ladd perform
+// 32-bit and 64-bit two's-complement addition on the operand stack.
+super public class IntegralWrap
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method iaddWrap:"(II)I"
+        stack 2 locals 2
+    {
+        iload_0;
+        iload_1;
+        iadd;
+        ireturn;
+    }
+
+    public static Method laddWrap:"(JJ)J"
+        stack 4 locals 4
+    {
+        lload_0;
+        lload_2;
+        ladd;
+        lreturn;
+    }
+
+    public static Method lsubWrap:"(JJ)J"
+        stack 4 locals 4
+    {
+        lload_0;
+        lload_2;
+        lsub;
+        lreturn;
+    }
+}

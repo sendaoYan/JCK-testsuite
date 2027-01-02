@@ -1,0 +1,77 @@
+// JVMS 2.9.2: only a void, static (class file version >= 51.0) no-argument
+// method named <clinit> is a class initialization method.  Other methods
+// named <clinit> are rejected by format checking (4.6) or cannot be invoked
+// (4.9.1).  In a version 50.0 class file a void <clinit> is the class
+// initialization method regardless of ACC_STATIC or parameters.
+
+super public class ClinitNotStatic
+    version 71:0
+{
+    // version 71.0: non-static <clinit> is not an initialization method.
+    Method "<clinit>":"()V"
+        stack 0 locals 0
+    {
+        return;
+    }
+}
+
+super public class ClinitWithArgs
+    version 71:0
+{
+    // version 71.0: <clinit> taking arguments is rejected.
+    static Method "<clinit>":"(I)V"
+        stack 0 locals 1
+    {
+        return;
+    }
+}
+
+super public class ClinitPositive
+    version 71:0
+{
+    static Field flag:"I";
+
+    // version 71.0: static <clinit>()V is the initialization method and runs
+    // on first active use.
+    static Method "<clinit>":"()V"
+        stack 1 locals 0
+    {
+        iconst_1;
+        putstatic Field ClinitPositive.flag:"I";
+        return;
+    }
+}
+
+super public class ClinitV50NotStatic
+    version 50:0
+{
+    static Field flag:"I";
+
+    // version 50.0: ACC_STATIC is not required; the void <clinit> is still
+    // the class initialization method and is executed on initialization.
+    Method "<clinit>":"()V"
+        stack 1 locals 0
+    {
+        iconst_1;
+        putstatic Field ClinitV50NotStatic.flag:"I";
+        return;
+    }
+}
+
+super public class ClinitInvoke
+    version 71:0
+{
+    static Method "<clinit>":"()V"
+        stack 0 locals 0
+    {
+        return;
+    }
+
+    // A class initialization method cannot be invoked by any instruction.
+    public static Method bad:"()V"
+        stack 0 locals 0
+    {
+        invokestatic Method ClinitInvoke."<clinit>":"()V";
+        return;
+    }
+}

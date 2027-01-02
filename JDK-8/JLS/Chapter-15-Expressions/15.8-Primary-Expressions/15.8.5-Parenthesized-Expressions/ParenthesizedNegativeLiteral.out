@@ -1,0 +1,3 @@
+ParenthesizedNegativeLiteral.java:11:15: compiler.err.int.number.too.large: 2147483648
+ParenthesizedNegativeLiteral.java:12:16: compiler.err.int.number.too.large: 9223372036854775808
+2 errors

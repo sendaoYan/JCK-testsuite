@@ -1,0 +1,24 @@
+// JVMS 2.9: an instance initialization method may be invoked only by
+// invokespecial.  Calling <init> with invokestatic is rejected with
+// VerifyError.
+super public class SpecialMethodsInitStaticInvoke
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"()V"
+        stack 2 locals 1
+    {
+        new SpecialMethodsInitStaticInvoke;
+        dup;
+        invokestatic Method SpecialMethodsInitStaticInvoke."<init>":"()V";
+        pop;
+        return;
+    }
+}

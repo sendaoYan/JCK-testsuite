@@ -1,0 +1,22 @@
+// JVMS 2.6.1: local n+1 of a long may be stored into, but doing so
+// invalidates local n; a subsequent lload_0 is rejected.
+super public class LongDoubleSlotsInvalidate
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"(J)J"
+        stack 2 locals 2
+    {
+        iconst_1;
+        istore_1;
+        lload_0;
+        lreturn;
+    }
+}

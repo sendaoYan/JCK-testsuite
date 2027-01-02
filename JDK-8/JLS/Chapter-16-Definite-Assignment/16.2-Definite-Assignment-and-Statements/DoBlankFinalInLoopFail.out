@@ -1,0 +1,2 @@
+DoBlankFinalInLoopFail.java:13:14: compiler.err.var.might.be.assigned.in.loop: k
+1 error

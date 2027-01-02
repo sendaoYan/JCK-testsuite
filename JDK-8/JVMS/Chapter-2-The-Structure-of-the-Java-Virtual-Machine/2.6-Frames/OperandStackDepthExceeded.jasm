@@ -1,0 +1,22 @@
+// JVMS 2.6.2: a long contributes two units to the operand stack depth; two
+// longs need max_stack >= 4, so max_stack = 3 is rejected.
+super public class OperandStackDepthExceeded
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bad:"()J"
+        stack 3 locals 0
+    {
+        lconst_0;
+        lconst_1;
+        ladd;
+        lreturn;
+    }
+}

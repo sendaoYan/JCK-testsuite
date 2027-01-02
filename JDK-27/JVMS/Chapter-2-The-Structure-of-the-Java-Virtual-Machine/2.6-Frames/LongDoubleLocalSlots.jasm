@@ -1,0 +1,98 @@
+// JVMS 2.6.1: a long or double occupies two consecutive local variables and
+// may only be addressed by the lesser index; the index n+1 cannot be loaded
+// from, but can be stored into (which invalidates local n); n need not be even.
+
+super public class LongOddSlot
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // int i is in slot 0; long l occupies the odd pair of slots 1-2.
+    // lload_1 addresses the long by its lesser index 1.
+    public static Method m:"(IJ)J"
+        stack 4 locals 3
+    {
+        lload_1;
+        iload_0;
+        i2l;
+        ladd;
+        lreturn;
+    }
+}
+
+super public class LongInvalidated
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // Storing an int into slot 1 (the second slot of the long in 0-1)
+    // invalidates local 0; loading local 0 as a long must fail verification.
+    public static Method bad:"(J)J"
+        stack 2 locals 2
+    {
+        lload_0;
+        lstore_0;
+        iconst_1;
+        istore_1;
+        lload_0;
+        lreturn;
+    }
+}
+
+super public class LongLoadHigh
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // The long occupies slots 0-1; loading it through index 1 is invalid.
+    public static Method bad:"(J)J"
+        stack 4 locals 4
+    {
+        lload_0;
+        lload_1;
+        ladd;
+        lreturn;
+    }
+}
+
+super public class LongStoreHigh
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // Storing into n+1 (slot 1) is permitted and can be read back as an int.
+    public static Method ok:"(J)I"
+        stack 2 locals 2
+    {
+        lload_0;
+        lstore_0;
+        bipush 7;
+        istore_1;
+        iload_1;
+        ireturn;
+    }
+}

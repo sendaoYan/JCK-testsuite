@@ -1,0 +1,29 @@
+// JVMS 4.6: no two methods in one class file may have the same name and
+// descriptor; two <clinit>()V methods are rejected with ClassFormatError.
+super public class SpecialMethodsDuplicateClinit
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    static Method "<clinit>":"()V"
+        stack 1 locals 0
+    {
+        bipush 1;
+        putstatic Field SpecialMethodsVariantsHolder.duplicateClinitValue:"I";
+        return;
+    }
+
+    static Method "<clinit>":"()V"
+        stack 1 locals 0
+    {
+        bipush 2;
+        putstatic Field SpecialMethodsVariantsHolder.duplicateClinitValue:"I";
+        return;
+    }
+}
