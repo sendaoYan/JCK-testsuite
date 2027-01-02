@@ -169,8 +169,9 @@ public class EnumTest {
         check(Planet.EARTH.surfaceGravity() > Planet.VENUS.surfaceGravity()
               && Planet.VENUS.surfaceGravity() > Planet.MERCURY.surfaceGravity(),
               "gravity ordering EARTH > VENUS > MERCURY");
-        check(Planet.EARTH.surfaceGravity() == Planet.EARTH.surfaceGravity(),
-              "surfaceGravity deterministic");
+        check(Planet.EARTH.surfaceGravity() == 6.67300E-11 * Planet.EARTH.mass
+              / (Planet.EARTH.radius * Planet.EARTH.radius),
+              "surfaceGravity matches Newton's formula");
         check(Planet.EARTH.ordinal() == 2 && Planet.EARTH.name().equals("EARTH"),
               "EARTH ordinal/name with fields+ctor");
         check(Planet.MERCURY.ordinal() == 0, "first-declared Planet has ordinal 0");

@@ -13,7 +13,7 @@ class Mutable {
 }
 
 public class FinalVariables {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         // A final variable is assigned exactly once.
         final int one = 1;
         if (one != 1) throw new AssertionError("final int");
@@ -48,8 +48,28 @@ public class FinalVariables {
         r.run();
 
         // Implicitly final: interface field, try-with-resources resource,
-        // multi-catch exception parameter.
+        // multi-catch exception parameter. The interface field is implicitly
+        // public static final; assignments to the other two are compile-time
+        // errors checked by InterfaceFieldAssignment, TryResourceReassignment,
+        // and MultiCatchReassignment.
         if (!Iface.CONST.equals("const")) throw new AssertionError("implicit final interface field");
+        int constMods = Iface.class.getField("CONST").getModifiers();
+        if (!java.lang.reflect.Modifier.isFinal(constMods)
+                || !java.lang.reflect.Modifier.isStatic(constMods)
+                || !java.lang.reflect.Modifier.isPublic(constMods)) {
+            throw new AssertionError("interface field must be implicitly public static final");
+        }
+
+        // A uni-catch exception parameter is not implicitly final and may be
+        // assigned to.
+        try {
+            throw new RuntimeException("first");
+        } catch (RuntimeException e) {
+            e = new RuntimeException("second");
+            if (!"second".equals(e.getMessage())) {
+                throw new AssertionError("uni-catch parameter is assignable");
+            }
+        }
 
         System.out.println("PASS");
     }

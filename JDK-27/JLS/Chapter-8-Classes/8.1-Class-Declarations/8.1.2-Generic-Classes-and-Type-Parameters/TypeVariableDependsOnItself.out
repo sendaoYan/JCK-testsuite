@@ -1,2 +1,2 @@
-TypeVariableDependsOnItself.java:7:35: compiler.err.cyclic.inheritance: T
+TypeVariableDependsOnItself.java:9:35: compiler.err.cyclic.inheritance: T
 1 error

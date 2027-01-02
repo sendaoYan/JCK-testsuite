@@ -27,7 +27,7 @@ public class EnumEqualsHashCodeFinal {
         check(Modifier.isFinal(cl.getModifiers()), "clone is final");
         check(E.A.equals(E.A), "equals is identity-based for same constant");
         check(!E.A.equals(E.B), "equals distinguishes distinct constants");
-        E.A.hashCode(); // capability query, no assertion
+        check(E.A.hashCode() == System.identityHashCode(E.A), "enum hashCode is identity hashCode");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

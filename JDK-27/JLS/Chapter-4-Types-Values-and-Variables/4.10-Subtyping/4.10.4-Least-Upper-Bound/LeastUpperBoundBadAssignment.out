@@ -1,0 +1,3 @@
+LeastUpperBoundBadAssignment.java:15:35: compiler.err.prob.found.req: (compiler.misc.incompatible.type.in.conditional: (compiler.misc.inconvertible.types: java.util.List<java.lang.String>, java.util.List<java.lang.Object>))
+LeastUpperBoundBadAssignment.java:15:40: compiler.err.prob.found.req: (compiler.misc.incompatible.type.in.conditional: (compiler.misc.inconvertible.types: java.util.List<java.lang.String>, java.util.List<java.lang.Object>))
+2 errors

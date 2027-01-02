@@ -5,6 +5,8 @@
  *          by subclasses in other packages.
  * @run main InheritedMembersViaReflection
  */
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 class Point {
     public int x, y;
@@ -18,10 +20,19 @@ class Point3d extends Point {
 
 public class InheritedMembersViaReflection {
     public static void main(String[] args) throws Exception {
-        // Inherited public field x and public method move appear via reflection.
-        if (Point3d.class.getField("x") == null) throw new AssertionError("inherited field x");
-        if (Point3d.class.getMethod("move", int.class, int.class) == null)
-            throw new AssertionError("inherited method move");
+        // Inherited public field x and public method move appear via reflection,
+        // but are declared by the superclass, not by Point3d.
+        Field f = Point3d.class.getField("x");
+        if (f.getDeclaringClass() != Point.class)
+            throw new AssertionError("x declared in " + f.getDeclaringClass());
+        Method m = Point3d.class.getMethod("move", int.class, int.class);
+        if (m.getDeclaringClass() != Point.class)
+            throw new AssertionError("move declared in " + m.getDeclaringClass());
+        // Point3d itself does not declare x.
+        try {
+            Point3d.class.getDeclaredField("x");
+            throw new AssertionError("Point3d must not declare x");
+        } catch (NoSuchFieldException expected) { }
         System.out.println("PASS");
     }
 }

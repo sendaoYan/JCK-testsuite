@@ -15,7 +15,8 @@ public class ParameterizedTypes {
 
     public static void main(String[] args) {
         Box<String> bs = new Box<String>("hello");
-        if (!bs.get().equals("hello")) throw new AssertionError("parameterized get");
+        String s = bs.get();
+        if (!s.equals("hello")) throw new AssertionError("parameterized get");
 
         // Erasure: all instantiations of Box share one runtime class.
         Box<Integer> bi = new Box<Integer>(42);

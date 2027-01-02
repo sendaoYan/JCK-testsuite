@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 3.10.8 (Java SE 8): the null literal is the sole value of the
+ * @summary JLS 3.10.7 (Java SE 8): the null literal is the sole value of the
  *          null type; it may be assigned or cast to any reference type; null
  *          == null.
  * @run main NullLiteral

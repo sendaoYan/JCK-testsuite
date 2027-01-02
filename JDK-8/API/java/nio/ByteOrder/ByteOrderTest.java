@@ -72,8 +72,8 @@ public class ByteOrderTest {
         check(big.get() == 0x01 && big.get() == 0x02 && big.get() == 0x03 && big.get() == 0x04,
               "big-endian byte layout");
 
-        check(ByteOrder.LITTLE_ENDIAN.hashCode() == ByteOrder.LITTLE_ENDIAN.hashCode(),
-              "hashCode stable");
+        check(ByteOrder.LITTLE_ENDIAN.hashCode() == System.identityHashCode(ByteOrder.LITTLE_ENDIAN),
+              "constant hashCode is identity hashCode");
     }
 
     /** Version snapshot (JDK-8): ByteOrder is a final class with exactly two public

@@ -24,11 +24,13 @@ public class RawTypes {
     }
 
     public static void main(String[] args) {
-        // Raw Cell: its members have type Object (the erasure of E).
+        // Raw Cell: its members have the erasure type Object (the static
+        // type is checked by RawMemberErasure; the unchecked warning rule by
+        // RawMemberUncheckedWarning).
         Cell raw = new Cell<String>("abc");
         Object v = raw.value;      // raw field type is Object
         Object g = raw.get();      // raw get() returns Object
-        check("abc".equals(v) && "abc".equals(g), "raw members have erasure type Object");
+        check("abc".equals(v) && "abc".equals(g), "raw members return the stored value");
 
         // Any parameterization is assignable to the raw type.
         Cell raw2 = new Cell<Integer>(1);

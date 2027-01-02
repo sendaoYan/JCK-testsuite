@@ -196,8 +196,7 @@ public class ByteTest {
 
         // equals/hashCode consistency.
         check(Byte.valueOf((byte) 42).equals(Byte.valueOf((byte) 42)), "equals reflexive");
-        check(Byte.valueOf((byte) 42).hashCode() == Byte.valueOf((byte) 42).hashCode(),
-              "hashCode stable");
+        check(Byte.valueOf((byte) 42).hashCode() == 42, "hashCode equals int value");
 
         // compareTo ordering.
         check(Byte.valueOf((byte) -1).compareTo(Byte.valueOf((byte) 0)) < 0, "compareTo < 0");

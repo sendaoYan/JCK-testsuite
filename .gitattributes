@@ -17,4 +17,5 @@ JDK-8/JLS/Chapter-3-Lexical-Structure/3.4-Line-Terminators/CROnlyLineTerminator.
 JDK-8/JLS/Chapter-3-Lexical-Structure/3.4-Line-Terminators/CRLFLineTerminator.java -text
 JDK-27/JLS/Chapter-3-Lexical-Structure/3.4-Line-Terminators/CROnlyLineTerminator.java -text
 JDK-27/JLS/Chapter-3-Lexical-Structure/3.4-Line-Terminators/CRLFLineTerminator.java -text
+JDK-27/JLS/Chapter-3-Lexical-Structure/3.4-Line-Terminators/CRLFLineTerminatorLineNumber.java -text
 JDK-27/JLS/Chapter-3-Lexical-Structure/3.10-Literals/3.10.6-Text-Blocks/TextBlockCRLFNormalization.java -text

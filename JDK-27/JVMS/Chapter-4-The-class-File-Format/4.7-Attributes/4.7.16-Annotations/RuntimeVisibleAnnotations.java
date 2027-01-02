@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 3.15/4.7.16-4.7.17: annotations with RUNTIME retention are
+ * @summary JVMS 4.7.16-4.7.17: annotations with RUNTIME retention are
  *          compiled into RuntimeVisibleAnnotations attributes and remain
  *          inspectable through reflection on classes, fields and methods.
  * @run main RuntimeVisibleAnnotations

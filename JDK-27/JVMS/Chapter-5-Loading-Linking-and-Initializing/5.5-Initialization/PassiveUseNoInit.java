@@ -1,8 +1,9 @@
 /*
  * @test
- * @summary JVMS 5.5: passive uses do not trigger initialization: reading a
- *          compile-time constant and creating an array of a type do not initialize
- *          the declaring/element class.
+ * @summary JVMS 5.5 passive use: creating an array of a type does not
+ *          initialize the element class.  The compile-time constant read is a
+ *          JLS 12.4.1/13.1 supplement: javac inlines the constant value so no
+ *          getstatic executes and the declaring class is not initialized.
  * @run main PassiveUseNoInit
  */
 

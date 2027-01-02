@@ -116,8 +116,9 @@ public class StandardProtocolFamilyTest {
                 "self compareTo 0");
         check(StandardProtocolFamily.INET.equals(StandardProtocolFamily.INET), "equals self");
         check(!StandardProtocolFamily.INET.equals(StandardProtocolFamily.INET6), "not equals other");
-        check(StandardProtocolFamily.INET.hashCode() == StandardProtocolFamily.INET.hashCode(),
-                "hashCode stable");
+        check(StandardProtocolFamily.INET.hashCode()
+                == System.identityHashCode(StandardProtocolFamily.INET),
+                "enum constant hashCode is identity hashCode");
         check(StandardProtocolFamily.INET.getDeclaringClass() == StandardProtocolFamily.class,
                 "declaring class");
         // values() returns a fresh array each call.

@@ -4,9 +4,12 @@
  *          final reference still allows the referenced object's state to change.
  *          A blank final has no initializer and is assigned once later. A
  *          constant variable is a final primitive or String with a constant
- *          expression initializer. Interface fields, try-with-resources
- *          resources, and multi-catch exception parameters are implicitly
- *          final. A local variable or parameter that is never reassigned is
+ *          expression initializer (constant-variable inlining semantics are
+ *          covered by ConstantVariableTest in Chapter 13). Interface fields,
+ *          try-with-resources resources, and multi-catch exception parameters
+ *          are implicitly final (assigning to them is tested by
+ *          ImplicitlyFinalAssignments and MultiCatchParameterAssignment). A
+ *          local variable or parameter that is never reassigned is
  *          effectively final.
  * @run main FinalVariables
  */
@@ -40,6 +43,13 @@ public class FinalVariables {
 
         final String constant = "abc";
         check("abc".equals(constant), "constant variable");
+        // A constant variable is a constant expression and may be a case label.
+        String label;
+        switch (constant) {
+            case constant: label = "matched"; break;
+            default: label = "default";
+        }
+        check("matched".equals(label), "constant variable is usable as a case label");
 
         // Effectively final: not declared final, never reassigned.
         int effectivelyFinal = 10;

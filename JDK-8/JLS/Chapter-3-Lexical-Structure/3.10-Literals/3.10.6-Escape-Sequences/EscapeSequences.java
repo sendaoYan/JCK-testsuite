@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 3.10.7 (Java SE 8): escape sequences \b \t \n \f \r \" \' \\ and
+ * @summary JLS 3.10.6 (Java SE 8): escape sequences \b \t \n \f \r \" \' \\ and
  *          octal escapes denote the specified characters.  (Java SE 8 has no
  *          \s escape and no text blocks.)
  * @run main EscapeSequences

@@ -1,3 +1,2 @@
-ConstructorNotInherited.java:11:1: compiler.err.cant.apply.symbol: kindname.constructor, Point, int,int, compiler.misc.no.args, kindname.class, Point, (compiler.misc.arg.length.mismatch)
-ConstructorNotInherited.java:15:9: compiler.err.cant.apply.symbol: kindname.constructor, ColoredPoint, compiler.misc.no.args, int,int, kindname.class, ColoredPoint, (compiler.misc.arg.length.mismatch)
-2 errors
+ConstructorNotInherited.java:16:9: compiler.err.cant.apply.symbol: kindname.constructor, ColoredPoint, compiler.misc.no.args, int,int, kindname.class, ColoredPoint, (compiler.misc.arg.length.mismatch)
+1 error

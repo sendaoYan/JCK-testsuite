@@ -1,0 +1,65 @@
+// JVMS 2.10 / 3.12: exception handlers are searched in exception table order.
+// Each method throws IllegalArgumentException; the table lists two handlers
+// covering the same range in different orders, and the JVM must pick the first
+// matching entry regardless of handler specificity.
+super public class OutOfOrderExceptionTable
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // RuntimeException (superclass) entry first, IllegalArgumentException second.
+    // An IllegalArgumentException matches the first entry, so the result is 1.
+    public static Method superFirst:"()I"
+        stack 2 locals 1
+    {
+        try t1, t2;
+        new class java/lang/IllegalArgumentException;
+        dup;
+        invokespecial Method java/lang/IllegalArgumentException."<init>":"()V";
+        athrow;
+        endtry t1, t2;
+        catch t1 class java/lang/RuntimeException;
+    H1: stack_frame_type full;
+        stack_map class java/lang/RuntimeException;
+        pop;
+        iconst_1;
+        ireturn;
+        catch t2 class java/lang/IllegalArgumentException;
+    H2: stack_frame_type full;
+        stack_map class java/lang/IllegalArgumentException;
+        pop;
+        iconst_2;
+        ireturn;
+    }
+
+    // IllegalArgumentException (subclass) entry first, RuntimeException second.
+    // The first matching entry is chosen, so the result is 2.
+    public static Method subFirst:"()I"
+        stack 2 locals 1
+    {
+        try t1, t2;
+        new class java/lang/IllegalArgumentException;
+        dup;
+        invokespecial Method java/lang/IllegalArgumentException."<init>":"()V";
+        athrow;
+        endtry t1, t2;
+        catch t1 class java/lang/IllegalArgumentException;
+    H3: stack_frame_type full;
+        stack_map class java/lang/IllegalArgumentException;
+        pop;
+        iconst_2;
+        ireturn;
+        catch t2 class java/lang/RuntimeException;
+    H4: stack_frame_type full;
+        stack_map class java/lang/RuntimeException;
+        pop;
+        iconst_1;
+        ireturn;
+    }
+}

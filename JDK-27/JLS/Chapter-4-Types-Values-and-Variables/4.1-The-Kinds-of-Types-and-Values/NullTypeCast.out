@@ -1,0 +1,3 @@
+NullTypeCast.java:11:27: compiler.err.expected: ';'
+NullTypeCast.java:11:28: compiler.err.not.stmt
+2 errors

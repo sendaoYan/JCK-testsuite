@@ -1,9 +1,9 @@
 /*
  * @test
- * @summary JLS 3.9 (Java SE 8): the 50 keywords and the reserved words const and
- *          goto may not be used as identifiers.  Words that became keywords in
- *          later releases (var, yield, record, sealed, module, etc.) are still
- *          legal identifiers in Java 8.
+ * @summary JLS 3.9 (Java SE 8): words that are keywords only in later releases
+ *          (var, yield, record, sealed, module, etc.) are plain identifiers in
+ *          Java SE 8.  (The 50 keywords and the reserved words const and goto
+ *          are covered by ReservedKeywordsAreNotIdentifiers.)
  * @run main Keywords
  */
 

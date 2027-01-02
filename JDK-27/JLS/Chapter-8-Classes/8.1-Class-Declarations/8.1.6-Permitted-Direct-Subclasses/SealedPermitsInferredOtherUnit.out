@@ -1,0 +1,2 @@
+SealedPermitsInferredOtherUnit.java:8:1: compiler.err.cant.inherit.from.sealed: Shape
+1 error

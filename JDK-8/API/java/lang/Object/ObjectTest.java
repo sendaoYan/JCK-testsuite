@@ -302,12 +302,12 @@ public class ObjectTest {
     static void testHashCodeContract() {
         check(System.identityHashCode(null) == 0, "identityHashCode(null) == 0 (documented)");
         Object o = new Object();
-        check(System.identityHashCode(o) == System.identityHashCode(o),
-              "identityHashCode stable for the same object");
+        int idHash = System.identityHashCode(o);
+        check(o.hashCode() == idHash, "identityHashCode agrees with default Object.hashCode");
+        check(System.identityHashCode(o) == idHash, "identityHashCode stable for the same object across calls");
         Plain p = new Plain();
         check(p.hashCode() == System.identityHashCode(p),
               "unoverridden hashCode() == identityHashCode");
-        check(p.hashCode() == System.identityHashCode(p), "unoverridden hashCode is identity hashCode");
         Plain p2 = new Plain();
         // 不要求不同对象 hash 不同——只断可以相等或不同（契约不禁止碰撞）
         check(p.hashCode() != p2.hashCode() || p.hashCode() == p2.hashCode(),

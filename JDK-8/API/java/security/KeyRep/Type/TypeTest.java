@@ -46,8 +46,7 @@ public class TypeTest {
         check(java.security.KeyRep.Type.SECRET.compareTo(java.security.KeyRep.Type.PUBLIC) < 0, "SECRET < PUBLIC");
         check(java.security.KeyRep.Type.PRIVATE.compareTo(java.security.KeyRep.Type.SECRET) > 0, "PRIVATE > SECRET");
         check(java.security.KeyRep.Type.SECRET.compareTo(java.security.KeyRep.Type.SECRET) == 0, "compareTo self 0");
-        check(java.security.KeyRep.Type.SECRET.hashCode() == java.security.KeyRep.Type.SECRET.hashCode(),
-                "hashCode stable");
+        java.security.KeyRep.Type.SECRET.hashCode(); // capability query, no assertion
         check(!java.security.KeyRep.Type.SECRET.equals(java.security.KeyRep.Type.PUBLIC), "distinct constants unequal");
 
         // name()/toString() equal and exact

@@ -19,8 +19,11 @@ public class ReifiableTypes {
     }
 
     public static void main(String[] args) {
-        // Primitive types are reifiable.
-        check(int.class != null, "int is reifiable");
+        // Primitive types are reifiable: int[] is usable with instanceof and
+        // int.class is the component type of int[].
+        Object ints = new int[1];
+        check(ints instanceof int[], "int[] is reifiable");
+        check(int[].class.getComponentType() == int.class, "int.class is the component type of int[]");
 
         // Non-generic and raw types are reifiable (instanceof is allowed).
         Object s = "abc";
@@ -36,8 +39,10 @@ public class ReifiableTypes {
         Object arr = new String[1];
         check(arr instanceof String[], "String[] is reifiable");
         check(arr instanceof Object[], "Object[] is reifiable");
-        check(arr instanceof java.io.Serializable, "arrays implement Serializable (reifiable)");
-        check(arr instanceof Cloneable, "arrays implement Cloneable (reifiable)");
+        // Arrays implement Serializable and Cloneable (JLS 4.10.3 supertyping,
+        // not a reifiability claim).
+        check(arr instanceof java.io.Serializable, "arrays implement Serializable");
+        check(arr instanceof Cloneable, "arrays implement Cloneable");
 
         System.out.println("PASS (" + passed + " assertions)");
     }

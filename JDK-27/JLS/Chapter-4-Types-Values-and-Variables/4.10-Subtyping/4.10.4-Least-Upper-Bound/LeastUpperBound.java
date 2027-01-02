@@ -19,13 +19,14 @@ public class LeastUpperBound {
         // The type of the conditional expression is lub(List<String>, List<Object>).
         // Per JLS 4.10.4 this is List<?>; assignment to List<?> type-checks.
         List<?> lub = true ? ls : lo;
+        if (lub != ls) throw new AssertionError("conditional selects the first operand");
 
-        if (lub == null) throw new AssertionError("lub must be non-null");
-        if (!(lub instanceof List)) throw new AssertionError("lub is a List");
-
-        // k = 1: lub(U) = U (a type's lub with itself is itself).
-        Object o = true ? ls : ls;
-        if (!(o instanceof List)) throw new AssertionError("lub(U) = U");
+        // k = 1: lub(U) = U (a type's lub with itself is itself). The
+        // conditional expression has type List<String>, so it is assignable to
+        // List<String> (and not to List<Object>; see the companion negative test
+        // LeastUpperBoundBadAssignment).
+        List<String> same = true ? ls : ls;
+        if (same != ls) throw new AssertionError("lub(U) = U");
 
         System.out.println("PASS");
     }

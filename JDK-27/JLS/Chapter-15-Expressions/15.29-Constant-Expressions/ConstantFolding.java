@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 3.2: the compiler folds constant expressions (arithmetic and
+ * @summary JLS 15.29: the compiler folds constant expressions (arithmetic and
  *          string concatenation of compile-time constants) so a folded int
  *          constant is usable as a switch case label and a folded string is
  *          the same interned literal.

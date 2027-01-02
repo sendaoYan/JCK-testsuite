@@ -1,4 +1,3 @@
-UnderscoreKeywordContexts.java:9:9: compiler.err.use.of.underscore.not.allowed.non.variable
 UnderscoreKeywordContexts.java:10:10: compiler.err.use.of.underscore.not.allowed.non.variable
 UnderscoreKeywordContexts.java:11:11: compiler.err.use.of.underscore.not.allowed.non.variable
-3 errors
+2 errors

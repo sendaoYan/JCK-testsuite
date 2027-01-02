@@ -96,8 +96,8 @@ public class VersionTest {
         check(!a.equals(Version.parse("27.0.2")), "different versions differ");
         check(!a.equals(null) && !a.equals("27.0.1"), "not equal to null or foreign type");
         check(a.equalsIgnoreOptional(a), "equalsIgnoreOptional reflexive");
-        check(Runtime.version().feature() == Runtime.version().feature(),
-              "Runtime.version() is a stable snapshot");
+        Version rv = Runtime.version();
+        check(rv.equals(Runtime.version()), "Runtime.version() returns an equal snapshot each call");
         check(Runtime.version().version().get(0) >= 27, "runtime is JDK 27+");
     }
 

@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 3.10.7 (Java SE 8): an octal escape is a backslash followed by
+ * @summary JLS 3.10.6 (Java SE 8): an octal escape is a backslash followed by
  *          one, two, or three octal digits, where a three-digit octal escape is
  *          at most \377; the input \400 is parsed (longest match) as the
  *          two-digit escape \40 followed by the character 0.

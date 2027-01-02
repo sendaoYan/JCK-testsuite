@@ -1,0 +1,2 @@
+ParameterizedTypeMismatch.java:19:27: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, java.lang.Integer)
+1 error

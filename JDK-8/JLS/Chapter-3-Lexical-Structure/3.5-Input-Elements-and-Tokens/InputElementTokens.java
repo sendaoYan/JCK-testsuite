@@ -1,8 +1,10 @@
 /*
  * @test
- * @summary JLS 3.5 (Java SE 8): white space separates tokens; a run that could
- *          be either an identifier or a keyword is reduced to the keyword; the
- *          characters x+++y are tokenized as x, ++, +, y.
+ * @summary JLS 3.5 (Java SE 8): tokens are formed by the longest possible
+ *          translation (staticvoid is a single identifier, and x+++y is
+ *          tokenized as x, ++, +, y); in a type context a run of consecutive >
+ *          characters is translated to individual > tokens (JLS 3.2), so
+ *          List<List<String>> parses as a nested parameterized type.
  * @run main InputElementTokens
  */
 
@@ -21,7 +23,7 @@ public class InputElementTokens {
         int staticvoid = 1;
         check(staticvoid == 1, "staticvoid is a single identifier");
 
-        // A run that is either an identifier or keyword is reduced to a keyword.
+        // In a type context, >> is translated to two > tokens (JLS 3.2).
         List<List<String>> nested = new ArrayList<List<String>>();
         nested.add(Arrays.asList("x"));
         check(nested.get(0).get(0).equals("x"), "nested generic type parsed");

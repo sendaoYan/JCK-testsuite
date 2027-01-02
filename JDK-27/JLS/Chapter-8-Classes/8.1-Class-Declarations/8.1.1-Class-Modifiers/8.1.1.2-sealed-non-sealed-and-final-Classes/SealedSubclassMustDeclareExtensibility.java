@@ -6,7 +6,7 @@
  * @compile/fail/ref=SealedSubclassMustDeclareExtensibility.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US SealedSubclassMustDeclareExtensibility.java
  */
 
-sealed class Base permits Good {}
+sealed class Base permits Good, SealedSubclassMustDeclareExtensibility {}
 
 final class Good extends Base {}
 

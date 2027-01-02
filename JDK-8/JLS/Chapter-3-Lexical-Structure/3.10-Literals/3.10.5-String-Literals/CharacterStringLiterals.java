@@ -12,7 +12,7 @@ public class CharacterStringLiterals {
         if ('\n' != 10 || '\t' != 9) throw new AssertionError("char escape");
         if ('\u0041' != 'A') throw new AssertionError("char unicode escape");
         if ('\101' != 'A') throw new AssertionError("char octal escape");
-        if ('\\' != '\\' || '\'' != '\'' || '\"' != '"') throw new AssertionError("char escaped quote");
+        if ('\\' != 92 || '\'' != 39 || '\"' != 34) throw new AssertionError("char escaped quote");
 
         if (!"hello".equals("hello")) throw new AssertionError("string literal");
         if (!"a\nb".equals("a" + '\n' + "b")) throw new AssertionError("string escape");

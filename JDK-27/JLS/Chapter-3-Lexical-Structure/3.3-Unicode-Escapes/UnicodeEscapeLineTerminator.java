@@ -1,12 +1,16 @@
 /*
  * @test
- * @summary JLS 3.3 + 3.10.5: a Unicode escape \u000a is translated to a
- *          real linefeed in step 1, which becomes a LineTerminator in step
- *          2 (JLS 3.4), so the string literal is unclosed. Compile error.
- * @compile/fail/ref=UnicodeEscapeLineTerminator.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US UnicodeEscapeLineTerminator.java
+ * @summary JLS 3.3: a Unicode escape \u000a is translated to a raw linefeed in
+ *          the first lexical translation step, before comments are recognized.
+ *          The LF terminates the // comment and the following text is code.
+ * @run main UnicodeEscapeLineTerminator
  */
 public class UnicodeEscapeLineTerminator {
     public static void main(String[] args) {
-        String s = "\u000a";
+        int x = 1; // comment \u000a int y = 2;
+        if (x != 1) throw new AssertionError("x");
+        // The escaped LF ended the comment, so y was declared as code.
+        if (y != 2) throw new AssertionError("y");
+        System.out.println("PASS");
     }
 }

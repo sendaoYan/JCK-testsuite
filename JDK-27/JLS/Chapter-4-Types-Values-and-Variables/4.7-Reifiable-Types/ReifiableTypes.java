@@ -13,9 +13,14 @@ import java.util.ArrayList;
 
 public class ReifiableTypes {
     public static void main(String[] args) {
-        // Reifiable: primitive type.
-        Object o = Integer.valueOf(1);
-        if (!(o instanceof Integer)) throw new AssertionError("primitive type is reifiable");
+        // Reifiable: primitive type. instanceof cannot name a primitive type,
+        // but array creation requires a reifiable element type, so primitive
+        // element types are exercised through int[].
+        int[] primitiveArray = new int[2];
+        if (primitiveArray.getClass() != int[].class) {
+            throw new AssertionError("primitive type is reifiable");
+        }
+        Object o;
 
         // Reifiable: non-generic class type.
         o = new String();

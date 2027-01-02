@@ -1,10 +1,12 @@
 /*
  * @test
- * @summary JVMS 5.5 / JLS 12.4.1: reading a constant variable does not
- *          initialize an interface, but reading a non-constant field does;
- *          initializing an interface does not initialize its superinterfaces;
- *          initializing a class initializes a superinterface that declares a
- *          default method but not one that declares no default methods.
+ * @summary JVMS 5.5 with JLS 12.4.1/13.1 supplement: reading a constant
+ *          variable does not initialize an interface because javac inlines the
+ *          constant (JLS 12.4.1/13.1; no getstatic is executed), while reading
+ *          a non-constant field does initialize it; initializing an interface
+ *          does not initialize its superinterfaces; initializing a class
+ *          initializes a superinterface that declares a default (non-abstract,
+ *          non-static) method but not one that declares no default methods.
  * @run main InterfaceInitTest
  */
 

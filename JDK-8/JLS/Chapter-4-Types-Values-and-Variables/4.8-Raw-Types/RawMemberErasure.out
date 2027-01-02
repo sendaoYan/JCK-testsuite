@@ -1,0 +1,2 @@
+RawMemberErasure.java:20:27: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Object, java.lang.String)
+1 error

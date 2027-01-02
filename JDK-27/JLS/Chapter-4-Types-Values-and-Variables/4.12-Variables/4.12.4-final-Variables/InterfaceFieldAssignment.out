@@ -1,0 +1,2 @@
+InterfaceFieldAssignment.java:14:18: compiler.err.cant.assign.val.to.var: static final, CONST
+1 error

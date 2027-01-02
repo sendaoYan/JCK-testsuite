@@ -59,8 +59,9 @@ public class UnicodeBlockTest {
         check("BASIC_LATIN".equals(UnicodeBlock.BASIC_LATIN.toString()), "BASIC_LATIN toString");
         check(UnicodeBlock.GREEK != UnicodeBlock.CYRILLIC, "distinct blocks are distinct instances");
         check(UnicodeBlock.BASIC_LATIN.equals(UnicodeBlock.BASIC_LATIN), "constant equals self");
-        check(UnicodeBlock.BASIC_LATIN.hashCode() == UnicodeBlock.BASIC_LATIN.hashCode(),
-              "hashCode stable");
+        check(UnicodeBlock.BASIC_LATIN.equals(UnicodeBlock.forName("Basic Latin"))
+              && UnicodeBlock.BASIC_LATIN.hashCode() == UnicodeBlock.forName("Basic Latin").hashCode(),
+              "equals/hashCode consistent for same logical block");
     }
 
     public static void main(String[] args) throws Exception {

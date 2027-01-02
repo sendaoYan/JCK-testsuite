@@ -27,8 +27,9 @@ public class KindsOfTypesAndValues {
         int[] arr = null;
         if (s != null || n != null || arr != null) throw new AssertionError("null must be null");
 
-        // The null type has no name: it cannot be declared or cast to.
-        // (Represented here by its only value, the null literal, being typeless.)
+        // The null type has no name: it cannot be declared or cast to. The
+        // companion negative test NullTypeCast.java checks that a cast to the
+        // null type is a compile-time error.
 
         System.out.println("PASS");
     }

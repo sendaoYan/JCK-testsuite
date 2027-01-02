@@ -127,8 +127,9 @@ public class MapModeTest {
         check(!FileChannel.MapMode.READ_WRITE.equals(FileChannel.MapMode.PRIVATE), "READ_WRITE != PRIVATE");
         check(!FileChannel.MapMode.PRIVATE.equals(null), "equals(null) false");
         check(!FileChannel.MapMode.READ_ONLY.equals("READ_ONLY"), "not equal to same-named String");
-        check(FileChannel.MapMode.READ_ONLY.hashCode() == FileChannel.MapMode.READ_ONLY.hashCode(),
-              "hashCode stable across calls");
+        check(FileChannel.MapMode.READ_ONLY.hashCode()
+              == System.identityHashCode(FileChannel.MapMode.READ_ONLY),
+              "enum constant hashCode is identity hashCode");
         check(FileChannel.MapMode.READ_ONLY.getClass() == FileChannel.MapMode.PRIVATE.getClass(),
               "all three constants share the MapMode class");
 

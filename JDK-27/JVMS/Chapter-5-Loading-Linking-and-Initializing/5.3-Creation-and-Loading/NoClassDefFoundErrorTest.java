@@ -1,7 +1,10 @@
 /*
  * @test
- * @summary JVMS 5.3: when a class needed at run time cannot be found during
- *          linking, the JVM throws NoClassDefFoundError.
+ * @summary JVMS 5.3.2: when a user-defined class loader cannot locate a class
+ *          needed at run time, loading fails with NoClassDefFoundError whose
+ *          cause is the ClassNotFoundException thrown by the loader.  The
+ *          error is thrown at the point of use (the new B() instruction), not
+ *          when the referencing class A is loaded.
  * @modules jdk.compiler
  * @run main NoClassDefFoundErrorTest
  */
@@ -12,6 +15,19 @@ import java.nio.file.Path;
 import java.util.concurrent.TimeUnit;
 
 public class NoClassDefFoundErrorTest {
+    static int passed = 0;
+
+    static void check(boolean cond, String msg) {
+        if (!cond) throw new AssertionError(msg);
+        passed++;
+    }
+
+    static final class RunResult {
+        final int exit;
+        final String out;
+        RunResult(int exit, String out) { this.exit = exit; this.out = out; }
+    }
+
     static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
     static String javacBin() { return System.getProperty("java.home") + "/bin/javac"; }
 
@@ -30,29 +46,54 @@ public class NoClassDefFoundErrorTest {
         if (p.exitValue() != 0) throw new AssertionError("javac failed: " + out);
     }
 
-    static String run(Path dir, String mainClass) throws Exception {
+    static RunResult run(Path dir, String mainClass) throws Exception {
         Process p = new ProcessBuilder(javaBin(), "-cp", dir.toString(), mainClass)
             .redirectErrorStream(true).start();
         String out = new String(p.getInputStream().readAllBytes());
         if (!p.waitFor(30, TimeUnit.SECONDS)) { p.destroyForcibly(); throw new AssertionError("child did not exit"); }
-        return out;
+        return new RunResult(p.exitValue(), out);
     }
 
     public static void main(String[] args) throws Exception {
         Path dir = Files.createTempDirectory("ncdfe");
         try {
-        write(dir, "A.java", "public class A { public static void main(String[] x) { new B(); } }");
+        String aSrc = String.join("\n",
+            "public class A {",
+            "    public static void main(String[] x) {",
+            "        System.out.println(\"BEFORE_USE\");",
+            "        try {",
+            "            new B();",
+            "            System.out.println(\"UNEXPECTED_SUCCESS\");",
+            "        } catch (NoClassDefFoundError e) {",
+            "            System.out.println(\"CAUGHT_NCDFE\");",
+            "            Throwable cause = e.getCause();",
+            "            System.out.println(\"CAUSE=\" + (cause == null ? \"null\" : cause.getClass().getName()));",
+            "            if (!(cause instanceof ClassNotFoundException)) {",
+            "                throw new AssertionError(\"cause is not ClassNotFoundException\", e);",
+            "            }",
+            "        }",
+            "    }",
+            "}");
+        write(dir, "A.java", aSrc);
         write(dir, "B.java", "public class B {}");
         javac(dir, "A.java", "B.java");
 
         // Remove the class needed at link/run time.
         Files.delete(dir.resolve("B.class"));
 
-        String out = run(dir, "A");
-        if (!out.contains("NoClassDefFoundError"))
-            throw new AssertionError("expected NoClassDefFoundError, got:\n" + out);
+        RunResult r = run(dir, "A");
+        check(r.out.contains("BEFORE_USE"),
+                "A loaded and reached the use point (out=" + r.out + ")");
+        check(r.out.contains("CAUGHT_NCDFE"),
+                "NoClassDefFoundError thrown at new B() (out=" + r.out + ")");
+        check(r.out.contains("CAUSE=java.lang.ClassNotFoundException"),
+                "NoClassDefFoundError cause is ClassNotFoundException (out=" + r.out + ")");
+        check(!r.out.contains("UNEXPECTED_SUCCESS"),
+                "new B() did not succeed (out=" + r.out + ")");
+        check(r.exit == 0, "A exited normally after catching (exit=" + r.exit
+                + ", out=" + r.out + ")");
 
-        System.out.println("PASS");
+        System.out.println("PASS (" + passed + " assertions)");
 
         } finally {
 

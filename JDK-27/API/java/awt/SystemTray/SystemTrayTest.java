@@ -44,7 +44,7 @@ public class SystemTrayTest {
         if (supported) {
             SystemTray tray = SystemTray.getSystemTray();
             check(tray != null, "getSystemTray non-null when supported");
-            check(SystemTray.getSystemTray().equals(tray), "getSystemTray returns singleton");
+            check(SystemTray.getSystemTray() == tray, "getSystemTray returns singleton");
 
             java.awt.TrayIcon[] icons = tray.getTrayIcons();
             check(icons != null, "getTrayIcons returns non-null array");

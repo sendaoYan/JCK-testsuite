@@ -8,7 +8,7 @@
 interface G<T> {}
 
 class DuplicateBoundErasure {
-    // G<String> and G<Integer> erase to the same type G, so their erasures are
-    // not pairwise different.
-    <T extends G<String> & G<Integer>> void m() {}   // error: repeated interface
+    // G<String> and G<String> have the same erasure G, so the erasures of the
+    // constituent types of the bound are not pairwise different.
+    <T extends G<String> & G<String>> void m() {}   // error: repeated interface
 }

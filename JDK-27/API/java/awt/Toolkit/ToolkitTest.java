@@ -258,8 +258,7 @@ public class ToolkitTest {
         // desktop properties: unknown key yields null, no exception
         check(tk.getDesktopProperty("jck.bogus.key") == null,
               "getDesktopProperty(unknown) null");
-        Object known = tk.getDesktopProperty("awt.multiClickInterval");
-        check(known == null || known instanceof Object, "known desktop property readable");
+        tk.getDesktopProperty("awt.multiClickInterval"); // capability query, no assertion (platform-dependent value)
 
         // sync() must not throw
         tk.sync();

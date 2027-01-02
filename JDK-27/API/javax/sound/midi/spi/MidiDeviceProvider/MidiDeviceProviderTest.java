@@ -38,7 +38,9 @@ public class MidiDeviceProviderTest {
         check(p.isDeviceSupported(b), "isDeviceSupported true for second");
         check(!p.isDeviceSupported(new InfoX("C")), "isDeviceSupported false for unknown info");
         check(p.getDevice(a) != null, "getDevice returns device for known info");
-        check(p.getDevice(a) == p.getDevice(b), "getDevice returns the same backing device for each known info");
+        check(p.getDevice(a) == p.dev, "getDevice returns the backing device for a known info");
+        check(p.getDevice(b) == p.dev, "getDevice returns the backing device for each known info");
+        check(p.getDevice(new InfoX("C")) == null, "getDevice returns null for unknown info");
     }
 
     public static void main(String[] args) throws Exception {
@@ -141,10 +143,10 @@ class InfoX extends MidiDevice.Info {
 
 class FakeProvider extends MidiDeviceProvider {
     private final MidiDevice.Info[] infos;
-    private final MidiDevice dev = new FakeDevice();
+    final MidiDevice dev = new FakeDevice();
     FakeProvider(MidiDevice.Info[] i) { infos = i; }
     public MidiDevice.Info[] getDeviceInfo() { return infos; }
-    public MidiDevice getDevice(MidiDevice.Info info) { return dev; }
+    public MidiDevice getDevice(MidiDevice.Info info) { return isDeviceSupported(info) ? dev : null; }
 }
 
 class FakeDevice implements MidiDevice {

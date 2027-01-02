@@ -26,14 +26,17 @@ public class SubtypingAmongClassAndInterfaceTypes {
         if (!(c instanceof A)) throw new AssertionError("C <: A (transitive interface)");
 
         // Every interface has Object as a supertype (Object is a supertype of all).
+        // Assignments to Object are checked at compile time.
         Object o = c;
-        if (!(o instanceof Object)) throw new AssertionError("interface <: Object");
+        if (o != c) throw new AssertionError("C reference is assignable to Object");
 
         // An interface with no direct superinterfaces has Object as a direct supertype.
-        // (The interface A has Object as a supertype.)
+        if (A.class.getInterfaces().length != 0) {
+            throw new AssertionError("A has no direct superinterface");
+        }
         A a = new C();
-        Object oa = a;
-        if (oa == null) throw new AssertionError("A <: Object");
+        Object o2 = a;      // compile-time: A <: Object
+        if (o2 != a) throw new AssertionError("A reference is assignable to Object");
 
         System.out.println("PASS");
     }

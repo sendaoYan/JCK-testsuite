@@ -327,7 +327,7 @@ public class BeanContextSupportTest {
         check(bc.size() == 3, "iteration does not modify context");
         Iterator<Object> it2 = bc.iterator();
         check(it2 != it && it2.hasNext(), "fresh iterator each call");
-        check(it.hasNext() == it.hasNext(), "hasNext idempotent");
+        check(!it.hasNext(), "exhausted iterator hasNext false");
         BeanContextSupport empty = new BeanContextSupport();
         check(!empty.iterator().hasNext(), "empty context iterator hasNext false");
     }

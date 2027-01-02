@@ -1,9 +1,11 @@
 /*
  * @test
  * @requires os.family == "linux"
- * @summary JVMS 5.6 / System.load javadoc: a native library is loaded into
- *          the name space of the class loader on whose behalf the load was
- *          initiated.  A library path already loaded on behalf of one loader
+ * @summary System.load / ClassLoader native library name space (API contract;
+ *          JVMS 5.6 only defines binding and imposes no namespace rule): a
+ *          native library is loaded into the name space of the class loader on
+ *          whose behalf the load was initiated.  A library path already loaded
+ *          on behalf of one loader
  *          cannot be loaded on behalf of a different loader - the attempt
  *          fails with UnsatisfiedLinkError reporting the library as already
  *          loaded - while the same loader may load the same path repeatedly

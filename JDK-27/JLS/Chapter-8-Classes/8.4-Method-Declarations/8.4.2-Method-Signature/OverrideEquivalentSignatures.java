@@ -5,7 +5,7 @@
  * @compile/fail/ref=OverrideEquivalentSignatures.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US OverrideEquivalentSignatures.java
  */
 
-class OverrideEquivalentSignatures {
+abstract class OverrideEquivalentSignatures {
     int x, y;
     abstract void move(int dx, int dy);
     void move(int dx, int dy) { x += dx; y += dy; }   // error: same signature

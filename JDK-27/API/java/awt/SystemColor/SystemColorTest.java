@@ -60,9 +60,6 @@ public class SystemColorTest {
         check(SystemColor.window.getRGB() == ((0xFF << 24) | (r << 16) | (g << 8) | b),
               "getRGB == (alpha,red,green,blue) composed");
 
-        // deterministic within process
-        check(SystemColor.window.getRGB() == new java.awt.Color(r, g, b).getRGB(), "getRGB matches Color(r,g,b)");
-
         // toString reports class + color index
         check(SystemColor.window.toString().equals("java.awt.SystemColor[i=7]"),
               "toString == java.awt.SystemColor[i=7], got " + SystemColor.window.toString());

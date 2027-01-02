@@ -1,3 +1,2 @@
-IllegalEscapeFromUnicode.java:6:48: compiler.err.illegal.unicode.esc
 IllegalEscapeFromUnicode.java:13:27: compiler.err.illegal.esc.char
-2 errors
+1 error

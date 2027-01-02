@@ -48,13 +48,7 @@ public class TaskbarTest {
         if (supported) {
             Taskbar tb = Taskbar.getTaskbar();
             check(tb != null, "getTaskbar non-null when supported");
-            check(Taskbar.getTaskbar().equals(tb), "getTaskbar returns singleton");
-
-            boolean deterministic = true;
-            for (Taskbar.Feature f : Taskbar.Feature.values()) {
-                deterministic &= (tb.isSupported(f) == tb.isSupported(f));
-            }
-            check(deterministic, "isSupported deterministic for all " + Taskbar.Feature.values().length + " features");
+            check(Taskbar.getTaskbar() == tb, "getTaskbar returns singleton");
 
             tb.isSupported(Taskbar.Feature.ICON_IMAGE); // capability query, no assertion
             tb.isSupported(Taskbar.Feature.PROGRESS_VALUE); // capability query, no assertion

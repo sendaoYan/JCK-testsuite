@@ -101,8 +101,9 @@ public class SymbolLookupTest {
             check(chained.find("shared").isPresent() && chained.find("onlyInB").isPresent()
                           && chained.find("third").isPresent(),
                   "or() chains across three lookups");
-            // find is deterministic: same name, same address every time
-            check(ab.find("shared").get().address() == ab.find("shared").get().address(),
+            // find is deterministic: same name, same symbol every time
+            Optional<MemorySegment> again = ab.find("shared");
+            check(again.isPresent() && again.get().address() == first.address(),
                   "repeated find is stable");
             // findOrThrow returns the same symbol find does
             check(ab.findOrThrow("shared").address() == ab.find("shared").get().address(),

@@ -29,7 +29,7 @@ public class IntegerLiteralValues {
         if (0777L != 511L) throw new AssertionError("0777L != 511L");
         if (0x100000000L != 4294967296L) throw new AssertionError("0x100000000L");
         if (2_147_483_648L != 2147483648L) throw new AssertionError("2_147_483_648L");
-        if (0xC0B0L != 0xC0B0L) throw new AssertionError("0xC0B0L");
+        if (0xC0B0L != 49328L || !(((Object) 0xC0B0L) instanceof Long)) throw new AssertionError("0xC0B0L is a long with value 49328");
 
         // Underscores between digits in decimal and octal
         if (1_000 != 1000) throw new AssertionError("1_000 != 1000");
@@ -38,6 +38,7 @@ public class IntegerLiteralValues {
 
         // int literal values are of type int; check representative boundaries
         if (Integer.MAX_VALUE != 2147483647) throw new AssertionError("int max");
+        if (((Object) 2147483647).getClass() != Integer.class) throw new AssertionError("unsuffixed literal has type int");
 
         System.out.println("PASS");
     }

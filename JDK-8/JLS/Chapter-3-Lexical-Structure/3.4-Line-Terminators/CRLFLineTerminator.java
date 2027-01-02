@@ -11,11 +11,20 @@ public class CRLFLineTerminator {
         if (c) { passed++; } else { throw new AssertionError("check failed: " + what); }
     }
 
+    static int currentLine() {
+        return new Throwable().getStackTrace()[1].getLineNumber();
+    }
+
     public static void main(String[] args) {
         int x = 1; // this comment ends at the CRLF line terminator
         int y = 2;
         check(x == 1, "x");
         check(y == 2, "y");
+        // Consecutive physical lines separated by CRLF must have consecutive
+        // line numbers: CRLF counts as a single line terminator, not two.
+        int line1 = currentLine();
+        int line2 = currentLine();
+        check(line2 - line1 == 1, "CRLF counts as a single line terminator");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

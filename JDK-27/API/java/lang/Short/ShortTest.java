@@ -209,8 +209,7 @@ public class ShortTest {
 
         // equals/hashCode consistency.
         check(Short.valueOf((short) 42).equals(Short.valueOf((short) 42)), "equals reflexive");
-        check(Short.valueOf((short) 42).hashCode() == Short.valueOf((short) 42).hashCode(),
-              "hashCode stable");
+        check(Short.valueOf((short) 42).hashCode() == 42, "hashCode equals int value");
     }
 
     // ---- Black-box / behavioral ----

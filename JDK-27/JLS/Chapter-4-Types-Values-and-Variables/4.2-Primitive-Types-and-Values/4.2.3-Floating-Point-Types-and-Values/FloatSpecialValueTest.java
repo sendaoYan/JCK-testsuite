@@ -58,12 +58,16 @@ public class FloatSpecialValueTest {
         if (0.1 + 0.2 == 0.3) throw new AssertionError("0.1+0.2 rounds to != 0.3");
 
         // ---- Math.sqrt special cases ----
+        // API-scope auxiliary checks: these are java.lang.Math contracts, not
+        // JLS 4.2.3 requirements (also covered by the API tests for Math).
         if (!Double.isNaN(Math.sqrt(-1.0))) throw new AssertionError("sqrt(-1) is NaN");
         if (Math.sqrt(0.0) != 0.0) throw new AssertionError("sqrt(0) = +0");
         if (Double.doubleToLongBits(Math.sqrt(-0.0)) != Double.doubleToLongBits(-0.0))
             throw new AssertionError("sqrt(-0) = -0");
 
         // ---- Double.compare total order ----
+        // API-scope auxiliary checks: java.lang.Double.compare contract, not a
+        // JLS 4.2.3 requirement (also covered by the API tests for Double).
         if (Double.compare(Double.NaN, Double.POSITIVE_INFINITY) <= 0)
             throw new AssertionError("NaN > +Inf in compare");
         if (Double.compare(Double.NaN, Double.NaN) != 0) throw new AssertionError("NaN==NaN in compare");

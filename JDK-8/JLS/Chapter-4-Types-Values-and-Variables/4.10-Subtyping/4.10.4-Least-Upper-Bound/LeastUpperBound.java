@@ -6,6 +6,7 @@
  * @run main LeastUpperBound
  */
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,19 +19,18 @@ public class LeastUpperBound {
     }
 
     public static void main(String[] args) {
-        // lub(String, Integer) via a conditional expression is
-        // Comparable<? extends Serializable & Comparable<?>>-ish, but its
-        // erased usable common supertype is Object; assign the result to Object.
-        Object o = true ? "a" : 1;
-        check(o instanceof String || o instanceof Integer, "conditional lub result is a String or Integer");
+        // lub(String, Integer) is an intersection type including Serializable;
+        // assigning to Serializable requires that lub precision at compile time.
+        Serializable s = true ? "a" : 1;
+        check("a".equals(s), "conditional lub result is a String");
 
-        // lub of two sibling types yields their common superclass.
-        Object n = true ? Integer.valueOf(1) : Double.valueOf(2.0);
-        check(n instanceof Number, "lub(Integer, Double) is Number");
+        // lub of two sibling types yields their common superclass Number.
+        Number n = true ? Integer.valueOf(1) : Double.valueOf(2.0);
+        check(n.doubleValue() == 1.0, "lub(Integer, Double) is Number");
 
         // lub(ArrayList<String>, ArrayList<Integer>) is usable as List<?>.
         List<?> l = true ? new ArrayList<String>() : new ArrayList<Integer>();
-        check(l != null, "lub of two parameterizations is a wildcard List");
+        check(l.isEmpty(), "lub of two parameterizations is a wildcard List");
 
         System.out.println("PASS (" + passed + " assertions)");
     }

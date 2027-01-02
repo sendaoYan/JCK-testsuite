@@ -16,9 +16,9 @@ public class StringLiterals {
 
     public static void main(String[] args) {
         check("".isEmpty(), "empty string literal");
-        check("\"".equals("\""), "escaped double quote");
-        check("This is a string".equals("This is a string"), "string content");
-        check("\n".equals("\n"), "escaped linefeed");
+        check("\"".length() == 1 && "\"".charAt(0) == '"', "escaped double quote");
+        check("This is a string".length() == 16, "string content");
+        check("\n".charAt(0) == 10, "escaped linefeed");
 
         // Example 3.10.5-1 interning semantics.
         String hello = "Hello", lo = "lo";

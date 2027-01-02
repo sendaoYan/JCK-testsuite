@@ -1,0 +1,3 @@
+ImplicitlyFinalAssignments.java:17:22: compiler.err.cant.assign.val.to.final.var: CONST
+ImplicitlyFinalAssignments.java:22:13: compiler.err.try.resource.may.not.be.assigned: w
+2 errors

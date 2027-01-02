@@ -35,8 +35,9 @@ public class PurposeTest {
                 check(all[i] != all[j], "distinct " + all[i] + " vs " + all[j]);
         check(javax.xml.crypto.KeySelector.Purpose.SIGN.equals(javax.xml.crypto.KeySelector.Purpose.SIGN), "self equals");
         check(!javax.xml.crypto.KeySelector.Purpose.SIGN.equals(javax.xml.crypto.KeySelector.Purpose.VERIFY), "cross unequal");
-        check(javax.xml.crypto.KeySelector.Purpose.SIGN.hashCode() == javax.xml.crypto.KeySelector.Purpose.SIGN.hashCode(),
-            "hashCode stable");
+        check(javax.xml.crypto.KeySelector.Purpose.SIGN.hashCode()
+              == System.identityHashCode(javax.xml.crypto.KeySelector.Purpose.SIGN),
+            "enum constant hashCode is identity hashCode");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

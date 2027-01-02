@@ -34,7 +34,7 @@ public class KindsOfVariables {
         KindsOfVariables k = new KindsOfVariables(3);
         check(classVar == 1, "class variable holds its value");
         check(k.instanceVar == 2, "instance variable holds its value");
-        check(k.methodParam(4) == 4, "method parameter is initialized per invocation");
+        check(k.methodParam(4) == 4 && k.methodParam(5) == 5, "method parameter is initialized per invocation");
 
         // array component
         int[] arr = new int[1];

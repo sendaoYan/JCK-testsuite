@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JVMS 3.8/4.7.6/4.7.28-4.7.29: the compiler synthesizes a this$0
+ * @summary JVMS 4.7.6/4.7.28-4.7.29: the compiler synthesizes a this$0
  *          field for a non-static inner class and records the enclosing class,
  *          but because the inner and outer classes are nestmates (JDK 11+)
  *          private member access needs no access$xxx bridge methods.

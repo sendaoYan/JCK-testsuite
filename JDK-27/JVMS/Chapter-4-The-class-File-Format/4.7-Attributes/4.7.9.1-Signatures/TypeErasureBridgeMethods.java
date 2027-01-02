@@ -1,9 +1,10 @@
 /*
  * @test
- * @summary JVMS 3.7/4.7: generic types are erased into their bounds in the
- *          bytecode descriptors (a T field becomes Object) while the Signature
- *          attribute retains the type variable, and a class implementing
- *          Comparable<T> gains a synthetic bridge method compareTo(Object).
+ * @summary JLS 4.6 / JVMS 4.7.9.1: generic types are erased into their bounds in
+ *          the bytecode descriptors (a T field becomes Object) while the
+ *          Signature attribute retains the type variable, and a class
+ *          implementing Comparable<T> gains a synthetic bridge method
+ *          compareTo(Object).
  * @run main TypeErasureBridgeMethods
  */
 

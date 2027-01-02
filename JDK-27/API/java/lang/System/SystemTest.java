@@ -588,12 +588,13 @@ public class SystemTest {
 
         FixedHash fh = new FixedHash();
         check(fh.hashCode() == 42, "FixedHash.hashCode overridden");
-        check(System.identityHashCode(fh) == System.identityHashCode(fh),
-              "identityHashCode stable for hashCode-overriding class");
+        int fhId = System.identityHashCode(fh);
+        fh.value = 2;
+        check(System.identityHashCode(fh) == fhId && fh.hashCode() == 42,
+              "identityHashCode stable for hashCode-overriding class across field mutation");
         FixedHash fh2 = new FixedHash();
         check(fh2.hashCode() == fh.hashCode(), "FixedHash equal content hashes");
-        check(System.identityHashCode(fh2) == System.identityHashCode(fh2),
-              "identityHashCode stable for 2nd FixedHash");
+        System.identityHashCode(fh2); // capability query, no assertion: no fixed expected identity hash
         check(System.identityHashCode(o) >= 0, "identityHashCode non-negative");
 
         String a = "lcF-divergence";

@@ -1,8 +1,10 @@
 /*
  * @test
- * @summary JVMS 5.3.1: classes loaded by the bootstrap class loader are
- *          reported with a null class loader, including core platform classes
- *          and primitive types.
+ * @summary Class API convention: Class.getClassLoader() reports null for
+ *          classes defined by the bootstrap class loader (core platform
+ *          classes) and for primitive types.  This is an API proxy check;
+ *          JVMS 5.3.1 loading behavior is exercised by
+ *          BootstrapClassLoaderLoading.
  * @run main BootstrapClassLoader
  */
 
@@ -16,13 +18,13 @@ public class BootstrapClassLoader {
 
     public static void main(String[] args) {
         check(Object.class.getClassLoader() == null,
-                "Object is loaded by the bootstrap (null) loader");
+                "Object.getClassLoader() is null (bootstrap loader)");
         check(String.class.getClassLoader() == null,
-                "String is loaded by the bootstrap (null) loader");
+                "String.getClassLoader() is null (bootstrap loader)");
         check(java.util.List.class.getClassLoader() == null,
-                "java.util.List is loaded by the bootstrap (null) loader");
+                "java.util.List.getClassLoader() is null (bootstrap loader)");
         check(int.class.getClassLoader() == null,
-                "a primitive type has a null class loader");
+                "primitive Class.getClassLoader() is null per the Class API");
 
         System.out.println("PASS (" + passed + " assertions)");
     }
