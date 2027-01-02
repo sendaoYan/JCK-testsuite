@@ -1,0 +1,2 @@
+FunctionTypeGenericLambdaNotAllowed.java:20:11: compiler.err.prob.found.req: (compiler.misc.invalid.generic.lambda.target: ()java.lang.String, kindname.interface, G)
+1 error

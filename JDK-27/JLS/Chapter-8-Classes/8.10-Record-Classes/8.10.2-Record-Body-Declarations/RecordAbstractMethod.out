@@ -1,0 +1,2 @@
+RecordAbstractMethod.java:7:1: compiler.err.does.not.override.abstract: RecordAbstractMethod, m(), RecordAbstractMethod
+1 error

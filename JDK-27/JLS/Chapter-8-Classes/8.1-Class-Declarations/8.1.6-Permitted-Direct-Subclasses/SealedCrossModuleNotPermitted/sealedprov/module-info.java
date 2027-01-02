@@ -1,0 +1,3 @@
+module sealedprov {
+    exports a;
+}

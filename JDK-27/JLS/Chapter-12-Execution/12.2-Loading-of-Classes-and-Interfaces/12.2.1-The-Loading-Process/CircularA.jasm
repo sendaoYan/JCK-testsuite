@@ -1,0 +1,8 @@
+// JLS 12.2.1 / JVMS 5.3.5: CircularA and CircularB are mutually extending
+// interfaces, so each would be its own superinterface. Loading either one
+// must fail with ClassCircularityError.
+interface public abstract CircularA
+    implements CircularB
+    version 71:0
+{
+}

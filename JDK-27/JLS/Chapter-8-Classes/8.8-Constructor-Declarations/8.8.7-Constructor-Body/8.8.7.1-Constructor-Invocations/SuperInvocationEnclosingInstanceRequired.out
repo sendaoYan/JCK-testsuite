@@ -1,0 +1,2 @@
+SuperInvocationEnclosingInstanceRequired.java:14:9: compiler.err.encl.class.required: Outer.Inner
+1 error

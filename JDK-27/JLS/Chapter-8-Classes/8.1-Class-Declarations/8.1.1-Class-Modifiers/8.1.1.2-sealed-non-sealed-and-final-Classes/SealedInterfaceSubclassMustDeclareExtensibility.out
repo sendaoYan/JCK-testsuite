@@ -1,0 +1,2 @@
+SealedInterfaceSubclassMustDeclareExtensibility.java:9:1: compiler.err.non.sealed.sealed.or.final.expected
+1 error

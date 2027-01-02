@@ -1,0 +1,2 @@
+WhereAnnotationsPackageName.java:16:18: compiler.err.type.annotation.inadmissible: (compiler.misc.type.annotation.1: @TA), java.lang, @TA java.lang.Object
+1 error

@@ -1,0 +1,6 @@
+// JLS 12.2.1 / JVMS 5.3.5: counterpart of CircularA.jasm.
+interface public abstract CircularB
+    implements CircularA
+    version 71:0
+{
+}

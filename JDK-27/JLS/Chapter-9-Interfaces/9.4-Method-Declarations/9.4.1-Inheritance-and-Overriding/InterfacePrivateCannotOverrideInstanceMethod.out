@@ -1,0 +1,2 @@
+InterfacePrivateCannotOverrideInstanceMethod.java:14:18: compiler.err.override.weaker.access: (compiler.misc.clashes.with: m(), B, m(), A), public
+1 error

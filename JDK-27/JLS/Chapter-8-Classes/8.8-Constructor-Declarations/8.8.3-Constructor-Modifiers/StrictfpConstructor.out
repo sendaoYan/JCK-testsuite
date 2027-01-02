@@ -1,0 +1,4 @@
+StrictfpConstructor.java:8:14: compiler.err.mod.not.allowed.here: strictfp
+StrictfpConstructor.java:8:14: compiler.warn.strictfp
+1 error
+1 warning

@@ -1,0 +1,4 @@
+QualifiedSuperWildcardTypeArgs.java:13:12: compiler.err.illegal.start.of.type
+QualifiedSuperWildcardTypeArgs.java:13:13: compiler.err.illegal.start.of.expr
+QualifiedSuperWildcardTypeArgs.java:13:21: compiler.err.expected: :
+3 errors

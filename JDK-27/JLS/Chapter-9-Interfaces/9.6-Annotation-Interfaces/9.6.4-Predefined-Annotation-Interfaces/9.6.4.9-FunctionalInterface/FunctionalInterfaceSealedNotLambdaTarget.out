@@ -1,0 +1,2 @@
+FunctionalInterfaceSealedNotLambdaTarget.java:16:11: compiler.err.prob.found.req: (compiler.misc.not.a.functional.intf: S)
+1 error

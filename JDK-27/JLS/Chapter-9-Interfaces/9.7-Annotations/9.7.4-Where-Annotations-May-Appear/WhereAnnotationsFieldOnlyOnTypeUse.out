@@ -1,0 +1,2 @@
+WhereAnnotationsFieldOnlyOnTypeUse.java:16:20: compiler.err.annotation.type.not.applicable.to.type: F
+1 error

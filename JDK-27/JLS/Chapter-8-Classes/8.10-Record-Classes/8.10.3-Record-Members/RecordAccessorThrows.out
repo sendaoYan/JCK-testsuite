@@ -1,0 +1,2 @@
+RecordAccessorThrows.java:8:16: compiler.err.invalid.accessor.method.in.record: RecordAccessorThrows, (compiler.misc.accessor.method.cant.throw.exception)
+1 error

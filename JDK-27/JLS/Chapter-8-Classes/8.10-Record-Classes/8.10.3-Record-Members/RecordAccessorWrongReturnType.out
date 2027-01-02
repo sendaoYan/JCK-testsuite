@@ -1,0 +1,2 @@
+RecordAccessorWrongReturnType.java:9:17: compiler.err.invalid.accessor.method.in.record: RecordAccessorWrongReturnType, (compiler.misc.accessor.return.type.doesnt.match: x(), x)
+1 error

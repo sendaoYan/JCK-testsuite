@@ -1,0 +1,2 @@
+X.java:3:27: compiler.err.not.def.public.cant.access: pkg.PackagePrivateBase, pkg
+1 error

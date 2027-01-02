@@ -1,0 +1,2 @@
+SealedNonSealedClass.java:6:19: compiler.err.illegal.combination.of.modifiers: sealed, non-sealed
+1 error

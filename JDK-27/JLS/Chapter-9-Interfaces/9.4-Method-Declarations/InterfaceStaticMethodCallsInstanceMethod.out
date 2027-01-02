@@ -1,0 +1,2 @@
+InterfaceStaticMethodCallsInstanceMethod.java:13:9: compiler.err.non-static.cant.be.ref: kindname.method, a()
+1 error

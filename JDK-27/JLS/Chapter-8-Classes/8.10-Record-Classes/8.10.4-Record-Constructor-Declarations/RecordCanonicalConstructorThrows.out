@@ -1,0 +1,2 @@
+RecordCanonicalConstructorThrows.java:8:5: compiler.err.invalid.canonical.constructor.in.record: (compiler.misc.canonical), RecordCanonicalConstructorThrows, (compiler.misc.throws.clause.not.allowed.for.canonical.constructor: (compiler.misc.canonical))
+1 error

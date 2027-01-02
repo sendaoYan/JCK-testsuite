@@ -1,0 +1,2 @@
+RecordNonCanonicalConstructorNoInvocation.java:9:5: compiler.err.non.canonical.constructor.invoke.another.constructor: RecordNonCanonicalConstructorNoInvocation
+1 error

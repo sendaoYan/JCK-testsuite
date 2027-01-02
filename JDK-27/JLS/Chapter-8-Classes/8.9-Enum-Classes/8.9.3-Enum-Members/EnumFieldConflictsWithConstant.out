@@ -1,0 +1,2 @@
+EnumFieldConflictsWithConstant.java:9:49: compiler.err.already.defined: kindname.variable, A, kindname.enum, EnumFieldConflictsWithConstant
+1 error

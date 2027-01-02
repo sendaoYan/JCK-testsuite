@@ -1,0 +1,3 @@
+SwitchStatementThrowsChecked.java:13:18: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+SwitchStatementThrowsChecked.java:23:23: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+2 errors

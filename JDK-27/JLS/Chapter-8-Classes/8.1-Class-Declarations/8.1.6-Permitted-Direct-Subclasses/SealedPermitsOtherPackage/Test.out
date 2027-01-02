@@ -1,0 +1,2 @@
+S.java:3:32: compiler.err.class.in.unnamed.module.cant.extend.sealed.in.diff.package: a.S
+1 error

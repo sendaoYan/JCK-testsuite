@@ -1,0 +1,2 @@
+BadOverride.java:10:10: compiler.err.override.weaker.access: (compiler.misc.cant.override: m(), b.BadOverride, m(), a.A), public
+1 error

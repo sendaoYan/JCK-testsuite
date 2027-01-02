@@ -1,0 +1,2 @@
+InstanceInitializerThrowCannotCompleteNormally.java:8:5: compiler.err.initializer.must.be.able.to.complete.normally
+1 error

@@ -1,0 +1,4 @@
+ArrayIndexNonIntegral.java:10:19: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: float, int)
+ArrayIndexNonIntegral.java:11:19: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: boolean, int)
+ArrayIndexNonIntegral.java:12:19: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: double, int)
+3 errors

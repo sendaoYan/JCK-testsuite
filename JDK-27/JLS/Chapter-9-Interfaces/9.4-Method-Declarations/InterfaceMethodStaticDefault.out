@@ -1,0 +1,2 @@
+InterfaceMethodStaticDefault.java:10:25: compiler.err.illegal.combination.of.modifiers: static, default
+1 error

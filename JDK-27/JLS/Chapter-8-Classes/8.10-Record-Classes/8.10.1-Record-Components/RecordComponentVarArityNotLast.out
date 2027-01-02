@@ -1,0 +1,2 @@
+RecordComponentVarArityNotLast.java:8:46: compiler.err.varargs.must.be.last
+1 error

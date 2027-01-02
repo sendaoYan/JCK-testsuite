@@ -1,0 +1,2 @@
+RepeatableTargetRestrictionBad.java:22:1: compiler.err.invalid.repeatable.annotation.not.applicable: FooContainer, Bad
+1 error

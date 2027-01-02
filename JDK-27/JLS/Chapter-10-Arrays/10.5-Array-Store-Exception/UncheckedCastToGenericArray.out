@@ -1,0 +1,4 @@
+UncheckedCastToGenericArray.java:14:45: compiler.warn.prob.found.req: (compiler.misc.unchecked.cast.to.type), java.util.List<?>[], java.util.List<java.lang.String>[]
+- compiler.err.warnings.and.werror
+1 error
+1 warning

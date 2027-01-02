@@ -1,0 +1,4 @@
+ConstructorInvocationThrowsChecked.java:18:18: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+ConstructorInvocationThrowsChecked.java:24:17: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+ConstructorInvocationThrowsChecked.java:36:20: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+3 errors

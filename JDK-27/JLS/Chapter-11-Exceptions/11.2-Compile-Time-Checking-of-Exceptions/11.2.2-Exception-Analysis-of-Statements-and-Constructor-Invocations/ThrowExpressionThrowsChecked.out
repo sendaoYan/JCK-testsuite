@@ -1,0 +1,3 @@
+ThrowExpressionThrowsChecked.java:14:17: compiler.err.unreported.exception.need.to.catch.or.throw: java.lang.Throwable
+ThrowExpressionThrowsChecked.java:18:9: compiler.err.unreported.exception.need.to.catch.or.throw: java.lang.Exception
+2 errors

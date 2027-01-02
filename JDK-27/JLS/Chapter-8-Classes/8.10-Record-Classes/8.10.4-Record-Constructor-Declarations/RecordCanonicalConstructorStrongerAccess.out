@@ -1,0 +1,2 @@
+RecordCanonicalConstructorStrongerAccess.java:9:13: compiler.err.invalid.canonical.constructor.in.record: (compiler.misc.canonical), RecordCanonicalConstructorStrongerAccess, (compiler.misc.canonical.must.not.have.stronger.access: public)
+1 error

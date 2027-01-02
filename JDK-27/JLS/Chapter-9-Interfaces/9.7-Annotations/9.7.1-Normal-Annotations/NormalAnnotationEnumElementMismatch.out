@@ -1,0 +1,2 @@
+NormalAnnotationEnumElementMismatch.java:14:8: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: int, E)
+1 error

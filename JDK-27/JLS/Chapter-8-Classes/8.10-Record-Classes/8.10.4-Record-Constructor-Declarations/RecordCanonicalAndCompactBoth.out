@@ -1,0 +1,2 @@
+RecordCanonicalAndCompactBoth.java:10:5: compiler.err.already.defined: kindname.constructor, RecordCanonicalAndCompactBoth(int), kindname.record, RecordCanonicalAndCompactBoth
+1 error

@@ -1,0 +1,2 @@
+SealedFinalClass.java:6:14: compiler.err.illegal.combination.of.modifiers: final, sealed
+1 error

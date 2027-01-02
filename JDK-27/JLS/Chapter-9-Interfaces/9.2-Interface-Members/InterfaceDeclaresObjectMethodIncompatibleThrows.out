@@ -1,0 +1,2 @@
+InterfaceDeclaresObjectMethodIncompatibleThrows.java:10:9: compiler.err.override.meth.doesnt.throw: (compiler.misc.cant.override: hashCode(), InterfaceDeclaresObjectMethodIncompatibleThrows, hashCode(), java.lang.Object), java.lang.Exception
+1 error

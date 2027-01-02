@@ -1,0 +1,2 @@
+EnumAbstractMethodNoConstants.java:8:1: compiler.err.does.not.override.abstract: EnumAbstractMethodNoConstants, m(), EnumAbstractMethodNoConstants
+1 error

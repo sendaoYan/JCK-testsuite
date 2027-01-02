@@ -1,0 +1,2 @@
+SealedInterfacePermitsNonSubtype.java:9:59: compiler.err.invalid.permits.clause: (compiler.misc.doesnt.implement.sealed: kindname.class, C)
+1 error

@@ -1,0 +1,2 @@
+InterfaceMethodPrivateDefault.java:10:26: compiler.err.illegal.combination.of.modifiers: private, default
+1 error

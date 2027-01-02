@@ -1,0 +1,2 @@
+RecordCanonicalConstructorExplicitInvocation.java:8:5: compiler.err.invalid.canonical.constructor.in.record: (compiler.misc.canonical), RecordCanonicalConstructorExplicitInvocation, (compiler.misc.canonical.must.not.contain.explicit.constructor.invocation)
+1 error

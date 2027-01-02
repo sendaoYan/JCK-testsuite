@@ -1,0 +1,2 @@
+MethodInvocationPrimaryThrowsChecked.java:13:10: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+1 error

@@ -1,0 +1,2 @@
+InterfaceExtendsInaccessible.java:14:54: compiler.err.report.access: p.Holder.Hidden, private, p.Holder
+1 error

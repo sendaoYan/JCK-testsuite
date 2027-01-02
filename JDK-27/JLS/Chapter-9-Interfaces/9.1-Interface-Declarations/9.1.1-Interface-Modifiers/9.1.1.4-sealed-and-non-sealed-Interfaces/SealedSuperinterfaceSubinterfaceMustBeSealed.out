@@ -1,0 +1,2 @@
+SealedSuperinterfaceSubinterfaceMustBeSealed.java:10:1: compiler.err.non.sealed.or.sealed.expected
+1 error

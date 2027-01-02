@@ -1,0 +1,2 @@
+I.java:3:36: compiler.err.class.in.unnamed.module.cant.extend.sealed.in.diff.package: p.I
+1 error

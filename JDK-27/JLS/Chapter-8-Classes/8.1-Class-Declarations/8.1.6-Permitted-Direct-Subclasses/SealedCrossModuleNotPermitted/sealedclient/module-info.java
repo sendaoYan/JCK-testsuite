@@ -1,0 +1,3 @@
+module sealedclient {
+    requires sealedprov;
+}

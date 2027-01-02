@@ -1,0 +1,2 @@
+ImplementsRawAndParameterizedInterface.java:12:1: compiler.err.cant.inherit.diff.arg: RawOrParam, java.lang.String, 
+1 error

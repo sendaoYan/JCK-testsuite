@@ -1,0 +1,2 @@
+FinalNonSealedClass.java:6:18: compiler.err.illegal.combination.of.modifiers: final, non-sealed
+1 error

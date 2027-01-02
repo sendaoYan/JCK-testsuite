@@ -1,0 +1,2 @@
+EnumConstantBodyMethodNotAccessible.java:17:13: compiler.err.cant.resolve.location.args: kindname.method, extra, , , (compiler.misc.location.1: kindname.variable, A, Op)
+1 error

@@ -1,0 +1,3 @@
+public interface CircularInterfaceA implements CircularInterfaceB version 71:0
+{
+}

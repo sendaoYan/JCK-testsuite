@@ -1,0 +1,5 @@
+TryStatementThrowsChecked.java:16:13: compiler.err.unreported.exception.need.to.catch.or.throw: java.lang.Exception
+TryStatementThrowsChecked.java:24:13: compiler.err.unreported.exception.need.to.catch.or.throw: java.lang.CloneNotSupportedException
+TryStatementThrowsChecked.java:29:26: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+TryStatementThrowsChecked.java:34:25: compiler.err.unreported.exception.implicit.close: java.io.IOException, r
+4 errors

@@ -1,0 +1,2 @@
+AnnotationElementDefaultIncommensurate.java:9:22: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, int)
+1 error

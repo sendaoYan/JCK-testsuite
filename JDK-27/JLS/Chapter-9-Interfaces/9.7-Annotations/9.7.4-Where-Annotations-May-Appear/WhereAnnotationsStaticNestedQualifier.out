@@ -1,0 +1,2 @@
+WhereAnnotationsStaticNestedQualifier.java:21:11: compiler.err.type.annotation.inadmissible: (compiler.misc.type.annotation.1: @Foo), A, @Foo A.B
+1 error

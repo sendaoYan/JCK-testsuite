@@ -1,0 +1,2 @@
+InterfaceCyclicTypeParameter.java:8:40: compiler.err.cyclic.inheritance: T
+1 error

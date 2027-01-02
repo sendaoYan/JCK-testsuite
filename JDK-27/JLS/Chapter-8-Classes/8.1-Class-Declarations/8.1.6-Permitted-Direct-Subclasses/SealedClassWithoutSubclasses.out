@@ -1,0 +1,2 @@
+SealedClassWithoutSubclasses.java:9:8: compiler.err.sealed.class.must.have.subclasses
+1 error

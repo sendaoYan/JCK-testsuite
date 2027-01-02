@@ -1,0 +1,3 @@
+CharArrayStringIncompatible.java:10:20: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: char[], java.lang.String)
+CharArrayStringIncompatible.java:11:20: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, char[])
+2 errors

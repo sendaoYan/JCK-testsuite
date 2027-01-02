@@ -1,0 +1,2 @@
+DuplicateCompactConstructor.java:10:5: compiler.err.already.defined: kindname.constructor, DuplicateCompactConstructor(int), kindname.record, DuplicateCompactConstructor
+1 error

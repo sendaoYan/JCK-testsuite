@@ -1,0 +1,2 @@
+RecordAccessorNotPublic.java:8:17: compiler.err.invalid.accessor.method.in.record: RecordAccessorNotPublic, (compiler.misc.method.must.be.public)
+1 error

@@ -1,0 +1,2 @@
+MultipleAnnotationsOnePlusTwoContainers.java:20:27: compiler.err.duplicate.annotation.missing.container: C
+1 error

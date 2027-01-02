@@ -1,0 +1,2 @@
+InterfaceDuplicateField.java:10:9: compiler.err.already.defined: kindname.variable, X, kindname.interface, InterfaceDuplicateField
+1 error

@@ -1,0 +1,2 @@
+RepeatableContainingNonDefaultElement.java:11:1: compiler.err.invalid.repeatable.annotation.elem.nondefault: C, other()
+1 error

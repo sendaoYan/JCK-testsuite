@@ -1,0 +1,2 @@
+ImplementsSealedInterfaceNotPermitted.java:12:1: compiler.err.cant.inherit.from.sealed: PermittedI
+1 error

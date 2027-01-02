@@ -1,0 +1,2 @@
+AmbiguousInheritedMemberClass.java:18:5: compiler.err.ref.ambiguous: M, kindname.class, MemberI.M, MemberI, kindname.class, MemberJ.M, MemberJ
+1 error

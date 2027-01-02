@@ -1,0 +1,2 @@
+NormalAnnotationClassElementMismatch.java:12:8: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: int, java.lang.Class<?>)
+1 error

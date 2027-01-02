@@ -1,0 +1,2 @@
+OverrideCloneInInterface.java:10:5: compiler.err.method.does.not.override.superclass: clone(), Quux
+1 error

@@ -1,0 +1,2 @@
+EnumModifierNonSealed.java:7:12: compiler.err.mod.not.allowed.here: non-sealed
+1 error

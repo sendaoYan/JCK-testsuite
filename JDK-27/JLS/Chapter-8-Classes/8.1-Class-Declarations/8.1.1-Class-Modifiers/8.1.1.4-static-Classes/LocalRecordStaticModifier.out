@@ -1,0 +1,3 @@
+LocalRecordStaticModifier.java:11:9: compiler.err.illegal.start.of.expr
+LocalRecordStaticModifier.java:13:1: compiler.err.class.method.or.field.expected
+2 errors

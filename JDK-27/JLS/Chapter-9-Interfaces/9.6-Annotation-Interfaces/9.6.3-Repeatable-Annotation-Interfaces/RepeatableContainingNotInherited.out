@@ -1,0 +1,2 @@
+RepeatableContainingNotInherited.java:13:1: compiler.err.invalid.repeatable.annotation.not.inherited: C, A
+1 error

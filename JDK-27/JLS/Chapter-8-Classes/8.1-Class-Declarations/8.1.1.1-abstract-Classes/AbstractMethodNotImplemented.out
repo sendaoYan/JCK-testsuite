@@ -1,0 +1,2 @@
+AbstractMethodNotImplemented.java:13:1: compiler.err.does.not.override.abstract: AbstractMethodNotImplemented, m(), AbstractMethodNotImplementedBase
+1 error

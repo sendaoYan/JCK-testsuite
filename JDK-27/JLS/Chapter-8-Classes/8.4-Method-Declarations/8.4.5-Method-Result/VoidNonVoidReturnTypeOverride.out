@@ -1,0 +1,3 @@
+VoidNonVoidReturnTypeOverride.java:14:9: compiler.err.override.incompatible.ret: (compiler.misc.cant.override: m(), IntSub, m(), VoidBase), int, void
+VoidNonVoidReturnTypeOverride.java:22:10: compiler.err.override.incompatible.ret: (compiler.misc.cant.override: m(), VoidSub, m(), IntBase), void, int
+2 errors

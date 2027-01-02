@@ -1,0 +1,2 @@
+RepeatableContainingRetentionTooShort.java:13:1: compiler.err.invalid.repeatable.annotation.retention: C, CLASS, A, RUNTIME
+1 error

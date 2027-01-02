@@ -1,0 +1,2 @@
+SuppressWarningsUnknownIgnored.java:17:16: compiler.warn.unchecked.call.mbr.of.raw.type: add(E), java.util.List
+1 warning

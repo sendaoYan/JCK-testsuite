@@ -1,0 +1,2 @@
+NormalAnnotationUnknownElement.java:14:12: compiler.err.cant.resolve.location.args: kindname.method, other, , , (compiler.misc.location: kindname.annotation, R, null)
+1 error

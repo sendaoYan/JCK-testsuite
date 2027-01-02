@@ -1,0 +1,2 @@
+InterfacePermitsWithoutSealed.java:8:41: compiler.err.invalid.permits.clause: (compiler.misc.class.is.not.sealed: interface)
+1 error

@@ -1,0 +1,2 @@
+EnumMethodConflictsWithValues.java:9:37: compiler.err.already.defined: kindname.method, values(), kindname.enum, EnumMethodConflictsWithValues
+1 error

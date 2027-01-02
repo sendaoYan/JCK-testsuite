@@ -1,0 +1,2 @@
+AbstractNativeMethod.java:8:26: compiler.err.illegal.combination.of.modifiers: abstract, native
+1 error

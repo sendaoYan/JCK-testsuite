@@ -1,0 +1,2 @@
+FunctionalInterfaceSealed.java:9:1: compiler.err.bad.functional.intf.anno.1: (compiler.misc.not.a.functional.intf: SF)
+1 error

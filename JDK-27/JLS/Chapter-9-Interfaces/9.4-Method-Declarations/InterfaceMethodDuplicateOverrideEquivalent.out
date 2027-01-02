@@ -1,0 +1,2 @@
+InterfaceMethodDuplicateOverrideEquivalent.java:11:10: compiler.err.already.defined: kindname.method, m(int), kindname.interface, InterfaceMethodDuplicateOverrideEquivalent
+1 error

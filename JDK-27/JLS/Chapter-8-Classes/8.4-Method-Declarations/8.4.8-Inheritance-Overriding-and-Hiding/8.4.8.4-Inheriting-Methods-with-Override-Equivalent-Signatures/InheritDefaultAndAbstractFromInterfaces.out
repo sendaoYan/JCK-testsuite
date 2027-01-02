@@ -1,0 +1,2 @@
+InheritDefaultAndAbstractFromInterfaces.java:18:1: compiler.err.does.not.override.abstract: InheritDefaultAndAbstractFromInterfaces, m(), MixAbstractJ
+1 error

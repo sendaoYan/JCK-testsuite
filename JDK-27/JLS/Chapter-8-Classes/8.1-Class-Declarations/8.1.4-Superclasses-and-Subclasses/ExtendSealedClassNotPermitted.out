@@ -1,0 +1,2 @@
+ExtendSealedClassNotPermitted.java:12:1: compiler.err.cant.inherit.from.sealed: SealedBase
+1 error

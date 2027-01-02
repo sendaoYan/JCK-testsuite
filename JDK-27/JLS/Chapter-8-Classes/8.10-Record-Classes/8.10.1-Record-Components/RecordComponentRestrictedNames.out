@@ -1,0 +1,8 @@
+RecordComponentRestrictedNames.java:8:31: compiler.err.illegal.record.component.name: finalize
+RecordComponentRestrictedNames.java:9:31: compiler.err.illegal.record.component.name: getClass
+RecordComponentRestrictedNames.java:10:31: compiler.err.illegal.record.component.name: hashCode
+RecordComponentRestrictedNames.java:11:29: compiler.err.illegal.record.component.name: notify
+RecordComponentRestrictedNames.java:12:32: compiler.err.illegal.record.component.name: notifyAll
+RecordComponentRestrictedNames.java:13:31: compiler.err.illegal.record.component.name: toString
+RecordComponentRestrictedNames.java:14:27: compiler.err.illegal.record.component.name: wait
+7 errors

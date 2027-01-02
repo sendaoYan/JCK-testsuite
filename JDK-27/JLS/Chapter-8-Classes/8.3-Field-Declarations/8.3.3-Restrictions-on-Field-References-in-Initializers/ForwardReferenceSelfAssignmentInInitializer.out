@@ -1,0 +1,2 @@
+ForwardReferenceSelfAssignmentInInitializer.java:10:13: compiler.err.illegal.forward.ref
+1 error

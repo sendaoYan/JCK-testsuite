@@ -1,0 +1,2 @@
+ReturnInCompactConstructor.java:9:5: compiler.err.invalid.canonical.constructor.in.record: (compiler.misc.compact), <init>, (compiler.misc.canonical.cant.have.return.statement)
+1 error

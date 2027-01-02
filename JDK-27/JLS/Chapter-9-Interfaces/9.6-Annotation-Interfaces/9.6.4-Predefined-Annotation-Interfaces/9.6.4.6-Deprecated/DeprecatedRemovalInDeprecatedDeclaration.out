@@ -1,0 +1,2 @@
+DeprecatedRemovalInDeprecatedDeclaration.java:15:13: compiler.warn.has.been.deprecated.for.removal: OldRemovable, compiler.misc.unnamed.package
+1 warning

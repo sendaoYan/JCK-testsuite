@@ -1,0 +1,2 @@
+AbstractMethodNotImplementedTransitive.java:15:1: compiler.err.does.not.override.abstract: AbstractMethodNotImplementedTransitive, m(), Level1
+1 error

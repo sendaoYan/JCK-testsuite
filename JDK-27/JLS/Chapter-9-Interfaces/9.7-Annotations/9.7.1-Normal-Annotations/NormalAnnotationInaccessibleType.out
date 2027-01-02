@@ -1,0 +1,2 @@
+NormalAnnotationInaccessibleType.java:12:8: compiler.err.report.access: Holder.P, private, Holder
+1 error

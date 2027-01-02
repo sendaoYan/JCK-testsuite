@@ -1,0 +1,3 @@
+PublicLocalClass.java:10:9: compiler.err.illegal.start.of.expr
+PublicLocalClass.java:12:1: compiler.err.class.method.or.field.expected
+2 errors

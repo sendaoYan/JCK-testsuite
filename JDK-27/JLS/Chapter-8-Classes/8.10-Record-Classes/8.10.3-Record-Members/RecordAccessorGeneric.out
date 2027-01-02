@@ -1,0 +1,2 @@
+RecordAccessorGeneric.java:8:18: compiler.err.invalid.accessor.method.in.record: RecordAccessorGeneric, (compiler.misc.accessor.return.type.doesnt.match: <T>x(), x)
+1 error

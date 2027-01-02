@@ -1,0 +1,2 @@
+InterfaceMultipleOverrideThrowsIncompatible.java:21:17: compiler.err.override.meth.doesnt.throw: (compiler.misc.cant.implement: m(), InterfaceMultipleOverrideThrowsIncompatible, m(), I2), java.io.IOException
+1 error

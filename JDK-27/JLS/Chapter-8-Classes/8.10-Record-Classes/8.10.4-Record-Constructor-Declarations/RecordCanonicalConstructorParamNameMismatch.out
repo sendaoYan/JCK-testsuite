@@ -1,0 +1,2 @@
+RecordCanonicalConstructorParamNameMismatch.java:9:5: compiler.err.invalid.canonical.constructor.in.record: (compiler.misc.canonical), RecordCanonicalConstructorParamNameMismatch, (compiler.misc.canonical.with.name.mismatch)
+1 error

@@ -1,0 +1,2 @@
+RecordComponentSafeVarargs.java:9:18: compiler.err.varargs.invalid.trustme.anno: java.lang.SafeVarargs, (compiler.misc.varargs.trustme.on.non.varargs.accessor: x())
+1 error

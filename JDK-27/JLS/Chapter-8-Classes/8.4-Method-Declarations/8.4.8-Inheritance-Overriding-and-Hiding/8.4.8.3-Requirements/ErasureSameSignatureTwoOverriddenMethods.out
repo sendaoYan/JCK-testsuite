@@ -1,0 +1,3 @@
+ErasureSameSignatureTwoOverriddenMethods.java:16:19: compiler.err.name.clash.same.erasure.no.override.1: class, ErasureSameSignatureTwoOverriddenMethods, id, java.lang.String, ErasureC, id, java.lang.Integer, ErasureI
+ErasureSameSignatureTwoOverriddenMethods.java:17:20: compiler.err.name.clash.same.erasure.no.override.1: class, ErasureSameSignatureTwoOverriddenMethods, id, java.lang.Integer, ErasureI, id, java.lang.String, ErasureC
+2 errors

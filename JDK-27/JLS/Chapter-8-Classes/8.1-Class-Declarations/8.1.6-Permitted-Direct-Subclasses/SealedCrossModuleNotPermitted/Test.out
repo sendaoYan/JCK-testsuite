@@ -1,0 +1,2 @@
+T.java:3:8: compiler.err.cant.inherit.from.sealed: a.S
+1 error

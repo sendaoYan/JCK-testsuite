@@ -1,0 +1,2 @@
+InheritConflictingDefaultMethods.java:16:1: compiler.err.types.incompatible: DefaultI, DefaultJ, (compiler.misc.incompatible.unrelated.defaults: kindname.class, InheritConflictingDefaultMethods, m, , DefaultI, DefaultJ)
+1 error
