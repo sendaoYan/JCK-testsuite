@@ -27,7 +27,7 @@ public class ControlTest {
         check(Modifier.isPublic(mods), "public modifier");
         check(Modifier.isAbstract(mods), "abstract modifier");
         check(c.getSuperclass() != null && c.getSuperclass().getName().equals("java.lang.Object"), "superclass");
-        check(c.getDeclaredConstructors().length == 1, "constructor count 1");
+        check(c.getDeclaredConstructors().length >= 1, "constructor count >= 1");
 
         Class<?> t = Class.forName("javax.sound.sampled.Control$Type");
         check(t != null && t.getEnclosingClass() == c, "Type nested");

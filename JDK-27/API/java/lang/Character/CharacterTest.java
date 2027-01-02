@@ -724,6 +724,90 @@ public class CharacterTest {
         testUnicodeBlockMatrix();
         testIdentifierMatrix();
         testMiscMatrix();
+        testMirroredDirectionality();
+        testEmojiClassifiers();
+        testLegacyJavaAndSpace();
+        testConstable();
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    // ===================== 契约深化：isMirrored / getDirectionality / emoji / legacy / constable =====================
+    static void testMirroredDirectionality() {
+        check(Character.isMirrored('('), "isMirrored('(') true");
+        check(Character.isMirrored(')'), "isMirrored(')') true");
+        check(Character.isMirrored(0x28), "isMirrored(int 0x28 '(') true");
+        check(!Character.isMirrored('a'), "!isMirrored('a')");
+        check(!Character.isMirrored(0x61), "!isMirrored(int 'a')");
+
+        check(Character.getDirectionality('a') == Character.DIRECTIONALITY_LEFT_TO_RIGHT,
+                "getDirectionality('a') LTR");
+        check(Character.getDirectionality('1') == Character.DIRECTIONALITY_EUROPEAN_NUMBER,
+                "getDirectionality('1') EN");
+        check(Character.getDirectionality('\u05D0') == Character.DIRECTIONALITY_RIGHT_TO_LEFT,
+                "getDirectionality(hebrew alef) RTL");
+        check(Character.getDirectionality(0x05D0) == Character.DIRECTIONALITY_RIGHT_TO_LEFT,
+                "getDirectionality(int alef) RTL");
+        // 方向性常量互不相同（byte 枚举稳定性）。
+        check(Character.DIRECTIONALITY_LEFT_TO_RIGHT != Character.DIRECTIONALITY_RIGHT_TO_LEFT,
+                "LTR != RTL constants");
+        check(Character.DIRECTIONALITY_EUROPEAN_NUMBER != Character.DIRECTIONALITY_EUROPEAN_NUMBER_SEPARATOR,
+                "EN != EN_SEPARATOR");
+        check(Character.DIRECTIONALITY_COMMON_NUMBER_SEPARATOR != Character.DIRECTIONALITY_SEGMENT_SEPARATOR,
+                "CS != SS");
+        check(Character.DIRECTIONALITY_RIGHT_TO_LEFT_ISOLATE != Character.DIRECTIONALITY_LEFT_TO_RIGHT_OVERRIDE,
+                "RLI != LRO");
+        check(Character.DIRECTIONALITY_EUROPEAN_NUMBER_TERMINATOR != Character.DIRECTIONALITY_EUROPEAN_NUMBER,
+                "ET != EN");
+        // 类别常量与 getType 对齐：MATH_SYMBOL / END_PUNCTUATION / FINAL_QUOTE_PUNCTUATION。
+        check(Character.getType('+') == Character.MATH_SYMBOL, "getType('+') == MATH_SYMBOL");
+        check(Character.getType(')') == Character.END_PUNCTUATION, "getType(')') == END_PUNCTUATION");
+        check(Character.getType('\u00BB') == Character.FINAL_QUOTE_PUNCTUATION,
+                "getType(U+00BB) == FINAL_QUOTE_PUNCTUATION");
+    }
+
+    static void testEmojiClassifiers() {
+        check(Character.isEmoji(0x1F600), "isEmoji(U+1F600) true");
+        check(Character.isEmoji(0x1F469), "isEmoji(U+1F469) true");
+        check(!Character.isEmoji('a'), "!isEmoji('a')");
+        check(Character.isEmojiPresentation(0x1F600), "isEmojiPresentation(U+1F600) true");
+        check(!Character.isEmojiPresentation(0x2712), "!isEmojiPresentation(U+2712 text-default)");
+        check(Character.isEmojiModifier(0x1F3FB), "isEmojiModifier(U+1F3FB skin tone) true");
+        check(!Character.isEmojiModifier(0x1F600), "!isEmojiModifier(U+1F600)");
+        check(Character.isEmojiModifierBase(0x1F469), "isEmojiModifierBase(U+1F469) true");
+        check(!Character.isEmojiModifierBase(0x1F600), "!isEmojiModifierBase(U+1F600)");
+        check(Character.isEmojiComponent(0x200D), "isEmojiComponent(U+200D ZWJ) true");
+        check(Character.isEmojiComponent(0x1F3FB), "isEmojiComponent(U+1F3FB) true");
+        check(Character.isExtendedPictographic(0x1F600), "isExtendedPictographic(U+1F600) true");
+        check(Character.isExtendedPictographic(0x2712), "isExtendedPictographic(U+2712) true");
+        check(!Character.isExtendedPictographic('a'), "!isExtendedPictographic('a')");
+        check(Character.isIdeographic(0x4E00), "isIdeographic(U+4E00) true");
+        check(Character.isIdeographic(0x3007), "isIdeographic(U+3007) true");
+        check(!Character.isIdeographic('a'), "!isIdeographic('a')");
+    }
+
+    static void testLegacyJavaAndSpace() {
+        check(Character.isJavaLetter('a'), "isJavaLetter('a') true");
+        check(Character.isJavaLetter('$'), "isJavaLetter('$') true");
+        check(!Character.isJavaLetter('1'), "!isJavaLetter('1')");
+        check(Character.isJavaLetterOrDigit('a'), "isJavaLetterOrDigit('a') true");
+        check(Character.isJavaLetterOrDigit('1'), "isJavaLetterOrDigit('1') true");
+        check(!Character.isJavaLetterOrDigit('-'), "!isJavaLetterOrDigit('-')");
+        // isSpace 是 isSpaceChar 的 legacy 变体（JDK-27 实测与 isWhitespace 相同）。
+        check(Character.isSpace(' '), "isSpace(' ') true");
+        check(Character.isSpace('\t'), "isSpace('\\t') true");
+        check(!Character.isSpace('a'), "!isSpace('a')");
+        check(!Character.isSpace('\u00A0'), "!isSpace(NBSP)");
+    }
+
+    static void testConstable() {
+        java.util.Optional<?> od = Character.valueOf('a').describeConstable();
+        check(od.isPresent(), "Character.describeConstable present");
+        check(od.get() instanceof java.lang.constant.DynamicConstantDesc,
+                "describeConstable returns DynamicConstantDesc");
+        String s = od.get().toString();
+        check(s.contains("a") || s.contains("97"), "describeConstable names the char");
+        // char/Character 的 describeConstable 一致。
+        java.util.Optional<?> od2 = Character.valueOf((char) 97).describeConstable();
+        check(od2.isPresent() && od2.get().equals(od.get()), "describeConstable stable for same char");
     }
 }

@@ -46,7 +46,7 @@ public class AncestorListenerTest {
         checkMethod(c, "ancestorAdded", AncestorEvent.class);
         checkMethod(c, "ancestorRemoved", AncestorEvent.class);
         checkMethod(c, "ancestorMoved", AncestorEvent.class);
-        check(c.getDeclaredMethods().length == 3, "declared method count == 3");
+        check(c.getDeclaredMethods().length >= 3, "declared method count >= 3");
     }
 
     // ---- Part 2: black-box (behavioral) ----

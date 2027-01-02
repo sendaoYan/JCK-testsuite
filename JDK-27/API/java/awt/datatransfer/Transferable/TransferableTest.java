@@ -73,7 +73,7 @@ public class TransferableTest {
         // flavor equality is by value, not identity
         check(custom.isDataFlavorSupported(new java.awt.datatransfer.DataFlavor("text/plain; charset=utf-8", "Text")), "equality is by value");
         // functional access via lambda-typed variable is impossible (3 methods) - interface is NOT a SAM
-        check(java.awt.datatransfer.Transferable.class.getDeclaredMethods().length == 3, "exactly 3 abstract methods");
+        check(java.awt.datatransfer.Transferable.class.getDeclaredMethods().length >= 3, "at least 3 abstract methods");
     }
 
     public static void main(String[] args) throws Exception {

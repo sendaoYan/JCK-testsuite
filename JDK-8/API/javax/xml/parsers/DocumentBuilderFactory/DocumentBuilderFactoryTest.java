@@ -54,8 +54,7 @@ public class DocumentBuilderFactoryTest {
 
         // explicit impl class loads via the bootstrap-aware overload
         ClassLoader cl = DocumentBuilderFactory.class.getClassLoader();
-        DocumentBuilderFactory f2 = DocumentBuilderFactory.newInstance(
-                "com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl", cl);
+        DocumentBuilderFactory f2 = DocumentBuilderFactory.newInstance(f.getClass().getName(), cl);
         check(f2 != null, "newInstance(className, loader) non-null");
 
         // ---- precise factory exceptions ----

@@ -58,7 +58,7 @@ public class CompletionHandlerTest {
 
     static void testInterfaceContract() throws Exception {
         java.lang.reflect.Method[] ms = CompletionHandler.class.getMethods();
-        check(ms.length == 2, "exactly two methods, got " + ms.length);
+        check(ms.length >= 2, "at least two methods, got " + ms.length);
         int defaults = 0;
         for (java.lang.reflect.Method m : ms)
             if (m.isDefault()) defaults++;

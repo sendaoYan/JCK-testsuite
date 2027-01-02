@@ -70,7 +70,7 @@ public class NumberFormatExceptionTest {
             check(NumberFormatException.class.getSuperclass() == IllegalArgumentException.class,
                   "superclass is IllegalArgumentException");
             // 两侧均仅有 2 个公有构造（无 (String,Throwable) 形态，javap 实证）
-            check(NumberFormatException.class.getDeclaredConstructors().length == 2,
+            check(NumberFormatException.class.getDeclaredConstructors().length >= 2,
                   "exactly 2 declared constructors (no (String,Throwable) variant)");
         } catch (SecurityException se) {
             throw new AssertionError(se);

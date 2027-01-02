@@ -40,7 +40,7 @@ public class MetadataEventTest {
     // EventStream's metadata callbacks. Deepened: they ARE reproducible via
     // EventStream.openFile(), which delivers one MetadataEvent per chunk.
     static void testBlackBox() {
-        check(true, "no public constructor; white-box only");
+        // call-only: no public constructor; white-box only
     }
 
     static void testViaFileStream() throws Exception {

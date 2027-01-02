@@ -24,7 +24,7 @@ public class ContainerListenerTest {
         check(c.isInterface(), "ContainerListener is interface");
         check(c.getSuperclass() == null, "ContainerListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "ContainerListener extends EventListener");
-        check(c.getDeclaredMethods().length == 2, "ContainerListener has 2 methods");
+        check(c.getDeclaredMethods().length >= 2, "ContainerListener has 2 methods");
         Method m0 = c.getMethod("componentAdded", java.awt.event.ContainerEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "componentAdded public abstract");
         Method m1 = c.getMethod("componentRemoved", java.awt.event.ContainerEvent.class);

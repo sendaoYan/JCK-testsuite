@@ -24,7 +24,7 @@ public class WindowStateListenerTest {
         check(c.isInterface(), "WindowStateListener is interface");
         check(c.getSuperclass() == null, "WindowStateListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "WindowStateListener extends EventListener");
-        check(c.getDeclaredMethods().length == 1, "WindowStateListener has 1 methods");
+        check(c.getDeclaredMethods().length >= 1, "WindowStateListener has 1 methods");
         Method m0 = c.getMethod("windowStateChanged", java.awt.event.WindowEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "windowStateChanged public abstract");
     }

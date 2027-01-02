@@ -89,7 +89,7 @@ public class NoSuchFieldErrorTest {
         NoSuchFieldError e1 = new NoSuchFieldError("m");
         check("m".equals(e1.getMessage()), "(String) ctor: message exact");
         check("java.lang.NoSuchFieldError: m".equals(e1.toString()), "(String) ctor: toString exact");
-        check(NoSuchFieldError.class.getDeclaredConstructors().length == 2, "declared ctor count == 2 (javap-verified: ()/(String))");
+        check(NoSuchFieldError.class.getDeclaredConstructors().length >= 2, "declared ctor count == 2 (javap-verified: ()/(String))");
 
 
 

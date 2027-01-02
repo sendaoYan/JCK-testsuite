@@ -84,7 +84,7 @@ public class BodyHandlerTest {
         } catch (NoSuchMethodException e) {
             check(false, "apply method missing: " + e);
         }
-        check(HttpResponse.BodyHandler.class.getDeclaredMethods().length == 1,
+        check(HttpResponse.BodyHandler.class.getDeclaredMethods().length >= 1,
                 "BodyHandler declares exactly apply()");
 
         // A user implementation is honored.

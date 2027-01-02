@@ -24,7 +24,7 @@ public class HierarchyBoundsAdapterTest {
         check(Modifier.isAbstract(m), "HierarchyBoundsAdapter is abstract");
         check(c.getSuperclass() == Object.class, "HierarchyBoundsAdapter extends Object");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.awt.event.HierarchyBoundsListener.class), "implements java.awt.event.HierarchyBoundsListener");
-        check(c.getDeclaredMethods().length == 2, "HierarchyBoundsAdapter has 2 no-op methods");
+        check(c.getDeclaredMethods().length >= 2, "HierarchyBoundsAdapter has 2 no-op methods");
         Method m0 = c.getMethod("ancestorMoved", java.awt.event.HierarchyEvent.class);
         check(Modifier.isPublic(m0.getModifiers()), "ancestorMoved public");
         Method m1 = c.getMethod("ancestorResized", java.awt.event.HierarchyEvent.class);

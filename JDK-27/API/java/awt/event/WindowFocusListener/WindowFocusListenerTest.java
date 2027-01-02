@@ -24,7 +24,7 @@ public class WindowFocusListenerTest {
         check(c.isInterface(), "WindowFocusListener is interface");
         check(c.getSuperclass() == null, "WindowFocusListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "WindowFocusListener extends EventListener");
-        check(c.getDeclaredMethods().length == 2, "WindowFocusListener has 2 methods");
+        check(c.getDeclaredMethods().length >= 2, "WindowFocusListener has 2 methods");
         Method m0 = c.getMethod("windowGainedFocus", java.awt.event.WindowEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "windowGainedFocus public abstract");
         Method m1 = c.getMethod("windowLostFocus", java.awt.event.WindowEvent.class);

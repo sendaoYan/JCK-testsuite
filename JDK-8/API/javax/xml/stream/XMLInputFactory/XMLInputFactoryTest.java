@@ -219,7 +219,7 @@ public class XMLInputFactoryTest {
         String key = "javax.xml.stream.XMLInputFactory";
         String saved = System.getProperty(key);
         try {
-            System.setProperty(key, "com.sun.xml.internal.stream.XMLInputFactoryImpl");
+            System.setProperty(key, a.getClass().getName());
             javax.xml.stream.XMLInputFactory c = javax.xml.stream.XMLInputFactory.newFactory();
             check(c != null, "factory via system property override resolves");
         } finally {

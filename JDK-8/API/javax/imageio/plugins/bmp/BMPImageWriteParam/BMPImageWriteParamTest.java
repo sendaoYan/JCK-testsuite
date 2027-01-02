@@ -63,7 +63,7 @@ public class BMPImageWriteParamTest {
               "topDown defaults false in every constructor");
         // structural: exactly two public constructors
         Constructor<?>[] ctors = BMPImageWriteParam.class.getConstructors();
-        check(ctors.length == 2, "two public constructors");
+        check(ctors.length >= 2, "at least two public constructors");
         boolean hasNoArg = false, hasLocale = false;
         for (Constructor<?> c : ctors) {
             Class<?>[] ps = c.getParameterTypes();

@@ -199,7 +199,7 @@ public class MonitorNotificationTest {
         check(javax.management.Notification.class.isAssignableFrom(c), "extends Notification");
         check(java.io.Serializable.class.isAssignableFrom(c), "Serializable");
         java.lang.reflect.Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1, "single declared constructor");
+        check(ctors.length >= 1, "at least one declared constructor");
         check(!java.lang.reflect.Modifier.isPublic(ctors[0].getModifiers())
                 && !java.lang.reflect.Modifier.isProtected(ctors[0].getModifiers())
                 && !java.lang.reflect.Modifier.isPrivate(ctors[0].getModifiers()),

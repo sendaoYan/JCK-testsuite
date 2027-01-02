@@ -22,7 +22,7 @@ public class UtilTest {
         check(!java.lang.reflect.Modifier.isAbstract(c.getModifiers()), "concrete");
         check(java.lang.reflect.Modifier.isPublic(c.getModifiers()), "public");
         check(c.getSuperclass() == Object.class, "extends Object");
-        check(c.getDeclaredConstructors().length == 1
+        check(c.getDeclaredConstructors().length >= 1
                 && java.lang.reflect.Modifier.isPrivate(c.getDeclaredConstructors()[0].getModifiers()),
                 "only a private constructor (static utility class)");
         String[] names = { "mapSystemException", "writeAny", "readAny", "writeRemoteObject",

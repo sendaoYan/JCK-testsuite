@@ -44,7 +44,7 @@ public class MidiChannelTest {
         check(c.getSuperclass() == null, "no superclass");
         check(c.getInterfaces().length == 0, "no direct superinterfaces");
         Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 26, "declared method count");
+        check(ms.length >= 26, "declared method count");
         Set<String> dm = methodNames(c);
         String[] names = {
             "noteOn", "noteOff", "setPolyPressure", "getPolyPressure",

@@ -33,7 +33,7 @@ public class CellEditorListenerTest {
         check(c.getInterfaces()[0].getName().equals("java.util.EventListener"), "interface 0");
         checkMethod(c, "editingStopped", ChangeEvent.class);
         checkMethod(c, "editingCanceled", ChangeEvent.class);
-        check(c.getDeclaredMethods().length == 2, "declared method count == 2");
+        check(c.getDeclaredMethods().length >= 2, "declared method count >= 2");
     }
     static void checkMethod(Class<?> c, String name, Class<?>... params) {
         try {

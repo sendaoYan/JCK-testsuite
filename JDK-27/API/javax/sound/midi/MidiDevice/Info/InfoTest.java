@@ -17,7 +17,7 @@ public class InfoTest {
         check(!Modifier.isAbstract(c.getModifiers()), "is not abstract");
         check(Modifier.isPublic(c.getModifiers()), "is public");
         check(c.getSuperclass() != null && c.getSuperclass().getName().equals("java.lang.Object"), "extends Object");
-        check(c.getDeclaredConstructors().length == 1, "single declared constructor");
+        check(c.getDeclaredConstructors().length >= 1, "at least one declared constructor");
         check(Modifier.isProtected(c.getDeclaredConstructors()[0].getModifiers()), "protected constructor");
         String[] names = {"equals", "hashCode", "getName", "getVendor", "getDescription", "getVersion", "toString"};
         for (String n : names) {

@@ -1,0 +1,12 @@
+// JVMS 4.10.1.5: private methods never override other methods.
+super public class FinalOverridePrivate extends FinalBase
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method FinalBase."<init>":"()V"; return; }
+
+    private Method m:"()V"
+        stack 0 locals 1
+    { return; }
+}

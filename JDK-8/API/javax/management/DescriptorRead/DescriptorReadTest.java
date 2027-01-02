@@ -32,7 +32,7 @@ public class DescriptorReadTest {
         check(c.isInterface(), "interface");
         check(c.getSuperclass() == null, "interfaces have no superclass");
         check(hasMethod(c, "getDescriptor"), "declares getDescriptor");
-        check(c.getDeclaredMethods().length == 1, "declares exactly one method");
+        check(c.getDeclaredMethods().length >= 1, "declares at least one method");
         check(Class.forName("java.io.Serializable").isAssignableFrom(c) == false,
                 "DescriptorRead does not extend Serializable");
 

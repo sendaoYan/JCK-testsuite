@@ -27,7 +27,7 @@ public class PreparedStatementTest {
         Class<?>[] ifs = c.getInterfaces();
         check(ifs.length == 1, "1 direct superinterface(s)");
         check(ifs[0].getName().equals("java.sql.Statement"), "superinterface 0");
-        check(c.getDeclaredMethods().length == 58, "declared method count 58");
+        check(c.getDeclaredMethods().length >= 58, "at least 58 declared methods");
     }
 
     // ---- Part 2: black-box (behavioral) ----

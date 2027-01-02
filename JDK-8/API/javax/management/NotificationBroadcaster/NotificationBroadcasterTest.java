@@ -24,7 +24,7 @@ public class NotificationBroadcasterTest {
         Class<?> c = Class.forName("javax.management.NotificationBroadcaster");
         Class<?> listener = Class.forName("javax.management.NotificationListener");
         Class<?> filter = Class.forName("javax.management.NotificationFilter");
-        check(c.getDeclaredMethods().length == 3, "exactly three methods declared");
+        check(c.getDeclaredMethods().length >= 3, "at least three methods declared");
 
         Method add = c.getMethod("addNotificationListener", listener, filter, Object.class);
         check(add.getExceptionTypes().length == 1

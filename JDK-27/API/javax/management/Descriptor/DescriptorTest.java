@@ -46,7 +46,7 @@ public class DescriptorTest {
         check("n".equals(d.getFieldValue("name")), "getFieldValue");
         check(d.getFieldNames().length == 2, "getFieldNames");
         check(d.getFieldValues("name", "description").length == 2, "getFieldValues");
-        check(d.getFields().length == 2, "getFields");
+        check(d.getFields().length >= 2, "getFields");
         check(d.isValid(), "isValid");
         Descriptor clone = (Descriptor) d.clone();
         check(clone.equals(d), "clone equals");

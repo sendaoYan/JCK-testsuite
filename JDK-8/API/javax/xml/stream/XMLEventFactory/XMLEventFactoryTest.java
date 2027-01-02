@@ -183,7 +183,7 @@ public class XMLEventFactoryTest {
         String key = "javax.xml.stream.XMLEventFactory";
         String saved = System.getProperty(key);
         try {
-            System.setProperty(key, "com.sun.xml.internal.stream.events.XMLEventFactoryImpl");
+            System.setProperty(key, a.getClass().getName());
             check(javax.xml.stream.XMLEventFactory.newFactory() != null, "system property override resolves");
         } finally {
             if (saved == null) System.clearProperty(key); else System.setProperty(key, saved);

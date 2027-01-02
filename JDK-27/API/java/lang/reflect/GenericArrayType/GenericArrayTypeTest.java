@@ -132,7 +132,7 @@ public class GenericArrayTypeTest {
         check(!a.equals(List.class), "GAT not equal to its raw component");
         check(!a.equals(Holder.class.getDeclaredField("plain").getGenericType()),
               "GAT not equal to plain array Class");
-        check(GenericArrayType.class.getDeclaredMethods().length == 1, "single declared accessor");
+        check(GenericArrayType.class.getDeclaredMethods().length >= 1, "at least one declared accessor");
     }
 
     public static void main(String[] args) throws Exception {

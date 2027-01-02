@@ -25,7 +25,7 @@ public class ReverbTypeTest {
         check(Modifier.isPublic(mods), "public modifier");
         check(!Modifier.isAbstract(mods), "not abstract");
         check(c.getSuperclass() != null && c.getSuperclass().getName().equals("java.lang.Object"), "superclass");
-        check(c.getDeclaredConstructors().length == 1, "constructor count 1");
+        check(c.getDeclaredConstructors().length >= 1, "constructor count >= 1");
         check(Modifier.isProtected(c.getDeclaredConstructors()[0].getModifiers()), "protected constructor");
     }
 

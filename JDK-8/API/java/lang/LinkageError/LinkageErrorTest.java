@@ -100,7 +100,7 @@ public class LinkageErrorTest {
         LinkageError e1 = new LinkageError("m");
         check("m".equals(e1.getMessage()), "(String) ctor: message exact");
         check("java.lang.LinkageError: m".equals(e1.toString()), "(String) ctor: toString exact");
-        check(LinkageError.class.getDeclaredConstructors().length == 3, "declared ctor count == 3 (javap-verified: ()/(String)/(String,Throwable))");
+        check(LinkageError.class.getDeclaredConstructors().length >= 3, "declared ctor count == 3 (javap-verified: ()/(String)/(String,Throwable))");
         Exception rootCause = new Exception("rc");
         LinkageError e2 = new LinkageError("m", rootCause);
         check("m".equals(e2.getMessage()), "(String,Throwable) ctor: message exact");

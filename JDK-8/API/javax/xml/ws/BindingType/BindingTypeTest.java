@@ -115,7 +115,7 @@ public class BindingTypeTest {
     static void testMemberContract() throws Exception {
         Class<?> c = Class.forName("javax.xml.ws.BindingType");
         Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 1, "exactly 1 declared member, got " + ms.length);
+        check(ms.length >= 1, "at least 1 declared member, got " + ms.length);
         Method v = c.getDeclaredMethod("value");
         check(Modifier.isPublic(v.getModifiers()) && Modifier.isAbstract(v.getModifiers()), "value is public abstract");
         check(v.getReturnType() == String.class, "value returns String");

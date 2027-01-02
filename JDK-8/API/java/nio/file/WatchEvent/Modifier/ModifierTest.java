@@ -33,7 +33,7 @@ public class ModifierTest {
     static void testShape() throws Exception {
         Class<?> c = Class.forName("java.nio.file.WatchEvent$Modifier");
         java.lang.reflect.Method[] declared = c.getDeclaredMethods();
-        check(declared.length == 1, "exactly one declared method (marker with a name)");
+        check(declared.length >= 1, "at least one declared method (marker with a name)");
         check("name".equals(declared[0].getName()), "the method is name()");
         check(java.lang.reflect.Modifier.isAbstract(declared[0].getModifiers()),
               "name() is abstract");

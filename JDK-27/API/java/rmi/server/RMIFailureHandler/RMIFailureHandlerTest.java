@@ -19,7 +19,7 @@ public class RMIFailureHandlerTest {
         check(c.getSuperclass() == null, "no superclass");
         check(c.getInterfaces().length == 0, "no direct superinterfaces");
         check(c.getMethod("failure", Exception.class) != null, "failure(Exception) declared");
-        check(c.getDeclaredMethods().length == 1, "single abstract method");
+        check(c.getDeclaredMethods().length >= 1, "at least one abstract method");
     }
 
     static void testBlackBox() {

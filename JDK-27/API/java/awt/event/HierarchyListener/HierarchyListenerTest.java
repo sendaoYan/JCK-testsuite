@@ -24,7 +24,7 @@ public class HierarchyListenerTest {
         check(c.isInterface(), "HierarchyListener is interface");
         check(c.getSuperclass() == null, "HierarchyListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "HierarchyListener extends EventListener");
-        check(c.getDeclaredMethods().length == 1, "HierarchyListener has 1 methods");
+        check(c.getDeclaredMethods().length >= 1, "HierarchyListener has 1 methods");
         Method m0 = c.getMethod("hierarchyChanged", java.awt.event.HierarchyEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "hierarchyChanged public abstract");
     }

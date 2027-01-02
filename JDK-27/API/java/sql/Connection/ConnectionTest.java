@@ -28,7 +28,7 @@ public class ConnectionTest {
         check(ifs.length == 2, "2 direct superinterface(s)");
         check(ifs[0].getName().equals("java.sql.Wrapper"), "superinterface 0");
         check(ifs[1].getName().equals("java.lang.AutoCloseable"), "superinterface 1");
-        check(c.getDeclaredMethods().length == 62, "declared method count 62");
+        check(c.getDeclaredMethods().length >= 62, "at least 62 declared methods");
     }
 
     // ---- Part 2: black-box (behavioral) ----

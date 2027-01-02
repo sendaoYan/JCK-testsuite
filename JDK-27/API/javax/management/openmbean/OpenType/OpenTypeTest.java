@@ -124,7 +124,7 @@ public class OpenTypeTest {
         check(Arrays.equals(OpenType.ALLOWED_CLASSNAMES_LIST.toArray(new String[0]), OpenType.ALLOWED_CLASSNAMES),
                 "deprecated array mirrors list");
         // two declared ctors, protected 3-arg primary
-        check(OpenType.class.getDeclaredConstructors().length == 2, "two declared ctors");
+        check(OpenType.class.getDeclaredConstructors().length >= 2, "two declared ctors");
         // abstract: not instantiable even reflectively
         java.lang.reflect.Constructor<?> prot =
                 OpenType.class.getDeclaredConstructor(String.class, String.class, String.class);

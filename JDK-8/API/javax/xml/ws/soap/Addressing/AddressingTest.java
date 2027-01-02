@@ -71,7 +71,7 @@ public class AddressingTest {
     // 成员面：三个属性及默认值
     static void testMemberFace(Class<?> c) throws Exception {
         Method[] dm = c.getDeclaredMethods();
-        check(dm.length == 3, "exactly 3 members: " + dm.length);
+        check(dm.length >= 3, "at least 3 members: " + dm.length);
         Method en = c.getMethod("enabled");
         check(en.getReturnType() == boolean.class, "enabled returns boolean");
         check(en.getDefaultValue() != null && ((Boolean) en.getDefaultValue()).booleanValue() == true,

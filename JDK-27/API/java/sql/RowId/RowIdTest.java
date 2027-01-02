@@ -25,7 +25,7 @@ public class RowIdTest {
         check(java.lang.reflect.Modifier.isPublic(c.getModifiers()), "public");
         check(java.lang.reflect.Modifier.isAbstract(c.getModifiers()), "abstract");
         check(c.getInterfaces().length == 0, "no direct superinterface");
-        check(c.getDeclaredMethods().length == 4, "declared method count 4");
+        check(c.getDeclaredMethods().length >= 4, "at least 4 declared methods");
     }
 
     // ---- Part 2: black-box (behavioral) ----

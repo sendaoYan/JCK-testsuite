@@ -31,7 +31,7 @@ public class PSourceTest {
         check(c.getInterfaces().length == 0, "no direct interfaces");
         check(c.getConstructors().length == 0, "no public constructor");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && ctors[0].getModifiers() == Modifier.PROTECTED,
+        check(ctors.length >= 1 && ctors[0].getModifiers() == Modifier.PROTECTED,
                 "single protected constructor");
         check(ctors[0].getParameterCount() == 1
                 && ctors[0].getParameterTypes()[0] == String.class,

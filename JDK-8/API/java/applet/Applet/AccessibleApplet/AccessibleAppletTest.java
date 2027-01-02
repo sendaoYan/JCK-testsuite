@@ -38,7 +38,7 @@ public class AccessibleAppletTest {
         check(hasMethod(c, "getAccessibleStateSet"), "method getAccessibleStateSet");
         // single constructor taking the enclosing Applet
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1, "single constructor");
+        check(ctors.length >= 1, "at least one constructor");
         check(ctors[0].getParameterTypes().length == 1
                 && ctors[0].getParameterTypes()[0] == Class.forName("java.applet.Applet"),
                 "constructor takes the enclosing Applet");

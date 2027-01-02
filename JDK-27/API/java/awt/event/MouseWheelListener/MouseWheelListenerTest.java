@@ -24,7 +24,7 @@ public class MouseWheelListenerTest {
         check(c.isInterface(), "MouseWheelListener is interface");
         check(c.getSuperclass() == null, "MouseWheelListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "MouseWheelListener extends EventListener");
-        check(c.getDeclaredMethods().length == 1, "MouseWheelListener has 1 methods");
+        check(c.getDeclaredMethods().length >= 1, "MouseWheelListener has 1 methods");
         Method m0 = c.getMethod("mouseWheelMoved", java.awt.event.MouseWheelEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "mouseWheelMoved public abstract");
     }

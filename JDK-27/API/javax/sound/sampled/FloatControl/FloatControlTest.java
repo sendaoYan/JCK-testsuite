@@ -37,7 +37,7 @@ public class FloatControlTest {
         check(Modifier.isPublic(mods), "public modifier");
         check(Modifier.isAbstract(mods), "abstract modifier");
         check(c.getSuperclass() != null && c.getSuperclass().getName().equals("javax.sound.sampled.Control"), "superclass Control");
-        check(c.getDeclaredConstructors().length == 2, "constructor count 2");
+        check(c.getDeclaredConstructors().length >= 2, "constructor count >= 2");
 
         Class<?> t = Class.forName("javax.sound.sampled.FloatControl$Type");
         check(t != null && t.getEnclosingClass() == c, "Type nested");

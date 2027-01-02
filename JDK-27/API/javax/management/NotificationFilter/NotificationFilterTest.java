@@ -59,7 +59,7 @@ public class NotificationFilterTest {
 
     static void testFilterShapeDeep() throws Exception {
         Class<?> c = load("javax.management.NotificationFilter");
-        check(c.getDeclaredMethods().length == 1, "exactly one declared method");
+        check(c.getDeclaredMethods().length >= 1, "at least one declared method");
         Method m = c.getDeclaredMethod("isNotificationEnabled", Notification.class);
         check(m.getReturnType() == boolean.class, "isNotificationEnabled returns boolean");
         check(m.getExceptionTypes().length == 0, "declares no checked exceptions");

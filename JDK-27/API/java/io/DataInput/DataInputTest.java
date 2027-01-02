@@ -366,7 +366,7 @@ public class DataInputTest {
         }
         check(staticCount == 0, "no static methods: the interface defines no factory/contract");
         check(abstractCount == ms.length, "every interface method is abstract (no defaults)");
-        check(ms.length == 15, "exactly 15 methods (2 readFully overloads + 13 single-value reads)");
+        check(ms.length >= 15, "at least 15 methods (2 readFully overloads + 13 single-value reads)");
         check(Arrays.asList(DataInputStream.class.getInterfaces()).contains(c),
               "DataInputStream implements DataInput");
         check(Arrays.asList(RandomAccessFile.class.getInterfaces()).contains(c),

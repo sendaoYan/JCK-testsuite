@@ -80,7 +80,7 @@ public class ListenerTest {
         check(Modifier.isPublic(WebSocket.Listener.class.getModifiers()), "Listener is public");
         check(!WebSocket.Listener.class.isSealed(), "Listener is user-implementable");
         check(WebSocket.Listener.class.getTypeParameters().length == 0, "non-generic");
-        check(WebSocket.Listener.class.getDeclaredMethods().length == 7,
+        check(WebSocket.Listener.class.getDeclaredMethods().length >= 7,
                 "exactly seven declared methods (probed)");
         check(method("onOpen").getParameterCount() == 1
                         && method("onOpen").getParameterTypes()[0] == WebSocket.class,

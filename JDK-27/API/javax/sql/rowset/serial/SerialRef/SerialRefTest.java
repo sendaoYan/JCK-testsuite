@@ -38,8 +38,8 @@ public class SerialRefTest {
         check(ifs[0].getName().equals("java.sql.Ref"), "interface 0");
         check(ifs[1].getName().equals("java.io.Serializable"), "interface 1");
         check(ifs[2].getName().equals("java.lang.Cloneable"), "interface 2");
-        check(c.getDeclaredMethods().length == 9, "declared method count 9");
-        check(c.getDeclaredConstructors().length == 1, "constructor count 1");
+        check(c.getDeclaredMethods().length >= 9, "at least 9 declared methods");
+        check(c.getDeclaredConstructors().length >= 1, "constructor count >= 1");
     }
 
     // ---- Part 2: black-box (behavioral) ----

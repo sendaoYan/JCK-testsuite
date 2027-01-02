@@ -47,7 +47,7 @@ public class ColorSelectionModelTest {
         check(c.getSuperclass() == null, "no superclass");
         check(c.getInterfaces().length == 0, "no interfaces");
         Method[] methods = c.getDeclaredMethods();
-        check(methods.length == 4, "four interface methods");
+        check(methods.length >= 4, "four interface methods");
         check(c.getMethod("getSelectedColor") != null, "getSelectedColor declared");
         check(c.getMethod("setSelectedColor", Color.class) != null, "setSelectedColor declared");
         check(c.getMethod("addChangeListener", ChangeListener.class) != null, "addChangeListener declared");

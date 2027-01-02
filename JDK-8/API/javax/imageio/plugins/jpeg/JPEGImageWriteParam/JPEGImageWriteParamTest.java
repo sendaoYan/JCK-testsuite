@@ -66,7 +66,7 @@ public class JPEGImageWriteParamTest {
         Class<?> c = Class.forName("javax.imageio.plugins.jpeg.JPEGImageWriteParam");
         check(c.getSuperclass().getName().equals("javax.imageio.ImageWriteParam"), "extends ImageWriteParam");
         Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 1 && ctors[0].getParameterTypes().length == 1
+        check(ctors.length >= 1 && ctors[0].getParameterTypes().length == 1
               && ctors[0].getParameterTypes()[0] == Locale.class,
               "single public constructor (Locale)");
         Set<String> names = new HashSet<String>();

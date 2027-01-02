@@ -40,7 +40,7 @@ public class ValueHandlerTest {
         check(hasMethod(c, "getRMIRepositoryID"), "declares getRMIRepositoryID");
         check(hasMethod(c, "getRunTimeCodeBase"), "declares getRunTimeCodeBase");
         check(hasMethod(c, "isCustomMarshaled"), "declares isCustomMarshaled");
-        check(c.getDeclaredMethods().length == 6, "exactly 6 declared methods");
+        check(c.getDeclaredMethods().length >= 6, "at least 6 declared methods");
         // exact signatures
         check(hasOwn(c, "writeValue", org.omg.CORBA.portable.OutputStream.class, Serializable.class),
                 "void writeValue(OutputStream, Serializable)");

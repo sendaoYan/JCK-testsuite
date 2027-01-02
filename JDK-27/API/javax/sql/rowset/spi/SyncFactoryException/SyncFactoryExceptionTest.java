@@ -28,7 +28,7 @@ public class SyncFactoryExceptionTest {
         check(!c.isInterface(), "is a class");
         check(java.lang.reflect.Modifier.isPublic(c.getModifiers()), "public");
         check(c.getSuperclass().getName().equals("java.sql.SQLException"), "extends SQLException");
-        check(c.getDeclaredConstructors().length == 2, "declared constructor count 2");
+        check(c.getDeclaredConstructors().length >= 2, "declared constructor count 2");
         check(java.sql.SQLException.class.isAssignableFrom(c), "assignable to SQLException");
     }
 

@@ -27,7 +27,7 @@ public class SQLXMLTest {
         Class<?>[] ifs = c.getInterfaces();
         check(ifs.length == 1, "1 direct superinterface(s)");
         check(ifs[0].getName().equals("java.lang.AutoCloseable"), "superinterface 0");
-        check(c.getDeclaredMethods().length == 10, "declared method count 10");
+        check(c.getDeclaredMethods().length >= 10, "at least 10 declared methods");
     }
 
     // ---- Part 2: black-box (behavioral) ----

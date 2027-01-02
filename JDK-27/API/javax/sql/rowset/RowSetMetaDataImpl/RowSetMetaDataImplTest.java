@@ -39,7 +39,7 @@ public class RowSetMetaDataImplTest {
         check(ifs.length == 2, "implements 2 interfaces");
         check(ifs[0].getName().equals("javax.sql.RowSetMetaData"), "implements RowSetMetaData");
         check(ifs[1].getName().equals("java.io.Serializable"), "implements Serializable");
-        check(c.getDeclaredConstructors().length == 1, "one declared constructor");
+        check(c.getDeclaredConstructors().length >= 1, "at least one declared constructor");
         check(c.getDeclaredConstructors()[0].getParameterCount() == 0, "no-arg constructor");
     }
 

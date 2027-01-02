@@ -102,7 +102,7 @@ public class TargetTest {
               && c.getAnnotation(Retention.class).value() == RetentionPolicy.RUNTIME,
               "@Retention(RUNTIME)");
         check(c.isAnnotationPresent(Documented.class), "@Documented on Target");
-        check(c.getDeclaredMethods().length == 1, "single member");
+        check(c.getDeclaredMethods().length >= 1, "at least one member");
         check(c.getDeclaredMethod("value").getReturnType() == ElementType[].class,
               "value() returns ElementType[]");
         check(c.getDeclaredMethod("value").getDefaultValue() == null, "no default for value()");

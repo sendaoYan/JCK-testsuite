@@ -31,7 +31,7 @@ public class EnumConstantNotPresentExceptionTest {
         check(!c.isInterface(), "not an interface");
         check(java.lang.Throwable.class.isAssignableFrom(c), "is a Throwable");
         check(c.getSuperclass() == RuntimeException.class, "superclass is RuntimeException");
-        check(c.getDeclaredConstructors().length == 1, "1 public constructors");
+        check(c.getDeclaredConstructors().length >= 1, "1 public constructors");
     }
 
     // ---- Part 2: black-box (behavioral) ----

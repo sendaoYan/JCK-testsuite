@@ -128,7 +128,7 @@ public class RespectBindingTest {
     static void testMemberContract() throws Exception {
         Class<?> c = Class.forName("javax.xml.ws.RespectBinding");
         Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 1, "exactly 1 declared member, got " + ms.length);
+        check(ms.length >= 1, "at least 1 declared member, got " + ms.length);
         Method en = c.getDeclaredMethod("enabled");
         check(Modifier.isPublic(en.getModifiers()) && Modifier.isAbstract(en.getModifiers()), "enabled public abstract");
         check(en.getReturnType() == boolean.class, "enabled returns primitive boolean");

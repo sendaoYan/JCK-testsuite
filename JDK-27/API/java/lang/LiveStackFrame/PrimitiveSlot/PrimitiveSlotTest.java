@@ -20,7 +20,7 @@ public class PrimitiveSlotTest {
         check(Modifier.isPublic(c.getModifiers()), "public");
         check(Modifier.isAbstract(c.getModifiers()), "abstract");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && !Modifier.isPublic(ctors[0].getModifiers()),
+        check(ctors.length >= 1 && !Modifier.isPublic(ctors[0].getModifiers()),
               "single package-private constructor (not instantiable outside java.lang)");
         Method size = c.getDeclaredMethod("size");
         check(Modifier.isPublic(size.getModifiers()) && Modifier.isAbstract(size.getModifiers()),

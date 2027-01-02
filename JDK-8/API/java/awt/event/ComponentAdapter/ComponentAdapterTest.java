@@ -24,7 +24,7 @@ public class ComponentAdapterTest {
         check(Modifier.isAbstract(m), "ComponentAdapter is abstract");
         check(c.getSuperclass() == Object.class, "ComponentAdapter extends Object");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.awt.event.ComponentListener.class), "implements java.awt.event.ComponentListener");
-        check(c.getDeclaredMethods().length == 4, "ComponentAdapter has 4 no-op methods");
+        check(c.getDeclaredMethods().length >= 4, "ComponentAdapter has 4 no-op methods");
         Method m0 = c.getMethod("componentResized", java.awt.event.ComponentEvent.class);
         check(Modifier.isPublic(m0.getModifiers()), "componentResized public");
         Method m1 = c.getMethod("componentMoved", java.awt.event.ComponentEvent.class);

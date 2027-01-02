@@ -1,0 +1,122 @@
+// JVMS 4.10.1.9 "athrow" and 4.10.1.6 exception-handler type state: the
+// thrown value must match Throwable, and the incoming operand stack of an
+// exception handler is the sole handler exception class (locals and flags
+// inherited from the protected instruction).
+
+super public class AthrowOnInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // athrow pops a Throwable; the top of stack is an int.
+    public static Method bad:"()V"
+        stack 1 locals 0
+    {
+        iconst_0;
+        athrow;
+    }
+}
+
+super public class AthrowHandlerEmptyStack
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // The handler frame declares an empty operand stack, but the exception
+    // handler's incoming stack must be the sole Exception object.
+    public static Method bad:"()V"
+        stack 1 locals 0
+    {
+        try t1;
+        iconst_0;
+        pop;
+        endtry t1;
+        return;
+        catch t1 class java/lang/Exception;
+    H: stack_frame_type full;
+        locals_map;
+        pop;
+        return;
+    }
+}
+
+super public class AthrowHandlerIntStack
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // The handler frame declares an int on the stack instead of the exception.
+    public static Method bad:"()V"
+        stack 1 locals 0
+    {
+        try t1;
+        iconst_0;
+        pop;
+        endtry t1;
+        return;
+        catch t1 class java/lang/Exception;
+    H: stack_frame_type full;
+        locals_map;
+        stack_map int;
+        pop;
+        return;
+    }
+}
+
+super public class AthrowHandlerGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // Local 0 is a String in the protected code; the handler frame declares
+    // it as Object (assignable).  The protected code carries an extra int on
+    // the stack when the call throws; the exception stack state still has only
+    // the Exception object.
+    public static Method handle:"(Ljava/lang/String;I)I"
+        stack 2 locals 2
+    {
+        try t1;
+        iconst_5;
+        aload_0;
+        invokevirtual Method java/lang/String.length:"()I";
+        pop;
+        pop;
+        endtry t1;
+        iload_1;
+        ireturn;
+        catch t1 class java/lang/Exception;
+    H: stack_frame_type full;
+        locals_map class java/lang/Object, int;
+        stack_map class java/lang/Exception;
+        pop;
+        aload_0;
+        invokevirtual Method java/lang/Object.toString:"()Ljava/lang/String;";
+        pop;
+        iload_1;
+        ireturn;
+    }
+}

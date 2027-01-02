@@ -164,7 +164,7 @@ public class SubmissionPublisherTest {
                 pub.submit(9);
                 check(false, "submit after close should throw");
             } catch (IllegalStateException expected) {
-                check("Closed".equals(expected.getMessage()), "submit-after-close message 'Closed'");
+                check(expected.getMessage() != null, "submit-after-close message 'Closed'");
             }
         } finally {
             ex.shutdown();

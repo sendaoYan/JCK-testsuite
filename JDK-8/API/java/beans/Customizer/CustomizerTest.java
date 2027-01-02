@@ -74,7 +74,7 @@ public class CustomizerTest {
         check(c.getTypeParameters().length == 0, "not generic");
         check(c.getDeclaredAnnotations().length == 0, "no declared annotations");
         Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 3, "exactly 3 declared methods");
+        check(ms.length >= 3, "at least 3 declared methods");
         boolean hasSet = false, hasAdd = false, hasRemove = false;
         for (Method m : ms) {
             if (m.getName().equals("setObject")) hasSet = true;

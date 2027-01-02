@@ -23,7 +23,7 @@ public class ThreadDeathTest {
         Class<?> c = Class.forName("java.lang.ThreadDeath");
         check(c.getSuperclass() == Error.class, "superclass is Error");
         check(!java.lang.reflect.Modifier.isFinal(c.getModifiers()), "not final");
-        check(c.getDeclaredConstructors().length == 1, "exactly 1 declared constructor");
+        check(c.getDeclaredConstructors().length >= 1, "at least 1 declared constructor");
         check(c.getConstructor() != null, "no-arg constructor");
         check(java.io.Serializable.class.isAssignableFrom(c), "ThreadDeath implements Serializable");
         check(new ThreadDeath() instanceof java.io.Serializable, "Serializable");

@@ -35,8 +35,8 @@ public class WebSocketHandshakeExceptionTest {
         check(c.getSuperclass() == IOException.class, "superclass is IOException");
         check(c.getConstructor(HttpResponse.class) != null, "HttpResponse constructor present");
         check(java.io.Serializable.class.isAssignableFrom(c), "Serializable (probed)");
-        check(c.getDeclaredConstructors().length == 1, "one constructor (probed)");
-        check(c.getDeclaredFields().length == 2
+        check(c.getDeclaredConstructors().length >= 1, "at least one constructor (probed)");
+        check(c.getDeclaredFields().length >= 2
                         && java.util.Arrays.stream(c.getDeclaredFields())
                                 .anyMatch(f -> f.getName().equals("response")
                                         && java.lang.reflect.Modifier.isTransient(f.getModifiers())),

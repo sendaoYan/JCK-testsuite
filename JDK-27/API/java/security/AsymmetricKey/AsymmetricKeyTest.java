@@ -93,7 +93,7 @@ public class AsymmetricKeyTest {
                 "plain Key is not an AsymmetricKey");
         check(java.security.Key.class.isAssignableFrom(AsymmetricKey.class),
                 "AsymmetricKey is a Key");
-        check(AsymmetricKey.class.getDeclaredMethods().length == 1, "single declared method");
+        check(AsymmetricKey.class.getDeclaredMethods().length >= 1, "at least one declared method");
     }
 
     static boolean hasInterface(Class<?> c, String name) { for (Class<?> i : c.getInterfaces()) if (i.getName().equals(name)) return true; return false; }

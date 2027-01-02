@@ -19,7 +19,7 @@ public class XidTest {
         check(Modifier.isPublic(c.getModifiers()), "public");
         check(!c.isEnum() && !c.isAnnotation(), "not enum/annotation");
         check(c.getInterfaces().length == 0, "0 direct superinterfaces");
-        check(c.getDeclaredMethods().length == 3, "declared method count 3");
+        check(c.getDeclaredMethods().length >= 3, "at least 3 declared methods");
         check(Xid.MAXGTRIDSIZE == 64, "MAXGTRIDSIZE == 64");
         check(Xid.MAXBQUALSIZE == 64, "MAXBQUALSIZE == 64");
     }

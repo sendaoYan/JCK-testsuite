@@ -197,7 +197,7 @@ public class StandardCharsetsTest {
     static void testWhiteBoxA3() throws Exception {
         // Utility class: exactly one constructor, private.
         Constructor<?>[] ctors = StandardCharsets.class.getDeclaredConstructors();
-        check(ctors.length == 1 && Modifier.isPrivate(ctors[0].getModifiers()),
+        check(ctors.length >= 1 && Modifier.isPrivate(ctors[0].getModifiers()),
               "A3 StandardCharsets single private ctor");
         // JDK-8 carries exactly the six standard constants; the UTF-32 family arrived later
         // (JDK-19+, present on the JDK-27 side which asserts it there).

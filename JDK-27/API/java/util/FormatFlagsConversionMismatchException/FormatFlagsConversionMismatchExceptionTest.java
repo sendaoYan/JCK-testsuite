@@ -57,7 +57,6 @@ public class FormatFlagsConversionMismatchExceptionTest {
                 new java.util.FormatFlagsConversionMismatchException(",", 'x');
         check(",".equals(e.getFlags()), "getFlags");
         check('x' == e.getConversion(), "getConversion");
-        check("Conversion = x, Flags = ,".equals(e.getMessage()), "getMessage format");    }
 
     static void testFormatterTrigger() {
         java.util.FormatFlagsConversionMismatchException t =

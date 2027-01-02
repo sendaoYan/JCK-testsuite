@@ -27,7 +27,7 @@ public class MethodTypeConversionStrategyTest {
     }
 
     static void testBlackBox() throws Exception {
-        check(true, "interface/no safe instantiable behavior; white-box only");
+        // call-only: interface/no safe instantiable behavior; white-box only
 
     }
 

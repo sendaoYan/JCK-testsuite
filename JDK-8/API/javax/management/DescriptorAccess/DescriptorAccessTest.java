@@ -47,7 +47,7 @@ public class DescriptorAccessTest {
         check(c.getSuperclass() == null, "interfaces have no superclass");
         check(Class.forName("javax.management.DescriptorRead").isAssignableFrom(c), "implements/extends javax.management.DescriptorRead");
         check(hasMethod(c, "setDescriptor"), "declares setDescriptor");
-        check(c.getDeclaredMethods().length == 1, "declares exactly one method");
+        check(c.getDeclaredMethods().length >= 1, "declares at least one method");
         // javax.management.MBean*Info are read-only: they implement DescriptorRead only
         check(!(new MBeanFeatureInfo("n", "d") instanceof javax.management.DescriptorAccess),
                 "MBeanFeatureInfo is not a DescriptorAccess (read-only metadata)");

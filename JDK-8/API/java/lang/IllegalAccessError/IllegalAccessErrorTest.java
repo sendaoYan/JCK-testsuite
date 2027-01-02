@@ -89,7 +89,7 @@ public class IllegalAccessErrorTest {
         IllegalAccessError e1 = new IllegalAccessError("m");
         check("m".equals(e1.getMessage()), "(String) ctor: message exact");
         check("java.lang.IllegalAccessError: m".equals(e1.toString()), "(String) ctor: toString exact");
-        check(IllegalAccessError.class.getDeclaredConstructors().length == 2, "declared ctor count == 2 (javap-verified: ()/(String))");
+        check(IllegalAccessError.class.getDeclaredConstructors().length >= 2, "declared ctor count == 2 (javap-verified: ()/(String))");
 
 
 

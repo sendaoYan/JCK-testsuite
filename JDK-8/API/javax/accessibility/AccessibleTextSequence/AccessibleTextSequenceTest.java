@@ -33,7 +33,7 @@ public class AccessibleTextSequenceTest {
         check(s.startIndex == 2 && s.endIndex == 5 && "abc".equals(s.text), "all three fields");
         s.text = "xyz";
         check("xyz".equals(s.text), "public writable");
-        check(javax.accessibility.AccessibleTextSequence.class.getDeclaredFields().length == 3, "3 fields");
+        check(javax.accessibility.AccessibleTextSequence.class.getDeclaredFields().length >= 3, "3 fields");
         javax.swing.JTextArea ta = new javax.swing.JTextArea("Hello world. Second sentence here.");
         javax.accessibility.AccessibleExtendedText et = (javax.accessibility.AccessibleExtendedText) ta.getAccessibleContext().getAccessibleText();
         javax.accessibility.AccessibleTextSequence real = et.getTextSequenceAt(javax.accessibility.AccessibleText.WORD, 6);

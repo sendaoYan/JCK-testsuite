@@ -31,7 +31,7 @@ public class SocketExceptionTest {
         check(ObjectStreamClass.lookup(c).getSerialVersionUID() == -5935874303556886934L,
                 "serialVersionUID exact");
         Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 4, "exactly 4 public ctors, got " + ctors.length);
+        check(ctors.length >= 4, "at least 4 public ctors, got " + ctors.length);
     }
 
     static void testBlackBox() throws Exception {

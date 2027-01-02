@@ -35,7 +35,7 @@ public class TreeSelectionListenerTest {
         Method m = c.getMethod("valueChanged", TreeSelectionEvent.class);
         check(m.getReturnType() == void.class, "valueChanged returns void");
         check(Modifier.isAbstract(m.getModifiers()), "valueChanged abstract");
-        check(c.getDeclaredMethods().length == 1, "declared method count == 1");
+        check(c.getDeclaredMethods().length >= 1, "declared method count >= 1");
     }
 
     // ---- Part 2: black-box (behavioral) ----

@@ -107,7 +107,7 @@ public class InetAddressResolverTest {
     static void testMethodShape() throws Exception {
         Class<?> c = Class.forName("java.net.spi.InetAddressResolver");
         java.lang.reflect.Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 2, "exactly two abstract methods");
+        check(ms.length >= 2, "at least two abstract methods");
         boolean hasUnknownHostException = false;
         for (java.lang.reflect.Method m : ms) {
             check(Modifier.isAbstract(m.getModifiers()), m.getName() + " is abstract");

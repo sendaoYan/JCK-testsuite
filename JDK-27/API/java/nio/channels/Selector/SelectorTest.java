@@ -371,7 +371,11 @@ public class SelectorTest {
                 reader.setDaemon(true);
                 reader.start();
                 started.await();
-                Thread.sleep(300); // settle: give the daemon time to enter the blocking select
+                // bounded poll: give the thread time to actually park in the blocking call (up to 2s)
+                long settleDeadline = System.currentTimeMillis() + 2000;
+                while (reader.isAlive() && System.currentTimeMillis() < settleDeadline) {
+                    Thread.sleep(10);
+                }
                 sel.close();
                 reader.join(10_000);
                 woke = got[0] == 0; // close() wakes a blocked select, which returns 0

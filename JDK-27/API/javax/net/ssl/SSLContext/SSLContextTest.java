@@ -120,10 +120,89 @@ public class SSLContextTest {
         for (String p : dp.getProtocols()) check(sup.contains(p), "default protocol " + p + " is supported");
         check(sp.getCipherSuites() != null && sp.getCipherSuites().length > 0, "supported cipher suites non-empty");
     }
+    // ===================== 契约深化：ALPN 协商 + 负向信任拒绝 =====================
+    static void testAlpnHandshake() throws Exception {
+        SSLContext serverCtx = newContext(); // server key + trusts its own cert
+        SSLContext clientCtx = SSLContext.getInstance("TLS");
+        KeyStore ks = keyStore();
+        KeyStore ts = KeyStore.getInstance("PKCS12"); ts.load(null, null);
+        ts.setCertificateEntry("server", ks.getCertificate("server"));
+        TrustManagerFactory tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+        tmf.init(ts);
+        clientCtx.init(null, tmf.getTrustManagers(), null);
+
+        SSLServerSocket ss = (SSLServerSocket) serverCtx.getServerSocketFactory()
+                .createServerSocket(0);
+        SSLParameters sp = ss.getSSLParameters();
+        sp.setApplicationProtocols(new String[]{"h2", "http/1.1"});
+        ss.setSSLParameters(sp);
+
+        final Throwable[] serverErr = new Throwable[1];
+        final String[] serverAlpn = new String[1];
+        Thread server = new Thread(() -> {
+            try (SSLSocket s = (SSLSocket) ss.accept()) {
+                s.startHandshake();
+                serverAlpn[0] = s.getApplicationProtocol();
+            } catch (Throwable t) { serverErr[0] = t; }
+        });
+        server.setDaemon(true);
+        server.start();
+        try {
+            SSLSocket cs = (SSLSocket) clientCtx.getSocketFactory()
+                    .createSocket("localhost", ss.getLocalPort());
+            SSLParameters cp = cs.getSSLParameters();
+            cp.setApplicationProtocols(new String[]{"http/1.1"});
+            cs.setSSLParameters(cp);
+            cs.startHandshake();
+            String clientAlpn = cs.getApplicationProtocol();
+            server.join(10_000);
+            check(serverErr[0] == null, "server handshake completed without error");
+            check("http/1.1".equals(clientAlpn), "client negotiated ALPN http/1.1: " + clientAlpn);
+            check("http/1.1".equals(serverAlpn[0]), "server negotiated ALPN http/1.1: " + serverAlpn[0]);
+            cs.close();
+        } finally {
+            ss.close();
+        }
+    }
+
+    static void testNegativeTrust() throws Exception {
+        SSLContext serverCtx = newContext();
+        SSLContext defaultClient = SSLContext.getInstance("TLS");
+        defaultClient.init(null, null, null); // default cacerts do not trust the self-signed cert
+
+        SSLServerSocket ss = (SSLServerSocket) serverCtx.getServerSocketFactory().createServerSocket(0);
+        final Throwable[] serverErr = new Throwable[1];
+        Thread server = new Thread(() -> {
+            try (SSLSocket s = (SSLSocket) ss.accept()) {
+                s.startHandshake();
+            } catch (Throwable t) { serverErr[0] = t; }
+        });
+        server.setDaemon(true);
+        server.start();
+        try {
+            SSLSocket cs = (SSLSocket) defaultClient.getSocketFactory()
+                    .createSocket("localhost", ss.getLocalPort());
+            boolean failed = false;
+            try {
+                cs.startHandshake();
+            } catch (SSLHandshakeException e) {
+                failed = true;
+            }
+            check(failed, "untrusted server cert -> SSLHandshakeException");
+            cs.close();
+            server.join(10_000);
+            check(serverErr[0] != null, "server side also observed the failed handshake");
+        } finally {
+            ss.close();
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         testWhiteBox();
         testBlackBox();
         testContract();
+        testAlpnHandshake();
+        testNegativeTrust();
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

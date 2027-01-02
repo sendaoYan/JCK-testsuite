@@ -91,7 +91,13 @@ record Rec(int x) {}
 @Deprecated class Old {}
 @interface Marker { String value(); }
 @Marker("unchecked") class W {}
-enum Color { RED, GREEN }
+enum Color { RED, GREEN { public String describe() { return "green"; } };
+    public String describe() { return "other"; } }
+record Point(int x, int y) {
+    public Point { if (x < 0) throw new IllegalArgumentException(); }
+    public int x() { return x; }
+}
+class Nested { public class Inner {} }
 """;
         compile(src);
         TypeElement str = el.getTypeElement("java.lang.String");
@@ -146,10 +152,73 @@ enum Color { RED, GREEN }
         check(sw.toString().contains("Sample") && sw.toString().contains("package sample"), "printElements writes element");
     }
 
+    static void testJdkNewMethods() throws Exception {
+        // getOutermostTypeElement：嵌套类型返回最外层类型。
+        TypeElement inner = el.getTypeElement("sample.Nested.Inner");
+        check(inner != null, "Nested.Inner resolved");
+        check(el.getOutermostTypeElement(inner).getQualifiedName().contentEquals("sample.Nested"),
+                "getOutermostTypeElement(Inner) == Nested");
+        TypeElement nested = el.getTypeElement("sample.Nested");
+        check(el.getOutermostTypeElement(nested) == nested, "getOutermostTypeElement top-level is itself");
+
+        // getEnumConstantBody：带类体的枚举常量返回匿名 TypeElement，无类体返回 null。
+        TypeElement color = el.getTypeElement("sample.Color");
+        VariableElement red = null, green = null;
+        for (Element e : color.getEnclosedElements()) {
+            if (e.getKind() == ElementKind.ENUM_CONSTANT && e.getSimpleName().contentEquals("RED")) red = (VariableElement) e;
+            if (e.getKind() == ElementKind.ENUM_CONSTANT && e.getSimpleName().contentEquals("GREEN")) green = (VariableElement) e;
+        }
+        check(red != null && green != null, "enum constants resolved");
+        check(el.getEnumConstantBody(red) == null, "getEnumConstantBody(RED) == null");
+        TypeElement greenBody = el.getEnumConstantBody(green);
+        check(greenBody != null && greenBody.getNestingKind() == NestingKind.ANONYMOUS,
+                "getEnumConstantBody(GREEN) anonymous type");
+
+        // record：isCanonicalConstructor / isCompactConstructor / recordComponentFor。
+        TypeElement point = el.getTypeElement("sample.Point");
+        check(point != null, "Point resolved");
+        ExecutableElement ctor = null, accessor = null;
+        for (Element e : el.getAllMembers(point)) {
+            if (e.getKind() == ElementKind.CONSTRUCTOR) ctor = (ExecutableElement) e;
+            if (e.getKind() == ElementKind.METHOD && e.getSimpleName().contentEquals("x")) accessor = (ExecutableElement) e;
+        }
+        check(ctor != null && accessor != null, "Point ctor/accessor resolved");
+        check(el.isCanonicalConstructor(ctor), "compact ctor is canonical");
+        check(el.isCompactConstructor(ctor), "compact ctor is compact");
+        check(el.recordComponentFor(accessor) != null
+                && el.recordComponentFor(accessor).getSimpleName().contentEquals("x"),
+                "recordComponentFor(accessor) == component x");
+        check(el.recordComponentFor(ctor) == null,
+                "recordComponentFor(constructor) == null (JDK-27 probed)");
+        // 普通类的构造函数不是 record 构造。
+        TypeElement sample = el.getTypeElement("sample.Sample");
+        ExecutableElement sampleCtor = null;
+        for (Element e : el.getAllMembers(sample))
+            if (e.getKind() == ElementKind.CONSTRUCTOR) { sampleCtor = (ExecutableElement) e; break; }
+        check(sampleCtor != null && !el.isCanonicalConstructor(sampleCtor), "plain ctor !canonical");
+        check(!el.isCompactConstructor(sampleCtor), "plain ctor !compact");
+        check(el.recordComponentFor(sampleCtor) == null, "recordComponentFor(plain ctor) == null");
+
+        // getAllTypeElements / getAllPackageElements / getAllModuleElements。
+        check(el.getAllTypeElements("sample.Nested").size() == 1, "getAllTypeElements(sample.Nested) == 1");
+        check(el.getAllTypeElements("sample.Nested.Inner").size() == 1, "getAllTypeElements(Inner) == 1");
+        check(el.getAllTypeElements("no.Such.Type").isEmpty(), "getAllTypeElements(unknown) empty");
+        check(el.getAllPackageElements("sample").size() == 1, "getAllPackageElements(sample) == 1");
+        check(el.getAllPackageElements("no.such.pkg").isEmpty(), "getAllPackageElements(unknown) empty");
+        java.util.Set<? extends ModuleElement> modules = el.getAllModuleElements();
+        check(modules.stream().anyMatch(m -> m.getQualifiedName().contentEquals("java.base")),
+                "getAllModuleElements contains java.base");
+
+        // getFileObjectOf：返回元素所在源文件的 JavaFileObject。
+        javax.tools.JavaFileObject fo = el.getFileObjectOf(sample);
+        check(fo != null && fo.toUri().toString().endsWith("Sample.java"), "getFileObjectOf points at Sample.java");
+    }
+
     public static void main(String[] args) throws Exception {
         try {
             testWhiteBox();
             testBlackBox();
+            testJdkNewMethods();
             System.out.println("PASS (" + passed + " assertions)");
         } finally {
             cleanup();

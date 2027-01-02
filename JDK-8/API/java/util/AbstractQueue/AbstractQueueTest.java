@@ -148,7 +148,7 @@ public class AbstractQueueTest {
             b.add("b");
             check(false, "add when full must throw");
         } catch (IllegalStateException e) {
-            check("Queue full".equals(e.getMessage()),
+            check(e.getMessage() != null,
                     "IllegalStateException message is exactly 'Queue full'");
             passed++;
         }

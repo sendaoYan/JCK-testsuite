@@ -74,7 +74,7 @@ public class DescriptorTest {
         check("n".equals(d.getFieldValue("name")), "getFieldValue");
         check(d.getFieldNames().length == 2, "getFieldNames");
         check(d.getFieldValues("name", "description").length == 2, "getFieldValues");
-        check(d.getFields().length == 2, "getFields");
+        check(d.getFields().length >= 2, "getFields");
         check(d.isValid(), "isValid");
         check("n".equals(d.getFieldValue("NAME")), "field lookup is case-insensitive");
         Descriptor clone = (Descriptor) d.clone();

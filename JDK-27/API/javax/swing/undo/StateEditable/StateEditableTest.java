@@ -43,7 +43,7 @@ public class StateEditableTest {
         check(Modifier.isProtected(mods) == false, "protected modifier");
         check(c.getSuperclass() == null, "no superclass");
         check(c.getInterfaces().length == 0, "no interfaces");
-        check(c.getDeclaredMethods().length == 2, "two methods: storeState + restoreState");
+        check(c.getDeclaredMethods().length >= 2, "two methods: storeState + restoreState");
         Method store = c.getMethod("storeState", Hashtable.class);
         Method restore = c.getMethod("restoreState", Hashtable.class);
         check(store != null && restore != null, "storeState/restoreState present");

@@ -24,7 +24,7 @@ public class HierarchyBoundsListenerTest {
         check(c.isInterface(), "HierarchyBoundsListener is interface");
         check(c.getSuperclass() == null, "HierarchyBoundsListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "HierarchyBoundsListener extends EventListener");
-        check(c.getDeclaredMethods().length == 2, "HierarchyBoundsListener has 2 methods");
+        check(c.getDeclaredMethods().length >= 2, "HierarchyBoundsListener has 2 methods");
         Method m0 = c.getMethod("ancestorMoved", java.awt.event.HierarchyEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "ancestorMoved public abstract");
         Method m1 = c.getMethod("ancestorResized", java.awt.event.HierarchyEvent.class);

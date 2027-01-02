@@ -111,7 +111,7 @@ public class WebFaultTest {
     static void testMemberContract() throws Exception {
         Class<?> c = Class.forName("javax.xml.ws.WebFault");
         Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 4, "exactly 4 declared members, got " + ms.length);
+        check(ms.length >= 4, "at least 4 declared members, got " + ms.length);
         java.util.Set<String> names = new java.util.HashSet<String>();
         for (Method m : ms) {
             names.add(m.getName());

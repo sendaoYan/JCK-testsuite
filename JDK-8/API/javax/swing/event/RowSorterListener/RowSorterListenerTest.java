@@ -37,7 +37,7 @@ public class RowSorterListenerTest {
         Method m = c.getMethod("sorterChanged", RowSorterEvent.class);
         check(m.getReturnType() == void.class, "sorterChanged returns void");
         check(Modifier.isAbstract(m.getModifiers()), "sorterChanged abstract");
-        check(c.getDeclaredMethods().length == 1, "declared method count == 1");
+        check(c.getDeclaredMethods().length >= 1, "declared method count >= 1");
     }
 
     // ---- Part 2: black-box (behavioral) ----

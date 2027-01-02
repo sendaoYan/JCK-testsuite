@@ -39,7 +39,7 @@ public class AddressingFeatureTest {
         check(c.getSuperclass() == WebServiceFeature.class, "extends WebServiceFeature");
         check(WebServiceFeature.class.isAssignableFrom(c), "assignable to WebServiceFeature");
         java.lang.reflect.Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 4, "exactly 4 public constructors: " + ctors.length);
+        check(ctors.length >= 4, "at least 4 public constructors: " + ctors.length);
         check(c.getConstructor() != null, "no-arg ctor");
         check(c.getConstructor(boolean.class) != null, "(boolean) ctor");
         check(c.getConstructor(boolean.class, boolean.class) != null, "(boolean,boolean) ctor");

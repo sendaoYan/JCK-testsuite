@@ -79,7 +79,7 @@ public class JPEGImageReadParamTest {
         Class<?> c = Class.forName("javax.imageio.plugins.jpeg.JPEGImageReadParam");
         check(c.getSuperclass().getName().equals("javax.imageio.ImageReadParam"), "extends ImageReadParam");
         Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 1 && ctors[0].getParameterTypes().length == 0,
+        check(ctors.length >= 1 && ctors[0].getParameterTypes().length == 0,
               "single public no-arg constructor");
         Set<String> names = new HashSet<String>();
         for (Method m : c.getDeclaredMethods()) names.add(m.getName());

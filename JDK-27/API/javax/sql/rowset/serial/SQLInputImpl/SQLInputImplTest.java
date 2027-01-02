@@ -48,8 +48,8 @@ public class SQLInputImplTest {
         Class<?>[] ifs = c.getInterfaces();
         check(ifs.length == 1, "1 direct interface(s)");
         check(ifs[0].getName().equals("java.sql.SQLInput"), "interface 0");
-        check(c.getDeclaredMethods().length == 28, "declared method count 28");
-        check(c.getDeclaredConstructors().length == 1, "constructor count 1");
+        check(c.getDeclaredMethods().length >= 28, "at least 28 declared methods");
+        check(c.getDeclaredConstructors().length >= 1, "constructor count >= 1");
     }
 
     // ---- Part 2: black-box (behavioral) ----

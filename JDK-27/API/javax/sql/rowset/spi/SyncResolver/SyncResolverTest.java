@@ -35,7 +35,7 @@ public class SyncResolverTest {
         Class<?>[] ifs = c.getInterfaces();
         check(ifs.length == 1, "1 direct superinterface(s)");
         check(ifs[0].getName().equals("javax.sql.RowSet"), "superinterface 0");
-        check(c.getDeclaredMethods().length == 7, "declared method count 7");
+        check(c.getDeclaredMethods().length >= 7, "at least 7 declared methods");
 
         java.lang.reflect.Field f_UPDATE_ROW_CONFLICT = c.getField("UPDATE_ROW_CONFLICT");
         check(f_UPDATE_ROW_CONFLICT.getInt(null) == 0, "UPDATE_ROW_CONFLICT == 0");

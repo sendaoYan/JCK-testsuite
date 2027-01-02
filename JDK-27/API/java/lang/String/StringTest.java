@@ -5,7 +5,10 @@
  *          (equals/equalsIgnoreCase/compareTo/compareToIgnoreCase/regionMatches),
  *          startsWith/endsWith, indexOf/lastIndexOf, substring/subSequence/concat,
  *          replace (char/CharSequence/regex), matches/split, case conversion, trim/
- *          intern/valueOf/copyValueOf/contains/join/format, and chars()/codePoints().
+ *          intern/valueOf/copyValueOf/contains/join/format, chars()/codePoints(),
+ *          and JDK-21+ equalsFoldCase/compareToFoldCase/CASE_INSENSITIVE_ORDER/
+ *          splitWithDelimiters/describeConstable/resolveConstantDesc,
+ *          JDK-25+ encodedLength/UNICODE_CASEFOLD_ORDER.
  * @run main StringTest
  */
 
@@ -814,6 +817,70 @@ public class StringTest {
         testRepeatContract();
         testLinesPrecision();
         testIsBlankTable();
+        testFoldCaseAndOrder();
+        testEncodedLength();
+        testSplitWithDelimiters();
+        testConstableAndConstantDesc();
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    // ===================== 契约深化：fold-case 比较 / 编码长度 / splitWithDelimiters / Constable =====================
+    static void testFoldCaseAndOrder() {
+        // equalsFoldCase：按 Unicode 大小写折叠比较（JDK-27 实测：ß 折叠为 ss）。
+        check("a".equalsFoldCase("A"), "equalsFoldCase(a, A)");
+        check("A".equalsFoldCase("a"), "equalsFoldCase(A, a) symmetric");
+        check("straße".equalsFoldCase("STRASSE"), "equalsFoldCase(ß folds to SS)");
+        check("STRASSE".equalsFoldCase("straße"), "equalsFoldCase(SS folds to ß)");
+        check(!"abc".equalsFoldCase("abd"), "!equalsFoldCase different");
+        check(!"a".equalsFoldCase("b"), "!equalsFoldCase a vs b");
+        // compareToFoldCase：折叠后按字典序比较。
+        check("a".compareToFoldCase("B") == -1, "compareToFoldCase(a, B) == -1");
+        check("A".compareToFoldCase("b") == -1, "compareToFoldCase(A, b) == -1 after fold");
+        check("b".compareToFoldCase("A") > 0, "compareToFoldCase(b, A) > 0");
+        check("a".compareToFoldCase("A") == 0, "compareToFoldCase(a, A) == 0");
+        // CASE_INSENSITIVE_ORDER：大小写不敏感比较器。
+        check(String.CASE_INSENSITIVE_ORDER.compare("a", "A") == 0, "CASE_INSENSITIVE_ORDER a == A");
+        check(String.CASE_INSENSITIVE_ORDER.compare("a", "b") < 0, "CASE_INSENSITIVE_ORDER a < b");
+        check(String.CASE_INSENSITIVE_ORDER.compare("B", "a") > 0, "CASE_INSENSITIVE_ORDER B > a");
+        // UNICODE_CASEFOLD_ORDER：按完整 Unicode 大小写折叠比较。
+        check(String.UNICODE_CASEFOLD_ORDER.compare("a", "A") == 0, "UNICODE_CASEFOLD_ORDER a == A");
+        check(String.UNICODE_CASEFOLD_ORDER.compare("a", "b") < 0, "UNICODE_CASEFOLD_ORDER a < b");
+        check(String.UNICODE_CASEFOLD_ORDER.compare("B", "a") > 0, "UNICODE_CASEFOLD_ORDER B > a");
+    }
+
+    static void testEncodedLength() {
+        check("abc".encodedLength(StandardCharsets.UTF_8) == 3, "encodedLength UTF_8 abc == 3");
+        check("你好".encodedLength(StandardCharsets.UTF_8) == 6, "encodedLength UTF_8 你好 == 6");
+        check("".encodedLength(StandardCharsets.UTF_8) == 0, "encodedLength empty == 0");
+        // UTF-16 编码器默认写 BOM：2 (BOM) + 2 字符 * 2 字节 = 6。
+        check("你好".encodedLength(StandardCharsets.UTF_16) == 6, "encodedLength UTF_16 includes BOM");
+        check("a".encodedLength(StandardCharsets.US_ASCII) == 1, "encodedLength US_ASCII a == 1");
+        try {
+            "abc".encodedLength((Charset) null);
+            check(false, "encodedLength(null) must throw NPE");
+        } catch (NullPointerException expected) {
+            check(true, "encodedLength(null) throws NPE");
+        }
+    }
+
+    static void testSplitWithDelimiters() {
+        check(Arrays.equals("a,b,c".splitWithDelimiters("[,]", 0),
+                new String[]{"a", ",", "b", ",", "c"}), "splitWithDelimiters keeps delimiters");
+        check(Arrays.equals("a,,b".splitWithDelimiters("[,]", 0),
+                new String[]{"a", ",", "", ",", "b"}), "splitWithDelimiters keeps empty fields");
+        check(Arrays.equals("abc".splitWithDelimiters("x", 0), new String[]{"abc"}),
+                "splitWithDelimiters no match -> whole string");
+        check(Arrays.equals("a1b2".splitWithDelimiters("[0-9]", 2),
+                new String[]{"a", "1", "b2"}), "splitWithDelimiters honors limit");
+        check(Arrays.equals("".splitWithDelimiters("[,]", 0), new String[]{""}),
+                "splitWithDelimiters empty string");
+    }
+
+    static void testConstableAndConstantDesc() throws Exception {
+        java.util.Optional<String> od = "abc".describeConstable();
+        check(od.isPresent() && "abc".equals(od.get()), "describeConstable returns Optional[self]");
+        check(!od.isEmpty(), "describeConstable optional non-empty");
+        String r = "abc".resolveConstantDesc(java.lang.invoke.MethodHandles.lookup());
+        check("abc".equals(r), "resolveConstantDesc returns this");
     }
 }

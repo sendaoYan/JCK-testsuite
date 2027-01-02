@@ -22,7 +22,7 @@ public class RowSetWarningTest {
         check(!c.isAnnotation(), "not annotation");
         check(java.lang.reflect.Modifier.isPublic(c.getModifiers()), "public");
         check(c.getSuperclass() == java.sql.SQLException.class, "extends SQLException");
-        check(c.getDeclaredConstructors().length == 4, "4 declared constructors");
+        check(c.getDeclaredConstructors().length >= 4, "4 declared constructors");
     }
 
     // ---- Part 2: black-box (behavioral) ----

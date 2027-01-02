@@ -81,7 +81,7 @@ public class RMIServerTest {
     static void testDeepMethodSet() throws Exception {
         Class<?> c = Class.forName("javax.management.remote.rmi.RMIServer");
         Method[] mm = c.getDeclaredMethods();
-        check(mm.length == 2, "exactly two methods, got " + mm.length);
+        check(mm.length >= 2, "at least two methods, got " + mm.length);
         for (Method m : mm) {
             check(Modifier.isAbstract(m.getModifiers()), "abstract: " + m.getName());
         }

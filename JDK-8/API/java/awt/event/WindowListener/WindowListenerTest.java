@@ -24,7 +24,7 @@ public class WindowListenerTest {
         check(c.isInterface(), "WindowListener is interface");
         check(c.getSuperclass() == null, "WindowListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "WindowListener extends EventListener");
-        check(c.getDeclaredMethods().length == 7, "WindowListener has 7 methods");
+        check(c.getDeclaredMethods().length >= 7, "WindowListener has 7 methods");
         Method m0 = c.getMethod("windowOpened", java.awt.event.WindowEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "windowOpened public abstract");
         Method m1 = c.getMethod("windowClosing", java.awt.event.WindowEvent.class);

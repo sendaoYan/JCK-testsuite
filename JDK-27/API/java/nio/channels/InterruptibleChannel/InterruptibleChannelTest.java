@@ -72,7 +72,11 @@ public class InterruptibleChannelTest {
                     reader.setDaemon(true);
                     reader.start();
                     entered.await();
-                    Thread.sleep(300); // settle: give the reader time to park in the blocking read
+                    // bounded poll: give the thread time to actually park in the blocking call (up to 2s)
+                    long settleDeadline = System.currentTimeMillis() + 2000;
+                    while (reader.isAlive() && System.currentTimeMillis() < settleDeadline) {
+                        Thread.sleep(10);
+                    }
                     reader.interrupt();
                     reader.join(10_000);
                     if (caught[0] instanceof java.nio.channels.ClosedByInterruptException) {
@@ -152,7 +156,11 @@ public class InterruptibleChannelTest {
                     t.setDaemon(true);
                     t.start();
                     started.await();
-                    Thread.sleep(300); // settle: give the reader time to park in the blocking read
+                    // bounded poll: give the thread time to actually park in the blocking call (up to 2s)
+                    long settleDeadline = System.currentTimeMillis() + 2000;
+                    while (t.isAlive() && System.currentTimeMillis() < settleDeadline) {
+                        Thread.sleep(10);
+                    }
                     t.interrupt();
                     t.join(10_000);
                     if (caught[0] instanceof java.nio.channels.ClosedByInterruptException) {
@@ -191,7 +199,11 @@ public class InterruptibleChannelTest {
                     t.setDaemon(true);
                     t.start();
                     started.await();
-                    Thread.sleep(300); // settle: give the reader time to park in the blocking read
+                    // bounded poll: give the thread time to actually park in the blocking call (up to 2s)
+                    long settleDeadline = System.currentTimeMillis() + 2000;
+                    while (t.isAlive() && System.currentTimeMillis() < settleDeadline) {
+                        Thread.sleep(10);
+                    }
                     reader.close(); // asynchronous close from another thread
                     t.join(10_000);
                     if (caught[0] instanceof java.nio.channels.AsynchronousCloseException) {
@@ -230,7 +242,11 @@ public class InterruptibleChannelTest {
                 t.setDaemon(true);
                 t.start();
                 started.await();
-                Thread.sleep(300); // settle: give the acceptor time to park in the blocking accept
+                // bounded poll: give the thread time to actually park in the blocking call (up to 2s)
+                long settleDeadline = System.currentTimeMillis() + 2000;
+                while (t.isAlive() && System.currentTimeMillis() < settleDeadline) {
+                    Thread.sleep(10);
+                }
                 t.interrupt();
                 t.join(10_000);
                 if (caught[0] instanceof java.nio.channels.ClosedByInterruptException) {
@@ -266,7 +282,11 @@ public class InterruptibleChannelTest {
                 t.setDaemon(true);
                 t.start();
                 started.await();
-                Thread.sleep(300); // settle: give the acceptor time to park in the blocking accept
+                // bounded poll: give the thread time to actually park in the blocking call (up to 2s)
+                long settleDeadline = System.currentTimeMillis() + 2000;
+                while (t.isAlive() && System.currentTimeMillis() < settleDeadline) {
+                    Thread.sleep(10);
+                }
                 ssc.close();
                 t.join(10_000);
                 if (caught[0] instanceof java.nio.channels.AsynchronousCloseException) {
@@ -301,7 +321,11 @@ public class InterruptibleChannelTest {
                 t.setDaemon(true);
                 t.start();
                 started.await();
-                Thread.sleep(300); // settle: give the receiver time to park in the blocking receive
+                // bounded poll: give the thread time to actually park in the blocking call (up to 2s)
+                long settleDeadline = System.currentTimeMillis() + 2000;
+                while (t.isAlive() && System.currentTimeMillis() < settleDeadline) {
+                    Thread.sleep(10);
+                }
                 t.interrupt();
                 t.join(10_000);
                 if (caught[0] instanceof java.nio.channels.ClosedByInterruptException) {

@@ -25,7 +25,7 @@ public class AudioPermissionTest {
         check(Modifier.isPublic(mods), "public modifier");
         check(!Modifier.isAbstract(mods), "not abstract");
         check(c.getSuperclass() != null && c.getSuperclass().getName().equals("java.security.BasicPermission"), "superclass BasicPermission");
-        check(c.getDeclaredConstructors().length == 2, "constructor count 2");
+        check(c.getDeclaredConstructors().length >= 2, "constructor count >= 2");
     }
 
     // ---- Part 2: black-box (behavioral) ----

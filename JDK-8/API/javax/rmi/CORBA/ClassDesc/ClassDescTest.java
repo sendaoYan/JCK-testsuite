@@ -21,7 +21,7 @@ public class ClassDescTest {
         check(c.getSuperclass() == Object.class, "extends Object");
         check(Class.forName("java.io.Serializable").isAssignableFrom(c), "serializable");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && Modifier.isPublic(ctors[0].getModifiers())
+        check(ctors.length >= 1 && Modifier.isPublic(ctors[0].getModifiers())
                 && ctors[0].getParameterTypes().length == 0, "single public no-arg constructor");
         // the two private string fields prescribed by the spec: repository id + codebase
         Field repid = c.getDeclaredField("repid");

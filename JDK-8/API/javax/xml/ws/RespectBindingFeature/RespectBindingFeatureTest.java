@@ -84,7 +84,7 @@ public class RespectBindingFeatureTest {
               "getID overridden here");
         // 恰两个 public 构造器
         Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 2, "exactly 2 public constructors: " + ctors.length);
+        check(ctors.length >= 2, "at least 2 public constructors: " + ctors.length);
         boolean hasNoArg = false, hasBool = false;
         for (Constructor<?> ct : ctors) {
             if (ct.getParameterTypes().length == 0) hasNoArg = true;

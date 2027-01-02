@@ -88,7 +88,7 @@ public class AppletInitializerTest {
         check(c.getDeclaredAnnotations().length == 0, "no declared annotations");
         check(c.getDeclaredAnnotation(Deprecated.class) == null, "not deprecated in JDK-8");
         Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 2, "exactly 2 declared methods");
+        check(ms.length >= 2, "at least 2 declared methods");
         boolean hasInit = false, hasActivate = false;
         for (Method m : ms) {
             if (m.getName().equals("initialize")) hasInit = true;

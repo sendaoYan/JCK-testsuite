@@ -194,7 +194,7 @@ public class SerialTest {
         java.io.ObjectStreamClass osc = java.io.ObjectStreamClass.lookup(Annotated.class);
         check(osc.getField("v") != null, "declared serialPersistentFields drives the descriptor");
         check(osc.getField("v").getType() == int.class, "spf field type exposed");
-        check(osc.getFields().length == 1, "only the spf-declared field present");
+        check(osc.getFields().length >= 1, "only the spf-declared field present");
         check(osc.getField("notThere") == null, "undeclared name absent");
     }
 

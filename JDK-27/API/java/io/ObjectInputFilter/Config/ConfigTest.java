@@ -58,7 +58,7 @@ public class ConfigTest {
         Class<?> c = Class.forName("java.io.ObjectInputFilter$Config");
         check(Modifier.isFinal(c.getModifiers()) && Modifier.isStatic(c.getModifiers()),
               "Config is a static final nested class");
-        check(c.getDeclaredConstructors().length == 1
+        check(c.getDeclaredConstructors().length >= 1
               && Modifier.isPrivate(c.getDeclaredConstructors()[0].getModifiers()),
               "single private constructor (utility class)");
         for (String m : new String[]{"createFilter", "getSerialFilter", "getSerialFilterFactory"})

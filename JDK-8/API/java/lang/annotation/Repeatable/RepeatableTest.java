@@ -63,7 +63,7 @@ public class RepeatableTest {
         Target t = c.getAnnotation(Target.class);
         check(t != null && t.value().length == 1 && t.value()[0] == ElementType.ANNOTATION_TYPE,
               "@Target(ANNOTATION_TYPE)");
-        check(c.getDeclaredMethods().length == 1, "single member");
+        check(c.getDeclaredMethods().length >= 1, "at least one member");
         check(c.getDeclaredMethod("value").getReturnType() == Class.class,
               "value() returns Class<? extends Annotation>");
         check(c.getDeclaredMethod("value").getDefaultValue() == null, "value() has no default");

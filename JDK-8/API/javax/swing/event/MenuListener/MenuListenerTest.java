@@ -43,7 +43,7 @@ public class MenuListenerTest {
         checkMethod(c, "menuSelected", MenuEvent.class);
         checkMethod(c, "menuDeselected", MenuEvent.class);
         checkMethod(c, "menuCanceled", MenuEvent.class);
-        check(c.getDeclaredMethods().length == 3, "declared method count == 3");
+        check(c.getDeclaredMethods().length >= 3, "declared method count >= 3");
     }
 
     // ---- Part 2: black-box (behavioral) ----

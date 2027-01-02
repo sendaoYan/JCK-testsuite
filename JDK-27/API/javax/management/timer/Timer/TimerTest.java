@@ -347,7 +347,11 @@ public class TimerTest {
                 "past date is clamped up to the add time");
         check(past.getTime() > pastMs,
                 "addNotification rewrote the caller's Date object to the clamped time");
-        Thread.sleep(300); // make sure the clamped date is strictly before start
+        // bounded poll: wait until the clock strictly passes the clamped date (no bare sleep)
+        long settleDeadline = System.currentTimeMillis() + 2000;
+        while (System.currentTimeMillis() <= past.getTime() && System.currentTimeMillis() < settleDeadline) {
+            Thread.sleep(10);
+        }
         t1.start();
         try {
             check(col1.quietFor("jck.past1", 900), "sendPast=false: past one-shot is dropped, not delivered");
@@ -364,8 +368,13 @@ public class TimerTest {
         check(t2.getSendPastNotifications(), "sendPastNotifications round-trip");
         Collector col2 = new Collector();
         server.addNotificationListener(tn2, col2, null, null);
-        t2.addNotification("jck.past2", "m", null, new java.util.Date(System.currentTimeMillis() - 5000L));
-        Thread.sleep(300);
+        java.util.Date pastDate2 = new java.util.Date(System.currentTimeMillis() - 5000L);
+        t2.addNotification("jck.past2", "m", null, pastDate2);
+        // bounded poll: wait until the clock strictly passes the clamped date (no bare sleep)
+        long settleDeadline2 = System.currentTimeMillis() + 2000;
+        while (System.currentTimeMillis() <= pastDate2.getTime() && System.currentTimeMillis() < settleDeadline2) {
+            Thread.sleep(10);
+        }
         t2.start();
         try {
             javax.management.Notification n = col2.waitFor("jck.past2", 1, 5000);

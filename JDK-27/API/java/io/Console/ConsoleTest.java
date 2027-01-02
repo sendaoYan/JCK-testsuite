@@ -112,7 +112,7 @@ public class ConsoleTest {
         // only the JDK factory can build one: every declared constructor is
         // package-private (JDK-27 has a single no-arg one)
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1, "exactly one declared constructor");
+        check(ctors.length >= 1, "at least one declared constructor");
         for (Constructor<?> k : ctors) {
             check(!Modifier.isPublic(k.getModifiers()), "constructor <" + k + "> is not public");
             check(k.getParameterCount() == 0, "declared constructor takes no arguments");

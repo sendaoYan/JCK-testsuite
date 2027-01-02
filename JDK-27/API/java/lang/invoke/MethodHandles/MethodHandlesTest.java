@@ -25,6 +25,11 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandleInfo;
 import java.lang.invoke.MethodHandles;
+import java.lang.invoke.VarHandle;
+import java.nio.ByteOrder;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import java.lang.invoke.MethodType;
 import java.lang.invoke.WrongMethodTypeException;
 import java.lang.reflect.Constructor;
@@ -633,6 +638,214 @@ public class MethodHandlesTest {
         check(l.hasFullPrivilegeAccess(), "lookup has full privilege access");
     }
 
+    // ===================== 契约深化：VarHandle 工厂/视图/invoker/坐标变换 =====================
+    static void testArrayElementVarHandle() throws Throwable {
+        VarHandle avh = MethodHandles.arrayElementVarHandle(int[].class);
+        int[] arr = {1, 2, 3};
+        check((int) avh.get(arr, 0) == 1, "arrayElementVarHandle get");
+        avh.set(arr, 0, 42);
+        check(arr[0] == 42, "arrayElementVarHandle set");
+        check((int) avh.getAndSet(arr, 1, 7) == 2 && arr[1] == 7,
+                "arrayElementVarHandle getAndSet");
+        check(avh.coordinateTypes().size() == 2
+                && avh.coordinateTypes().get(0) == int[].class
+                && avh.coordinateTypes().get(1) == int.class, "arrayElementVarHandle coordinate types");
+        checkThrowsMsg(IllegalArgumentException.class,
+                () -> MethodHandles.arrayElementVarHandle(int.class), "not an array",
+                "arrayElementVarHandle non-array IAE message");
+        checkThrows(NullPointerException.class,
+                () -> MethodHandles.arrayElementVarHandle(null), "arrayElementVarHandle null NPE");
+    }
+
+    static void testByteViewVarHandles() throws Throwable {
+        // byteArrayViewVarHandle：把 byte[] 当作 long[] 视图，字节序由参数决定（两种字节序都显式断言）。
+        byte[] be = new byte[8];
+        VarHandle bev = MethodHandles.byteArrayViewVarHandle(long[].class, ByteOrder.BIG_ENDIAN);
+        bev.set(be, 0, 0x0102030405060708L);
+        check((be[0] & 0xff) == 0x01 && (be[7] & 0xff) == 0x08, "byteArrayViewVarHandle BE byte layout");
+        check((Long) bev.get(be, 0) == 0x0102030405060708L, "byteArrayViewVarHandle BE round-trip");
+
+        byte[] le = new byte[8];
+        VarHandle lev = MethodHandles.byteArrayViewVarHandle(long[].class, ByteOrder.LITTLE_ENDIAN);
+        lev.set(le, 0, 0x0102030405060708L);
+        check((le[0] & 0xff) == 0x08 && (le[7] & 0xff) == 0x01, "byteArrayViewVarHandle LE byte layout");
+        check((Long) lev.get(le, 0) == 0x0102030405060708L, "byteArrayViewVarHandle LE round-trip");
+
+        // byteBufferViewVarHandle：ByteBuffer 上的视图。
+        java.nio.ByteBuffer bb = java.nio.ByteBuffer.allocate(8);
+        VarHandle bv = MethodHandles.byteBufferViewVarHandle(long[].class, ByteOrder.BIG_ENDIAN);
+        bv.set(bb, 0, 0x0102030405060708L);
+        check((bb.get(0) & 0xff) == 0x01, "byteBufferViewVarHandle BE writes buffer");
+        check((Long) bv.get(bb, 0) == 0x0102030405060708L, "byteBufferViewVarHandle BE round-trip");
+        checkThrows(IllegalArgumentException.class,
+                () -> MethodHandles.byteArrayViewVarHandle(void.class, ByteOrder.BIG_ENDIAN),
+                "byteArrayViewVarHandle void view type IAE");
+        checkThrows(NullPointerException.class,
+                () -> MethodHandles.byteArrayViewVarHandle(long[].class, null),
+                "byteArrayViewVarHandle null byte order NPE");
+    }
+
+    static void testVarHandleInvokers() throws Throwable {
+        int[] arr = {1, 2, 3};
+        VarHandle avh = MethodHandles.arrayElementVarHandle(int[].class);
+        // varHandleInvoker：返回类型 = (VarHandle, 原 type) —— VarHandle 前置为首参。
+        MethodHandle inv = MethodHandles.varHandleInvoker(VarHandle.AccessMode.GET,
+                MethodType.methodType(int.class, int[].class, int.class));
+        check(inv.type().parameterType(0) == VarHandle.class, "varHandleInvoker prepends VarHandle");
+        check((int) inv.invoke(avh, arr, 0) == 1, "varHandleInvoker GET value");
+        MethodHandle einv = MethodHandles.varHandleExactInvoker(VarHandle.AccessMode.SET,
+                MethodType.methodType(void.class, int[].class, int.class, int.class));
+        einv.invoke(avh, arr, 0, 99);
+        check(arr[0] == 99, "varHandleExactInvoker SET value");
+    }
+
+    static void testCoordinateTransforms() throws Throwable {
+        int[] arr = {1, 2, 3};
+        VarHandle avh = MethodHandles.arrayElementVarHandle(int[].class);
+
+        // dropCoordinates：在位置 0 插入被忽略的 String 坐标。
+        VarHandle dc = MethodHandles.dropCoordinates(avh, 0, String.class);
+        check((int) dc.get("ignored", arr, 2) == 3, "dropCoordinates ignores dropped coordinate");
+
+        // insertCoordinates：绑定索引坐标 1。
+        VarHandle ic = MethodHandles.insertCoordinates(avh, 1, 1);
+        check((int) ic.get(arr) == 2, "insertCoordinates binds index");
+
+        // filterCoordinates：过滤索引坐标 1。
+        VarHandle fc = MethodHandles.filterCoordinates(avh, 1,
+                MethodHandles.lookup().findStatic(MethodHandlesTest.class, "addOne",
+                        MethodType.methodType(int.class, int.class)));
+        check((int) fc.get(arr, 0) == 2, "filterCoordinates filters index");
+
+        // collectCoordinates：用常量过滤器收集索引坐标 1。
+        VarHandle cc = MethodHandles.collectCoordinates(avh, 1, MethodHandles.constant(int.class, 2));
+        check((int) cc.get(arr) == 3, "collectCoordinates collects index");
+
+        // permuteCoordinates：交换 array 与 index 坐标。
+        VarHandle pc = MethodHandles.permuteCoordinates(avh, List.of(int.class, int[].class), 1, 0);
+        check((int) pc.get(0, arr) == 1, "permuteCoordinates swaps coordinates");
+
+        // filterValue：值过滤器（get 与 set 都经 addOne）。
+        VarHandle fv = MethodHandles.filterValue(avh,
+                MethodHandles.lookup().findStatic(MethodHandlesTest.class, "addOne",
+                        MethodType.methodType(int.class, int.class)),
+                MethodHandles.lookup().findStatic(MethodHandlesTest.class, "addOne",
+                        MethodType.methodType(int.class, int.class)));
+        int[] v = {5};
+        check((int) fv.get(v, 0) == 6, "filterValue filters get");
+        fv.set(v, 0, 10);
+        check(v[0] == 11, "filterValue filters set");
+    }
+
+    static int addOne(int x) { return x + 1; }
+
+    static void testLoopCombinators() throws Throwable {
+        MethodHandles.Lookup l = MethodHandles.lookup();
+        MethodHandle inc = l.findStatic(MethodHandlesTest.class, "incS",
+                MethodType.methodType(int.class, int.class));
+        MethodHandle below5 = l.findStatic(MethodHandlesTest.class, "below5",
+                MethodType.methodType(boolean.class, int.class));
+        MethodHandle addBody = l.findStatic(MethodHandlesTest.class, "addAcc",
+                MethodType.methodType(int.class, int.class, int.class));
+
+        // whileLoop(init, pred, body)：state-only 累加 0..4 -> 5。
+        MethodHandle whileL = MethodHandles.whileLoop(MethodHandles.constant(int.class, 0), below5, inc);
+        check((int) whileL.invoke() == 5, "whileLoop state-only");
+
+        // doWhileLoop(init, body, pred)：至少执行一次 body。
+        MethodHandle doWhileL = MethodHandles.doWhileLoop(MethodHandles.constant(int.class, 0), inc, below5);
+        check((int) doWhileL.invoke() == 5, "doWhileLoop state-only");
+
+        // countedLoop(iterations, init, body)。
+        MethodHandle counted3 = MethodHandles.countedLoop(MethodHandles.constant(int.class, 5),
+                MethodHandles.constant(int.class, 0), addBody);
+        check((int) counted3.invoke() == 10, "countedLoop(iterations) sum 0..4");
+
+        // countedLoop(start, end, init, body)。
+        MethodHandle counted4 = MethodHandles.countedLoop(MethodHandles.constant(int.class, 0),
+                MethodHandles.constant(int.class, 5), MethodHandles.constant(int.class, 0), addBody);
+        check((int) counted4.invoke() == 10, "countedLoop(start,end) sum 0..4");
+
+        // iteratedLoop(iterator, init, body)。
+        MethodHandle it = l.findStatic(MethodHandlesTest.class, "rangeIter",
+                MethodType.methodType(Iterator.class));
+        MethodHandle iterated = MethodHandles.iteratedLoop(it, MethodHandles.constant(int.class, 0), addBody);
+        check((int) iterated.invoke() == 15, "iteratedLoop sums 1..5");
+
+        // tryFinally(target, cleanup)：cleanup 返回类型与 target 一致，(Throwable, result) 签名。
+        MethodHandle cleanup = l.findStatic(MethodHandlesTest.class, "cleanup",
+                MethodType.methodType(int.class, Throwable.class, int.class));
+        MethodHandle tf = MethodHandles.tryFinally(MethodHandles.constant(int.class, 7), cleanup);
+        check((int) tf.invoke() == 7, "tryFinally result passthrough");
+
+        // tableSwitch(fallback, targets...)：case 动作以 int 选择子为首参。
+        MethodHandle fallback = MethodHandles.dropArguments(MethodHandles.constant(int.class, -1), 0, int.class);
+        MethodHandle case0 = MethodHandles.dropArguments(MethodHandles.constant(int.class, 100), 0, int.class);
+        MethodHandle case1 = MethodHandles.dropArguments(MethodHandles.constant(int.class, 200), 0, int.class);
+        MethodHandle ts = MethodHandles.tableSwitch(fallback, case0, case1);
+        check((int) ts.invoke(0) == 100 && (int) ts.invoke(1) == 200 && (int) ts.invoke(5) == -1,
+                "tableSwitch dispatch + fallback");
+
+        // loop(clauses...)：单变量 [init, step, pred, fini]。
+        MethodHandle loopH = MethodHandles.loop(new MethodHandle[]{
+                MethodHandles.constant(int.class, 0),
+                inc,
+                below5,
+                MethodHandles.identity(int.class)});
+        check((int) loopH.invoke() == 5, "loop single-variable");
+    }
+
+    static int incS(int s) { return s + 1; }
+    static boolean below5(int s) { return s < 5; }
+    static int addAcc(int acc, int i) { return acc + i; }
+    static Iterator<Integer> rangeIter() { return List.of(1, 2, 3, 4, 5).iterator(); }
+    static int cleanup(Throwable t, int result) { return result; }
+
+    static void testClassDataAndPrivateLookupIn() throws Throwable {
+        // classData/classDataAt 需要定义带 class data 的隐藏类。
+        byte[] bytes = MethodHandlesTest.class
+                .getResourceAsStream("MethodHandlesTest$CD.class").readAllBytes();
+        check(bytes != null && bytes.length > 0, "hidden class bytes loaded");
+
+        // classData：字节数组 class data 原样返回。
+        byte[] raw = {10, 20, 30, 40};
+        MethodHandles.Lookup hl = MethodHandles.lookup().defineHiddenClassWithClassData(bytes, raw, true);
+        check(MethodHandles.classData(hl, "_", byte[].class) == raw, "classData returns same object");
+
+        // classDataAt：List class data 按索引取元素。
+        List<Object> listData = List.of(10, 20, 30);
+        MethodHandles.Lookup hl2 = MethodHandles.lookup().defineHiddenClassWithClassData(bytes, listData, true);
+        check(MethodHandles.classDataAt(hl2, "_", Integer.class, 0) == 10, "classDataAt index 0");
+        check(MethodHandles.classDataAt(hl2, "_", Integer.class, 2) == 30, "classDataAt index 2");
+        check(MethodHandles.classData(hl2, "_", List.class) == listData, "classData List same object");
+
+        // 名字必须是 "_"，否则 IAE。
+        checkThrowsMsg(IllegalArgumentException.class,
+                () -> MethodHandles.classData(hl2, "x", byte[].class), "name must be \"_\"",
+                "classData wrong name IAE message");
+        // 越界取 classDataAt 抛 AIOOBE。
+        checkThrows(ArrayIndexOutOfBoundsException.class,
+                () -> MethodHandles.classDataAt(hl2, "_", Integer.class, 99), "classDataAt out of bounds");
+        // 无 ORIGINAL 访问的 lookup（publicLookup）→ IllegalAccessException。
+        checkThrows(IllegalAccessException.class,
+                () -> MethodHandles.classData(MethodHandles.publicLookup(), "_", byte[].class),
+                "classData without ORIGINAL access IAE");
+
+        // privateLookupIn：把 lookup 的目标类切换到 Priv.class，并授予 PRIVATE 访问。
+        MethodHandles.Lookup pl = MethodHandles.privateLookupIn(Priv.class, MethodHandles.lookup());
+        check(pl.lookupClass() == Priv.class, "privateLookupIn lookupClass");
+        check((pl.lookupModes() & MethodHandles.Lookup.PRIVATE) != 0, "privateLookupIn grants PRIVATE mode");
+        MethodHandle getter = pl.findGetter(Priv.class, "secret", int.class);
+        check((int) getter.invoke(new Priv()) == 42, "privateLookupIn grants private field access");
+        // 无 MODULE/PRIVATE 模式的 caller（publicLookup）→ IllegalAccessException。
+        checkThrows(IllegalAccessException.class,
+                () -> MethodHandles.privateLookupIn(Priv.class, MethodHandles.publicLookup()),
+                "privateLookupIn without MODULE caller IAE");
+    }
+
+    static class Priv { private int secret = 42; }
+    static class CD { }
+
     public static void main(String[] args) throws Throwable {
         testLookup();
         testFind();
@@ -662,6 +875,12 @@ public class MethodHandlesTest {
         testFoldPrependSemantics();
         testJdk27Methods();
         testJdk27FactoryDeep();
+        testArrayElementVarHandle();
+        testByteViewVarHandles();
+        testVarHandleInvokers();
+        testCoordinateTransforms();
+        testLoopCombinators();
+        testClassDataAndPrivateLookupIn();
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

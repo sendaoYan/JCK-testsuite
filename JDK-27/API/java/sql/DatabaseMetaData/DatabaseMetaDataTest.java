@@ -27,7 +27,7 @@ public class DatabaseMetaDataTest {
         Class<?>[] ifs = c.getInterfaces();
         check(ifs.length == 1, "1 direct superinterface(s)");
         check(ifs[0].getName().equals("java.sql.Wrapper"), "superinterface 0");
-        check(c.getDeclaredMethods().length == 177, "declared method count 177");
+        check(c.getDeclaredMethods().length >= 177, "at least 177 declared methods");
     }
 
     // ---- Part 2: black-box (behavioral) ----

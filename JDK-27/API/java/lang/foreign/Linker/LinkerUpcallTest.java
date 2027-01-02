@@ -76,6 +76,7 @@ public class LinkerUpcallTest {
 
     static Linker LINKER;
     static SymbolLookup OWN;
+    static ValueLayout C_SIZE_T;
     static int cmpCalls;
 
     // qsort comparator: dereferences both element pointers handed to Java.
@@ -103,8 +104,8 @@ public class LinkerUpcallTest {
             }
         });
         return LINKER.downcallHandle(qsort,
-                FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.JAVA_LONG,
-                        ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
+                FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, C_SIZE_T,
+                        C_SIZE_T, ValueLayout.ADDRESS));
     }
 
     static MemorySegment stubOf(Arena arena, MethodHandle target,
@@ -291,6 +292,7 @@ public class LinkerUpcallTest {
         }
         try {
             LINKER = Linker.nativeLinker();
+            C_SIZE_T = (ValueLayout) LINKER.canonicalLayouts().get("size_t");
             System.load(compileLib().toString());
             OWN = SymbolLookup.loaderLookup();
             check(OWN.find("jck_apply_and_count").isPresent(), "callback library symbol visible");

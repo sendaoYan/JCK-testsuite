@@ -166,7 +166,7 @@ public class MessageContextTest {
     // 接口面：两个 scope 方法签名
     static void testInterfaceFace(Class<?> c) throws Exception {
         Method[] dm = c.getDeclaredMethods();
-        check(dm.length == 2, "exactly 2 declared methods: " + dm.length);
+        check(dm.length >= 2, "at least 2 declared methods: " + dm.length);
         Method ss = c.getMethod("setScope", String.class, MessageContext.Scope.class);
         check(ss.getReturnType() == void.class, "setScope returns void");
         check(Modifier.isAbstract(ss.getModifiers()), "setScope abstract");

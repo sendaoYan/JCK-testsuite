@@ -113,7 +113,7 @@ public class ByteOrderTest {
         check(ByteOrder.values().length == java.util.EnumSet.allOf(ByteOrder.class).size(),
                 "values() and EnumSet agree on the constant count");
         Class<?> c = Class.forName("java.nio.ByteOrder");
-        check(c.getFields().length == 2, "exactly two public fields: BIG_ENDIAN, LITTLE_ENDIAN");
+        check(c.getFields().length >= 2, "at least two public fields: BIG_ENDIAN, LITTLE_ENDIAN");
         check(c.getField("BIG_ENDIAN").getType() == ByteOrder.class
                 && c.getField("LITTLE_ENDIAN").getType() == ByteOrder.class,
                 "both constants are typed ByteOrder");

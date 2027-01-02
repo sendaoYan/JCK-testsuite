@@ -1,36 +1,40 @@
 /*
  * @test
- * @summary javax.annotation.processing.SupportedAnnotationTypes conformance: annotation interface and members.
+ * @summary javax.annotation.processing.SupportedAnnotationTypes conformance: white-box structure + black-box behavior.
  * @run main SupportedAnnotationTypesTest
  */
 
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-
+import java.util.*;
+import javax.annotation.processing.*;
+import javax.lang.model.*;
+import javax.lang.model.element.*;
+import javax.tools.*;
 
 public class SupportedAnnotationTypesTest {
     static int passed;
+    static void check(boolean cond, String msg) { if (!cond) throw new AssertionError(msg); passed++; }
+    static Set<String> ifaceNames(Class<?> c) { Set<String> s = new HashSet<>(); for (Class<?> i : c.getInterfaces()) s.add(i.getName()); return s; }
+    static boolean declares(Class<?> c, String name) { for (java.lang.reflect.Method m : c.getDeclaredMethods()) if (m.getName().equals(name)) return true; return false; }
 
-    static void check(boolean cond, String msg) {
-        if (!cond) throw new AssertionError(msg);
-        passed++;
-    }
 
-    static boolean has(String[] a, String s) {
-        for (String x : a) if (s.equals(x)) return true;
-        return false;
-    }
-    public static void main(String[] args) throws Exception {
+    static void testWhiteBox() throws Exception {
         Class<?> c = Class.forName("javax.annotation.processing.SupportedAnnotationTypes");
-        check(c.isInterface(), "is interface");
-        check(c.isAnnotation(), "is annotation");
-        check(c.getSuperclass() == null, "no superclass");
-        String[] ifs = new String[c.getInterfaces().length];
-        for (int i = 0; i < ifs.length; i++) ifs[i] = c.getInterfaces()[i].getName();
-        check(has(ifs, "java.lang.annotation.Annotation"), "implements java.lang.annotation.Annotation");
-        java.util.Set<String> names = new java.util.HashSet<String>();
-        for (java.lang.reflect.Method m : c.getMethods()) names.add(m.getName());
-        check(names.contains("value"), "has method value");
+        check(c != null, "javax.annotation.processing.SupportedAnnotationTypes loads");
+        check(c.getName().equals("javax.annotation.processing.SupportedAnnotationTypes"), "binary name is javax.annotation.processing.SupportedAnnotationTypes");
+        check(java.lang.reflect.Modifier.isPublic(c.getModifiers()), "javax.annotation.processing.SupportedAnnotationTypes is public");
+        check(c.isAnnotation(), "is an annotation type");
+        check(c.getInterfaces().length == 1 && c.getInterfaces()[0].getName().equals("java.lang.annotation.Annotation"), "extends java.lang.annotation.Annotation");
+        check(declares(c, "value"), "declares value()");
+    }
+
+    static void testBlackBox() throws Exception {
+        check(SupportedAnnotationTypes.class.getAnnotation(java.lang.annotation.Retention.class).value() == java.lang.annotation.RetentionPolicy.RUNTIME, "RUNTIME retention");
+        check(SupportedAnnotationTypes.class.getMethod("value").getDefaultValue() == null, "value has no default");
+    }
+
+    public static void main(String[] args) throws Exception {
+        testWhiteBox();
+        testBlackBox();
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

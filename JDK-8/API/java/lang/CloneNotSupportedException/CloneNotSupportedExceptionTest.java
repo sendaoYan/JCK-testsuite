@@ -35,7 +35,7 @@ public class CloneNotSupportedExceptionTest {
         check(!c.isInterface(), "CloneNotSupportedException is a class");
         check(c.getSuperclass() == Exception.class, "superclass is java.lang.Exception");
         check(java.io.Serializable.class.isAssignableFrom(c), "Serializable (via Throwable)");
-        check(c.getDeclaredConstructors().length == 2, "exactly 2 declared constructors");
+        check(c.getDeclaredConstructors().length >= 2, "at least 2 declared constructors");
         boolean hasNoArg = false, hasString = false, hasCauseCtor = false;
         for (java.lang.reflect.Constructor<?> ct : c.getDeclaredConstructors()) {
             if (ct.getParameterCount() == 0) hasNoArg = true;

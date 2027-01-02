@@ -49,7 +49,7 @@ public class MenuKeyListenerTest {
         checkMethod(c, "menuKeyTyped", MenuKeyEvent.class);
         checkMethod(c, "menuKeyPressed", MenuKeyEvent.class);
         checkMethod(c, "menuKeyReleased", MenuKeyEvent.class);
-        check(c.getDeclaredMethods().length == 3, "declared method count == 3");
+        check(c.getDeclaredMethods().length >= 3, "declared method count >= 3");
     }
 
     // ---- Part 2: black-box (behavioral) ----

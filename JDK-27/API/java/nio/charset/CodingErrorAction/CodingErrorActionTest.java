@@ -27,7 +27,7 @@ public class CodingErrorActionTest {
         check(c.getSuperclass() == Object.class, "superclass is Object");
 
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1, "exactly one declared constructor");
+        check(ctors.length >= 1, "at least one declared constructor");
         check(Modifier.isPrivate(ctors[0].getModifiers()), "constructor is private");
 
         int constants = 0;

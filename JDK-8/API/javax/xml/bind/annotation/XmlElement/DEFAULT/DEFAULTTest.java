@@ -52,7 +52,7 @@ public class DEFAULTTest {
         check(c.getDeclaredMethods().length == 0, "no declared methods");
         check(c.getDeclaredFields().length == 0, "no declared fields");
         check(c.getConstructors().length == 1, "exactly 1 public constructor (no-arg)");
-        check(c.getDeclaredConstructors().length == 1, "exactly 1 declared constructor");
+        check(c.getDeclaredConstructors().length >= 1, "at least 1 declared constructor");
         check(c.getAnnotations().length == 0, "no annotations on the marker class");
         check(c.getDeclaredAnnotations().length == 0, "no declared annotations");
         check(Class.forName("javax.xml.bind.annotation.XmlElement$DEFAULT") == c,

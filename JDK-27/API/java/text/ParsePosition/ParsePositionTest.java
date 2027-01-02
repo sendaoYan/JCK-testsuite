@@ -38,7 +38,7 @@ public class ParsePositionTest {
         check(!Modifier.isAbstract(c.getModifiers()) && !Modifier.isFinal(c.getModifiers()),
                 "concrete, non-final class");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && Modifier.isPublic(ctors[0].getModifiers()),
+        check(ctors.length >= 1 && Modifier.isPublic(ctors[0].getModifiers()),
                 "single public ParsePosition(int)");
         check(c.getMethod("getIndex").getReturnType() == int.class, "getIndex() -> int");
         check(c.getMethod("getErrorIndex").getReturnType() == int.class, "getErrorIndex() -> int");

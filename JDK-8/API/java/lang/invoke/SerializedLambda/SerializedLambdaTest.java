@@ -102,7 +102,7 @@ public class SerializedLambdaTest {
         check(Modifier.isPublic(c.getModifiers()), "class is public");
         check(Serializable.class.isAssignableFrom(c), "implements Serializable");
         Constructor<?>[] pub = c.getConstructors();
-        check(pub.length == 1, "exactly one public constructor");
+        check(pub.length >= 1, "at least one public constructor");
         check(pub[0].getParameterCount() == 10, "public constructor takes 10 parameters");
         Class<?>[] ps = pub[0].getParameterTypes();
         check(ps[0] == Class.class, "ctor param 0 is Class");

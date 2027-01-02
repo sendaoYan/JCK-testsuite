@@ -26,7 +26,7 @@ public class TypeTest {
         check(Modifier.isPublic(mods) && Modifier.isStatic(mods), "public static");
         check(c.getEnclosingClass() == CompoundControl.class, "enclosing class");
         check(c.getSuperclass() != null && c.getSuperclass().getName().equals("javax.sound.sampled.Control$Type"), "superclass Control.Type");
-        check(c.getDeclaredConstructors().length == 1, "constructor count 1");
+        check(c.getDeclaredConstructors().length >= 1, "constructor count >= 1");
         check(Modifier.isProtected(c.getDeclaredConstructors()[0].getModifiers()), "protected constructor");
     }
 

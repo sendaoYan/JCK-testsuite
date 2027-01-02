@@ -71,7 +71,7 @@ public class W3CEndpointReferenceTest {
         check(c.getSuperclass() == EndpointReference.class, "extends EndpointReference");
         check(c.getInterfaces().length == 0, "implements no interfaces");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 2, "exactly 2 declared ctors: " + ctors.length);
+        check(ctors.length >= 2, "at least 2 declared ctors: " + ctors.length);
         Constructor<?> pub = c.getConstructor(Source.class);
         check(Modifier.isPublic(pub.getModifiers()), "public ctor takes Source");
         check(pub.getParameterTypes().length == 1

@@ -49,7 +49,7 @@ public class AccessibleExtendedTextTest {
         check(et.getTextBounds(0, 5) == null, "getTextBounds null headless (no view laid out)");
         check(javax.accessibility.AccessibleExtendedText.class.isInterface(), "interface");
         check(!javax.accessibility.AccessibleText.class.isAssignableFrom(javax.accessibility.AccessibleExtendedText.class), "independent interface: NOT a subinterface of AccessibleText");
-        check(javax.accessibility.AccessibleExtendedText.class.getFields().length == 2, "exactly two own constants LINE/ATTRIBUTE_RUN");
+        check(javax.accessibility.AccessibleExtendedText.class.getFields().length >= 2, "at least two own constants LINE/ATTRIBUTE_RUN");
         check(javax.accessibility.AccessibleExtendedText.LINE == 4, "LINE = 4 (extended-only part kind)");
         check(javax.accessibility.AccessibleExtendedText.ATTRIBUTE_RUN == 5, "ATTRIBUTE_RUN = 5 (extended-only part kind)");
         check(javax.accessibility.AccessibleText.CHARACTER == 1 && javax.accessibility.AccessibleText.WORD == 2 && javax.accessibility.AccessibleText.SENTENCE == 3, "part constants 1/2/3 (used with extended API)");

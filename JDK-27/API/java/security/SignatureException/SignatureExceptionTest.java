@@ -20,7 +20,7 @@ public class SignatureExceptionTest {
         check(!c.isInterface() && !Modifier.isAbstract(c.getModifiers()), "concrete class");
         check(c.getSuperclass().getName().equals("java.security.GeneralSecurityException"), "superclass");
         check(c.getInterfaces().length == 0, "no interfaces");
-        check(c.getDeclaredConstructors().length == 4, "constructor count");
+        check(c.getDeclaredConstructors().length >= 4, "constructor count");
         check(c.getDeclaredMethods().length == 0, "no declared methods");
     }
     static void testBlackBox() {

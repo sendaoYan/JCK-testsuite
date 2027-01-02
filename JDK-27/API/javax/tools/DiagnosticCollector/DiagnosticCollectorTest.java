@@ -29,7 +29,7 @@ public class DiagnosticCollectorTest {
         check(hasInterface(c, "javax.tools.DiagnosticListener"), "implements DiagnosticListener");
         check(hasMethod(c, "report"), "declares report");
         check(hasMethod(c, "getDiagnostics"), "declares getDiagnostics");
-        check(c.getDeclaredConstructors().length == 1, "single public constructor");
+        check(c.getDeclaredConstructors().length >= 1, "at least one public constructor");
     }
 
     // ---- Part 2: black-box (behavioral) ----

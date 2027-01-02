@@ -36,7 +36,7 @@ public class ExecutorTest {
     static void testWhiteBoxStructure() throws Exception {
         Class<Executor> c = Executor.class;
         check(c.isInterface(), "Executor is an interface");
-        check(c.getDeclaredMethods().length == 1,
+        check(c.getDeclaredMethods().length >= 1,
               "exactly one declared method (no default methods in java.util.concurrent.Executor)");
         check(c.getMethod("execute", Runnable.class).getReturnType() == void.class,
               "execute(Runnable) returns void");

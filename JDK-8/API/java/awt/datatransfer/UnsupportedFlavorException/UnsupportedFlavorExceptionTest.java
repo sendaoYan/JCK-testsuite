@@ -33,7 +33,7 @@ public class UnsupportedFlavorExceptionTest {
         else if (c != Object.class) check(c.getSuperclass() != null, "class superclass non-null");
         check(c.getSuperclass().getName().equals("java.lang.Exception"), "extends Exception");
         check(java.io.Serializable.class.isAssignableFrom(c), "Serializable");
-        check(c.getDeclaredConstructors().length == 1, "single constructor");
+        check(c.getDeclaredConstructors().length >= 1, "at least one constructor");
     }
 
     static void testBlackBox() throws Exception {

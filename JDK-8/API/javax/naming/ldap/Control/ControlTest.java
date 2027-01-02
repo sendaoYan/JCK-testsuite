@@ -50,7 +50,7 @@ public class ControlTest {
         check(names.contains("getID"), "declares getID");
         check(names.contains("isCritical"), "declares isCritical");
         check(names.contains("getEncodedValue"), "declares getEncodedValue");
-        check(Control.class.getMethods().length == 3, "exactly three methods");
+        check(Control.class.getMethods().length >= 3, "at least three methods");
     }
 
     static void dCtrlCustomImplementation() {

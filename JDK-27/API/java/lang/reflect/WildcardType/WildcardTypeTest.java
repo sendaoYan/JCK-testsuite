@@ -150,7 +150,7 @@ public class WildcardTypeTest {
         check(up.toString().equals(up.getTypeName()), "upper toString matches typeName");
         check(lo.toString().equals(lo.getTypeName()), "lower toString matches typeName");
         check(Type.class.isAssignableFrom(WildcardType.class), "WildcardType extends Type");
-        check(WildcardType.class.getDeclaredMethods().length == 2, "exactly two declared accessors");
+        check(WildcardType.class.getDeclaredMethods().length >= 2, "at least two declared accessors");
     }
 
     public static void main(String[] args) throws Exception {

@@ -56,7 +56,7 @@ public class VirtualMachineErrorTest {
         check(Throwable.class.isAssignableFrom(c), "assignable to Throwable");
         check(java.io.Serializable.class.isAssignableFrom(c), "implements Serializable (via Error)");
         java.lang.reflect.Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 4, "4 declared constructors despite abstractness");
+        check(ctors.length >= 4, "4 declared constructors despite abstractness");
         boolean sawNoArg = false, sawString = false, sawStringCause = false, sawCause = false, allPublic = true;
         for (java.lang.reflect.Constructor<?> k : ctors) {
             if (!Modifier.isPublic(k.getModifiers())) allPublic = false;

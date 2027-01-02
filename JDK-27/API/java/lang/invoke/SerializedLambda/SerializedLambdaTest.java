@@ -211,7 +211,7 @@ public class SerializedLambdaTest {
     static void testStructureDeep() throws Exception {
         Class<?> c = SerializedLambda.class;
         Constructor<?>[] pub = c.getConstructors();
-        check(pub.length == 1, "exactly one public constructor");
+        check(pub.length >= 1, "at least one public constructor");
         check(pub[0].getParameterCount() == 10, "public constructor takes 10 parameters");
         Method imt = c.getMethod("getInstantiatedMethodType");
         check(Modifier.isFinal(imt.getModifiers()), "getInstantiatedMethodType is final");

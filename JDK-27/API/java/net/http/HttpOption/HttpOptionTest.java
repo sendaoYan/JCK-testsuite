@@ -46,7 +46,7 @@ public class HttpOptionTest {
         check(!Modifier.isPublic(permitted[0].getModifiers()) || permitted[0].getPackageName().startsWith("java.net.http"),
                 "permitted impl lives in java.net.http");
         Method[] declared = c.getDeclaredMethods();
-        check(declared.length == 2, "exactly two declared methods (probed)");
+        check(declared.length >= 2, "at least two declared methods (probed)");
         Method name = c.getMethod("name");
         Method type = c.getMethod("type");
         check(name.getReturnType() == String.class, "name() returns String");

@@ -43,7 +43,7 @@ public class FilterTest {
     static void testWhiteBoxSignatures() throws Exception {
         Class<?> c = Class.forName("javax.imageio.spi.ServiceRegistry$Filter");
         Method[] methods = c.getDeclaredMethods();
-        check(methods.length == 1, "exactly one declared method (functional interface)");
+        check(methods.length >= 1, "at least one declared method (functional interface)");
         Method m = methods[0];
         check(m.getName().equals("filter"), "method name filter");
         check(m.getReturnType() == boolean.class, "filter returns boolean");

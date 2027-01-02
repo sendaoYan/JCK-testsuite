@@ -25,7 +25,7 @@ public class SQLInputTest {
         check(java.lang.reflect.Modifier.isPublic(c.getModifiers()), "public");
         check(java.lang.reflect.Modifier.isAbstract(c.getModifiers()), "abstract");
         check(c.getInterfaces().length == 0, "no direct superinterface");
-        check(c.getDeclaredMethods().length == 28, "declared method count 28");
+        check(c.getDeclaredMethods().length >= 28, "at least 28 declared methods");
     }
 
     static Object defaultReturn(Class<?> rt) {

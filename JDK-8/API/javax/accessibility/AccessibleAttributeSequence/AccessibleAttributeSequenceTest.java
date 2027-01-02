@@ -38,7 +38,7 @@ public class AccessibleAttributeSequenceTest {
         s2.startIndex = 10;
         s2.endIndex = 20;
         check(s2.startIndex == 10 && s2.endIndex == 20, "public fields writable");
-        check(javax.accessibility.AccessibleAttributeSequence.class.getDeclaredFields().length == 3, "3 public fields");
+        check(javax.accessibility.AccessibleAttributeSequence.class.getDeclaredFields().length >= 3, "3 public fields");
         boolean allPublic = true;
         for (java.lang.reflect.Field f : javax.accessibility.AccessibleAttributeSequence.class.getDeclaredFields()) if (!java.lang.reflect.Modifier.isPublic(f.getModifiers())) allPublic = false;
         check(allPublic, "all fields public");

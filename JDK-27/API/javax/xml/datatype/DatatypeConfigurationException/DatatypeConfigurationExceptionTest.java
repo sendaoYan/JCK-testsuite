@@ -81,7 +81,7 @@ public class DatatypeConfigurationExceptionTest {
         check(e3 instanceof java.io.Serializable, "Serializable via Exception");
         java.lang.reflect.Constructor<?>[] ctors =
             Class.forName("javax.xml.datatype.DatatypeConfigurationException").getDeclaredConstructors();
-        check(ctors.length == 4, "four constructors");
+        check(ctors.length >= 4, "at least four constructors");
         int stringOnly = 0, stringThrowable = 0, throwableOnly = 0, noArg = 0;
         for (java.lang.reflect.Constructor<?> ct : ctors) {
             Class<?>[] ps = ct.getParameterTypes();

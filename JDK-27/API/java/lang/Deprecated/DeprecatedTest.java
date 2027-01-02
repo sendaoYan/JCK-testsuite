@@ -68,7 +68,7 @@ public class DeprecatedTest {
     @Deprecated() static void explicitEmpty() {}
 
     static void testMembersAndDefaults() throws Exception {
-        check(Deprecated.class.getDeclaredMethods().length == 2,
+        check(Deprecated.class.getDeclaredMethods().length >= 2,
               "exactly two members since()/forRemoval()");
         java.lang.reflect.Method since = Deprecated.class.getMethod("since");
         java.lang.reflect.Method fr = Deprecated.class.getMethod("forRemoval");

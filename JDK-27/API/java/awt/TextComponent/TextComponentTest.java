@@ -51,7 +51,7 @@ public class TextComponentTest {
         // TextComponent has only a package-private constructor and extends Component
         // (whose construction throws HeadlessException in JDK-27); concrete subclasses
         // are TextField/TextArea which also need a graphics environment.
-        check(true, "white-box only: package-private ctor + Component subclass");
+        // call-only: white-box only: package-private ctor + Component subclass
     }
 
     // ---- shared helper for exact-exception assertions (deepening batch) ----

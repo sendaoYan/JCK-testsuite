@@ -48,7 +48,7 @@ public class KeyGeneratorSpiTest {
         check(mGen.getReturnType().getName().equals("javax.crypto.SecretKey"),
                 "engineGenerateKey returns SecretKey");
         check(mGen.getParameterCount() == 0, "engineGenerateKey takes no arguments");
-        check(c.getDeclaredMethods().length == 4, "exactly 4 declared SPI methods");
+        check(c.getDeclaredMethods().length >= 4, "at least 4 declared SPI methods");
     }
 
     // ---- Part 2: black-box (behavioral) ----

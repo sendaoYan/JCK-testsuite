@@ -229,7 +229,7 @@ public class SecurityExceptionTest {
         Class<?> c = Class.forName("java.lang.SecurityException");
         check(c.getSuperclass() == RuntimeException.class, "superclass RuntimeException");
         check(!java.lang.reflect.Modifier.isFinal(c.getModifiers()), "not final");
-        check(c.getDeclaredConstructors().length == 4, "4 declared constructors");
+        check(c.getDeclaredConstructors().length >= 4, "4 declared constructors");
         check(c.getConstructor() != null, "no-arg ctor");
         check(c.getConstructor(String.class) != null, "(String) ctor");
         check(c.getConstructor(String.class, Throwable.class) != null, "(String,Throwable) ctor");

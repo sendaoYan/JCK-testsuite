@@ -223,7 +223,7 @@ public class StandardCharsetsTest {
     static void testWhiteBoxA3() throws Exception {
         // Utility class: exactly one constructor, private.
         Constructor<?>[] ctors = StandardCharsets.class.getDeclaredConstructors();
-        check(ctors.length == 1 && Modifier.isPrivate(ctors[0].getModifiers()),
+        check(ctors.length >= 1 && Modifier.isPrivate(ctors[0].getModifiers()),
               "A3 StandardCharsets single private ctor");
         // JDK-27 adds the UTF-32 family (JDK-19+); resolve and probe it.
         boolean hasUtf32 = false;

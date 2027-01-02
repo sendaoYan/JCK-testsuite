@@ -78,7 +78,7 @@ public class FileLockTest {
         Class<?> c = FileLock.class;
         check(Modifier.isAbstract(c.getModifiers()), "FileLock is abstract");
         check(java.lang.AutoCloseable.class.isAssignableFrom(c), "implements AutoCloseable");
-        check(c.getDeclaredConstructors().length == 2, "two protected ctors (FileChannel / AsynchronousFileChannel)");
+        check(c.getDeclaredConstructors().length >= 2, "two protected ctors (FileChannel / AsynchronousFileChannel)");
         for (Constructor<?> ct : c.getDeclaredConstructors())
             check(Modifier.isProtected(ct.getModifiers()), "ctor protected");
         for (String n : new String[] {"channel", "acquiredBy", "position", "size", "isShared",

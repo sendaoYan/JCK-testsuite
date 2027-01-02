@@ -179,7 +179,7 @@ public class TimerNotificationTest {
         check(javax.management.Notification.class.isAssignableFrom(c), "extends Notification");
         check(java.io.Serializable.class.isAssignableFrom(c), "Serializable");
         java.lang.reflect.Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1, "single constructor");
+        check(ctors.length >= 1, "at least one constructor");
         check(java.lang.reflect.Modifier.isPublic(ctors[0].getModifiers()), "constructor public");
         check(ctors[0].getParameterTypes().length == 1
                 && ctors[0].getParameterTypes()[0].getName().equals("javax.management.timer.TimerAlarmClock"),

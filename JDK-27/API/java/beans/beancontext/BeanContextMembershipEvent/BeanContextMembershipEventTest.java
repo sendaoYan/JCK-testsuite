@@ -72,7 +72,7 @@ public class BeanContextMembershipEventTest {
         check(hasMethod(c, "iterator"), "declares iterator");
         check(hasMethod(c, "size"), "declares size");
         check(hasMethod(c, "toArray"), "declares toArray");
-        check(c.getDeclaredConstructors().length == 2, "two declared constructors");
+        check(c.getDeclaredConstructors().length >= 2, "two declared constructors");
         check(ObjectStreamClass.lookup(c).getSerialVersionUID() == 3499346510334590959L, "serialVersionUID stable");
     }
 

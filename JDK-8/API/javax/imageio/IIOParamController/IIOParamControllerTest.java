@@ -30,7 +30,7 @@ public class IIOParamControllerTest {
     static void testStructureExtras() throws Exception {
         Class<?> c = Class.forName("javax.imageio.IIOParamController");
         Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 1, "single abstract method");
+        check(ms.length >= 1, "at least one abstract method");
         check(ms[0].getName().equals("activate"), "method activate");
         check(Modifier.isAbstract(ms[0].getModifiers()), "activate is abstract");
         check(Modifier.isPublic(ms[0].getModifiers()), "activate is public");

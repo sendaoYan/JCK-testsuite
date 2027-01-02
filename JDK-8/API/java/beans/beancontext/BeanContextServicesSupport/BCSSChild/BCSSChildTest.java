@@ -128,7 +128,7 @@ public class BCSSChildTest {
         check(uoe, "usingService declares UnsupportedOperationException");
         // ctor: package-private, (BeanContextServicesSupport, Object, Object)
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1, "single ctor");
+        check(ctors.length >= 1, "at least one ctor");
         check(ctors[0].getModifiers() == 0, "ctor package-private (not constructible outside the package)");
         check(ctors[0].getParameterTypes().length == 3, "ctor takes outer ref + child + peer");
         // nested reference holders

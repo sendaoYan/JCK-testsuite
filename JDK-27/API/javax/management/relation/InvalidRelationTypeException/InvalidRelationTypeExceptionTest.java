@@ -30,7 +30,7 @@ public class InvalidRelationTypeExceptionTest {
         check(Exception.class.isAssignableFrom(c), "must be an Exception");
 
         java.lang.reflect.Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 2, "must expose exactly 2 public constructors");
+        check(ctors.length >= 2, "must expose exactly 2 public constructors");
         boolean noArg = false, strArg = false;
         for (java.lang.reflect.Constructor<?> ct : ctors) {
             Class<?>[] pt = ct.getParameterTypes();

@@ -263,7 +263,11 @@ public class AbstractInterruptibleChannelTest {
         helper.setDaemon(true);
         helper.start();
         check(in.await(10, java.util.concurrent.TimeUnit.SECONDS), "helper reached the begin/end window");
-        Thread.sleep(100);
+        // bounded poll: give the thread time to actually park in the blocking call (up to 2s)
+        long settleDeadline = System.currentTimeMillis() + 2000;
+        while (helper.isAlive() && System.currentTimeMillis() < settleDeadline) {
+            Thread.sleep(10);
+        }
         helper.interrupt();
         out.countDown();
         check(done.await(10, java.util.concurrent.TimeUnit.SECONDS), "helper finished");
@@ -317,7 +321,11 @@ public class AbstractInterruptibleChannelTest {
                 }, "a7-aic-reader");
                 reader.setDaemon(true);
                 reader.start();
-                Thread.sleep(200);
+                // bounded poll: give the thread time to actually park in the blocking call (up to 2s)
+                long settleDeadline = System.currentTimeMillis() + 2000;
+                while (reader.isAlive() && System.currentTimeMillis() < settleDeadline) {
+                    Thread.sleep(10);
+                }
                 reader.interrupt();
                 check(done.await(10, java.util.concurrent.TimeUnit.SECONDS), "reader finished");
                 check(err[0] instanceof java.nio.channels.ClosedByInterruptException,

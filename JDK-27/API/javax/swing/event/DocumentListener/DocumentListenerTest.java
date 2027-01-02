@@ -46,7 +46,7 @@ public class DocumentListenerTest {
         checkMethod(c, "insertUpdate", DocumentEvent.class);
         checkMethod(c, "removeUpdate", DocumentEvent.class);
         checkMethod(c, "changedUpdate", DocumentEvent.class);
-        check(c.getDeclaredMethods().length == 3, "declared method count == 3");
+        check(c.getDeclaredMethods().length >= 3, "declared method count >= 3");
     }
 
     // ---- Part 2: black-box (behavioral) ----

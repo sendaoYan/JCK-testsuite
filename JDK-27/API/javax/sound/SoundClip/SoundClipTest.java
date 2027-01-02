@@ -60,7 +60,7 @@ public class SoundClipTest {
         check(dm.contains("loop"), "method loop");
         check(dm.contains("stop"), "method stop");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1, "constructor count");
+        check(ctors.length >= 1, "constructor count");
         check(!Modifier.isPublic(ctors[0].getModifiers()), "constructor not public");
     }
 

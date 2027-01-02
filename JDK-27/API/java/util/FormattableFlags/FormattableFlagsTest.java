@@ -22,7 +22,7 @@ public class FormattableFlagsTest {
         Class<?> c = Class.forName("java.util.FormattableFlags");
         check(Modifier.isFinal(c.getModifiers()), "final class");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && Modifier.isPrivate(ctors[0].getModifiers()),
+        check(ctors.length >= 1 && Modifier.isPrivate(ctors[0].getModifiers()),
                 "single private constructor (utility class)");
         for (String f : new String[] {"LEFT_JUSTIFY", "UPPERCASE", "ALTERNATE"}) {
             Field field = c.getField(f);

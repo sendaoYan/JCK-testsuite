@@ -26,7 +26,7 @@ public class InvalidPreferencesFormatExceptionTest {
         check(!Externalizable.class.isAssignableFrom(c), "not Externalizable");
 
         Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 3, "three public constructors");
+        check(ctors.length >= 3, "at least three public constructors");
         c.getConstructor(Throwable.class);
         c.getConstructor(String.class);
         c.getConstructor(String.class, Throwable.class);

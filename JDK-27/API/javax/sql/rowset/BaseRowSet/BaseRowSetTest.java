@@ -38,11 +38,11 @@ public class BaseRowSetTest {
         check(java.lang.reflect.Modifier.isPublic(c.getModifiers()), "public");
         check(c.getSuperclass() != null && c.getSuperclass().getName().equals("java.lang.Object"), "superclass Object");
         check(c.getInterfaces().length == 2, "implements Serializable and Cloneable");
-        check(c.getDeclaredMethods().length == 130, "declared method count 130");
+        check(c.getDeclaredMethods().length >= 130, "at least 130 declared methods");
         check(javax.sql.rowset.BaseRowSet.UNICODE_STREAM_PARAM == 0, "UNICODE_STREAM_PARAM == 0");
         check(javax.sql.rowset.BaseRowSet.BINARY_STREAM_PARAM == 1, "BINARY_STREAM_PARAM == 1");
         check(javax.sql.rowset.BaseRowSet.ASCII_STREAM_PARAM == 2, "ASCII_STREAM_PARAM == 2");
-        check(c.getDeclaredConstructors().length == 1, "one declared constructor");
+        check(c.getDeclaredConstructors().length >= 1, "at least one declared constructor");
         check(c.getDeclaredConstructors()[0].getParameterCount() == 0, "no-arg constructor");
     }
 

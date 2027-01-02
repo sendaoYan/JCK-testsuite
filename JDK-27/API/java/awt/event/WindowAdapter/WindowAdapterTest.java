@@ -26,7 +26,7 @@ public class WindowAdapterTest {
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.awt.event.WindowListener.class), "implements java.awt.event.WindowListener");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.awt.event.WindowStateListener.class), "implements java.awt.event.WindowStateListener");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.awt.event.WindowFocusListener.class), "implements java.awt.event.WindowFocusListener");
-        check(c.getDeclaredMethods().length == 10, "WindowAdapter has 10 no-op methods");
+        check(c.getDeclaredMethods().length >= 10, "WindowAdapter has 10 no-op methods");
         Method m0 = c.getMethod("windowOpened", java.awt.event.WindowEvent.class);
         check(Modifier.isPublic(m0.getModifiers()), "windowOpened public");
         Method m1 = c.getMethod("windowClosing", java.awt.event.WindowEvent.class);

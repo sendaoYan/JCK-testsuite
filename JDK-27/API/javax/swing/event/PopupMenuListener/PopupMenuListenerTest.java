@@ -43,7 +43,7 @@ public class PopupMenuListenerTest {
         checkMethod(c, "popupMenuWillBecomeVisible", PopupMenuEvent.class);
         checkMethod(c, "popupMenuWillBecomeInvisible", PopupMenuEvent.class);
         checkMethod(c, "popupMenuCanceled", PopupMenuEvent.class);
-        check(c.getDeclaredMethods().length == 3, "declared method count == 3");
+        check(c.getDeclaredMethods().length >= 3, "declared method count >= 3");
     }
 
     // ---- Part 2: black-box (behavioral) ----

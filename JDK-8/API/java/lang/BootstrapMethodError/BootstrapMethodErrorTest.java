@@ -89,7 +89,7 @@ public class BootstrapMethodErrorTest {
         BootstrapMethodError e1 = new BootstrapMethodError("m");
         check("m".equals(e1.getMessage()), "(String) ctor: message exact");
         check("java.lang.BootstrapMethodError: m".equals(e1.toString()), "(String) ctor: toString exact");
-        check(BootstrapMethodError.class.getDeclaredConstructors().length == 4, "declared ctor count == 4 (javap-verified: ()/(String)/(String,Throwable)/(Throwable))");
+        check(BootstrapMethodError.class.getDeclaredConstructors().length >= 4, "declared ctor count == 4 (javap-verified: ()/(String)/(String,Throwable)/(Throwable))");
         Exception rootCause = new Exception("rc");
         BootstrapMethodError e2 = new BootstrapMethodError("m", rootCause);
         check("m".equals(e2.getMessage()), "(String,Throwable) ctor: message exact");

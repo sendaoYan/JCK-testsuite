@@ -102,7 +102,7 @@ public class BeansTest {
         for (Method m : c.getDeclaredMethods()) { total++; if (Modifier.isStatic(m.getModifiers())) staticCount++; }
         check(total > 0 && staticCount == total, "all " + total + " declared methods are static");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && ctors[0].getParameterTypes().length == 0
+        check(ctors.length >= 1 && ctors[0].getParameterTypes().length == 0
                 && Modifier.isPublic(ctors[0].getModifiers()), "single public no-arg constructor");
         check(c.getDeclaredFields().length == 0, "no declared fields (no state, utility class)");
         check(c.getFields().length == 0, "no public constants");

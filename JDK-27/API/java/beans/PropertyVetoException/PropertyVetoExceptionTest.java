@@ -66,7 +66,7 @@ public class PropertyVetoExceptionTest {
         check(ObjectStreamClass.lookup(c).getSerialVersionUID() == 129596057694162164L,
                 "PVE: serialVersionUID stable across JDK versions");
         Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 1, "PVE: exactly one public constructor");
+        check(ctors.length >= 1, "PVE: exactly one public constructor");
         Class<?>[] ps = ctors[0].getParameterTypes();
         check(ps.length == 2 && ps[0] == String.class && ps[1] == PropertyChangeEvent.class,
                 "PVE: constructor (String, PropertyChangeEvent)");

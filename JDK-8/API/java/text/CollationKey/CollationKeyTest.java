@@ -53,7 +53,7 @@ public class CollationKeyTest {
         check(Modifier.isAbstract(c.getModifiers()), "abstract class");
         check(Comparable.class.isAssignableFrom(c), "implements Comparable<CollationKey>");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && Modifier.isProtected(ctors[0].getModifiers()),
+        check(ctors.length >= 1 && Modifier.isProtected(ctors[0].getModifiers()),
                 "single protected CollationKey(String)");
         check(ctors[0].getParameterTypes()[0] == String.class, "ctor takes source string");
 

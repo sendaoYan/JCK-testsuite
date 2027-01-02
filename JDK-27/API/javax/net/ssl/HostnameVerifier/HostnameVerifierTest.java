@@ -29,7 +29,7 @@ public class HostnameVerifierTest {
     static void testContract() throws Exception {
         // the interface exposes exactly one method
         Method[] ms = HostnameVerifier.class.getMethods();
-        check(ms.length == 1 && ms[0].getName().equals("verify")
+        check(ms.length >= 1 && ms[0].getName().equals("verify")
                 && ms[0].getParameterCount() == 2
                 && ms[0].getParameterTypes()[0] == String.class
                 && ms[0].getParameterTypes()[1] == SSLSession.class

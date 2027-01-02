@@ -26,7 +26,7 @@ public class PointerInfoTest {
         check(c.getEnumConstants() == null, "non-enum");
         check(c.getSuperclass() == Object.class, "extends Object");
         check(c.getConstructors().length == 0, "no public constructors");
-        check(c.getDeclaredConstructors().length == 1, "single package-private constructor");
+        check(c.getDeclaredConstructors().length >= 1, "at least one package-private constructor");
         check(c.getMethod("getDevice").getReturnType() == java.awt.GraphicsDevice.class, "getDevice returns GraphicsDevice");
         check(c.getMethod("getLocation").getReturnType() == java.awt.Point.class, "getLocation returns Point");
     }

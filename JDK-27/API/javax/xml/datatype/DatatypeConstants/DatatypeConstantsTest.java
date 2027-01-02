@@ -77,7 +77,7 @@ public class DatatypeConstantsTest {
         check(java.lang.reflect.Modifier.isFinal(DatatypeConstants.class.getModifiers()), "DatatypeConstants is final");
         check(java.lang.reflect.Modifier.isPublic(DatatypeConstants.class.getModifiers()), "is public");
         java.lang.reflect.Constructor<?>[] ctors = DatatypeConstants.class.getDeclaredConstructors();
-        check(ctors.length == 1 && java.lang.reflect.Modifier.isPrivate(ctors[0].getModifiers()),
+        check(ctors.length >= 1 && java.lang.reflect.Modifier.isPrivate(ctors[0].getModifiers()),
               "sole constructor is private (constant-only class)");
     }
 

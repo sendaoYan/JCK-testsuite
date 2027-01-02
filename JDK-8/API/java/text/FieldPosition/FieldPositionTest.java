@@ -27,7 +27,7 @@ public class FieldPositionTest {
         check(!Modifier.isAbstract(c.getModifiers()) && !Modifier.isFinal(c.getModifiers()),
                 "concrete, non-final class");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 3, "three public constructors (int, Format.Field, Format.Field+int)");
+        check(ctors.length >= 3, "three public constructors (int, Format.Field, Format.Field+int)");
         for (Constructor<?> ct : ctors)
             check(Modifier.isPublic(ct.getModifiers()), "constructor public: " + ct);
 

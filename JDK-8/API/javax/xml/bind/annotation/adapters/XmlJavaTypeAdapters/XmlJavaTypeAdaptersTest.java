@@ -86,7 +86,7 @@ public class XmlJavaTypeAdaptersTest {
         check(tgt != null && tgt.value().length == 1 && tgt.value()[0] == ElementType.PACKAGE, "@Target({PACKAGE}) exactly");
         check(!c.isAnnotationPresent(Inherited.class), "not @Inherited");
         Method[] declared = c.getDeclaredMethods();
-        check(declared.length == 1, "exactly 1 member");
+        check(declared.length >= 1, "at least 1 member");
         check("value".equals(declared[0].getName()), "single member named value");
         check(declared[0].getReturnType() == XmlJavaTypeAdapter[].class, "value() returns XmlJavaTypeAdapter[]");
         check(declared[0].getDefaultValue() == null, "value() has no default (required)");

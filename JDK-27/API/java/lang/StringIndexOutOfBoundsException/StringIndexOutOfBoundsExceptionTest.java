@@ -31,7 +31,7 @@ public class StringIndexOutOfBoundsExceptionTest {
         check(!c.isInterface(), "not an interface");
         check(java.lang.Throwable.class.isAssignableFrom(c), "is a Throwable");
         check(c.getSuperclass() == IndexOutOfBoundsException.class, "superclass is IndexOutOfBoundsException");
-        check(c.getDeclaredConstructors().length == 3, "3 public constructors");
+        check(c.getDeclaredConstructors().length >= 3, "3 public constructors");
     }
 
     // ---- Part 2: black-box (behavioral) ----

@@ -34,10 +34,11 @@ public class FunctionDescriptorNativeTest {
     }
 
     static final String C_SRC = """
+            #include <stdint.h>
             int jck_sum2(int a, int b) { return a + 2 * b; }
-            long jck_ptr_and_int(const void *p, int v) { return (long) v + (p != 0); }
+            int64_t jck_ptr_and_int(const void *p, int v) { return (int64_t) v + (p != 0); }
             int jck_sum3(int a, int b, int c) { return 100 * a + 10 * b + c; }
-            long jck_widen(int a) { return (long) a; }
+            int64_t jck_widen(int a) { return (int64_t) a; }
             void jck_void3(int a, int b, int c) { (void) (a + b + c); }
             """;
 

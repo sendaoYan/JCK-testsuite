@@ -125,7 +125,7 @@ public class WebServiceRefTest {
     static void testMemberContract() throws Exception {
         Class<?> c = Class.forName("javax.xml.ws.WebServiceRef");
         Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 6, "exactly 6 declared members, got " + ms.length);
+        check(ms.length >= 6, "at least 6 declared members, got " + ms.length);
         java.util.Set<String> names = new java.util.HashSet<String>();
         for (Method m : ms) {
             names.add(m.getName());

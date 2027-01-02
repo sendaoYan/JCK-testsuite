@@ -44,7 +44,7 @@ public class LinkerNativeCallTest {
             // Note: `char` is unsigned by default on aarch64 (signed on x86-64),
             // so the byte carrier is declared `signed char` to make the sum
             // platform-independent (an unsigned char would read -1 as 255).
-            double jck_carrier_sum(signed char a, signed char b, short c, int d, long e, float f,
+            double jck_carrier_sum(signed char a, signed char b, short c, int d, int64_t e, float f,
                                    double g, int8_t h, int16_t i, int32_t j, int64_t k,
                                    _Bool l, uint16_t m) {
                 double s = 0.0;
@@ -57,8 +57,8 @@ public class LinkerNativeCallTest {
             }
             int jck_is_null(const void *p) { return p == 0; }
             void jck_set_errno(int v) { errno = v; }
-            long jck_read_long(const long *p) { return *p; }
-            void jck_write_long(long *p, long v) { *p = v; }
+            int64_t jck_read_long(const int64_t *p) { return *p; }
+            void jck_write_long(int64_t *p, int64_t v) { *p = v; }
             int jck_sum2(int a, int b) { return a + 2 * b; }
             """;
 
@@ -98,6 +98,7 @@ public class LinkerNativeCallTest {
 
     static Linker LINKER;
     static SymbolLookup OWN;      // symbols from the self-compiled library
+    static ValueLayout C_LONG, C_SIZE_T, C_LONG_LONG;
 
     static MemorySegment libc(Arena arena, String name) {
         Optional<MemorySegment> m = LINKER.defaultLookup().find(name);
@@ -116,7 +117,7 @@ public class LinkerNativeCallTest {
     // ---- strlen: exact size_t return ----
     static void testStrlen() throws Throwable {
         MethodHandle strlen = LINKER.downcallHandle(
-                FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
+                FunctionDescriptor.of(C_SIZE_T, ValueLayout.ADDRESS));
         try (Arena a = Arena.ofConfined()) {
             check((long) strlen.invoke(libc(a, "strlen"), a.allocateFrom("abc")) == 3L,
                     "strlen(\"abc\") == 3");
@@ -156,11 +157,11 @@ public class LinkerNativeCallTest {
             check((int) abs.invoke(42) == 42, "abs(42) == 42");
             check((int) abs.invoke(0) == 0, "abs(0) == 0");
             MethodHandle labs = LINKER.downcallHandle(libc(a, "labs"),
-                    FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+                    FunctionDescriptor.of(C_LONG, C_LONG));
             check((long) labs.invoke(-123456789012L) == 123456789012L, "labs(-123456789012) == 123456789012");
             check((long) labs.invoke(0L) == 0L, "labs(0) == 0");
             MethodHandle llabs = LINKER.downcallHandle(libc(a, "llabs"),
-                    FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+                    FunctionDescriptor.of(C_LONG_LONG, C_LONG_LONG));
             check((long) llabs.invoke(-99L) == 99L, "llabs(-99) == 99");
         }
     }
@@ -208,7 +209,7 @@ public class LinkerNativeCallTest {
     static void testMemsetMixedCarriers() throws Throwable {
         MethodHandle memset = LINKER.downcallHandle(libc(Arena.global(), "memset"),
                 FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS,
-                        ValueLayout.JAVA_INT, ValueLayout.JAVA_LONG));
+                        ValueLayout.JAVA_INT, C_SIZE_T));
         try (Arena a = Arena.ofConfined()) {
             MemorySegment buf = a.allocate(100, 1);
             MemorySegment r = (MemorySegment) memset.invoke(buf, (int) 'A', 100L);
@@ -238,7 +239,7 @@ public class LinkerNativeCallTest {
 
     // ---- unbound downcallHandle(FunctionDescriptor): leading address parameter ----
     static void testUnboundForm() throws Throwable {
-        FunctionDescriptor fd = FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS);
+        FunctionDescriptor fd = FunctionDescriptor.of(C_SIZE_T, ValueLayout.ADDRESS);
         MethodHandle mh = LINKER.downcallHandle(fd);
         check(mh.type().parameterCount() == 2, "unbound handle takes address + function args");
         check(mh.type().parameterType(0) == MemorySegment.class, "unbound handle's first param is the target address");
@@ -379,6 +380,9 @@ public class LinkerNativeCallTest {
         }
         try {
             LINKER = Linker.nativeLinker();
+            C_LONG = (ValueLayout) LINKER.canonicalLayouts().get("long");
+            C_SIZE_T = (ValueLayout) LINKER.canonicalLayouts().get("size_t");
+            C_LONG_LONG = (ValueLayout) LINKER.canonicalLayouts().get("long long");
             System.load(compileLib().toString());
             OWN = SymbolLookup.loaderLookup();
             check(OWN.find("jck_carrier_sum").isPresent(), "self-compiled library symbols visible via loaderLookup");

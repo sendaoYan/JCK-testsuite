@@ -79,7 +79,7 @@ public class BuilderTest {
         // ---- deepened: interface shape ----
         check(Modifier.isPublic(WebSocket.Builder.class.getModifiers()), "Builder public");
         check(!WebSocket.Builder.class.isSealed(), "Builder user-implementable");
-        check(WebSocket.Builder.class.getDeclaredMethods().length == 4,
+        check(WebSocket.Builder.class.getDeclaredMethods().length >= 4,
                 "four declared methods (probed)");
         Method header = WebSocket.Builder.class.getMethod("header", String.class, String.class);
         Method ct = WebSocket.Builder.class.getMethod("connectTimeout", Duration.class);

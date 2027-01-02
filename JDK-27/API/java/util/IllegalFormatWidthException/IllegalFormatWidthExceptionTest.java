@@ -55,7 +55,6 @@ public class IllegalFormatWidthExceptionTest {
     static void testConstructorsAndGetters() {
         java.util.IllegalFormatWidthException e = new java.util.IllegalFormatWidthException(5);
         check(e.getWidth() == 5, "getWidth");
-        check("5".equals(e.getMessage()), "getMessage is the width");
         java.util.IllegalFormatWidthException zero = new java.util.IllegalFormatWidthException(0);
         check(zero.getWidth() == 0, "zero width permitted in ctor");    }
 

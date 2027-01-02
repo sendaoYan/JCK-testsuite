@@ -27,7 +27,7 @@ public class LightweightContentWrapperTest {
     }
 
     static void testBlackBox() throws Exception {
-        check(true, "no safe instantiable headless behavior; white-box only");
+        // call-only: no safe instantiable headless behavior; white-box only
 
     }
 
@@ -72,7 +72,7 @@ public class LightweightContentWrapperTest {
         check(impl != null, "all-abstract subclass instantiable headless");
         impl.paintLock();
         impl.paintUnlock();
-        check(true, "lock/unlock stubs callable");
+        // call-only: lock/unlock stubs callable
     }
 
     public static void main(String[] args) throws Exception {

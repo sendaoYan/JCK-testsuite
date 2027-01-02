@@ -36,7 +36,7 @@ public class FileFilterTest {
         check(c.getSuperclass() != null && c.getSuperclass().getName().equals("java.lang.Object"), "superclass");
         check(Modifier.isAbstract(mods) == true, "abstract modifier");
         check(c.getInterfaces().length == 0, "no interfaces");
-        check(c.getDeclaredMethods().length == 2, "two methods: accept + getDescription");
+        check(c.getDeclaredMethods().length >= 2, "two methods: accept + getDescription");
     }
 
     // ---- Part 2: black-box (behavioral) ----

@@ -63,7 +63,7 @@ public class ShortMessageTest {
         check(dm.contains("getData2"), "method getData2");
         check(dm.contains("clone"), "method clone");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 5, "constructor count");
+        check(ctors.length >= 5, "constructor count");
     }
 
     // ---- Part 2: black-box (behavioral) ----

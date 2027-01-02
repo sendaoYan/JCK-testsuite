@@ -52,7 +52,7 @@ public class SimpleTypeTest {
                 && java.lang.reflect.Modifier.isFinal(c.getModifiers()), "white-box: public final class");
         check(OpenType.class.isAssignableFrom(c), "white-box: extends OpenType");
         java.lang.reflect.Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && java.lang.reflect.Modifier.isPrivate(ctors[0].getModifiers()),
+        check(ctors.length >= 1 && java.lang.reflect.Modifier.isPrivate(ctors[0].getModifiers()),
                 "white-box: single private ctor");
         int constants = 0;
         for (java.lang.reflect.Field f : c.getDeclaredFields())

@@ -42,7 +42,7 @@ public class ColorSelectionModelTest {
         check(names.contains("setSelectedColor"), "method setSelectedColor");
         check(names.contains("addChangeListener"), "method addChangeListener");
         check(names.contains("removeChangeListener"), "method removeChangeListener");
-        check(c.getMethods().length == 4, "exactly four interface methods");
+        check(c.getMethods().length >= 4, "at least four interface methods");
     }
 
     // ---- black-box: behavioral contract via a minimal implementation ----

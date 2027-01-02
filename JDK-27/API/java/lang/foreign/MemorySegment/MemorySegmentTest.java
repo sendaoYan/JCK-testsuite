@@ -7,6 +7,9 @@ import java.lang.foreign.*;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 public class MemorySegmentTest {
     static int passed;
@@ -319,6 +322,71 @@ public class MemorySegmentTest {
         testWhiteBox();
         testBlackBox();
         testDeepContract();
+        testReinterpret();
+        testSharedAndConfined();
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    // ===================== 契约深化：reinterpret / Arena.ofShared / WrongThreadException =====================
+    static void testReinterpret() {
+        try (Arena a = Arena.ofConfined()) {
+            MemorySegment seg = a.allocate(32, 8);
+            // reinterpret(long)：只改视图片段大小，地址与作用域不变。
+            MemorySegment re = seg.reinterpret(64);
+            check(re.byteSize() == 64, "reinterpret(64) byteSize");
+            check(re.address() == seg.address(), "reinterpret keeps address");
+            check(re.scope() == seg.scope(), "reinterpret keeps scope");
+            check(seg.byteSize() == 32, "original segment size unchanged");
+            // reinterpret(0)：零长视图。
+            check(seg.reinterpret(0).byteSize() == 0, "reinterpret(0) zero size");
+
+            // reinterpret(Arena, cleanup)：重绑到新 arena，关闭时调用 cleanup。
+            final int[] cleaned = {0};
+            Arena na = Arena.ofConfined();
+            MemorySegment rc = seg.reinterpret(na, s -> cleaned[0]++);
+            check(rc.byteSize() == 32, "reinterpret(arena,cleanup) keeps size");
+            check(rc.scope() == na.scope(), "reinterpret rebinds to new arena scope");
+            na.close();
+            check(cleaned[0] == 1, "reinterpret cleanup runs once on arena close");
+        }
+    }
+
+    static void testSharedAndConfined() throws Exception {
+        // Arena.ofShared：跨线程安全访问同一段。
+        try (Arena shared = Arena.ofShared()) {
+            MemorySegment seg = shared.allocate(16, 8);
+            seg.set(ValueLayout.JAVA_INT, 0, 42);
+            ExecutorService ex = Executors.newSingleThreadExecutor();
+            try {
+                Future<Integer> f = ex.submit(() -> seg.get(ValueLayout.JAVA_INT, 0));
+                check(f.get() == 42, "ofShared cross-thread get == 42");
+            } finally {
+                ex.shutdown();
+            }
+        }
+
+        // Arena.ofConfined：从其他线程访问 → WrongThreadException。
+        try (Arena confined = Arena.ofConfined()) {
+            MemorySegment seg = confined.allocate(16, 8);
+            ExecutorService ex = Executors.newSingleThreadExecutor();
+            try {
+                Future<Throwable> f = ex.submit(() -> {
+                    try {
+                        seg.set(ValueLayout.JAVA_INT, 0, 1);
+                        return null;
+                    } catch (Throwable t) {
+                        return t;
+                    }
+                });
+                Throwable t = f.get();
+                check(t instanceof WrongThreadException,
+                        "confined segment cross-thread access throws WrongThreadException");
+            } finally {
+                ex.shutdown();
+            }
+            // 主线程访问仍正常。
+            seg.set(ValueLayout.JAVA_INT, 0, 7);
+            check(seg.get(ValueLayout.JAVA_INT, 0) == 7, "confined owner thread access still works");
+        }
     }
 }

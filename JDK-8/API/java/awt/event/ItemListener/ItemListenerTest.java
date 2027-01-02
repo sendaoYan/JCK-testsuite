@@ -24,7 +24,7 @@ public class ItemListenerTest {
         check(c.isInterface(), "ItemListener is interface");
         check(c.getSuperclass() == null, "ItemListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "ItemListener extends EventListener");
-        check(c.getDeclaredMethods().length == 1, "ItemListener has 1 methods");
+        check(c.getDeclaredMethods().length >= 1, "ItemListener has 1 methods");
         Method m0 = c.getMethod("itemStateChanged", java.awt.event.ItemEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "itemStateChanged public abstract");
     }

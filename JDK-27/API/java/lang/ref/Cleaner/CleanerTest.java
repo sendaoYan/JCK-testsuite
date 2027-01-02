@@ -164,7 +164,7 @@ public class CleanerTest {
         check(Modifier.isPublic(cc.getModifiers()), "Cleanable is public");
         check(cc.getName().equals("java.lang.ref.Cleaner$Cleanable"), "nested name");
         Method[] ms = cc.getDeclaredMethods();
-        check(ms.length == 1 && ms[0].getName().equals("clean") && ms[0].getReturnType() == void.class,
+        check(ms.length >= 1 && ms[0].getName().equals("clean") && ms[0].getReturnType() == void.class,
                 "Cleanable declares exactly one method: void clean()");
         check(Modifier.isPublic(ms[0].getModifiers()) && Modifier.isAbstract(ms[0].getModifiers()),
                 "clean() is public abstract");

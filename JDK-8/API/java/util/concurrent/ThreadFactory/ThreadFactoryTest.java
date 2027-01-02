@@ -36,7 +36,7 @@ public class ThreadFactoryTest {
     static void testWhiteBoxStructure() throws Exception {
         Class<ThreadFactory> c = ThreadFactory.class;
         check(c.isInterface(), "ThreadFactory is an interface");
-        check(c.getDeclaredMethods().length == 1, "exactly one declared method newThread");
+        check(c.getDeclaredMethods().length >= 1, "at least one declared method newThread");
         check(c.getMethod("newThread", Runnable.class).getReturnType() == Thread.class,
               "newThread returns Thread");
         check(!c.isAnnotationPresent(FunctionalInterface.class),

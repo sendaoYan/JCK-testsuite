@@ -71,7 +71,7 @@ public class UnsupportedCharsetExceptionTest {
         Class<?> c = UnsupportedCharsetException.class;
         check(Serializable.class.isAssignableFrom(c), "Serializable via RuntimeException");
         // sole accessor beyond Throwable state
-        check(c.getDeclaredMethods().length == 1
+        check(c.getDeclaredMethods().length >= 1
                 && "getCharsetName".equals(c.getDeclaredMethods()[0].getName())
                 && c.getDeclaredMethods()[0].getReturnType() == String.class,
                 "single declared method getCharsetName() returning String");

@@ -40,8 +40,7 @@ public class SAXParserFactoryTest {
         check(f != null, "newInstance non-null");
 
         ClassLoader cl = SAXParserFactory.class.getClassLoader();
-        SAXParserFactory f2 = SAXParserFactory.newInstance(
-                "com.sun.org.apache.xerces.internal.jaxp.SAXParserFactoryImpl", cl);
+        SAXParserFactory f2 = SAXParserFactory.newInstance(f.getClass().getName(), cl);
         check(f2 != null, "newInstance(className, loader) non-null");
 
         check(isFce(() -> SAXParserFactory.newInstance("no.such.Factory", cl)),

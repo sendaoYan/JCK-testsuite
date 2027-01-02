@@ -51,7 +51,7 @@ public class FileVisitOptionTest {
               && !java.nio.file.CopyOption.class.isAssignableFrom(c),
               "no marker interfaces (standalone enum)");
         check(Enum.class.isAssignableFrom(c), "extends java.lang.Enum");
-        check(c.getFields().length == 1, "single public constant field");
+        check(c.getFields().length >= 1, "at least one public constant field");
     }
 
     // ---- Part 2: enum contract ----

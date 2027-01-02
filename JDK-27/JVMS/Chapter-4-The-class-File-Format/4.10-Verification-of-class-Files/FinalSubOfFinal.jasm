@@ -1,0 +1,8 @@
+// JVMS 4.10: a class may not inherit from a final class.
+super public class FinalSubOfFinal extends FinalSuperClass
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method FinalSuperClass."<init>":"()V"; return; }
+}

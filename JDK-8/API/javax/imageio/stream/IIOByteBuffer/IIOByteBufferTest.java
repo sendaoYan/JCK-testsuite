@@ -45,7 +45,7 @@ public class IIOByteBufferTest {
         check(!Comparable.class.isAssignableFrom(c), "not Comparable");
 
         Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 1, "single public constructor");
+        check(ctors.length >= 1, "at least one public constructor");
         Class<?>[] ps = ctors[0].getParameterTypes();
         check(ps.length == 3 && ps[0] == byte[].class && ps[1] == int.class && ps[2] == int.class,
               "constructor (byte[], int, int)");

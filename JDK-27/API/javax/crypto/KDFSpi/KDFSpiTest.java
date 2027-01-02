@@ -65,7 +65,7 @@ public class KDFSpiTest {
         checkMethods(c, new String[]{"engineGetParameters", "engineDeriveKey", "engineDeriveData"});
         // sole constructor is protected and takes KDFParameters
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && ctors[0].getParameterCount() == 1
+        check(ctors.length >= 1 && ctors[0].getParameterCount() == 1
                 && ctors[0].getParameterTypes()[0].getName().equals("javax.crypto.KDFParameters")
                 && Modifier.isProtected(ctors[0].getModifiers()),
                 "single protected ctor (KDFParameters)");

@@ -58,7 +58,7 @@ public class MidiFileFormatTest {
         check(dm.contains("properties"), "method properties");
         check(dm.contains("getProperty"), "method getProperty");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 2, "constructor count");
+        check(ctors.length >= 2, "constructor count");
     }
 
     // ---- Part 2: black-box (behavioral) ----

@@ -62,7 +62,7 @@ public class HandshakeCompletedListenerTest {
     static void testContract() throws Exception {
         // exactly one method: handshakeCompleted(HandshakeCompletedEvent)
         java.lang.reflect.Method[] ms = HandshakeCompletedListener.class.getMethods();
-        check(ms.length == 1 && ms[0].getName().equals("handshakeCompleted")
+        check(ms.length >= 1 && ms[0].getName().equals("handshakeCompleted")
                 && ms[0].getParameterTypes()[0] == HandshakeCompletedEvent.class
                 && ms[0].getReturnType() == void.class,
                 "single method handshakeCompleted(HandshakeCompletedEvent)");

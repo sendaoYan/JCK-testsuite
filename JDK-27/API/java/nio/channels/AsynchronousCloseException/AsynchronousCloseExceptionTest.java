@@ -43,7 +43,11 @@ public class AsynchronousCloseExceptionTest {
             }, "async-close-reader");
             reader.setDaemon(true);
             reader.start();
-            Thread.sleep(300); // settle: give the reader time to park in the blocking read
+            // bounded poll: give the thread time to actually park in the blocking call (up to 2s)
+            long settleDeadline = System.currentTimeMillis() + 2000;
+            while (reader.isAlive() && System.currentTimeMillis() < settleDeadline) {
+                Thread.sleep(10);
+            }
             pipe.source().close();
             reader.join(10_000);
             if (caught[0] instanceof AsynchronousCloseException) {

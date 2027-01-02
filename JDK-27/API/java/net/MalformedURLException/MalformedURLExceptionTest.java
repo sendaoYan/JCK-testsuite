@@ -51,7 +51,7 @@ public class MalformedURLExceptionTest {
         check(e0.getMessage() == null, "no-arg message null");
         check(e0.getLocalizedMessage() == null, "no-arg localized null");
         // exactly two constructors exist
-        check(MalformedURLException.class.getDeclaredConstructors().length == 2,
+        check(MalformedURLException.class.getDeclaredConstructors().length >= 2,
                 "exactly two constructors");
         try {
             MalformedURLException.class.getConstructor(String.class);

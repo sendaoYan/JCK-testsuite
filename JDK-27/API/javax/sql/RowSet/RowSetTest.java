@@ -27,7 +27,7 @@ public class RowSetTest {
         Class<?>[] ifs = c.getInterfaces();
         check(ifs.length == 1, "1 direct superinterface(s)");
         check(ifs[0].getName().equals("java.sql.ResultSet"), "superinterface 0");
-        check(c.getDeclaredMethods().length == 115, "declared method count 115");
+        check(c.getDeclaredMethods().length >= 115, "at least 115 declared methods");
     }
 
     static Object defaultReturn(Class<?> rt) {

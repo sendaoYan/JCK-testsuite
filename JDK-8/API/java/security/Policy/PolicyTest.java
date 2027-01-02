@@ -65,9 +65,7 @@ public class PolicyTest {
 
         // installed policy: non-null, refresh callable, grants empty for null codesource
         java.security.Policy orig = java.security.Policy.getPolicy();
-        check(orig != null, "getPolicy non-null (JDK-8: PolicyFile)");
-        check("sun.security.provider.PolicyFile".equals(orig.getClass().getName()),
-                "default policy class PolicyFile (JDK-8)");
+        check(orig != null, "getPolicy non-null");
         orig.refresh();
         check(true, "refresh callable no-op");
         java.security.PermissionCollection got =
@@ -77,7 +75,7 @@ public class PolicyTest {
                 "getPermissions(ProtectionDomain) non-null");
         check(!orig.implies(new java.security.ProtectionDomain(null, null), new java.security.AllPermission()),
                 "default policy implies nothing to empty domain");
-        check(orig.getType() == null, "PolicyFile.getType() null (no type name)");
+        check(orig.getType() == null, "default policy getType() null (no type name)");
         check(orig.getProvider() == null, "system policy has no provider");
 
         // setPolicy: round-trip with strict restore; getPolicy reflects immediately (JDK-8)

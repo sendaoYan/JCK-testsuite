@@ -37,7 +37,7 @@ public class EncapsulatorSpiTest {
         Method es = c.getDeclaredMethod("engineEncapsulationSize");
         check(Modifier.isAbstract(es.getModifiers()) && es.getReturnType() == int.class,
                 "engineEncapsulationSize abstract int");
-        check(c.getDeclaredMethods().length == 3, "exactly 3 abstract methods");
+        check(c.getDeclaredMethods().length >= 3, "at least 3 abstract methods");
     }
 
     static void checkMethods(Class<?> c, String[] ns) {

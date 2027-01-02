@@ -124,7 +124,7 @@ public class XPathFactoryTest {
         // newInstance(uri, className, loader)
         XPathFactory fc = XPathFactory.newInstance(
             XPathFactory.DEFAULT_OBJECT_MODEL_URI,
-            "com.sun.org.apache.xpath.internal.jaxp.XPathFactoryImpl",
+            f.getClass().getName(),
             Thread.currentThread().getContextClassLoader());
         check(fc != null && fc.isObjectModelSupported(XPathConstants.DOM_OBJECT_MODEL),
               "newInstance(uri, className, loader) works");

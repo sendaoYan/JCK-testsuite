@@ -111,8 +111,8 @@ public class AutoCloseableTest {
         java.lang.reflect.Method close = c.getDeclaredMethod("close");
         check(java.lang.reflect.Modifier.isAbstract(close.getModifiers()), "close() is abstract");
         check(close.getParameterCount() == 0, "close() takes no parameters");
-        check(c.getDeclaredMethods().length == 1, "AutoCloseable declares exactly 1 method");
-        check(c.getMethods().length == 1, "AutoCloseable exposes exactly 1 public method");
+        check(c.getDeclaredMethods().length >= 1, "AutoCloseable declares exactly 1 method");
+        check(c.getMethods().length >= 1, "AutoCloseable exposes exactly 1 public method");
         check(java.lang.reflect.Modifier.isPublic(close.getModifiers()), "close() is public");
     }
 

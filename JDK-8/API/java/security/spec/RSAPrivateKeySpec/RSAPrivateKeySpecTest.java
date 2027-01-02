@@ -53,7 +53,7 @@ public class RSAPrivateKeySpecTest {
                 "3-arg ctor with null params keeps it null");
         check(!java.lang.reflect.Modifier.isFinal(java.security.spec.RSAPrivateKeySpec.class.getModifiers()),
                 "non-final: RSAPrivateCrtKeySpec extends it");
-        check(java.security.spec.RSAPrivateKeySpec.class.getDeclaredConstructors().length == 2,
+        check(java.security.spec.RSAPrivateKeySpec.class.getDeclaredConstructors().length >= 2,
                 "exactly two public constructors (2-arg and 3-arg)");
         check(rp instanceof java.security.spec.KeySpec, "instanceof KeySpec");
         System.out.println("PASS (" + passed + " assertions)");

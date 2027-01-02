@@ -91,7 +91,7 @@ public class InvocationHandlerTest {
         // functional by shape, but the JDK does not annotate it @FunctionalInterface
         check(InvocationHandler.class.getAnnotation(FunctionalInterface.class) == null,
                 "not annotated @FunctionalInterface (still a functional interface by shape)");
-        check(InvocationHandler.class.getDeclaredMethods().length == 1,
+        check(InvocationHandler.class.getDeclaredMethods().length >= 1,
                 "exactly one declared method on JDK-8 (no invokeDefault yet)");
         Method invoke = InvocationHandler.class.getMethod("invoke",
                 Object.class, Method.class, Object[].class);

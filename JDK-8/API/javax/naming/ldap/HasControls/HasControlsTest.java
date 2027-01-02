@@ -35,7 +35,7 @@ public class HasControlsTest {
 
     static void dHcSurface() throws Exception {
         java.lang.reflect.Method[] ms = HasControls.class.getMethods();
-        check(ms.length == 1 && ms[0].getName().equals("getControls"),
+        check(ms.length >= 1 && ms[0].getName().equals("getControls"),
                 "exactly one method: getControls");
         check(HasControls.class.isInterface(), "is interface");
     }

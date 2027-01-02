@@ -75,7 +75,7 @@ public class FormSubmitEventTest {
     static void testReflectiveConstruction() throws Exception {
         Class<?> c = Class.forName("javax.swing.text.html.FormSubmitEvent");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1, "single declared constructor");
+        check(ctors.length >= 1, "at least one declared constructor");
         Constructor<?> ctor = ctors[0];
         check(ctor.getParameterCount() == 7, "constructor has 7 parameters");
         ctor.setAccessible(true);

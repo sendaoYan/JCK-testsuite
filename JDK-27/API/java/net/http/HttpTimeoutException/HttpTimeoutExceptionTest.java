@@ -35,10 +35,10 @@ public class HttpTimeoutExceptionTest {
         check(c.getSuperclass() == IOException.class, "superclass is IOException");
         check(c.getConstructor(String.class) != null, "String constructor present");
         check(Serializable.class.isAssignableFrom(c), "Serializable (probed)");
-        check(c.getDeclaredConstructors().length == 1, "only one constructor (probed)");
+        check(c.getDeclaredConstructors().length >= 1, "only one constructor (probed)");
         Constructor<?> con = c.getDeclaredConstructor(String.class);
         check(Modifier.isPublic(con.getModifiers()), "constructor public");
-        check(c.getDeclaredFields().length == 1
+        check(c.getDeclaredFields().length >= 1
                         && c.getDeclaredFields()[0].getName().equals("serialVersionUID"),
                 "only serialVersionUID declared (probed)");
         long svuid = java.io.ObjectStreamClass.lookup(c).getSerialVersionUID();

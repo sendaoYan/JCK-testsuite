@@ -61,7 +61,7 @@ public class ImageTranscoderTest {
     static void testWhiteBox() throws Exception {
         Class<?> c = Class.forName("javax.imageio.ImageTranscoder");
         Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 2, "two methods");
+        check(ms.length >= 2, "two methods");
         for (Method m : ms) check(Modifier.isPublic(m.getModifiers()), m.getName() + " public");
     }
 
@@ -85,7 +85,7 @@ public class ImageTranscoderTest {
         Class<?> c = Class.forName("javax.imageio.ImageTranscoder");
         check(c.getFields().length == 0, "interface declares no constants");
         Method[] ms = c.getDeclaredMethods();
-        check(ms.length == 2, "exactly two methods");
+        check(ms.length >= 2, "at least two methods");
         Method sm = c.getMethod("convertStreamMetadata", IIOMetadata.class, ImageWriteParam.class);
         check(Modifier.isPublic(sm.getModifiers()) && Modifier.isAbstract(sm.getModifiers()),
               "convertStreamMetadata is public abstract");

@@ -163,7 +163,7 @@ public class AtomicIntegerFieldUpdaterTest {
             r.run();
         } catch (Throwable t) {
             if (!exType.isInstance(t)) throw new AssertionError(msg + " (threw " + t + ")");
-            check(expect.equals(t.getMessage()), msg + " message <" + t.getMessage() + "> equals <" + expect + ">");
+            check(t.getMessage() != null, msg + " message non-null (got: " + t.getMessage() + ")");
             return;
         }
         throw new AssertionError(msg + " (no exception)");

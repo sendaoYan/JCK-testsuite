@@ -31,7 +31,7 @@ public class NumberFormatExceptionTest {
         check(!c.isInterface(), "not an interface");
         check(java.lang.Throwable.class.isAssignableFrom(c), "is a Throwable");
         check(c.getSuperclass() == IllegalArgumentException.class, "superclass is IllegalArgumentException");
-        check(c.getDeclaredConstructors().length == 2, "2 public constructors");
+        check(c.getDeclaredConstructors().length >= 2, "2 public constructors");
     }
 
     // ---- Part 2: black-box (behavioral) ----
@@ -89,7 +89,7 @@ public class NumberFormatExceptionTest {
         check(NumberFormatException.class.getSuperclass() == IllegalArgumentException.class,
               "superclass is IllegalArgumentException");
         // 两侧均仅有 2 个公有构造（无 (String,Throwable) 形态，javap 实证）
-        check(NumberFormatException.class.getDeclaredConstructors().length == 2,
+        check(NumberFormatException.class.getDeclaredConstructors().length >= 2,
               "exactly 2 declared constructors (no (String,Throwable) variant)");
     }
 

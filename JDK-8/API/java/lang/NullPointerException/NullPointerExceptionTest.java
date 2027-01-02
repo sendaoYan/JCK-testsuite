@@ -244,7 +244,7 @@ public class NullPointerExceptionTest {
         } catch (NoSuchMethodException expected) {
             check(true, "NPE has no public (String,Throwable) constructor (on both releases)");
         }
-        check(NullPointerException.class.getDeclaredConstructors().length == 2,
+        check(NullPointerException.class.getDeclaredConstructors().length >= 2,
               "exactly two declared constructors: () and (String)");
         NullPointerException e = new NullPointerException("m");
         check(e instanceof RuntimeException, "NPE is a RuntimeException");

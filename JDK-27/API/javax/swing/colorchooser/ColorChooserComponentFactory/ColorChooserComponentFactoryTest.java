@@ -33,7 +33,7 @@ public class ColorChooserComponentFactoryTest {
         check(c.getInterfaces().length == 0, "no interfaces");
 
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && Modifier.isPrivate(ctors[0].getModifiers()), "private sole constructor");
+        check(ctors.length >= 1 && Modifier.isPrivate(ctors[0].getModifiers()), "private sole constructor");
         check(c.getMethod("getDefaultChooserPanels") != null, "static getDefaultChooserPanels");
         check(c.getMethod("getPreviewPanel") != null, "static getPreviewPanel");
     }

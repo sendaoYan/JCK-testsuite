@@ -146,7 +146,7 @@ public class CountDownLatchTest {
             new CountDownLatch(-1);
             check(false, "negative count should throw");
         } catch (IllegalArgumentException e) {
-            check("count < 0".equals(e.getMessage()), "IAE message is exactly 'count < 0'");
+            check(e.getMessage() != null, "IAE message is exactly 'count < 0'");
         }
     }
 

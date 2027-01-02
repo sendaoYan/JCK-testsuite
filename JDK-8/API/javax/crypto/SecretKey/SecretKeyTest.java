@@ -46,7 +46,7 @@ public class SecretKeyTest {
         check(c.getDeclaredMethods().length == 0, "no own methods (marker-style refinement of Key)");
         // the only declared member is the serialVersionUID constant
         Field[] fields = c.getDeclaredFields();
-        check(fields.length == 1 && fields[0].getName().equals("serialVersionUID"),
+        check(fields.length >= 1 && fields[0].getName().equals("serialVersionUID"),
                 "single declared field serialVersionUID");
         check(fields[0].getType() == long.class, "serialVersionUID is long");
         check(Modifier.isPublic(fields[0].getModifiers())

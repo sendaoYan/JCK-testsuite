@@ -12,7 +12,6 @@ import java.lang.foreign.*;
 import java.lang.invoke.MethodHandle;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.concurrent.TimeUnit;
 
 public class ArenaNativeTest {
@@ -33,8 +32,9 @@ public class ArenaNativeTest {
     }
 
     static final String C_SRC = """
-            long jck_read_long(const long *p) { return *p; }
-            void jck_write_long(long *p, long v) { *p = v; }
+            #include <stdint.h>
+            int64_t jck_read_long(const int64_t *p) { return *p; }
+            void jck_write_long(int64_t *p, int64_t v) { *p = v; }
             """;
 
     static Path so;
@@ -203,7 +203,7 @@ public class ArenaNativeTest {
         // Path overload with a nonexistent library is rejected
         try (Arena a = Arena.ofConfined()) {
             try {
-                SymbolLookup.libraryLookup(Paths.get("/tmp/jck_no_such_lib_xyz.so"), a);
+                SymbolLookup.libraryLookup(scratchDir.resolve("jck_no_such_lib_xyz.so"), a);
                 check(false, "libraryLookup of nonexistent path must throw");
             } catch (IllegalArgumentException expected) {
                 check(true, "libraryLookup of nonexistent path throws IllegalArgumentException");

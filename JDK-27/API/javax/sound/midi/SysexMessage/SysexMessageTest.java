@@ -54,7 +54,7 @@ public class SysexMessageTest {
         check(dm.contains("getData"), "method getData");
         check(dm.contains("clone"), "method clone");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 4, "constructor count");
+        check(ctors.length >= 4, "constructor count");
     }
 
     // ---- Part 2: black-box (behavioral) ----

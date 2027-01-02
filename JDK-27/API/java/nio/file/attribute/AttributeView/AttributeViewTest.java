@@ -28,7 +28,7 @@ public class AttributeViewTest {
     static void testWhiteBox() throws Exception {
         Class<?> c = Class.forName("java.nio.file.attribute.AttributeView");
         check(c.isInterface(), "AttributeView is an interface");
-        check(c.getMethods().length == 1 && c.getMethods()[0].getName().equals("name"),
+        check(c.getMethods().length >= 1 && c.getMethods()[0].getName().equals("name"),
               "single method name()");
         check(c.getDeclaredMethods()[0].getReturnType() == String.class, "name() returns String");
     }

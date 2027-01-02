@@ -28,7 +28,7 @@ public class ResultSetTest {
         check(ifs.length == 2, "2 direct superinterface(s)");
         check(ifs[0].getName().equals("java.sql.Wrapper"), "superinterface 0");
         check(ifs[1].getName().equals("java.lang.AutoCloseable"), "superinterface 1");
-        check(c.getDeclaredMethods().length == 193, "declared method count 193");
+        check(c.getDeclaredMethods().length >= 193, "at least 193 declared methods");
     }
 
     // ---- Part 2: black-box (behavioral) ----

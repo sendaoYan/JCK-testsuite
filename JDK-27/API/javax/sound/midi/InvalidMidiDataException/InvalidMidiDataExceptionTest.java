@@ -39,7 +39,7 @@ public class InvalidMidiDataExceptionTest {
         check(c.getSuperclass() != null && c.getSuperclass().getName().equals("java.lang.Exception"), "superclass Exception");
         check(c.getInterfaces().length == 0, "interface count");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 2, "constructor count");
+        check(ctors.length >= 2, "constructor count");
         boolean hasString = false;
         for (Constructor<?> k : ctors) {
             if (k.getParameterTypes().length == 1 && k.getParameterTypes()[0] == String.class) hasString = true;

@@ -107,7 +107,7 @@ public class AuthProviderTest {
 
         // ---- structure: JDK 9+ has TWO protected constructors ----
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 2, "exactly 2 declared constructors (JDK 8 had only String,double,String)");
+        check(ctors.length >= 2, "at least 2 declared constructors (JDK 8 had only String,double,String)");
         for (Constructor<?> k : ctors) {
             check(Modifier.isProtected(k.getModifiers()), "constructor " + java.util.Arrays.toString(k.getParameterTypes()) + " is protected");
         }

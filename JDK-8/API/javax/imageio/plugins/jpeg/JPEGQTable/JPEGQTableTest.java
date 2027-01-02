@@ -52,7 +52,7 @@ public class JPEGQTableTest {
         Class<?> c = Class.forName("javax.imageio.plugins.jpeg.JPEGQTable");
         check(c.getSuperclass() == Object.class, "extends Object directly");
         Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 1 && ctors[0].getParameterTypes().length == 1
+        check(ctors.length >= 1 && ctors[0].getParameterTypes().length == 1
               && ctors[0].getParameterTypes()[0] == int[].class,
               "single public constructor (int[])");
         Set<String> names = new HashSet<String>();

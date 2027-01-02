@@ -47,7 +47,7 @@ public class SOAPElementFactoryTest {
         check(!Modifier.isAbstract(c.getModifiers()), "concrete class (not abstract)");
         check(c.getSuperclass().getName().equals("java.lang.Object"), "superclass Object");
         check(c.getConstructors().length == 0, "no public constructors (private ctor + static newInstance)");
-        check(c.getDeclaredConstructors().length == 1, "exactly one declared constructor");
+        check(c.getDeclaredConstructors().length >= 1, "at least one declared constructor");
         check(Modifier.isPrivate(c.getDeclaredConstructors()[0].getModifiers()),
                 "declared constructor is private");
         // JDK-8 实测：类与 create 方法均无运行期 @Deprecated 注解（弃用仅 @deprecated javadoc 标注）

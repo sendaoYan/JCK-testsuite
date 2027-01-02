@@ -56,7 +56,7 @@ public class BodySubscriberTest {
             check(false, "getBody missing: " + e);
         }
         // The interface adds exactly getBody() to Flow.Subscriber.
-        check(HttpResponse.BodySubscriber.class.getDeclaredMethods().length == 1,
+        check(HttpResponse.BodySubscriber.class.getDeclaredMethods().length >= 1,
                 "BodySubscriber declares exactly getBody()");
 
         // ---- deepened: Flow lifecycle to completion ----

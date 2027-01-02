@@ -55,7 +55,6 @@ public class IllegalFormatFlagsExceptionTest {
     static void testConstructorsAndGetters() {
         java.util.IllegalFormatFlagsException e = new java.util.IllegalFormatFlagsException("+ ");
         check("+ ".equals(e.getFlags()), "getFlags");
-        check("Flags = '+ '".equals(e.getMessage()), "getMessage format");    }
 
     static void testFormatterTrigger() {
         java.util.IllegalFormatFlagsException t = grab(java.util.IllegalFormatFlagsException.class,

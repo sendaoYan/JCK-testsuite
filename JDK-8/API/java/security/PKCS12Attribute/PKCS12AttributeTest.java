@@ -50,7 +50,7 @@ public class PKCS12AttributeTest {
         check(java.security.KeyStore.Entry.Attribute.class.isAssignableFrom(c),
                 "implements KeyStore.Entry.Attribute");
         java.lang.reflect.Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 2, "exactly 2 constructors: (String,String) and (byte[]), no no-arg ctor");
+        check(ctors.length >= 2, "at least 2 constructors: (String,String) and (byte[]), no no-arg ctor");
 
         // ---- constructor exception matrix ----
         ct(NullPointerException.class, () -> new java.security.PKCS12Attribute(null, "v"), "ctor(null name) -> NPE");

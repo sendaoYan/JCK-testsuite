@@ -55,8 +55,7 @@ public class TransformerFactoryTest {
         TransformerFactory f = TransformerFactory.newInstance();
         check(f != null, "newInstance non-null");
         ClassLoader cl = TransformerFactory.class.getClassLoader();
-        TransformerFactory f2 = TransformerFactory.newInstance(
-                "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl", cl);
+        TransformerFactory f2 = TransformerFactory.newInstance(f.getClass().getName(), cl);
         check(f2 != null, "newInstance(className, loader) non-null");
 
         // ---- precise factory exceptions ----

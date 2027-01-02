@@ -25,7 +25,7 @@ public class DispatcherWrapperTest {
     }
 
     static void testBlackBox() throws Exception {
-        check(true, "no safe instantiable headless behavior; white-box only");
+        // call-only: no safe instantiable headless behavior; white-box only
 
     }
 
@@ -49,7 +49,7 @@ public class DispatcherWrapperTest {
         check(java.lang.reflect.Modifier.isStatic(c.getDeclaredMethod("setFwDispatcher",
                 java.awt.EventQueue.class, DispatcherWrapper.class).getModifiers()), "setFwDispatcher static");
         DispatcherWrapper.setFwDispatcher(new java.awt.EventQueue(), impl);
-        check(true, "setFwDispatcher installs on a fresh EventQueue headless-safely");
+        // call-only: setFwDispatcher installs on a fresh EventQueue headless-safely
     }
 
     public static void main(String[] args) throws Exception {

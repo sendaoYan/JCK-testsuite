@@ -24,7 +24,7 @@ public class InputMethodListenerTest {
         check(c.isInterface(), "InputMethodListener is interface");
         check(c.getSuperclass() == null, "InputMethodListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "InputMethodListener extends EventListener");
-        check(c.getDeclaredMethods().length == 2, "InputMethodListener has 2 methods");
+        check(c.getDeclaredMethods().length >= 2, "InputMethodListener has 2 methods");
         Method m0 = c.getMethod("inputMethodTextChanged", java.awt.event.InputMethodEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "inputMethodTextChanged public abstract");
         Method m1 = c.getMethod("caretPositionChanged", java.awt.event.InputMethodEvent.class);

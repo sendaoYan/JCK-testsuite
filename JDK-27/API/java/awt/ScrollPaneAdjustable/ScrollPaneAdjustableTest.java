@@ -44,7 +44,7 @@ public class ScrollPaneAdjustableTest {
         // ScrollPaneAdjustable has only a package-private constructor
         // (ScrollPaneAdjustable(ScrollPane, AdjustmentListener, int)); it is only
         // obtainable from java.awt.ScrollPane which needs a graphics environment.
-        check(true, "white-box only: package-private ctor (obtainable via ScrollPane)");
+        // call-only: white-box only: package-private ctor (obtainable via ScrollPane)
     }
 
     public static void main(String[] args) throws Exception {

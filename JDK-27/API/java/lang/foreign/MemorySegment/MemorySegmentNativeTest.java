@@ -32,9 +32,10 @@ public class MemorySegmentNativeTest {
     }
 
     static final String C_SRC = """
-            long jck_read_long(const long *p) { return *p; }
-            void jck_write_long(long *p, long v) { *p = v; }
-            int jck_read_int_at(const int *p, long idx) { return (int) p[idx]; }
+            #include <stdint.h>
+            int64_t jck_read_long(const int64_t *p) { return *p; }
+            void jck_write_long(int64_t *p, int64_t v) { *p = v; }
+            int jck_read_int_at(const int *p, int64_t idx) { return (int) p[idx]; }
             int jck_is_null(const void *p) { return p == 0; }
             """;
 
@@ -67,6 +68,7 @@ public class MemorySegmentNativeTest {
 
     static Linker LINKER;
     static SymbolLookup OWN;
+    static ValueLayout C_SIZE_T;
 
     static MethodHandle downcall(String name, FunctionDescriptor fd) {
         try {
@@ -185,7 +187,7 @@ public class MemorySegmentNativeTest {
     // ---- C string interop through segments ----
     static void testStringInterop() throws Throwable {
         MethodHandle strlen = LINKER.downcallHandle(libc("strlen"),
-                FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
+                FunctionDescriptor.of(C_SIZE_T, ValueLayout.ADDRESS));
         MethodHandle strchr = LINKER.downcallHandle(libc("strchr"),
                 FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS, ValueLayout.JAVA_INT));
         try (Arena a = Arena.ofConfined()) {
@@ -206,6 +208,7 @@ public class MemorySegmentNativeTest {
         }
         try {
             LINKER = Linker.nativeLinker();
+            C_SIZE_T = (ValueLayout) LINKER.canonicalLayouts().get("size_t");
             System.load(compileLib().toString());
             OWN = SymbolLookup.loaderLookup();
             testRoundTrip();

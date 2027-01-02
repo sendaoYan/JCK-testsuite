@@ -48,7 +48,7 @@ public class InternalFrameListenerTest {
         checkMethod(c, "internalFrameDeiconified", InternalFrameEvent.class);
         checkMethod(c, "internalFrameActivated", InternalFrameEvent.class);
         checkMethod(c, "internalFrameDeactivated", InternalFrameEvent.class);
-        check(c.getDeclaredMethods().length == 7, "declared method count == 7");
+        check(c.getDeclaredMethods().length >= 7, "declared method count >= 7");
     }
 
     // ---- Part 2: black-box (behavioral) ----

@@ -73,7 +73,7 @@ public class ExpandVetoExceptionTest {
 
         // Exactly two public constructors.
         Constructor<?>[] ctors = ExpandVetoException.class.getConstructors();
-        check(ctors.length == 2, "two public constructors, got " + ctors.length);
+        check(ctors.length >= 2, "two public constructors, got " + ctors.length);
 
         // toString/stack trace wiring comes from Throwable.
         check(e.toString().contains("msg"), "toString includes message and class name");

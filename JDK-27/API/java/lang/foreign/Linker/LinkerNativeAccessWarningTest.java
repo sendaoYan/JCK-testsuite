@@ -46,9 +46,10 @@ public class LinkerNativeAccessWarningTest {
                         System.out.println("child-loaded");
                     } else {
                         Linker linker = Linker.nativeLinker();
+                        MemoryLayout cLong = linker.canonicalLayouts().get("long");
                         MethodHandle labs = linker.downcallHandle(
                                 linker.defaultLookup().findOrThrow("labs"),
-                                FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.JAVA_LONG));
+                                FunctionDescriptor.of(cLong, cLong));
                         System.out.println("child-labs=" + (long) labs.invoke(-7L));
                     }
                 }

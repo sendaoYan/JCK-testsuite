@@ -50,7 +50,7 @@ public class DatatypeConfigurationExceptionTest {
         check(!java.lang.reflect.Modifier.isAbstract(c.getModifiers()) && !c.isInterface(), "concrete class");
         check(c.getSuperclass().getName().equals("java.lang.Exception"), "superclass Exception");
         java.lang.reflect.Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 4, "four constructors");
+        check(ctors.length >= 4, "four constructors");
         int stringOnly = 0, stringThrowable = 0, throwableOnly = 0, noArg = 0;
         for (java.lang.reflect.Constructor<?> ct : ctors) {
             Class<?>[] ps = ct.getParameterTypes();

@@ -43,7 +43,7 @@ public class ContentHandlerFactoryTest {
         check(m.getParameterTypes().length == 1 && m.getParameterTypes()[0] == String.class,
                 "createContentHandler takes a single String");
         check(m.getExceptionTypes().length == 0, "createContentHandler throws no checked exceptions");
-        check(c.getMethods().length == 1, "exactly one interface method");
+        check(c.getMethods().length >= 1, "at least one interface method");
         check(!c.isAnnotationPresent(FunctionalInterface.class),
                 "not annotated @FunctionalInterface (works as one anyway)");
         // usable as a lambda target

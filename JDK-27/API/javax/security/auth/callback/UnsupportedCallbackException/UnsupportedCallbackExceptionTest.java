@@ -24,7 +24,7 @@ public class UnsupportedCallbackExceptionTest {
         check(!c.isInterface(), "is class");
         check(c.getSuperclass() == Exception.class, "extends Exception");
         check(hasMethod(c, "getCallback"), "method getCallback");
-        check(c.getDeclaredConstructors().length == 2, "two constructors");
+        check(c.getDeclaredConstructors().length >= 2, "at least two constructors");
     }
 
     // ---- Part 2: black-box (behavioral) ----

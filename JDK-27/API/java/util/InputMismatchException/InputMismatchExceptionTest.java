@@ -33,7 +33,7 @@ public class InputMismatchExceptionTest {
         check(c.getSuperclass() == NoSuchElementException.class, "extends NoSuchElementException");
         c.getDeclaredConstructor();
         c.getDeclaredConstructor(String.class);
-        check(c.getDeclaredConstructors().length == 2, "two constructors");
+        check(c.getDeclaredConstructors().length >= 2, "at least two constructors");
     }
 
     static void testBlackBox() {

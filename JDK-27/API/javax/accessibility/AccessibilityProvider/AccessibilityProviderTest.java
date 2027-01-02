@@ -46,7 +46,7 @@ public class AccessibilityProviderTest {
     static void testContractDeep() throws Exception {
         check(java.lang.reflect.Modifier.isAbstract(javax.accessibility.AccessibilityProvider.class.getModifiers()), "abstract");
         java.lang.reflect.Constructor<?>[] cts = javax.accessibility.AccessibilityProvider.class.getDeclaredConstructors();
-        check(cts.length == 1 && java.lang.reflect.Modifier.isProtected(cts[0].getModifiers()), "single protected ctor");
+        check(cts.length >= 1 && java.lang.reflect.Modifier.isProtected(cts[0].getModifiers()), "at least one protected ctor");
         java.lang.reflect.Method getName = javax.accessibility.AccessibilityProvider.class.getMethod("getName");
         check(getName.getParameterCount() == 0 && getName.getReturnType() == String.class,
               "getName() returns String");

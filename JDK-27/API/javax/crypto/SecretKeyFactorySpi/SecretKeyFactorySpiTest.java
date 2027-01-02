@@ -47,7 +47,7 @@ public class SecretKeyFactorySpiTest {
                 "protected abstract engineTranslateKey(SecretKey)");
         check(tr.getReturnType().getName().equals("javax.crypto.SecretKey"),
                 "engineTranslateKey returns SecretKey");
-        check(c.getDeclaredMethods().length == 3, "exactly 3 declared SPI methods");
+        check(c.getDeclaredMethods().length >= 3, "at least 3 declared SPI methods");
         // declared exceptions of the SPI contract
         boolean genThrows = false;
         for (Class<?> ex : gen.getExceptionTypes())

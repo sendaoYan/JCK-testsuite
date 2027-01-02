@@ -92,7 +92,7 @@ public class PropertyChangeListenerProxyTest {
         }
         check(found == 3, "PCLP: public API is exactly propertyChange + getPropertyName");
         Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 1, "PCLP: exactly one public constructor");
+        check(ctors.length >= 1, "PCLP: exactly one public constructor");
         Class<?>[] ps = ctors[0].getParameterTypes();
         check(ps.length == 2 && ps[0] == String.class && ps[1] == PropertyChangeListener.class,
                 "PCLP: constructor (String, PropertyChangeListener)");

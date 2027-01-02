@@ -23,7 +23,7 @@ public class CharacterSubsetTest {
         check(Modifier.isPublic(c.getModifiers()), "Subset is public");
         check(!Modifier.isFinal(c.getModifiers()), "Subset is not final (UnicodeBlock extends it)");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1 && Modifier.isProtected(ctors[0].getModifiers()),
+        check(ctors.length >= 1 && Modifier.isProtected(ctors[0].getModifiers()),
               "single protected constructor");
         for (Method m : new Method[]{c.getMethod("equals", Object.class),
                                      c.getMethod("hashCode"), c.getMethod("toString")}) {

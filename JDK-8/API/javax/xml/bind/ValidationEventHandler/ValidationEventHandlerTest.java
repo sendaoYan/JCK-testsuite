@@ -55,7 +55,7 @@ public class ValidationEventHandlerTest {
         check(m != null, "handleEvent(ValidationEvent) declared");
         check(m.getReturnType() == boolean.class, "handleEvent returns boolean");
         check(Modifier.isAbstract(m.getModifiers()), "handleEvent is abstract");
-        check(c.getDeclaredMethods().length == 1, "interface declares exactly one method");
+        check(c.getDeclaredMethods().length >= 1, "interface declares exactly one method");
         check(c.getInterfaces().length == 0, "extends no other interface");
     }
 

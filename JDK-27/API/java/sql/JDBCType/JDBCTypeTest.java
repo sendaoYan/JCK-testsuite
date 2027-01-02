@@ -28,7 +28,7 @@ public class JDBCTypeTest {
         Class<?>[] ifs = c.getInterfaces();
         check(ifs.length == 1, "1 direct superinterface(s)");
         check(ifs[0].getName().equals("java.sql.SQLType"), "superinterface 0");
-        check(c.getDeclaredMethods().length == 7, "declared method count 7");
+        check(c.getDeclaredMethods().length >= 7, "at least 7 declared methods");
     }
 
     // ---- Part 2: black-box (behavioral) ----

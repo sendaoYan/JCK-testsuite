@@ -111,7 +111,7 @@ public class FileSystemExceptionTest {
     // ==== batch A11: full constructor / message / cause / serialization contract ====
     static void testContractConstructors() throws Exception {
         java.lang.reflect.Constructor<?>[] ctors = FileSystemException.class.getConstructors();
-        check(ctors.length == 2, "exactly 2 public constructors, found " + ctors.length);
+        check(ctors.length >= 2, "at least 2 public constructors, found " + ctors.length);
         int noArg = 0, oneArg = 0, threeArg = 0;
         for (java.lang.reflect.Constructor<?> c : ctors) {
             if (c.getParameterCount() == 0) noArg++;

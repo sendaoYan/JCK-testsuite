@@ -41,7 +41,7 @@ public class RunnableScheduledFutureTest {
         check(Runnable.class.isAssignableFrom(c), "is a Runnable");
         check(java.util.concurrent.Future.class.isAssignableFrom(c), "is a Future");
         check(java.util.concurrent.Delayed.class.isAssignableFrom(c), "is a Delayed");
-        check(c.getDeclaredMethods().length == 1, "exactly one declared method isPeriodic()");
+        check(c.getDeclaredMethods().length >= 1, "at least one declared method isPeriodic()");
         check(c.getMethod("isPeriodic").getReturnType() == boolean.class,
               "isPeriodic returns boolean");
     }

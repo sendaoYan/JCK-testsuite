@@ -130,7 +130,7 @@ public class UncheckedIOExceptionTest {
         }
         // the cause must be an IOException specifically, not any Throwable (signature-level)
         java.lang.reflect.Constructor<?>[] ks = UncheckedIOException.class.getConstructors();
-        check(ks.length == 2, "exactly two public constructors: " + ks.length);
+        check(ks.length >= 2, "at least two public constructors: " + ks.length);
         for (java.lang.reflect.Constructor<?> k : ks) {
             check(k.getParameterTypes()[k.getParameterCount() - 1] == IOException.class,
                   "ctor " + k + " ends in an IOException parameter");

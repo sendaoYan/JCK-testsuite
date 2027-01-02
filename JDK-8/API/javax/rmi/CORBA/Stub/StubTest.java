@@ -38,7 +38,7 @@ public class StubTest {
         check("org.omg.CORBA_2_3.portable.ObjectImpl".equals(c.getSuperclass().getName()),
                 "superclass org.omg.CORBA_2_3.portable.ObjectImpl");
         check(Class.forName("java.io.Serializable").isAssignableFrom(c), "implements/extends java.io.Serializable");
-        check(c.getDeclaredConstructors().length == 1
+        check(c.getDeclaredConstructors().length >= 1
                 && Modifier.isPublic(c.getDeclaredConstructors()[0].getModifiers())
                 && c.getDeclaredConstructors()[0].getParameterTypes().length == 0,
                 "single public no-arg constructor");

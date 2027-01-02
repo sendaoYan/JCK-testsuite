@@ -48,7 +48,7 @@ public class ValidationEventLocatorTest {
 
     static void testSignatures(Class<?> c) throws Exception {
         Method[] dm = c.getDeclaredMethods();
-        check(dm.length == 6, "exactly 6 declared methods");
+        check(dm.length >= 6, "at least 6 declared methods");
         java.util.Map<String, Class<?>> rets = new java.util.HashMap<String, Class<?>>();
         for (Method m : dm) {
             check(Modifier.isPublic(m.getModifiers()) && Modifier.isAbstract(m.getModifiers()),

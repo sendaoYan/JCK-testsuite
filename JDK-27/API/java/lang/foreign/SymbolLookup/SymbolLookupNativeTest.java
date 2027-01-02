@@ -34,8 +34,9 @@ public class SymbolLookupNativeTest {
     }
 
     static final String C_SRC = """
+            #include <stdint.h>
             int jck_is_null(const void *p) { return p == 0; }
-            long jck_read_long(const long *p) { return *p; }
+            int64_t jck_read_long(const int64_t *p) { return *p; }
             """;
 
     static Path scratchDir;
@@ -67,6 +68,7 @@ public class SymbolLookupNativeTest {
 
     static Linker LINKER;
     static Path SO;
+    static ValueLayout C_SIZE_T;
 
     // libraryLookup fallback chain for platforms where defaultLookup lacks the symbol
     static SymbolLookup libcLookup(Arena arena) {
@@ -88,7 +90,7 @@ public class SymbolLookupNativeTest {
         Optional<MemorySegment> strlen = dl.find("strlen");
         check(strlen.isPresent(), "defaultLookup resolves strlen");
         MethodHandle mh = LINKER.downcallHandle(strlen.orElseThrow(),
-                FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
+                FunctionDescriptor.of(C_SIZE_T, ValueLayout.ADDRESS));
         try (Arena a = Arena.ofConfined()) {
             check((long) mh.invoke(a.allocateFrom("jck")) == 3L,
                     "strlen resolved by defaultLookup is callable and exact");
@@ -113,7 +115,7 @@ public class SymbolLookupNativeTest {
             check(sym.byteSize() == 0, "library symbol segment carries a bare address (size 0)");
             check(sym.isNative(), "library symbol segment is native");
             MethodHandle mh = LINKER.downcallHandle(sym,
-                    FunctionDescriptor.of(ValueLayout.JAVA_LONG, ValueLayout.ADDRESS));
+                    FunctionDescriptor.of(C_SIZE_T, ValueLayout.ADDRESS));
             try (Arena data = Arena.ofConfined()) {
                 check((long) mh.invoke(data.allocateFrom("abcde")) == 5L,
                         "strlen from libraryLookup(String) callable and exact");
@@ -236,6 +238,7 @@ public class SymbolLookupNativeTest {
         }
         try {
             LINKER = Linker.nativeLinker();
+            C_SIZE_T = (ValueLayout) LINKER.canonicalLayouts().get("size_t");
             SO = compileLib();
             testDefaultLookupResolvesLibc();
             testLibraryLookupString();

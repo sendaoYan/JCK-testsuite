@@ -10,6 +10,7 @@
  *          initSign/initVerify -> InvalidKeyException, sign(buf,off,len) short-buffer
  *          -> SignatureException, getAlgorithm/getProvider/getParameters, and
  *          clone() -> CloneNotSupportedException.
+ * @library /lib
  * @run main SignatureTest
  */
 
@@ -373,7 +374,85 @@ public class SignatureTest {
         check(sig.getAlgorithm().equals("SHA256withRSA") && sig.toString().contains("SHA256withRSA"),
                 "toString contains algorithm");
 
+        testModernAlgorithms();
+
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    static Signature sigOrSkip(String alg) throws Exception {
+        try {
+            return Signature.getInstance(alg);
+        } catch (NoSuchAlgorithmException e) {
+            throw new jtreg.SkippedException("algorithm unavailable: " + alg);
+        }
+    }
+
+    static KeyPair keyPairOrSkip(String alg) throws Exception {
+        try {
+            return KeyPairGenerator.getInstance(alg).generateKeyPair();
+        } catch (NoSuchAlgorithmException e) {
+            throw new jtreg.SkippedException("key pair generator unavailable: " + alg);
+        }
+    }
+
+    // ===================== 契约深化：ECDSA / Ed25519 / ML-DSA 现代签名算法 =====================
+    static void testModernAlgorithms() throws Exception {
+        // ---- SHA256withECDSA ----
+        KeyPair ec = keyPairOrSkip("EC");
+        roundTripVerify("SHA256withECDSA", ec, "ECDSA round-trip");
+
+        // ---- Ed25519（单次签名、固定 64 字节签名） ----
+        KeyPair ed = keyPairOrSkip("Ed25519");
+        Signature edSigner = sigOrSkip("Ed25519");
+        edSigner.initSign(ed.getPrivate());
+        edSigner.update(DATA);
+        byte[] edSig = edSigner.sign();
+        check(edSig.length == 64, "Ed25519 signature length == 64");
+        Signature edVer = sigOrSkip("Ed25519");
+        edVer.initVerify(ed.getPublic());
+        edVer.update(DATA);
+        check(edVer.verify(edSig), "Ed25519 verify true");
+        Signature edTamper = sigOrSkip("Ed25519");
+        edTamper.initVerify(ed.getPublic());
+        byte[] flipped = DATA.clone();
+        flipped[0] ^= 0x01;
+        edTamper.update(flipped);
+        check(!edTamper.verify(edSig), "Ed25519 verify tampered data false");
+
+        // ---- ML-DSA-65（后量子，确定性长度签名） ----
+        KeyPair ml = keyPairOrSkip("ML-DSA-65");
+        Signature mlSigner = sigOrSkip("ML-DSA-65");
+        mlSigner.initSign(ml.getPrivate());
+        mlSigner.update(DATA);
+        byte[] mlSig = mlSigner.sign();
+        check(mlSig.length > 0, "ML-DSA-65 sign non-empty");
+        Signature mlVer = sigOrSkip("ML-DSA-65");
+        mlVer.initVerify(ml.getPublic());
+        mlVer.update(DATA);
+        check(mlVer.verify(mlSig), "ML-DSA-65 verify true");
+        Signature mlTamper = sigOrSkip("ML-DSA-65");
+        mlTamper.initVerify(ml.getPublic());
+        byte[] mlFlipped = DATA.clone();
+        mlFlipped[mlFlipped.length - 1] ^= 0x01;
+        mlTamper.update(mlFlipped);
+        check(!mlTamper.verify(mlSig), "ML-DSA-65 verify tampered data false");
+
+        // 跨算法密钥误用（Ed25519 公钥用于 ML-DSA 验证）。
+        final Signature cross = sigOrSkip("ML-DSA-65");
+        checkThrows(InvalidKeyException.class, () -> cross.initVerify(ed.getPublic()),
+                "initVerify Ed25519 key on ML-DSA-65");
+    }
+
+    static void roundTripVerify(String alg, KeyPair kp, String msg) throws Exception {
+        Signature signer = sigOrSkip(alg);
+        signer.initSign(kp.getPrivate());
+        signer.update(DATA);
+        byte[] sig = signer.sign();
+        check(sig != null && sig.length > 0, msg + " sign non-empty");
+        Signature verifier = sigOrSkip(alg);
+        verifier.initVerify(kp.getPublic());
+        verifier.update(DATA);
+        check(verifier.verify(sig), msg + " verify true");
     }
 
     static byte[] signOnce(KeyPair kp, byte[] data) throws Exception {

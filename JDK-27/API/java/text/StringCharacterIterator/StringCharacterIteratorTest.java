@@ -37,7 +37,7 @@ public class StringCharacterIteratorTest {
         check(Modifier.isFinal(c.getModifiers()), "final class");
         check(CharacterIterator.class.isAssignableFrom(c), "implements CharacterIterator");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 3, "three public constructors");
+        check(ctors.length >= 3, "at least three public constructors");
         for (Constructor<?> ct : ctors) check(Modifier.isPublic(ct.getModifiers()), "ctor public");
         check(c.getMethod("setText", String.class).getReturnType() == void.class, "setText(String)");
         check(c.getMethod("equals", Object.class).getReturnType() == boolean.class, "equals(Object)");

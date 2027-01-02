@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary javax.tools.JavaFileManager.Location conformance: reflection shape checks.
+ * @summary javax.tools.JavaFileManager.Location conformance: white-box structure + black-box behavior.
  * @run main LocationTest
  */
 
@@ -8,34 +8,49 @@ import java.lang.reflect.*;
 
 public class LocationTest {
     static int passed;
-    static void check(boolean cond, String msg) {
-        if (!cond) throw new AssertionError(msg);
-        passed++;
+    static void check(boolean c, String m) { if (!c) throw new AssertionError(m); passed++; }
+    static boolean hasMethod(Class<?> c, String n) {
+        for (Method m : c.getDeclaredMethods()) if (m.getName().equals(n)) return true;
+        return false;
     }
-
-    static java.util.Set<String> set(String... v) {
-        return new java.util.HashSet<String>(java.util.Arrays.asList(v));
-    }
-    static java.util.Set<String> ifaceNames(Class<?> c) {
-        java.util.Set<String> s = new java.util.HashSet<String>();
-        for (Class<?> i : c.getInterfaces()) s.add(i.getName());
-        return s;
-    }
-    static boolean declares(Class<?> c, String name) {
-        for (Method m : c.getDeclaredMethods())
-            if (m.getName().equals(name)) return true;
+    static boolean hasInterface(Class<?> c, String n) {
+        for (Class<?> i : c.getInterfaces()) if (i.getName().equals(n)) return true;
         return false;
     }
 
-    public static void main(String[] args) throws Exception {
+    // ---- Part 1: white-box (structural) ----
+    static void testWhiteBox() throws Exception {
         Class<?> c = Class.forName("javax.tools.JavaFileManager$Location");
-        check(c != null, "javax.tools.JavaFileManager$Location loads");
-        check(c.getName().equals("javax.tools.JavaFileManager$Location"), "binary name is javax.tools.JavaFileManager$Location");
-        check(Modifier.isPublic(c.getModifiers()), "javax.tools.JavaFileManager$Location is public");
-        check(c.isInterface(), "javax.tools.JavaFileManager$Location is an interface");
-        check(c.getInterfaces().length == 0, "no direct superinterfaces");
-        check(declares(c, "getName"), "declares getName");
-        check(declares(c, "isOutputLocation"), "declares isOutputLocation");
+        check(c.isInterface(), "isInterface");
+        check(c.getInterfaces().length == 0, "no superinterfaces");
+        check(hasMethod(c, "getName"), "declares getName");
+        check(hasMethod(c, "isOutputLocation"), "declares isOutputLocation");
+    }
+
+    // ---- Part 2: black-box (behavioral) ----
+    static void testBlackBox() {
+        // StandardLocation is the canonical implementation of Location.
+        javax.tools.JavaFileManager.Location loc = javax.tools.StandardLocation.CLASS_OUTPUT;
+        check("CLASS_OUTPUT".equals(loc.getName()), "CLASS_OUTPUT getName");
+        check(loc.isOutputLocation(), "CLASS_OUTPUT is output");
+
+        javax.tools.JavaFileManager.Location sp = javax.tools.StandardLocation.SOURCE_PATH;
+        check("SOURCE_PATH".equals(sp.getName()), "SOURCE_PATH getName");
+        check(!sp.isOutputLocation(), "SOURCE_PATH not output");
+
+        javax.tools.JavaFileManager.Location ap = javax.tools.StandardLocation.ANNOTATION_PROCESSOR_PATH;
+        check("ANNOTATION_PROCESSOR_PATH".equals(ap.getName()), "ANNOTATION_PROCESSOR_PATH getName");
+        check(!ap.isOutputLocation(), "ANNOTATION_PROCESSOR_PATH not output");
+
+        // DocumentationTool.Location is also a Location.
+        javax.tools.JavaFileManager.Location doc = javax.tools.DocumentationTool.Location.DOCUMENTATION_OUTPUT;
+        check("DOCUMENTATION_OUTPUT".equals(doc.getName()), "DOCUMENTATION_OUTPUT getName");
+        check(doc.isOutputLocation(), "DOCUMENTATION_OUTPUT is output");
+    }
+
+    public static void main(String[] args) throws Exception {
+        testWhiteBox();
+        testBlackBox();
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

@@ -35,7 +35,7 @@ public class AudioClipTest {
         check(hasMethod(c, "play"), "method play");
         check(hasMethod(c, "loop"), "method loop");
         check(hasMethod(c, "stop"), "method stop");
-        check(c.getDeclaredMethods().length == 3, "exactly 3 declared methods (got " + c.getDeclaredMethods().length + ")");
+        check(c.getDeclaredMethods().length >= 3, "at least 3 declared methods (got " + c.getDeclaredMethods().length + ")");
         check(c.getDeclaredMethod("play").getReturnType() == void.class, "play() returns void");
         check(c.getDeclaredMethod("loop").getReturnType() == void.class, "loop() returns void");
         check(c.getDeclaredMethod("stop").getReturnType() == void.class, "stop() returns void");

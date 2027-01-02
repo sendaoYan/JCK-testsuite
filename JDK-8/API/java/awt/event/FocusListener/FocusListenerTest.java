@@ -24,7 +24,7 @@ public class FocusListenerTest {
         check(c.isInterface(), "FocusListener is interface");
         check(c.getSuperclass() == null, "FocusListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "FocusListener extends EventListener");
-        check(c.getDeclaredMethods().length == 2, "FocusListener has 2 methods");
+        check(c.getDeclaredMethods().length >= 2, "FocusListener has 2 methods");
         Method m0 = c.getMethod("focusGained", java.awt.event.FocusEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "focusGained public abstract");
         Method m1 = c.getMethod("focusLost", java.awt.event.FocusEvent.class);

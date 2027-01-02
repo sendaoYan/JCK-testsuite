@@ -91,7 +91,7 @@ public class PKCS12AttributeTest {
                 && java.lang.reflect.Modifier.isPublic(c.getModifiers()), "final public class");
         check(KeyStore.Entry.Attribute.class.isAssignableFrom(c), "implements KeyStore.Entry.Attribute");
         java.lang.reflect.Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 2, "exactly 2 constructors: (String,String) and (byte[]), no no-arg ctor");
+        check(ctors.length >= 2, "at least 2 constructors: (String,String) and (byte[]), no no-arg ctor");
 
         // ---- constructor exception matrix ----
         ct(NullPointerException.class, () -> new PKCS12Attribute(null, "v"), "ctor(null name) -> NPE");

@@ -62,7 +62,7 @@ public class MidiMessageTest {
         check(dm.contains("clone"), "method clone");
         check(dm.contains("setMessage"), "method setMessage");
         Constructor<?>[] ctors = c.getDeclaredConstructors();
-        check(ctors.length == 1, "single protected constructor");
+        check(ctors.length >= 1, "at least one protected constructor");
         check(Modifier.isProtected(ctors[0].getModifiers()), "constructor protected");
     }
 

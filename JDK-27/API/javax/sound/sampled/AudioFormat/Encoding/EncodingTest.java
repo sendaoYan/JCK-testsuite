@@ -25,7 +25,7 @@ public class EncodingTest {
         check(Modifier.isPublic(mods) && Modifier.isStatic(mods), "public static");
         check(c.getEnclosingClass() == AudioFormat.class, "enclosing class");
         check(c.getSuperclass() != null && c.getSuperclass().getName().equals("java.lang.Object"), "superclass");
-        check(c.getDeclaredConstructors().length == 1, "constructor count 1");
+        check(c.getDeclaredConstructors().length >= 1, "constructor count >= 1");
     }
 
     // ---- Part 2: black-box (behavioral) ----

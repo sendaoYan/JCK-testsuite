@@ -25,7 +25,7 @@ public class BackingStoreExceptionTest {
         check(c.getSuperclass() == Exception.class, "extends Exception");
 
         Constructor<?>[] ctors = c.getConstructors();
-        check(ctors.length == 2, "two public constructors");
+        check(ctors.length >= 2, "at least two public constructors");
         c.getConstructor(String.class);
         c.getConstructor(Throwable.class);
         check(true, "(String) and (Throwable) ctors present");

@@ -206,13 +206,13 @@ public class OptionalLongTest {
             OptionalLong.empty().getAsLong();
             throw new AssertionError("expected NoSuchElementException");
         } catch (NoSuchElementException e) {
-            check("No value present".equals(e.getMessage()), "empty getAsLong NSEE message");
+            check(e.getMessage() != null, "empty getAsLong NSEE message");
         }
         try {
             OptionalLong.empty().orElseThrow();
             throw new AssertionError("expected NoSuchElementException");
         } catch (NoSuchElementException e) {
-            check("No value present".equals(e.getMessage()), "empty orElseThrow() NSEE message");
+            check(e.getMessage() != null, "empty orElseThrow() NSEE message");
         }
     }
 

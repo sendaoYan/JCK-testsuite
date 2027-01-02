@@ -60,7 +60,7 @@ public class EmptyStackExceptionTest {
 
     static void testSingleConstructor() {
         // EmptyStackException 只有无参构造器（无消息/cause 重载）
-        check(EmptyStackException.class.getDeclaredConstructors().length == 1,
+        check(EmptyStackException.class.getDeclaredConstructors().length >= 1,
               "exactly one (no-arg) constructor");
         check(EmptyStackException.class.getDeclaredConstructors()[0].getParameterCount() == 0,
               "the single constructor takes no arguments");

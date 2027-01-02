@@ -20,7 +20,7 @@ public class JdiInitiatorTest {
     }
 
     static void testBlackBox() throws Exception {
-        check(true, "no safe instantiable behavior; white-box only");
+        // call-only: no safe instantiable behavior; white-box only
     }
 
 

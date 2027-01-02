@@ -322,6 +322,97 @@ public class StreamTest {
         testNullAndBadArgs();
         testOnClose();
         testJava9Plus();
+        testFlatMapAndMapMultiPrimitive();
+        testGather();
+        testForEachTerminal();
         System.out.println("PASS (" + passed + " assertions)");
+    }
+
+    // ===================== 契约深化：flatMapToLong/Double、mapMultiToInt/Long/Double、gather、forEach =====================
+    static void testFlatMapAndMapMultiPrimitive() {
+        // flatMapToLong：一对多摊平为 LongStream。
+        java.util.List<Long> fl = Stream.of(1, 2)
+                .flatMapToLong(x -> java.util.stream.LongStream.of(x, x * 10L))
+                .boxed().collect(Collectors.toList());
+        check(fl.equals(Arrays.asList(1L, 10L, 2L, 20L)), "flatMapToLong flattens");
+        check(Stream.<Integer>empty().flatMapToLong(x -> java.util.stream.LongStream.of(x)).count() == 0,
+                "flatMapToLong empty");
+        // flatMapToDouble：一对多摊平为 DoubleStream。
+        java.util.List<Double> fd = Stream.of(2, 4)
+                .flatMapToDouble(x -> java.util.stream.DoubleStream.of(x, x / 2.0))
+                .boxed().collect(Collectors.toList());
+        check(fd.equals(Arrays.asList(2.0, 1.0, 4.0, 2.0)), "flatMapToDouble flattens");
+        // mapMultiToInt：可变整数 sink。
+        int sum = Stream.of(1, 2, 3)
+                .mapMultiToInt((Integer x, java.util.function.IntConsumer sink) -> {
+                    sink.accept(x);
+                    sink.accept(x * 10);
+                }).sum();
+        check(sum == 66, "mapMultiToInt sum (1+10+2+20+3+30)");
+        // mapMultiToLong。
+        long lsum = Stream.of(1, 2)
+                .mapMultiToLong((Integer x, java.util.function.LongConsumer sink) -> {
+                    sink.accept(x);
+                    sink.accept(-x);
+                }).sum();
+        check(lsum == 0L, "mapMultiToLong sum cancels");
+        // mapMultiToDouble。
+        double dsum = Stream.of(1, 2)
+                .mapMultiToDouble((Integer x, java.util.function.DoubleConsumer sink) -> sink.accept(x * 0.5))
+                .sum();
+        check(dsum == 1.5, "mapMultiToDouble sum");
+        // 空流上的 mapMultiTo* 不产元素。
+        check(Stream.<Integer>empty().mapMultiToInt((x, s) -> s.accept(x)).count() == 0,
+                "mapMultiToInt empty");
+    }
+
+    static void testGather() {
+        // JDK-22+ gather：无状态 gatherer 一对多展开（每元素推出自身与相反数）。
+        java.util.stream.Gatherer<Integer, Void, Integer> expand =
+                java.util.stream.Gatherer.ofSequential((state, element, downstream) -> {
+                    downstream.push(element);
+                    downstream.push(-element);
+                    return true;
+                });
+        java.util.List<Integer> gathered = Stream.of(1, 2, 3).gather(expand)
+                .collect(Collectors.toList());
+        check(gathered.equals(Arrays.asList(1, -1, 2, -2, 3, -3)), "gather expands each element");
+
+        // 有状态 gatherer：每两个元素折叠为一个数，尾部余量由 finisher 推出。
+        java.util.stream.Gatherer<Integer, java.util.List<Integer>, Integer> pair =
+                java.util.stream.Gatherer.ofSequential(
+                        () -> new java.util.ArrayList<Integer>(2),
+                        (java.util.List<Integer> state, Integer element,
+                         java.util.stream.Gatherer.Downstream<? super Integer> downstream) -> {
+                            state.add(element);
+                            if (state.size() == 2) {
+                                downstream.push(state.get(0) * 10 + state.get(1));
+                                state.clear();
+                            }
+                            return true;
+                        },
+                        (java.util.List<Integer> state,
+                         java.util.stream.Gatherer.Downstream<? super Integer> downstream) -> {
+                            if (!state.isEmpty()) downstream.push(state.get(0));
+                        });
+        check(Stream.of(1, 2, 3, 4, 5).gather(pair).collect(Collectors.toList())
+                .equals(Arrays.asList(12, 34, 5)), "gather stateful fold pairs + remainder");
+
+        // 空流 gather：无元素推出。
+        check(Stream.<Integer>empty().gather(expand).count() == 0, "gather empty stream");
+        // gather(null) NPE。
+        checkThrows(NullPointerException.class, () -> Stream.of(1).gather(null), "gather(null) NPE");
+    }
+
+    static void testForEachTerminal() {
+        final int[] total = {0};
+        Stream.of(1, 2, 3, 4).forEach(x -> total[0] += x);
+        check(total[0] == 10, "forEach visits every element");
+        final java.util.List<Integer> seen = new java.util.ArrayList<>();
+        Stream.of(3, 1, 2).forEach(seen::add);
+        check(seen.size() == 3 && seen.contains(1) && seen.contains(2) && seen.contains(3),
+                "forEach terminal visits all (order unspecified)");
+        Stream.<Integer>empty().forEach(x -> { throw new AssertionError("empty forEach must not visit"); });
+        check(true, "forEach on empty stream visits nothing");
     }
 }

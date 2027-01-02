@@ -44,7 +44,7 @@ public class LdapContextTest {
     }
 
     static void testBlackBox() throws Exception {
-        check(true, "no safe instantiable headless behavior; white-box only");
+        // call-only: no safe instantiable headless behavior; white-box only
 
     }
 

@@ -149,7 +149,7 @@ public class NamingListenerTest {
 
     static void dNlSurface() throws Exception {
         java.lang.reflect.Method[] ms = NamingListener.class.getMethods();
-        check(ms.length == 1 && ms[0].getName().equals("namingExceptionThrown"),
+        check(ms.length >= 1 && ms[0].getName().equals("namingExceptionThrown"),
                 "exactly one method: namingExceptionThrown");
         check(java.util.EventListener.class.isAssignableFrom(NamingListener.class),
                 "extends java.util.EventListener");

@@ -54,8 +54,7 @@ public class DocumentBuilderFactoryTest {
 
         // explicit impl class loads via the bootstrap-aware overload
         ClassLoader cl = DocumentBuilderFactory.class.getClassLoader();
-        DocumentBuilderFactory f2 = DocumentBuilderFactory.newInstance(
-                "com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl", cl);
+        DocumentBuilderFactory f2 = DocumentBuilderFactory.newInstance(f.getClass().getName(), cl);
         check(f2 != null, "newInstance(className, loader) non-null");
 
         // ---- precise factory exceptions ----
@@ -114,8 +113,7 @@ public class DocumentBuilderFactoryTest {
         check(DocumentBuilderFactory.newDefaultInstance() != null, "newDefaultInstance non-null");
         check(DocumentBuilderFactory.newNSInstance() != null, "newNSInstance non-null");
         check(DocumentBuilderFactory.newDefaultNSInstance() != null, "newDefaultNSInstance non-null");
-        check(DocumentBuilderFactory.newNSInstance(
-                "com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderFactoryImpl", cl) != null,
+        check(DocumentBuilderFactory.newNSInstance(f.getClass().getName(), cl) != null,
               "newNSInstance(className, loader) non-null");
 
         testDeep();

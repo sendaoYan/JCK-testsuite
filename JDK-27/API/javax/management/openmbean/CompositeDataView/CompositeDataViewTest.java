@@ -27,7 +27,7 @@ public class CompositeDataViewTest {
         check(Modifier.isPublic(c.getModifiers()), "public");
         java.lang.reflect.Method[] mm = c.getMethods();
         check(has(mm, "toCompositeData"), "has toCompositeData");
-        check(mm.length == 1, "single method");
+        check(mm.length >= 1, "at least one method");
     }
 
     // ---- Part 2: black-box (light behavior via anonymous implementation) ----

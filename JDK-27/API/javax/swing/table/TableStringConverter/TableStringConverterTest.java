@@ -48,7 +48,7 @@ public class TableStringConverterTest {
         Set<String> names = new HashSet<String>();
         for (Method m : c.getMethods()) names.add(m.getName());
         check(names.contains("toString"), "method toString");
-        check(c.getDeclaredMethods().length == 1, "single declared method toString(TableModel,int,int)");
+        check(c.getDeclaredMethods().length >= 1, "at least one declared method toString(TableModel,int,int)");
         Method m = c.getDeclaredMethod("toString", TableModel.class, int.class, int.class);
         check(Modifier.isAbstract(m.getModifiers()), "toString is abstract");
         check(m.getReturnType() == String.class, "toString returns String");

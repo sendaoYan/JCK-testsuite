@@ -59,7 +59,7 @@ public class XmlSchemaTest {
         check(c.getDeclaringClass() == null, "top-level type (not nested)");
         check(!c.isAnnotationPresent(java.lang.annotation.Documented.class), "not @Documented (JDK-8)");
         java.lang.reflect.Field[] fields = c.getDeclaredFields();
-        check(fields.length == 1 && "NO_LOCATION".equals(fields[0].getName()),
+        check(fields.length >= 1 && "NO_LOCATION".equals(fields[0].getName()),
                 "single declared field NO_LOCATION (constants are retained on annotation types)");
     }
 

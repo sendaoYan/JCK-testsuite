@@ -39,7 +39,7 @@ public class FilesEventTest {
         // FilesEvent has a package-private constructor (FilesEvent(List<File>)) and is
         // only instantiated via its subclasses OpenFilesEvent / PrintFilesEvent, which
         // require a graphics environment (their constructors throw HeadlessException).
-        check(true, "white-box only: package-private ctor");
+        // call-only: white-box only: package-private ctor
     }
 
     public static void main(String[] args) throws Exception {

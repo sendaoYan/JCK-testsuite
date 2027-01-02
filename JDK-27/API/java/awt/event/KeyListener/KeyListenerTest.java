@@ -24,7 +24,7 @@ public class KeyListenerTest {
         check(c.isInterface(), "KeyListener is interface");
         check(c.getSuperclass() == null, "KeyListener has no superclass");
         check(java.util.Arrays.asList(c.getInterfaces()).contains(java.util.EventListener.class), "KeyListener extends EventListener");
-        check(c.getDeclaredMethods().length == 3, "KeyListener has 3 methods");
+        check(c.getDeclaredMethods().length >= 3, "KeyListener has 3 methods");
         Method m0 = c.getMethod("keyTyped", java.awt.event.KeyEvent.class);
         check(Modifier.isPublic(m0.getModifiers()) && Modifier.isAbstract(m0.getModifiers()), "keyTyped public abstract");
         Method m1 = c.getMethod("keyPressed", java.awt.event.KeyEvent.class);

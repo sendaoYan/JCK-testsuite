@@ -1,0 +1,277 @@
+// JVMS 6.5: remaining operand-stack forms and category-2 rejection.
+//  - pop2 form 1 (two category-1 values);
+//  - dup_x2 form 2 (category-2 below, category-1 top);
+//  - dup2_x1 form 2 (category-2 top, category-1 below);
+//  - dup2_x2 forms 2 (category-2 top), 3 (category-2 below) and 4 (both
+//    category-2).
+//  - pop/swap/dup_x2/dup2_x1/dup2_x2 with a category-2 operand in a shape
+//    that matches no documented form are rejected with VerifyError.
+super public class StackCat2Ops
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // pop2 form 1: [1,2] -> [], then pushes 9
+    public static Method pop2Form1:"()I"
+        stack 2 locals 0
+    {
+        iconst_1;
+        iconst_2;
+        pop2;
+        bipush 9;
+        ireturn;
+    }
+
+    // dup_x2 form 2 (long below, int top): [1L,7] -> [7,1L,7], encoded 717
+    public static Method dupX2Form2:"()I"
+        stack 5 locals 3
+    {
+        lconst_1;
+        bipush 7;
+        dup_x2;
+        istore_0;    // top 7
+        l2i;         // 1L -> 1
+        istore_1;    // mid 1
+        istore_2;    // bottom 7
+        iload_2;
+        bipush 100;
+        imul;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_0;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x1 form 2 (long top, int below): [7,1L] -> [1L,7,1L], encoded 171
+    public static Method dup2X1Form2:"()I"
+        stack 5 locals 3
+    {
+        bipush 7;
+        lconst_1;
+        dup2_x1;
+        l2i;         // top 1L -> 1
+        istore_0;    // top 1
+        istore_1;    // mid 7
+        l2i;         // bottom 1L -> 1
+        istore_2;    // bottom 1
+        iload_2;
+        bipush 100;
+        imul;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_0;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x2 form 2 (long top, two ints below): [2,3,1L] -> [1L,2,3,1L], encoded 1231
+    public static Method dup2X2Form2:"()I"
+        stack 6 locals 4
+    {
+        iconst_2;
+        iconst_3;
+        lconst_1;
+        dup2_x2;
+        l2i;         // top 1L -> 1
+        istore_0;    // top 1
+        istore_1;    // 3
+        istore_2;    // 2
+        l2i;         // bottom 1L -> 1
+        istore_3;    // bottom 1
+        iload_3;
+        sipush 1000;
+        imul;
+        iload_2;
+        bipush 100;
+        imul;
+        iadd;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_0;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x2 form 3 (long below, two ints top): [1L,2,5] -> [2,5,1L,2,5], encoded 25125
+    public static Method dup2X2Form3:"()I"
+        stack 6 locals 5
+    {
+        lconst_1;
+        iconst_2;
+        iconst_5;
+        dup2_x2;
+        istore_0;    // top 5
+        istore_1;    // 2
+        l2i;         // 1L -> 1
+        istore_2;    // 1
+        istore_3;    // 5
+        istore 4;    // bottom 2
+        iload 4;
+        sipush 10000;
+        imul;
+        iload_3;
+        sipush 1000;
+        imul;
+        iadd;
+        iload_2;
+        bipush 100;
+        imul;
+        iadd;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_0;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x2 form 4 (both doubles): [1.0,3.0] -> [3.0,1.0,3.0], encoded 313
+    public static Method dup2X2Form4:"()I"
+        stack 6 locals 3
+    {
+        dconst_1;
+        ldc2_w double 3.0d;
+        dup2_x2;
+        d2i;         // top 3.0 -> 3
+        istore_0;    // top 3
+        d2i;         // 1.0 -> 1
+        istore_1;    // mid 1
+        d2i;         // bottom 3.0 -> 3
+        istore_2;    // bottom 3
+        iload_2;
+        bipush 100;
+        imul;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_0;
+        iadd;
+        ireturn;
+    }
+}
+
+super public class PopOnLong
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 2 locals 0
+    {
+        lconst_1;
+        pop;
+        return;
+    }
+}
+
+super public class SwapOnLongInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 3 locals 0
+    {
+        lconst_1;
+        iconst_1;
+        swap;
+        pop;
+        pop2;
+        return;
+    }
+}
+
+super public class Dup2X1OnLongInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 5 locals 0
+    {
+        lconst_1;
+        iconst_1;
+        dup2_x1;
+        pop;
+        pop2;
+        pop;
+        return;
+    }
+}
+
+super public class DupX2OnIntLong
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 5 locals 0
+    {
+        iconst_1;
+        lconst_1;
+        dup_x2;
+        pop2;
+        pop;
+        pop;
+        return;
+    }
+}
+
+super public class Dup2X2OnLongIntLong
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 10 locals 0
+    {
+        lconst_1;
+        iconst_1;
+        lconst_1;
+        dup2_x2;
+        pop2;
+        pop;
+        pop2;
+        return;
+    }
+}
