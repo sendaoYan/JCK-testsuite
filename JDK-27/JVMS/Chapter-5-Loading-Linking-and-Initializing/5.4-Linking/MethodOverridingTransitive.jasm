@@ -1,0 +1,62 @@
+// JVMS 5.4.5 / 5.4.6: method overriding and selection.
+//   PrivateBase/PrivateSub : a private method is never overridden; an
+//       invokevirtual Methodref naming PrivateBase.m selects the private
+//       declaration even on a PrivateSub instance.
+//   P.A/P.B/P.C/Q.D        : the transitive overriding example of 5.4.5
+//       (the Java language rejects the weaker access in C/D, so the classes
+//       are assembled directly).
+super public class PrivateBase
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    private Method m:"()I" stack 1 locals 1
+    { iconst_1; ireturn; }
+    public static Method call:"(LPrivateBase;)I" stack 1 locals 1
+    { aload_0; invokevirtual Methodref PrivateBase.m:"()I"; ireturn; }
+}
+
+super public class PrivateSub extends PrivateBase
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method PrivateBase."<init>":"()V"; return; }
+    public Method m:"()I" stack 1 locals 1
+    { iconst_2; ireturn; }
+}
+
+super public class P/A
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    Method m:"()Ljava/lang/String;" stack 1 locals 1
+    { ldc String "A"; areturn; }
+}
+
+super public class P/B extends P/A
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method P/A."<init>":"()V"; return; }
+    public Method m:"()Ljava/lang/String;" stack 1 locals 1
+    { ldc String "B"; areturn; }
+}
+
+super public class P/C extends P/B
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method P/B."<init>":"()V"; return; }
+    Method m:"()Ljava/lang/String;" stack 1 locals 1
+    { ldc String "C"; areturn; }
+}
+
+super public class Q/D extends P/C
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method P/C."<init>":"()V"; return; }
+    Method m:"()Ljava/lang/String;" stack 1 locals 1
+    { ldc String "D"; areturn; }
+}

@@ -1,0 +1,104 @@
+// JVMS 6.5: integer/long arithmetic edge cases: imul/lmul/isub/lsub wrap to
+// the low 32/64 bits; ineg/lneg of MIN_VALUE return MIN_VALUE without
+// throwing; irem/lrem by zero throw ArithmeticException; MIN_VALUE % -1 is 0;
+// MIN_VALUE / -1 is MIN_VALUE; iinc wraps without throwing.
+super public class IntegerArithEdgeOps
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method imul:"(II)I"
+        stack 2 locals 2
+    {
+        iload_0;
+        iload_1;
+        imul;
+        ireturn;
+    }
+
+    public static Method lmul:"(JJ)J"
+        stack 4 locals 4
+    {
+        lload_0;
+        lload_2;
+        lmul;
+        lreturn;
+    }
+
+    public static Method isub:"(II)I"
+        stack 2 locals 2
+    {
+        iload_0;
+        iload_1;
+        isub;
+        ireturn;
+    }
+
+    public static Method lsub:"(JJ)J"
+        stack 4 locals 4
+    {
+        lload_0;
+        lload_2;
+        lsub;
+        lreturn;
+    }
+
+    public static Method ineg:"(I)I"
+        stack 1 locals 1
+    {
+        iload_0;
+        ineg;
+        ireturn;
+    }
+
+    public static Method lneg:"(J)J"
+        stack 2 locals 2
+    {
+        lload_0;
+        lneg;
+        lreturn;
+    }
+
+    public static Method irem:"(II)I"
+        stack 2 locals 2
+    {
+        iload_0;
+        iload_1;
+        irem;
+        ireturn;
+    }
+
+    public static Method lrem:"(JJ)J"
+        stack 4 locals 4
+    {
+        lload_0;
+        lload_2;
+        lrem;
+        lreturn;
+    }
+
+    public static Method ldiv:"(JJ)J"
+        stack 4 locals 4
+    {
+        lload_0;
+        lload_2;
+        ldiv;
+        lreturn;
+    }
+
+    public static Method iincWrap:"()I"
+        stack 1 locals 1
+    {
+        ldc int 2147483647;
+        istore_0;
+        iinc 0, 1;
+        iload_0;
+        ireturn;
+    }
+}

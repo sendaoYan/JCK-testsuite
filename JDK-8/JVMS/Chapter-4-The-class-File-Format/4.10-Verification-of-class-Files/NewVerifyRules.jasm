@@ -1,0 +1,73 @@
+// JVMS 4.10.1.9 "new": CP must denote a class type (not an array type), the
+// type uninitialized(Offset) must not already be on the incoming operand
+// stack, and the normal case pushes uninitialized(Offset).
+
+super public class NewOnArrayType
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // CP entry "[I" denotes an array type, not a class type.
+    public static Method bad:"()Ljava/lang/Object;"
+        stack 2 locals 0
+    {
+        new class "[I";
+        dup;
+        invokespecial Method "[I"."<init>":"()V";
+        areturn;
+    }
+}
+
+super public class NewUninitAlreadyOnStack
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // A back edge re-enters the same `new` offset while its
+    // uninitialized(0) value is still on the operand stack.  The stack map
+    // frame declares uninitialized(0) on the stack; HotSpot rejects the class
+    // with VerifyError at the new instruction.
+    public static Method bad:"()V"
+        stack 2 locals 0
+    {
+    L0: stack_frame_type full;
+        stack_map at L0;
+        new NewUninitAlreadyOnStack;
+        dup;
+        pop;
+        goto L0;
+    }
+}
+
+super public class NewVerifyGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method good:"()Ljava/lang/String;"
+        stack 2 locals 0
+    {
+        new java/lang/String;
+        dup;
+        invokespecial Method java/lang/String."<init>":"()V";
+        areturn;
+    }
+}

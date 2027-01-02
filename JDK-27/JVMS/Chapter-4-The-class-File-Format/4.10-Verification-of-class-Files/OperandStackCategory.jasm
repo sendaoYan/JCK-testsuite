@@ -1,0 +1,67 @@
+// JVMS 4.10.1.9: dup/dup_x1/dup_x2/swap and pop accept category 1 values
+// only; dup2_x2 has four type safe forms.  BadDup/BadPop/BadSwap apply a
+// category-1 stack operation to a long; BadDup2X2 applies dup2_x2 to
+// [int, long] which matches none of the four forms.  StackOps exercises each
+// dup_x2 form (2) and each dup2_x2 form (4) and returns a value computed from
+// the resulting stack layout.
+
+super public class BadDup
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 4 locals 0
+    { lconst_0; dup; pop; pop; return; }
+}
+
+super public class BadPop
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 2 locals 0
+    { lconst_0; pop; return; }
+}
+
+super public class BadSwap
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 4 locals 0
+    { lconst_0; lconst_1; swap; pop2; pop2; return; }
+}
+
+super public class BadDup2X2
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 6 locals 0
+    { iconst_0; lconst_0; dup2_x2; pop2; pop; return; }
+}
+
+super public class StackOps
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    // dup_x2 form 1: [1,2,3] -> [3,1,2,3]; pop,pop -> top 1
+    public static Method dupX2F1:"()I" stack 4 locals 0
+    { iconst_1; iconst_2; iconst_3; dup_x2; pop; pop; ireturn; }
+    // dup_x2 form 2: [long 5, int 7] -> [7, long 5, 7]; pop,pop2 -> top 7
+    public static Method dupX2F2:"()I" stack 4 locals 0
+    { ldc2_w long 5; bipush 7; dup_x2; pop; pop2; ireturn; }
+    // dup2_x2 form 1: [1,2,3,4] -> [3,4,1,2,3,4]; pop,pop -> top 2
+    public static Method dup2X2F1:"()I" stack 6 locals 0
+    { iconst_1; iconst_2; iconst_3; iconst_4; dup2_x2; pop; pop; ireturn; }
+    // dup2_x2 form 2: [1,2,long 5] -> [long 5,1,2,long 5]; pop2,pop,pop -> top 5L
+    public static Method dup2X2F2:"()J" stack 6 locals 0
+    { iconst_1; iconst_2; ldc2_w long 5; dup2_x2; pop2; pop; pop; lreturn; }
+    // dup2_x2 form 3: [long 5,1,2] -> [1,2,long 5,1,2]; pop,pop,pop2,pop -> top 1
+    public static Method dup2X2F3:"()I" stack 6 locals 0
+    { ldc2_w long 5; iconst_1; iconst_2; dup2_x2; pop; pop; pop2; pop; ireturn; }
+    // dup2_x2 form 4: [long 5,long 7] -> [long 7,long 5,long 7]; pop2,pop2 -> top 7L
+    public static Method dup2X2F4:"()J" stack 6 locals 0
+    { ldc2_w long 5; ldc2_w long 7; dup2_x2; pop2; pop2; lreturn; }
+}

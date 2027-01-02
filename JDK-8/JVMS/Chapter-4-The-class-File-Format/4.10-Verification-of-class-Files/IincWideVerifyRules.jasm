@@ -1,0 +1,115 @@
+// JVMS 4.10.1.9 iinc and wide: iinc requires local variable LIndex to have
+// type int (it does not change the type state), and wide instructions follow
+// the same type rules as the instructions they widen.
+
+super public class IincOnLongLocal
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Local 0 holds a long, not an int.
+    public static Method bad:"(J)V"
+        stack 2 locals 2
+    {
+        iinc 0, 1;
+        return;
+    }
+}
+
+super public class IincOnUnassignedLocal
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Local 0 is never assigned (verification type top).
+    public static Method bad:"()V"
+        stack 1 locals 1
+    {
+        iinc 0, 1;
+        return;
+    }
+}
+
+super public class IincWideOnLongLocal
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"(J)V"
+        stack 2 locals 2
+    {
+        iinc_w 0, 1;
+        return;
+    }
+}
+
+super public class WideIloadOnLongLocal
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // wide iload on a long local is rejected like plain iload.
+    public static Method bad:"(J)I"
+        stack 1 locals 2
+    {
+        iload_w 0;
+        ireturn;
+    }
+}
+
+super public class IincWideGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method wideInt:"(I)I"
+        stack 1 locals 301
+    {
+        iload_0;
+        istore_w 300;
+        iload_w 300;
+        ireturn;
+    }
+    public static Method wideLong:"(J)J"
+        stack 2 locals 302
+    {
+        lload_0;
+        lstore_w 300;
+        lload_w 300;
+        lreturn;
+    }
+    public static Method wideIinc:"(I)I"
+        stack 1 locals 301
+    {
+        iload_0;
+        istore_w 300;
+        iinc_w 300, 5;
+        iload_w 300;
+        ireturn;
+    }
+}

@@ -1,0 +1,22 @@
+// JVMS 4.10.1.6: the handler target offset requires a StackMapTable frame.
+super public class ExcHandlerNoFrame
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+
+    public static Method bad:"()V"
+        stack 1 locals 0
+    {
+        try t1;
+        aconst_null;
+        athrow;
+        endtry t1;
+        return;
+        catch t1 class java/lang/Exception;
+    H:
+        pop;
+        return;
+    }
+}

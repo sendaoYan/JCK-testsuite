@@ -1,0 +1,29 @@
+// JVMS 5.4: symbolic references to dynamically-computed constants and call
+// sites are not resolved until the ldc / invokedynamic instruction that
+// references them executes.
+super public class LazyCondy
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method noLdc:"()I" stack 1 locals 0
+    { iconst_1; ireturn; }
+    public static Method get:"()Ljava/lang/String;" stack 1 locals 0
+    {
+        ldc Dynamic REF_invokeStatic:Method LazyResolutionTest.condyBsm:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;":"c":"Ljava/lang/String;" { };
+        areturn;
+    }
+}
+super public class LazyIndy
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method noCall:"()I" stack 1 locals 0
+    { iconst_2; ireturn; }
+    public static Method call:"()Ljava/lang/String;" stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method LazyResolutionTest.indyBsm:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"s":"()Ljava/lang/String;" { };
+        areturn;
+    }
+}

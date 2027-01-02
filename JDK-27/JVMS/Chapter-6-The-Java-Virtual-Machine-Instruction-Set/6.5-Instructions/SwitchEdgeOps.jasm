@@ -1,0 +1,293 @@
+// JVMS 6.5: tableswitch and lookupswitch operand decoding.
+//  - tableswitch matches keys equal to low and high inclusive, and uses the
+//    default target outside [low, high];
+//  - lookupswitch supports npairs=0 (always default) and keys at the int
+//    extremes (Integer.MIN_VALUE / Integer.MAX_VALUE);
+//  - 0..3 bytes of padding to the next 4-byte boundary are decoded properly
+//    (leading nops shift the switch opcode through every alignment).
+super public class SwitchEdgeOps
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method table0to2:"(I)I"
+        stack 1 locals 1
+    {
+        iload_0;
+        tableswitch{ //0 to 2
+            0: L0;
+            1: L1;
+            2: L2;
+            default: Ldef };
+    L0: stack_frame_type same;
+        bipush 10;
+        ireturn;
+    L1: stack_frame_type same;
+        bipush 11;
+        ireturn;
+    L2: stack_frame_type same;
+        bipush 12;
+        ireturn;
+    Ldef: stack_frame_type same;
+        iconst_m1;
+        ireturn;
+    }
+
+    public static Method tableSingle:"(I)I"
+        stack 1 locals 1
+    {
+        iload_0;
+        tableswitch{ //5 to 5
+            5: Lhit;
+            default: Ldef };
+    Lhit: stack_frame_type same;
+        bipush 55;
+        ireturn;
+    Ldef: stack_frame_type same;
+        iconst_m1;
+        ireturn;
+    }
+
+    public static Method lookupBoundary:"(I)I"
+        stack 1 locals 1
+    {
+        iload_0;
+        lookupswitch{ //6
+            -2147483648: Lmin;
+            -2: Lneg;
+            0: Lzero;
+            1: Lone;
+            2147483646: Lbig;
+            2147483647: Lmax;
+            default: Ldef };
+    Lmin: stack_frame_type same;
+        iconst_1;
+        ireturn;
+    Lneg: stack_frame_type same;
+        iconst_2;
+        ireturn;
+    Lzero: stack_frame_type same;
+        iconst_3;
+        ireturn;
+    Lone: stack_frame_type same;
+        iconst_4;
+        ireturn;
+    Lbig: stack_frame_type same;
+        iconst_5;
+        ireturn;
+    Lmax: stack_frame_type same;
+        bipush 6;
+        ireturn;
+    Ldef: stack_frame_type same;
+        iconst_0;
+        ireturn;
+    }
+
+    public static Method lookupZero:"(I)I"
+        stack 1 locals 1
+    {
+        iload_0;
+        lookupswitch{ //0
+            default: Ldef };
+    Ldef: stack_frame_type same;
+        bipush 9;
+        ireturn;
+    }
+
+    public static Method tablePad1:"(I)I"
+        stack 1 locals 1
+    {
+        nop;
+        iload_0;
+        tableswitch{ //0 to 2
+            0: L0;
+            1: L1;
+            2: L2;
+            default: Ldef };
+    L0: stack_frame_type same;
+        bipush 10;
+        ireturn;
+    L1: stack_frame_type same;
+        bipush 11;
+        ireturn;
+    L2: stack_frame_type same;
+        bipush 12;
+        ireturn;
+    Ldef: stack_frame_type same;
+        iconst_m1;
+        ireturn;
+    }
+
+    public static Method tablePad2:"(I)I"
+        stack 1 locals 1
+    {
+        nop;
+        nop;
+        iload_0;
+        tableswitch{ //0 to 2
+            0: L0;
+            1: L1;
+            2: L2;
+            default: Ldef };
+    L0: stack_frame_type same;
+        bipush 10;
+        ireturn;
+    L1: stack_frame_type same;
+        bipush 11;
+        ireturn;
+    L2: stack_frame_type same;
+        bipush 12;
+        ireturn;
+    Ldef: stack_frame_type same;
+        iconst_m1;
+        ireturn;
+    }
+
+    public static Method tablePad3:"(I)I"
+        stack 1 locals 1
+    {
+        nop;
+        nop;
+        nop;
+        iload_0;
+        tableswitch{ //0 to 2
+            0: L0;
+            1: L1;
+            2: L2;
+            default: Ldef };
+    L0: stack_frame_type same;
+        bipush 10;
+        ireturn;
+    L1: stack_frame_type same;
+        bipush 11;
+        ireturn;
+    L2: stack_frame_type same;
+        bipush 12;
+        ireturn;
+    Ldef: stack_frame_type same;
+        iconst_m1;
+        ireturn;
+    }
+
+    public static Method lookupPad1:"(I)I"
+        stack 1 locals 1
+    {
+        nop;
+        iload_0;
+        lookupswitch{ //2
+            3: L3;
+            4: L4;
+            default: Ldef };
+    L3: stack_frame_type same;
+        bipush 33;
+        ireturn;
+    L4: stack_frame_type same;
+        bipush 44;
+        ireturn;
+    Ldef: stack_frame_type same;
+        iconst_m1;
+        ireturn;
+    }
+
+    public static Method lookupPad2:"(I)I"
+        stack 1 locals 1
+    {
+        nop;
+        nop;
+        iload_0;
+        lookupswitch{ //2
+            3: L3;
+            4: L4;
+            default: Ldef };
+    L3: stack_frame_type same;
+        bipush 33;
+        ireturn;
+    L4: stack_frame_type same;
+        bipush 44;
+        ireturn;
+    Ldef: stack_frame_type same;
+        iconst_m1;
+        ireturn;
+    }
+
+    public static Method lookupPad3:"(I)I"
+        stack 1 locals 1
+    {
+        nop;
+        nop;
+        nop;
+        iload_0;
+        lookupswitch{ //2
+            3: L3;
+            4: L4;
+            default: Ldef };
+    L3: stack_frame_type same;
+        bipush 33;
+        ireturn;
+    L4: stack_frame_type same;
+        bipush 44;
+        ireturn;
+    Ldef: stack_frame_type same;
+        iconst_m1;
+        ireturn;
+    }
+}
+
+super public class LookupUnsortedBad
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // lookupswitch match keys must be in increasing order (JVMS 4.9.1).
+    public static Method bad:"(I)I"
+        stack 1 locals 1
+    {
+        iload_0;
+        lookupswitch{ //2
+            5: L1;
+            3: L2;
+            default: Ldef };
+    L1: stack_frame_type same;
+        iconst_1;
+        ireturn;
+    L2: stack_frame_type same;
+        iconst_2;
+        ireturn;
+    Ldef: stack_frame_type same;
+        iconst_0;
+        ireturn;
+    }
+}
+
+super public class TableswitchLowGtHighBad
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // tableswitch with low=1 > high=0 (JVMS 4.9.1 requires low <= high).
+    public static Method bad:"(I)I"
+        stack 1 locals 1
+    {
+        iload_0;
+        bytecode 170, 0, 0, 0, 0, 0, 15, 0, 0, 0, 1, 0, 0, 0, 0;
+    Lret: stack_frame_type same;
+        iconst_0;
+        ireturn;
+    }
+}

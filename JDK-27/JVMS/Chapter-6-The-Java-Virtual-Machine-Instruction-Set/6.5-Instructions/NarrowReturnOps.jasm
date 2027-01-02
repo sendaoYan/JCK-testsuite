@@ -1,0 +1,42 @@
+// JVMS 6.5: ireturn narrows the int value to the declared return type when
+// the method returns byte, char, short or boolean (as if by i2b/i2c/i2s or
+// value & 1).
+super public class NarrowReturnOps
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method retByte:"()B"
+        stack 1 locals 0
+    {
+        ldc int 300;
+        ireturn;
+    }
+
+    public static Method retChar:"()C"
+        stack 1 locals 0
+    {
+        ldc int 65601;
+        ireturn;
+    }
+
+    public static Method retShort:"()S"
+        stack 1 locals 0
+    {
+        ldc int 65538;
+        ireturn;
+    }
+
+    public static Method retBoolean:"()Z"
+        stack 1 locals 0
+    {
+        ldc int 7;
+        ireturn;
+    }
+}

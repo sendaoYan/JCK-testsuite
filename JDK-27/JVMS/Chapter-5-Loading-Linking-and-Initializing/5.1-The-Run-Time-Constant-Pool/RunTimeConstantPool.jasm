@@ -1,0 +1,12 @@
+// JVMS 5.1: loadable constant pool entries pushed by ldc -- MethodType and
+// MethodHandle constants resolve to their java.lang.invoke objects.
+super public class RunTimeConstantPool
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method methodType:"()Ljava/lang/invoke/MethodType;" stack 1 locals 0
+    { ldc MethodType "(IJ)J"; areturn; }
+    public static Method methodHandle:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_invokeStatic:Method java/lang/Math.max:"(II)I"; areturn; }
+}

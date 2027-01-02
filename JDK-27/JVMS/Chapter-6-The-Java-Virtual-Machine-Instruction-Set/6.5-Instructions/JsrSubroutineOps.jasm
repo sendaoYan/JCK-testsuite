@@ -1,0 +1,126 @@
+// JVMS 6.5: jsr/jsr_w push a returnAddress pointing to the instruction after
+// the call, astore stores it, and ret restores pc to that address.  Per JVMS
+// 4.9.1 jsr/jsr_w/ret are forbidden in class files of version 51.0 or above,
+// so the executable class uses version 50.0.  The negative classes cover the
+// version 71 rule and loading a returnAddress with aload (which verification
+// rejects).
+
+super public class JsrSubroutineOps
+    version 50:0
+{
+    static Field count1:"I";
+    static Field count2:"I";
+
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method jsrTwice:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        jsr Lsub;
+        getstatic Field JsrSubroutineOps.count1:"I";
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_1;
+        getstatic Field JsrSubroutineOps.count1:"I";
+        iconst_1;
+        iadd;
+        putstatic Field JsrSubroutineOps.count1:"I";
+        ret 1;
+    }
+
+    public static Method jsrWTwice:"()I"
+        stack 2 locals 2
+    {
+        jsr_w LsubW;
+        jsr_w LsubW;
+        getstatic Field JsrSubroutineOps.count2:"I";
+        ireturn;
+    LsubW: stack_frame_type full;
+        astore_1;
+        getstatic Field JsrSubroutineOps.count2:"I";
+        iconst_1;
+        iadd;
+        putstatic Field JsrSubroutineOps.count2:"I";
+        ret 1;
+    }
+}
+
+super public class JsrInV71
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // jsr is forbidden in class files of version 51.0 or above.
+    public static Method bad:"()I"
+        stack 1 locals 1
+    {
+        jsr Lsub;
+        iconst_0;
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_0;
+        ret 0;
+    }
+}
+
+super public class ReturnAddressAloadBad
+    version 50:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // aload_<n> cannot load a value of type returnAddress.
+    public static Method bad:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        iconst_0;
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_1;
+        aload_1;
+        pop;
+        ret 1;
+    }
+}
+
+super public class ReturnAddressAloadExplicitBad
+    version 50:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // explicit-index aload cannot load a value of type returnAddress.
+    public static Method bad:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        iconst_0;
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_1;
+        aload 1;
+        pop;
+        ret 1;
+    }
+}

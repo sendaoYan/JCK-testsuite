@@ -1,0 +1,40 @@
+// JVMS 5.4.4: access control during resolution.
+//   pa/A, pb/B : protected field access from another-package subclass with a
+//                B-typed target is allowed.
+//   p/Base, p/Caller : Caller accesses package-private Base.secret; when the
+//                two classes are defined by different loaders they are in
+//                different run-time packages and access fails.
+super public class pa/A
+    version 71:0
+{
+    protected Field pf:"I";
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class pb/B extends pa/A
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method pa/A."<init>":"()V"; return; }
+    public static Method read:"(Lpb/B;)I" stack 1 locals 1
+    { aload_0; getfield Field pa/A.pf:"I"; ireturn; }
+}
+
+super public class p/Base
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    Method secret:"()I" stack 1 locals 1
+    { bipush 42; ireturn; }
+}
+
+super public class p/Caller
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method call:"(Lp/Base;)I" stack 1 locals 1
+    { aload_0; invokevirtual Methodref p/Base.secret:"()I"; ireturn; }
+}

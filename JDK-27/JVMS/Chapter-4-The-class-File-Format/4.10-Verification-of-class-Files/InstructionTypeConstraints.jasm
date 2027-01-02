@@ -1,0 +1,64 @@
+// JVMS 4.10.1.9: instruction type constraints.  checkcast/instanceof require
+// a reference on the stack, and putfield/putstatic require an objectref and a
+// value of the field's type.  Static operand constraints (ldc kinds, newarray
+// atype, multianewarray dimensions, iinc type) are covered by
+// StaticConstraintsOperandsTest; athrow is covered by StructuralConstraints.jasm.
+
+super public class Helper
+    version 71:0
+{
+    public static Field s:"I";
+    public Field f:"J";
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class BadCheckcast
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"(I)V" stack 1 locals 1
+    { iload_0; checkcast class java/lang/String; pop; return; }
+}
+
+super public class BadInstanceof
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"(I)V" stack 1 locals 1
+    { iload_0; instanceof class java/lang/String; pop; return; }
+}
+
+super public class BadPutfield
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 2 locals 0
+    { getstatic Field Helper.s:"I"; putfield Field Helper.f:"J"; return; }
+}
+
+super public class BadPutstatic
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 1 locals 0
+    { getstatic Field Helper.s:"I"; putstatic Field Helper.f:"J"; return; }
+}
+
+super public class GoodTypes
+    version 71:0
+{
+    public Field f:"J";
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method cast:"(Ljava/lang/Object;)I" stack 1 locals 1
+    { aload_0; checkcast class java/lang/String; invokevirtual Method java/lang/String.length:"()I"; ireturn; }
+    public static Method inst:"(Ljava/lang/Object;)I" stack 1 locals 1
+    { aload_0; instanceof class java/lang/String; ireturn; }
+    public Method set:"(J)V" stack 3 locals 3
+    { aload_0; lload_1; putfield Field GoodTypes.f:"J"; return; }
+}

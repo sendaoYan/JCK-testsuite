@@ -1,0 +1,184 @@
+// JVMS 4.10.2.3: in type-inference verification long/double at local n reserve
+// n+1 and invalidate n-1, are treated atomically on the operand stack, and
+// pop/dup on them must fail.  Classes are version 49.0 so inference runs; one
+// version 52.0 class contrasts the type-checking verifier.
+
+super public class V49LongInvalidation1
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"(J)J"
+        stack 2 locals 2
+    {
+        lload_0;
+        iconst_0;
+        istore_1;
+        lload_0;
+        lreturn;
+    }
+}
+
+super public class V49LongInvalidation2
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"(J)I"
+        stack 2 locals 2
+    {
+        lload_0;
+        lstore_0;
+        iload_1;
+        ireturn;
+    }
+}
+
+super public class V49LongPop
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 2 locals 0
+    {
+        lconst_0;
+        pop;
+        return;
+    }
+}
+
+super public class V49LongDup
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 4 locals 0
+    {
+        lconst_0;
+        dup;
+        return;
+    }
+}
+
+super public class V49DoublePop
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 2 locals 0
+    {
+        dconst_0;
+        pop;
+        return;
+    }
+}
+
+super public class V49DoubleDup
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 4 locals 0
+    {
+        dconst_0;
+        dup;
+        return;
+    }
+}
+
+super public class V52LongPop
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 2 locals 0
+    {
+        lconst_0;
+        pop;
+        return;
+    }
+}
+
+super public class V49LongDoubleGood
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method pop2Long:"()V"
+        stack 2 locals 0
+    {
+        lconst_0;
+        pop2;
+        return;
+    }
+    public static Method dup2Long:"()V"
+        stack 4 locals 0
+    {
+        lconst_0;
+        dup2;
+        pop2;
+        pop2;
+        return;
+    }
+    public static Method pop2Double:"()V"
+        stack 2 locals 0
+    {
+        dconst_0;
+        pop2;
+        return;
+    }
+    public static Method dup2Double:"()V"
+        stack 4 locals 0
+    {
+        dconst_0;
+        dup2;
+        pop2;
+        pop2;
+        return;
+    }
+}

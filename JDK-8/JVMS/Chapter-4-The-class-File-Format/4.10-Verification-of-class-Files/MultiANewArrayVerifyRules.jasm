@@ -1,0 +1,114 @@
+// JVMS 4.10.1.9 "multianewarray": CP must denote an array type whose
+// dimension is >= Dim, Dim must be strictly positive, and Dim int values must
+// be on the operand stack.
+
+super public class MultiDimExceeds
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // "[[I" has dimension 2, less than Dim = 3.
+    public static Method bad:"(III)V"
+        stack 3 locals 3
+    {
+        iload_0;
+        iload_1;
+        iload_2;
+        multianewarray class "[[I", 3;
+        pop;
+        return;
+    }
+}
+
+super public class MultiDimZero
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Dim must be strictly positive; Dim = 0 is rejected.
+    public static Method bad:"()Ljava/lang/Object;"
+        stack 1 locals 0
+    {
+        multianewarray class "[[I", 0;
+        areturn;
+    }
+}
+
+super public class MultiStackUnderflow
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Dim = 2 requires two ints; only one is pushed.
+    public static Method bad:"(I)[[I"
+        stack 1 locals 1
+    {
+        iload_0;
+        multianewarray class "[[I", 2;
+        areturn;
+    }
+}
+
+super public class MultiNonArrayType
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // java/lang/Object is not an array type.
+    public static Method bad:"()Ljava/lang/Object;"
+        stack 1 locals 0
+    {
+        iconst_1;
+        multianewarray class java/lang/Object, 1;
+        areturn;
+    }
+}
+
+super public class MultiGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method make:"(II)[[I"
+        stack 2 locals 2
+    {
+        iload_0;
+        iload_1;
+        multianewarray class "[[I", 2;
+        areturn;
+    }
+    public static Method lengthOf:"(II)I"
+        stack 2 locals 2
+    {
+        iload_0;
+        iload_1;
+        multianewarray class "[[I", 2;
+        arraylength;
+        ireturn;
+    }
+}

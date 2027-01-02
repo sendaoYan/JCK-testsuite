@@ -1,0 +1,61 @@
+// JVMS 5.4.3.2: field resolution searches C, then C's direct superinterfaces
+// (recursively), then C's superclass (recursively).
+//   P.f = 1, I.f = 2; D extends P implements I; getstatic D.f must resolve to
+//   I.f (direct superinterface is searched before the superclass).
+//   E extends P implements J (J has no f) resolves to P.f.
+//   NoField.nope fails with NoSuchFieldError on each resolution attempt.
+super public class P
+    version 71:0
+{
+    public static Field f:"I";
+    public static Field pInit:"I";
+    static Method "<clinit>":"()V" stack 1 locals 0
+    { iconst_1; putstatic Field P.f:"I"; iconst_1; putstatic Field P.pInit:"I"; return; }
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+interface public I
+    version 71:0
+{
+    public static final Field f:"I";
+    public static final Field iInit:"I";
+    static Method "<clinit>":"()V" stack 1 locals 0
+    { iconst_2; putstatic Field I.f:"I"; iconst_1; putstatic Field I.iInit:"I"; return; }
+}
+
+interface public J
+    version 71:0
+{
+}
+
+super public class D extends P implements I
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method P."<init>":"()V"; return; }
+    public static Method get:"()I" stack 1 locals 0
+    { getstatic Field D.f:"I"; ireturn; }
+    public static Method pInit:"()I" stack 1 locals 0
+    { getstatic Field P.pInit:"I"; ireturn; }
+    public static Method iInit:"()I" stack 1 locals 0
+    { getstatic Field I.iInit:"I"; ireturn; }
+}
+
+super public class E extends P implements J
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method P."<init>":"()V"; return; }
+    public static Method get:"()I" stack 1 locals 0
+    { getstatic Field E.f:"I"; ireturn; }
+}
+
+super public class NoField
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()I" stack 1 locals 0
+    { getstatic Field NoField.nope:"I"; ireturn; }
+}

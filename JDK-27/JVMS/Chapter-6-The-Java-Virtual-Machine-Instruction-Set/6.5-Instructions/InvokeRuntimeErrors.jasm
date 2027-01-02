@@ -1,0 +1,224 @@
+// JVMS 6.5: invokevirtual / invokeinterface / invokespecial / invokestatic
+// runtime exception chain.  Covers null receivers (NPE), static/instance
+// mismatches (ICCE), selecting a non-public non-private method through
+// invokeinterface (IllegalAccessError), selecting an abstract method
+// (AbstractMethodError), an unbound native method (UnsatisfiedLinkError),
+// an invokespecial <init> resolving to a superclass constructor
+// (NoSuchMethodError), invokeinterface resolving Object.toString, and
+// MethodHandle.invokeExact type mismatch (WrongMethodTypeException).
+//
+// The non-public implementation lives in another package so access control
+// does not mask the invokeinterface selection rule.
+
+public interface other/OtherIface
+    version 71:0
+{
+    public abstract Method secret:"()I";
+}
+
+super class other/OtherImpl implements other/OtherIface
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // package-private implementation of a public interface method
+    Method secret:"()I"
+        stack 1 locals 1
+    {
+        bipush 7;
+        ireturn;
+    }
+}
+
+super public class other/OtherFactory
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method make:"()Lother/OtherIface;"
+        stack 2 locals 0
+    {
+        new class other/OtherImpl;
+        dup;
+        invokespecial Method other/OtherImpl."<init>":"()V";
+        areturn;
+    }
+}
+
+super public class RTBase
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+// RTSub deliberately declares no <init>; resolving RTSub.<init> finds
+// RTBase.<init>, whose declaring class differs from the symbolic reference.
+super public class RTSub extends RTBase
+    version 71:0
+{
+    public static Method tag:"()I"
+        stack 1 locals 0
+    {
+        iconst_1;
+        ireturn;
+    }
+}
+
+// Concrete class that does not implement RTIface.missing(); selection finds
+// the abstract superinterface method and invokeinterface throws
+// AbstractMethodError.
+super public class RTNoImpl implements RTIface
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class InvokeRuntimeErrors
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    private Method priv:"()I"
+        stack 1 locals 1
+    {
+        bipush 3;
+        ireturn;
+    }
+
+    public static Method virtNull:"()I"
+        stack 1 locals 0
+    {
+        aconst_null;
+        invokevirtual Method java/lang/Object.hashCode:"()I";
+        ireturn;
+    }
+
+    public static Method ifaceNull:"()I"
+        stack 1 locals 0
+    {
+        aconst_null;
+        invokeinterface InterfaceMethod RTIface.m:"()I", 1;
+        ireturn;
+    }
+
+    public static Method specNull:"()I"
+        stack 1 locals 0
+    {
+        aconst_null;
+        invokespecial Method InvokeRuntimeErrors.priv:"()I";
+        ireturn;
+    }
+
+    // invokestatic targeting an instance method
+    public static Method staticOnInstance:"()I"
+        stack 1 locals 0
+    {
+        invokestatic Method java/lang/Object.hashCode:"()I";
+        ireturn;
+    }
+
+    // invokevirtual targeting a static method
+    public static Method virtOnStatic:"()I"
+        stack 3 locals 0
+    {
+        aconst_null;
+        invokevirtual Method java/lang/System.currentTimeMillis:"()J";
+        l2i;
+        ireturn;
+    }
+
+    // invokeinterface targeting a static interface method
+    public static Method ifaceOnStatic:"()V"
+        stack 1 locals 0
+    {
+        aconst_null;
+        invokeinterface InterfaceMethod RTIface.sm:"()V", 1;
+        return;
+    }
+
+    // invokeinterface selects a non-public method of another package's class
+    public static Method ifaceNonPublic:"()I"
+        stack 1 locals 0
+    {
+        invokestatic Method other/OtherFactory.make:"()Lother/OtherIface;";
+        invokeinterface InterfaceMethod other/OtherIface.secret:"()I", 1;
+        ireturn;
+    }
+
+    // invokeinterface may resolve a public method of Object through an interface
+    public static Method ifaceToString:"(LRTIface;)Ljava/lang/String;"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokeinterface InterfaceMethod RTIface.toString:"()Ljava/lang/String;", 1;
+        areturn;
+    }
+
+    // invokespecial <init> whose Methodref names a subclass that does not
+    // declare <init>
+    public static Method badInit:"()V"
+        stack 2 locals 0
+    {
+        new class RTSub;
+        dup;
+        invokespecial Method RTSub."<init>":"()V";
+        pop;
+        return;
+    }
+
+    public static Method invokeExactBad:"(Ljava/lang/invoke/MethodHandle;)I"
+        stack 2 locals 1
+    {
+        aload_0;
+        iconst_1;
+        invokevirtual Method java/lang/invoke/MethodHandle.invokeExact:"(I)I";
+        ireturn;
+    }
+
+    public static native Method missingNative:"()V";
+
+    public static Method callMissingNative:"()V"
+        stack 0 locals 0
+    {
+        invokestatic Method InvokeRuntimeErrors.missingNative:"()V";
+        return;
+    }
+
+    public static Method ifaceAbstract:"()I"
+        stack 2 locals 0
+    {
+        new class RTNoImpl;
+        dup;
+        invokespecial Method RTNoImpl."<init>":"()V";
+        invokeinterface InterfaceMethod RTIface.missing:"()I", 1;
+        ireturn;
+    }
+}

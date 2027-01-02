@@ -1,0 +1,159 @@
+// JVMS 6.5: jsr/jsr_w push the address of the following instruction as a
+// returnAddress, astore stores it and ret restores pc to that address;
+// wide ret uses a 16-bit local index (>= 256); nested jsr calls work.  Per
+// JVMS 4.9.1 jsr/ret are forbidden in class files of version 51.0 or above,
+// so executable classes use version 50.0.  Negative classes cover aload /
+// aload_<n> of a returnAddress local and jsr in a version 52.0 class.
+
+super public class JsrSubroutineOps
+    version 50:0
+{
+    static Field count1:"I";
+    static Field count2:"I";
+    static Field count3:"I";
+
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method jsrTwice:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        jsr Lsub;
+        getstatic Field JsrSubroutineOps.count1:"I";
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_1;
+        getstatic Field JsrSubroutineOps.count1:"I";
+        iconst_1;
+        iadd;
+        putstatic Field JsrSubroutineOps.count1:"I";
+        ret 1;
+    }
+
+    public static Method jsrWTwice:"()I"
+        stack 2 locals 2
+    {
+        jsr_w LsubW;
+        jsr_w LsubW;
+        getstatic Field JsrSubroutineOps.count2:"I";
+        ireturn;
+    LsubW: stack_frame_type full;
+        astore_1;
+        getstatic Field JsrSubroutineOps.count2:"I";
+        iconst_1;
+        iadd;
+        putstatic Field JsrSubroutineOps.count2:"I";
+        ret 1;
+    }
+
+    // wide ret: return address stored in local 257
+    public static Method wideRet:"()I"
+        stack 2 locals 260
+    {
+        jsr Lsub;
+        bipush 7;
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_w 257;
+        ret_w 257;
+    }
+
+    // nested jsr: outer subroutine calls an inner subroutine before ret
+    public static Method nested:"()I"
+        stack 3 locals 4
+    {
+        jsr Louter;
+        getstatic Field JsrSubroutineOps.count3:"I";
+        ireturn;
+    Louter: stack_frame_type full;
+        astore_1;
+        jsr Linner;
+        ret 1;
+    Linner: stack_frame_type full;
+        astore_2;
+        getstatic Field JsrSubroutineOps.count3:"I";
+        iconst_1;
+        iadd;
+        putstatic Field JsrSubroutineOps.count3:"I";
+        ret 2;
+    }
+}
+
+super public class ReturnAddressAloadBad
+    version 50:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // aload_<n> cannot load a value of type returnAddress.
+    public static Method bad:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        iconst_0;
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_1;
+        aload_1;
+        pop;
+        ret 1;
+    }
+}
+
+super public class ReturnAddressAloadExplicitBad
+    version 50:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // explicit-index aload cannot load a value of type returnAddress.
+    public static Method bad:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        iconst_0;
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_1;
+        aload 1;
+        pop;
+        ret 1;
+    }
+}
+
+super public class JsrInV52
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // jsr is forbidden in class files of version 51.0 or above.
+    public static Method bad:"()I"
+        stack 1 locals 1
+    {
+        jsr Lsub;
+        iconst_0;
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_0;
+        ret 0;
+    }
+}

@@ -1,0 +1,55 @@
+// JVMS 4.10.1.8: protected members of a superclass in another run-time package
+// may only be accessed when the target reference is assignable to the current
+// class.  pb.BadField and pb.BadMethod extend pa.A but access the protected
+// member through a pa.A target, so the verifier rejects them.  pb.Good uses a
+// pb.Good target and is accepted.  pb.Unrelated is not a subclass of pa.A; the
+// protected check does not apply (pa.A is not a superclass), so the class
+// loads and the invokespecial fails at resolution with IllegalAccessError.
+
+super public class pa/A
+    version 71:0
+{
+    protected Field f:"I";
+    protected Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    protected Method m:"()I" stack 1 locals 1
+    { iconst_1; ireturn; }
+}
+
+super public class pb/BadField extends pa/A
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method pa/A."<init>":"()V"; return; }
+    public static Method badField:"(Lpa/A;)I" stack 1 locals 1
+    { aload_0; getfield Field pa/A.f:"I"; ireturn; }
+}
+
+super public class pb/BadMethod extends pa/A
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method pa/A."<init>":"()V"; return; }
+    public static Method badMethod:"(Lpa/A;)I" stack 1 locals 1
+    { aload_0; invokevirtual Method pa/A.m:"()I"; ireturn; }
+}
+
+super public class pb/Good extends pa/A
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method pa/A."<init>":"()V"; return; }
+    public static Method goodField:"(Lpb/Good;)I" stack 1 locals 1
+    { aload_0; getfield Field pa/A.f:"I"; ireturn; }
+    public static Method goodMethod:"(Lpb/Good;)I" stack 1 locals 1
+    { aload_0; invokevirtual Method pa/A.m:"()I"; ireturn; }
+}
+
+super public class pb/Unrelated
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method badCtor:"()V" stack 2 locals 0
+    { new pa/A; dup; invokespecial Method pa/A."<init>":"()V"; pop; return; }
+}

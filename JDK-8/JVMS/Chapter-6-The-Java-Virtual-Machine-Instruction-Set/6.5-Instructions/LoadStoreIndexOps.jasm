@@ -1,0 +1,198 @@
+// JVMS 6.5: explicit-index iload/istore/lload/lstore/fload/fstore/dload/
+// dstore/aload/astore forms operate on the local variable at the unsigned
+// byte index; long and double occupy index and index+1 without disturbing
+// neighbouring locals.  Out-of-range indexes (>= max_locals) are rejected by
+// verification with VerifyError.
+super public class LoadStoreIndexOps
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // Returns v * 1000 + 88; local 5 holds a sentinel that must survive the
+    // store to local 4.
+    public static Method intRoundTrip:"(I)I"
+        stack 2 locals 10
+    {
+        iload_0;
+        istore 4;
+        bipush 88;
+        istore 5;
+        iload 4;
+        sipush 1000;
+        imul;
+        iload 5;
+        iadd;
+        ireturn;
+    }
+
+    // Long at index 5 occupies 5 and 6; sentinels at 4 and 7 must survive.
+    public static Method longRoundTrip:"(J)J"
+        stack 4 locals 10
+    {
+        bipush 77;
+        istore 7;
+        bipush 66;
+        istore 4;
+        lload_0;
+        lstore 5;
+        lload 5;
+        sipush 1000;
+        i2l;
+        lmul;
+        iload 7;
+        i2l;
+        ladd;
+        lreturn;
+    }
+
+    public static Method floatRoundTrip:"(F)F"
+        stack 2 locals 10
+    {
+        bipush 77;
+        istore 7;
+        bipush 66;
+        istore 4;
+        fload_0;
+        fstore 6;
+        fload 6;
+        sipush 1000;
+        i2f;
+        fmul;
+        iload 7;
+        i2f;
+        fadd;
+        freturn;
+    }
+
+    // Double at index 5 occupies 5 and 6; sentinels at 4 and 7 must survive.
+    public static Method doubleRoundTrip:"(D)D"
+        stack 4 locals 10
+    {
+        bipush 77;
+        istore 7;
+        bipush 66;
+        istore 4;
+        dload_0;
+        dstore 5;
+        dload 5;
+        sipush 1000;
+        i2d;
+        dmul;
+        iload 7;
+        i2d;
+        dadd;
+        dreturn;
+    }
+
+    public static Method refRoundTrip:"(Ljava/lang/Object;)Ljava/lang/Object;"
+        stack 1 locals 10
+    {
+        ldc String "sentinel";
+        astore 7;
+        aload_0;
+        astore 8;
+        aload 8;
+        areturn;
+    }
+
+    public static Method refNeighborOk:"(Ljava/lang/Object;)I"
+        stack 2 locals 10
+    {
+        ldc String "sentinel";
+        astore 7;
+        aload_0;
+        astore 8;
+        aload 7;
+        ldc String "sentinel";
+        if_acmpne Lbad;
+        iconst_1;
+        ireturn;
+    Lbad: stack_frame_type same;
+        iconst_0;
+        ireturn;
+    }
+
+    public static Method highIndex:"(I)I"
+        stack 1 locals 11
+    {
+        iload_0;
+        istore 10;
+        iload 10;
+        ireturn;
+    }
+
+    public static Method highLong:"(J)J"
+        stack 2 locals 12
+    {
+        lload_0;
+        lstore 10;
+        lload 10;
+        lreturn;
+    }
+}
+
+super public class IloadOutOfRange
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // local index 5 is not < max_locals 5
+    public static Method bad:"()I"
+        stack 1 locals 5
+    {
+        iload 5;
+        ireturn;
+    }
+}
+
+super public class LstoreOutOfRange
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // long at index 4 occupies slots 4 and 5, but max_locals is 5
+    public static Method bad:"(J)J"
+        stack 2 locals 5
+    {
+        lload_0;
+        lstore 4;
+        lload 4;
+        lreturn;
+    }
+}
+
+super public class AstoreOutOfRange
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // astore index 4 is not < max_locals 4
+    public static Method bad:"(Ljava/lang/Object;)V"
+        stack 1 locals 4
+    {
+        aload_0;
+        astore 4;
+        return;
+    }
+}

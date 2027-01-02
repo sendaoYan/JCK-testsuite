@@ -1,0 +1,80 @@
+// JVMS 6.5 invokedynamic / 5.4.3.6 call site specifier resolution:
+//  - the bootstrap method is invoked as MethodHandle.invoke with Lookup,
+//    String name, MethodType and static arguments in order, without boxing
+//    primitive arguments;
+//  - a bootstrap exception E becomes BootstrapMethodError wrapping E;
+//  - a non-CallSite result (including null) becomes BootstrapMethodError;
+//  - a CallSite target whose type differs from the call site descriptor
+//    becomes BootstrapMethodError;
+//  - each lexical occurrence is a distinct dynamic call site resolved by its
+//    own bootstrap invocation.
+super public class InvokeDynamicOps
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method callWithArgs:"()I"
+        stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method InvokeDynamicBootstrap.bsmArgs:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;IJLjava/lang/String;FD)Ljava/lang/invoke/CallSite;":"callArgs":"()I" { int 7, long 9, String "hi", float 1.5f, double 2.5d };
+        ireturn;
+    }
+
+    public static Method callThrows:"()I"
+        stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method InvokeDynamicBootstrap.bsmThrow:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"t":"()I" { };
+        ireturn;
+    }
+
+    public static Method callNonCallSite:"()I"
+        stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method InvokeDynamicBootstrap.bsmNonCallSite:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/Object;":"n":"()I" { };
+        ireturn;
+    }
+
+    public static Method callNull:"()I"
+        stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method InvokeDynamicBootstrap.bsmNull:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/Object;":"n":"()I" { };
+        ireturn;
+    }
+
+    public static Method callBadTarget:"()I"
+        stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method InvokeDynamicBootstrap.bsmBadTarget:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"b":"()I" { };
+        ireturn;
+    }
+
+    public static Method callSiteA:"()I"
+        stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method InvokeDynamicBootstrap.bsmCount:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"same":"()I" { };
+        ireturn;
+    }
+
+    public static Method callSiteB:"()I"
+        stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method InvokeDynamicBootstrap.bsmCount:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"same":"()I" { };
+        ireturn;
+    }
+
+    // Bootstrap method handle takes (Lookup,String,MethodType) but the call
+    // site supplies an extra static int argument: MethodHandle.invoke throws
+    // WrongMethodTypeException, wrapped in BootstrapMethodError.
+    public static Method callWrongArity:"()I"
+        stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method InvokeDynamicBootstrap.bsmCount:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"arity":"()I" { int 5 };
+        ireturn;
+    }
+}

@@ -1,0 +1,263 @@
+// JVMS 4.10.1.9 array load/store rules: baload/bastore require a small array
+// (byte[] or boolean[]); caload/castore require char[]; saload/sastore
+// require short[]; faload/fastore require float[]; daload/dastore require
+// double[]; laload/lastore require long[]; aaload/aastore require a reference
+// array.  Each class below carries one deliberate mismatch; the good class
+// exercises the accepted array kinds.
+
+super public class CaloadOnByteArray
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"([BI)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        caload;
+        ireturn;
+    }
+}
+
+super public class SaloadOnCharArray
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"([CI)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        saload;
+        ireturn;
+    }
+}
+
+super public class BaloadOnIntArray
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"([II)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        baload;
+        ireturn;
+    }
+}
+
+super public class BaloadOnCharArray
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"([CI)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        baload;
+        ireturn;
+    }
+}
+
+super public class BastoreOnIntArray
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"([III)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        iload_2;
+        bastore;
+        return;
+    }
+}
+
+super public class FastoreOnIntArray
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"([IIF)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        fload_2;
+        fastore;
+        return;
+    }
+}
+
+super public class LastoreOnIntArray
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"([IIJ)V"
+        stack 4 locals 4
+    {
+        aload_0;
+        iload_1;
+        lload_2;
+        lastore;
+        return;
+    }
+}
+
+super public class AastoreOnIntArray
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"([IILjava/lang/Object;)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        aload_2;
+        aastore;
+        return;
+    }
+}
+
+super public class AastoreOnLongArray
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"([JILjava/lang/Object;)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        aload_2;
+        aastore;
+        return;
+    }
+}
+
+super public class ArrayTypeGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method loadByte:"([BI)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        baload;
+        ireturn;
+    }
+    public static Method storeByte:"([BII)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        iload_2;
+        bastore;
+        return;
+    }
+    public static Method loadBool:"([ZI)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        baload;
+        ireturn;
+    }
+    public static Method storeBool:"([ZII)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        iload_2;
+        bastore;
+        return;
+    }
+    public static Method loadChar:"([CI)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        caload;
+        ireturn;
+    }
+    public static Method storeChar:"([CII)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        iload_2;
+        castore;
+        return;
+    }
+    public static Method storeRef:"([Ljava/lang/String;ILjava/lang/String;)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        aload_2;
+        aastore;
+        return;
+    }
+}

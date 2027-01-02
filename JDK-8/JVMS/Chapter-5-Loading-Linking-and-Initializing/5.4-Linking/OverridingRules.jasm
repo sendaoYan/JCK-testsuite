@@ -1,0 +1,128 @@
+// JVMS 5.4.5 overriding rules: a private method never overrides; a
+// package-private method overrides only in the same run-time package; a
+// transitive override through an intermediate class is still an override.
+
+super public class PrivSuper
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public Method m:"()I"
+        stack 1 locals 1
+    {
+        iconst_1;
+        ireturn;
+    }
+}
+
+super public class PrivSub
+    extends PrivSuper
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method PrivSuper."<init>":"()V";
+        return;
+    }
+    private Method m:"()I"
+        stack 1 locals 1
+    {
+        iconst_2;
+        ireturn;
+    }
+}
+
+super public class PrivAccessor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"(LPrivSuper;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokevirtual Method PrivSuper.m:"()I";
+        ireturn;
+    }
+}
+
+super public class TransA
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public Method m:"()I"
+        stack 1 locals 1
+    {
+        iconst_1;
+        ireturn;
+    }
+}
+
+super public class TransB
+    extends TransA
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method TransA."<init>":"()V";
+        return;
+    }
+}
+
+super public class TransC
+    extends TransB
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method TransB."<init>":"()V";
+        return;
+    }
+    public Method m:"()I"
+        stack 1 locals 1
+    {
+        iconst_3;
+        ireturn;
+    }
+}
+
+super public class TransAccessor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"(LTransA;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokevirtual Method TransA.m:"()I";
+        ireturn;
+    }
+}

@@ -1,0 +1,25 @@
+// JVMS 4.10.1/4.10.2: a version 50.0 class using jsr/ret has no rule in the
+// type-checking verifier, so HotSpot's default failover to type inference is
+// needed to accept it.  Used by Version50FailoverTest to check failover
+// consistency.
+super public class JsrV50Failover
+    version 50:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method run:"()I"
+        stack 2 locals 2
+    {
+        jsr Lsub;
+        bipush 7;
+        ireturn;
+    Lsub: stack_frame_type full;
+        astore_1;
+        ret 1;
+    }
+}

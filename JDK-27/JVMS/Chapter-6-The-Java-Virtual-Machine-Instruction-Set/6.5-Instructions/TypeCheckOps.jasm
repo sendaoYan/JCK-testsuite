@@ -1,0 +1,162 @@
+// JVMS 6.5: checkcast and instanceof run-time type rules.
+//  - checkcast null succeeds (returning null); instanceof null pushes 0;
+//  - arrays are instances of Object, Cloneable and Serializable;
+//  - array-to-array checks recurse on the component type: int[] is not
+//    long[], String[] is Object[] and CharSequence[];
+//  - a resolved class that cannot be cast throws ClassCastException;
+//  - resolution failures at the use site throw the 5.4.3.1 errors
+//    (NoClassDefFoundError for a missing class, IllegalAccessError for an
+//    inaccessible class); a null checkcast/instanceof does not resolve.
+
+super class other/Secret
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class TypeCheckOps
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method castNull:"()Ljava/lang/String;"
+        stack 1 locals 0
+    {
+        aconst_null;
+        checkcast class java/lang/String;
+        areturn;
+    }
+
+    public static Method isNull:"()I"
+        stack 1 locals 0
+    {
+        aconst_null;
+        instanceof class java/lang/String;
+        ireturn;
+    }
+
+    public static Method intArrIsObject:"([I)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        instanceof class java/lang/Object;
+        ireturn;
+    }
+
+    public static Method intArrIsCloneable:"([I)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        instanceof class java/lang/Cloneable;
+        ireturn;
+    }
+
+    public static Method intArrIsSerializable:"([I)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        instanceof class java/io/Serializable;
+        ireturn;
+    }
+
+    public static Method intArrIsLongArr:"([I)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        instanceof class "[J";
+        ireturn;
+    }
+
+    public static Method intArrIsObjectArr:"([I)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        instanceof class "[Ljava/lang/Object;";
+        ireturn;
+    }
+
+    public static Method strArrIsObjectArr:"([Ljava/lang/String;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        instanceof class "[Ljava/lang/Object;";
+        ireturn;
+    }
+
+    public static Method objIsCharSeqArr:"(Ljava/lang/Object;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        instanceof class "[Ljava/lang/CharSequence;";
+        ireturn;
+    }
+
+    public static Method castObjToObjectArr:"(Ljava/lang/Object;)[Ljava/lang/Object;"
+        stack 1 locals 1
+    {
+        aload_0;
+        checkcast class "[Ljava/lang/Object;";
+        areturn;
+    }
+
+    public static Method castObjToCharSeqArr:"(Ljava/lang/Object;)[Ljava/lang/CharSequence;"
+        stack 1 locals 1
+    {
+        aload_0;
+        checkcast class "[Ljava/lang/CharSequence;";
+        areturn;
+    }
+
+    public static Method castObjToIntegerArr:"(Ljava/lang/Object;)[Ljava/lang/Integer;"
+        stack 1 locals 1
+    {
+        aload_0;
+        checkcast class "[Ljava/lang/Integer;";
+        areturn;
+    }
+
+    // bypasses javac: Integer[] is not assignable to String[]
+    public static Method castIntegerArrToStrArr:"([Ljava/lang/Integer;)[Ljava/lang/String;"
+        stack 1 locals 1
+    {
+        aload_0;
+        checkcast class "[Ljava/lang/String;";
+        areturn;
+    }
+
+    public static Method castMissing:"(Ljava/lang/Object;)Ljava/lang/Object;"
+        stack 1 locals 1
+    {
+        aload_0;
+        checkcast class no/such/Missing;
+        areturn;
+    }
+
+    public static Method instMissing:"(Ljava/lang/Object;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        instanceof class no/such/Missing;
+        ireturn;
+    }
+
+    public static Method castInaccessible:"(Ljava/lang/Object;)Ljava/lang/Object;"
+        stack 1 locals 1
+    {
+        aload_0;
+        checkcast class other/Secret;
+        areturn;
+    }
+}

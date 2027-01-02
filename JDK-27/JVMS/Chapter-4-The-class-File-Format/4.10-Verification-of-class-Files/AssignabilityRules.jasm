@@ -1,0 +1,60 @@
+// JVMS 4.10.1.2: verification type assignment.  Arrays are covariant only when
+// the component type is assignable; an array widens to Object, Cloneable and
+// Serializable; a class widens to its superinterfaces but an interface or
+// class does not widen to an unrelated class.  Each Bad class returns a value
+// of a non-assignable type; GoodAssign exercises the valid widenings.
+
+super public class BadArrayElem
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"([Ljava/lang/String;)[Ljava/lang/Integer;" stack 1 locals 1
+    { aload_0; areturn; }
+}
+
+super public class BadArrayToClass
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"([I)Ljava/lang/String;" stack 1 locals 1
+    { aload_0; areturn; }
+}
+
+super public class BadListToString
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"(Ljava/util/List;)Ljava/lang/String;" stack 1 locals 1
+    { aload_0; areturn; }
+}
+
+super public class BadClassToString
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"(Ljava/lang/Number;)Ljava/lang/String;" stack 1 locals 1
+    { aload_0; areturn; }
+}
+
+super public class GoodAssign
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method arrObj:"([I)Ljava/lang/Object;" stack 1 locals 1
+    { aload_0; areturn; }
+    public static Method arrClone:"([I)Ljava/lang/Cloneable;" stack 1 locals 1
+    { aload_0; areturn; }
+    public static Method arrSer:"([I)Ljava/io/Serializable;" stack 1 locals 1
+    { aload_0; areturn; }
+    public static Method cov:"([Ljava/lang/String;)[Ljava/lang/Object;" stack 1 locals 1
+    { aload_0; areturn; }
+    public static Method toIface:"(Ljava/lang/String;)Ljava/lang/CharSequence;" stack 1 locals 1
+    { aload_0; areturn; }
+    public static Method listToColl:"(Ljava/util/List;)Ljava/util/Collection;" stack 1 locals 1
+    { aload_0; areturn; }
+}

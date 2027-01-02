@@ -1,0 +1,21 @@
+// JVMS 4.10.1.6: a handler inside <init> covering invokespecial <init> must
+// throw or loop forever, not return normally.
+super public class ExcHandlerInitReturn
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        try t1, t2;
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        endtry t1, t2;
+        return;
+        catch t1 class java/lang/Exception;
+    H: stack_frame_type full;
+        locals_map this;
+        stack_map class java/lang/Exception;
+        pop;
+        return;
+    }
+}

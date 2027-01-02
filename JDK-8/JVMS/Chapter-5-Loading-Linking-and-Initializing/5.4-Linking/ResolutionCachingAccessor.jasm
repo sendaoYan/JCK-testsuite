@@ -1,0 +1,26 @@
+// JVMS 5.4.3: resolution failure of a symbolic reference is cached and
+// subsequent attempts fail with the same error instance.
+
+super public class ResolutionCachingAccessor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method a:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field java/lang/Object.noSuchField:"I";
+        ireturn;
+    }
+    public static Method b:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field java/lang/Object.noSuchField:"I";
+        ireturn;
+    }
+}

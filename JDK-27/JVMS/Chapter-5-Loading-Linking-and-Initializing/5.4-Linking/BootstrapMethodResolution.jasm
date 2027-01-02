@@ -1,0 +1,100 @@
+// JVMS 5.4.3.6: bootstrap method resolution and invocation.
+//   BootstrapSites : two invokedynamic sites with static arguments
+//                    (MethodHandle, int, String, Class, int); call2 holds two
+//                    invokedynamic instructions that share one CP entry.
+//   ThrowBsm       : bootstrap throws RuntimeException
+//   NullBsm        : bootstrap returns null
+//   WrongTypeBsm   : bootstrap returns a CallSite of the wrong type
+//   CondyOk        : ldc of a CONSTANT_Dynamic resolved by a condy bootstrap
+//   CondyBadFirst  : condy bootstrap whose first parameter is not Lookup
+//   CondyWrongType : condy bootstrap returns an Integer for a String constant
+super public class BootstrapSites
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method call1:"()Ljava/lang/String;" stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method BootstrapMethodResolutionTest.bsmOk:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/invoke/CallSite;":"call1":"()Ljava/lang/String;" { MethodHandle REF_invokeStatic:Methodref BootstrapMethodResolutionTest.target:"()Ljava/lang/String;", int 7, String "hi", class java/lang/String, int 0 };
+        areturn;
+    }
+    public static Method call2:"()Ljava/lang/String;" stack 2 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method BootstrapMethodResolutionTest.bsmOk:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/invoke/CallSite;":"call2":"()Ljava/lang/String;" { MethodHandle REF_invokeStatic:Methodref BootstrapMethodResolutionTest.target:"()Ljava/lang/String;", int 7, String "hi", class java/lang/String, int 0 };
+        invokedynamic InvokeDynamic REF_invokeStatic:Method BootstrapMethodResolutionTest.bsmOk:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Class;Ljava/lang/Object;)Ljava/lang/invoke/CallSite;":"call2":"()Ljava/lang/String;" { MethodHandle REF_invokeStatic:Methodref BootstrapMethodResolutionTest.target:"()Ljava/lang/String;", int 7, String "hi", class java/lang/String, int 0 };
+        pop;
+        areturn;
+    }
+}
+
+super public class ThrowBsm
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method call:"()Ljava/lang/String;" stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method BootstrapMethodResolutionTest.bsmThrow:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"call":"()Ljava/lang/String;" { };
+        areturn;
+    }
+}
+
+super public class NullBsm
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method call:"()Ljava/lang/String;" stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method BootstrapMethodResolutionTest.bsmNull:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"call":"()Ljava/lang/String;" { };
+        areturn;
+    }
+}
+
+super public class WrongTypeBsm
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method call:"()Ljava/lang/String;" stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method BootstrapMethodResolutionTest.bsmWrongType:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"call":"()Ljava/lang/String;" { };
+        areturn;
+    }
+}
+
+super public class CondyOk
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/String;" stack 1 locals 0
+    {
+        ldc Dynamic REF_invokeStatic:Method BootstrapMethodResolutionTest.condyOk:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;":"hello":"Ljava/lang/String;" { };
+        areturn;
+    }
+}
+
+super public class CondyBadFirst
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/String;" stack 1 locals 0
+    {
+        ldc Dynamic REF_invokeStatic:Method BootstrapMethodResolutionTest.condyBadFirst:"(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;":"hello":"Ljava/lang/String;" { };
+        areturn;
+    }
+}
+
+super public class CondyWrongType
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/String;" stack 1 locals 0
+    {
+        ldc Dynamic REF_invokeStatic:Method BootstrapMethodResolutionTest.condyWrongType:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;":"hello":"Ljava/lang/String;" { };
+        areturn;
+    }
+}

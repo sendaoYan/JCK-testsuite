@@ -1,0 +1,14 @@
+// JVMS 5.3.5: an unlisted direct implementer of the sealed interface
+// PermittedSubclassesRulesTest$Shape must be rejected at derivation time with
+// IncompatibleClassChangeError.
+super public class UnlistedSub implements PermittedSubclassesRulesTest$Shape
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}

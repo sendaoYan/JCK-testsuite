@@ -1,0 +1,101 @@
+// JVMS 5.4.4 / 4.10.1.8 access control and protected receiver checks.
+
+super public class ProtectedStaticNonSub
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Non-subclass in another package reading a protected static field.
+    public static Method bad:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field pkg/PublicMembers.protField:"I";
+        ireturn;
+    }
+}
+
+super public class PkgFieldNonSub
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Package-private field of another package.
+    public static Method bad:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field pkg/PublicMembers.pkgField:"I";
+        ireturn;
+    }
+}
+
+super public class PkgMethodNonSub
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Package-private method of another package.
+    public static Method bad:"()I"
+        stack 1 locals 0
+    {
+        invokestatic Method pkg/PublicMembers.pkgMethod:"()I";
+        ireturn;
+    }
+}
+
+super public class q/ProtectedBadReceiver
+    extends pkg/PublicMembers
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method pkg/PublicMembers."<init>":"()V";
+        return;
+    }
+    // Subclass accessing a protected instance field through a receiver of
+    // the superclass type (not assignable to the current class).
+    public Method bad:"(Lpkg/PublicMembers;)I"
+        stack 1 locals 2
+    {
+        aload_1;
+        getfield Field pkg/PublicMembers.protInst:"I";
+        ireturn;
+    }
+}
+
+super public class q/ProtectedBadCall
+    extends pkg/PublicMembers
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method pkg/PublicMembers."<init>":"()V";
+        return;
+    }
+    // Subclass invoking a protected method on a superclass-typed receiver.
+    public Method bad:"(Lpkg/PublicMembers;)I"
+        stack 1 locals 2
+    {
+        aload_1;
+        invokevirtual Method pkg/PublicMembers.protMethod:"()I";
+        ireturn;
+    }
+}

@@ -1,0 +1,101 @@
+// JVMS 4.10.1.9 checkcast/instanceof and getstatic/putstatic type rules:
+// checkcast and instanceof require a reference on top of the stack; checkcast
+// may name an array type and instanceof an interface; getstatic pushes the
+// field's declared type and putstatic requires a matching value.
+
+super public class CheckcastOnInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()Ljava/lang/String;"
+        stack 1 locals 0
+    {
+        iconst_0;
+        checkcast class java/lang/String;
+        areturn;
+    }
+}
+
+super public class InstanceofOnInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()I"
+        stack 1 locals 0
+    {
+        iconst_0;
+        instanceof class java/lang/String;
+        ireturn;
+    }
+}
+
+super public class PutstaticWrongType
+    version 52:0
+{
+    public static Field f:"I";
+
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"(J)V"
+        stack 2 locals 2
+    {
+        lload_0;
+        putstatic Field PutstaticWrongType.f:"I";
+        return;
+    }
+}
+
+super public class CheckcastStaticGood
+    version 52:0
+{
+    public static Field f:"I";
+
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method castArr:"(Ljava/lang/Object;)[I"
+        stack 1 locals 1
+    {
+        aload_0;
+        checkcast class "[I";
+        areturn;
+    }
+    public static Method isRunnable:"(Ljava/lang/Object;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        instanceof class java/lang/Runnable;
+        ireturn;
+    }
+    public static Method setGet:"(I)I"
+        stack 2 locals 1
+    {
+        iload_0;
+        putstatic Field CheckcastStaticGood.f:"I";
+        getstatic Field CheckcastStaticGood.f:"I";
+        iconst_1;
+        iadd;
+        ireturn;
+    }
+}

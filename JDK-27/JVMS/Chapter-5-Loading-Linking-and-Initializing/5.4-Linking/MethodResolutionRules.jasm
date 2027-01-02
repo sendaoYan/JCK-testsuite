@@ -1,0 +1,69 @@
+// JVMS 5.4.3.3 / 5.4.6: method resolution.
+//   Ifc has a default m() returning 5; C1 implements Ifc without declaring m,
+//   and invokevirtual C1.m resolves to Ifc.m and executes the default.
+//   C4 declares its own m() returning 9, which wins over the default.
+//   C2 implements Ifc and Ifc2 (both default m()) -> conflicting defaults
+//   cause IncompatibleClassChangeError at selection.
+//   BadVirtualOnInterface: invokevirtual Methodref naming an interface ->
+//   IncompatibleClassChangeError at resolution.
+//   C5.call invokes C5.nope -> NoSuchMethodError.
+interface public Ifc
+    version 71:0
+{
+    public Method m:"()I" stack 1 locals 1
+    { iconst_5; ireturn; }
+}
+
+super public class C1 implements Ifc
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method call:"(LC1;)I" stack 1 locals 1
+    { aload_0; invokevirtual Methodref C1.m:"()I"; ireturn; }
+}
+
+interface public Ifc2
+    version 71:0
+{
+    public Method m:"()I" stack 1 locals 1
+    { bipush 7; ireturn; }
+}
+
+super public class C2 implements Ifc, Ifc2
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method call:"(LC2;)I" stack 1 locals 1
+    { aload_0; invokevirtual Methodref C2.m:"()I"; ireturn; }
+}
+
+super public class C4 implements Ifc
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public Method m:"()I" stack 1 locals 1
+    { bipush 9; ireturn; }
+    public static Method call:"(LC4;)I" stack 1 locals 1
+    { aload_0; invokevirtual Methodref C4.m:"()I"; ireturn; }
+}
+
+super public class BadVirtualOnInterface
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method call:"(LIfc;)I" stack 1 locals 1
+    { aload_0; invokevirtual Methodref Ifc.m:"()I"; ireturn; }
+}
+
+super public class C5
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method call:"(LC5;)I" stack 1 locals 1
+    { aload_0; invokevirtual Methodref C5.nope:"()I"; ireturn; }
+}

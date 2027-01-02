@@ -1,0 +1,26 @@
+// JVMS 4.10.1.9: invokespecial <init> on a new instance must name an <init>
+// of that instance's class, not of another class.
+super public class SpecInitTarget
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class SpecInitOtherClass
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+
+    public static Method bad:"()Ljava/lang/Object;"
+        stack 2 locals 0
+    {
+        new SpecInitOtherClass;
+        dup;
+        invokespecial Method SpecInitTarget."<init>":"()V";
+        areturn;
+    }
+}

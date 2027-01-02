@@ -1,0 +1,11 @@
+// JVMS 5.4.1: a class whose method fails verification (pop on a long) is
+// rejected with VerifyError; every subsequent verification attempt fails with
+// the same error.
+super public class VerificationFailureCache
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 2 locals 0
+    { lconst_0; pop; return; }
+}

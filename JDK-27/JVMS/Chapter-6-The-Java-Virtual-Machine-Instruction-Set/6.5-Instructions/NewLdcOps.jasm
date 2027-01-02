@@ -1,0 +1,111 @@
+// JVMS 6.5: new, anewarray and ldc rules.
+//  - new on an interface or abstract class throws InstantiationError;
+//  - new resolves and initializes the class before <init> runs, exactly once;
+//  - anewarray/ldc resolve their class at the use site and throw the 5.4.3.1
+//    resolution error (NoClassDefFoundError) when it is missing;
+//  - ldc can push MethodType, MethodHandle and dynamic constants.
+super public class NewInitTarget
+    version 71:0
+{
+    static Field clinitCount:"I";
+    static Field seenInInit:"I";
+
+    static Method "<clinit>":"()V"
+        stack 1 locals 0
+    {
+        iconst_1;
+        putstatic Field NewInitTarget.clinitCount:"I";
+        return;
+    }
+
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        getstatic Field NewInitTarget.clinitCount:"I";
+        putstatic Field NewInitTarget.seenInInit:"I";
+        return;
+    }
+}
+
+super public class NewLdcOps
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method newInterface:"()V"
+        stack 1 locals 0
+    {
+        new class java/lang/Runnable;
+        pop;
+        return;
+    }
+
+    public static Method newAbstract:"()V"
+        stack 1 locals 0
+    {
+        new class NewAbsTarget;
+        pop;
+        return;
+    }
+
+    // Returns clinitCount * 10 + seenInInit; 11 proves <clinit> ran exactly
+    // once and before <init> read clinitCount.
+    public static Method newInitTarget:"()I"
+        stack 2 locals 0
+    {
+        new class NewInitTarget;
+        dup;
+        invokespecial Method NewInitTarget."<init>":"()V";
+        pop;
+        getstatic Field NewInitTarget.clinitCount:"I";
+        bipush 10;
+        imul;
+        getstatic Field NewInitTarget.seenInInit:"I";
+        iadd;
+        ireturn;
+    }
+
+    public static Method ldcMissingClass:"()Ljava/lang/Class;"
+        stack 1 locals 0
+    {
+        ldc class no/such/MissingClass;
+        areturn;
+    }
+
+    public static Method anewarrayMissing:"(I)Ljava/lang/Object;"
+        stack 1 locals 1
+    {
+        iload_0;
+        anewarray class no/such/MissingElem;
+        areturn;
+    }
+
+    public static Method ldcMethodType:"()Ljava/lang/invoke/MethodType;"
+        stack 1 locals 0
+    {
+        ldc MethodType "(IJ)J";
+        areturn;
+    }
+
+    public static Method ldcMethodHandle:"()Ljava/lang/invoke/MethodHandle;"
+        stack 1 locals 0
+    {
+        ldc MethodHandle REF_invokeStatic:Method java/lang/Math.max:"(II)I";
+        areturn;
+    }
+
+    public static Method ldcCondy:"()Ljava/lang/String;"
+        stack 1 locals 0
+    {
+        ldc Dynamic REF_invokeStatic:Method NewLdcBootstrap.condy:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;":"hello":"Ljava/lang/String;" { };
+        areturn;
+    }
+}

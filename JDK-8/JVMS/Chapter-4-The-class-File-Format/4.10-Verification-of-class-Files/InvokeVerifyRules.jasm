@@ -1,0 +1,181 @@
+// JVMS 4.10.1.9 invokevirtual / invokestatic / invokeinterface type rules:
+// the method name must not be <init> or <clinit>, the operand-stack types
+// must match the method descriptor, and the invokeinterface Count operand must
+// equal the argument size (including the receiver).  Each class below carries
+// one deliberate violation; InvokeVerifyRulesTest asserts VerifyError.
+
+super public class InvokeVirtualArgMismatch
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public Method take:"(I)V"
+        stack 0 locals 2
+    {
+        return;
+    }
+
+    // invokevirtual expects an int argument but the stack holds a long.
+    public Method bad:"(J)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        lload_1;
+        invokevirtual Method InvokeVirtualArgMismatch.take:"(I)V";
+        return;
+    }
+}
+
+super public class InvokeVirtualInitName
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // invokevirtual may not name <init>.
+    public Method bad:"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokevirtual Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class InvokeStaticInitName
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // invokestatic may not name <init>.
+    public static Method bad:"()V"
+        stack 0 locals 0
+    {
+        invokestatic Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class InvokeInterfaceArgMismatch
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // List.add(Object)Z expects a reference argument; the stack holds an int.
+    public static Method bad:"(Ljava/util/List;I)V"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        invokeinterface InterfaceMethod java/util/List.add:"(Ljava/lang/Object;)Z", 2;
+        pop;
+        return;
+    }
+}
+
+super public class InvokeInterfaceCountTooBig
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // Runnable.run()V has argument size 1 (the receiver), not 2.
+    public static Method bad:"(Ljava/lang/Runnable;)V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokeinterface InterfaceMethod java/lang/Runnable.run:"()V", 2;
+        return;
+    }
+}
+
+super public class InvokeInterfaceCountTooSmall
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // List.add(Object)Z has argument size 2 (receiver + Object), not 1.
+    public static Method bad:"(Ljava/util/List;Ljava/lang/Object;)Z"
+        stack 2 locals 2
+    {
+        aload_0;
+        aload_1;
+        invokeinterface InterfaceMethod java/util/List.add:"(Ljava/lang/Object;)Z", 1;
+        ireturn;
+    }
+}
+
+super public class InvokeVerifyGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public Method inst:"(I)I"
+        stack 2 locals 2
+    {
+        iload_1;
+        iconst_1;
+        iadd;
+        ireturn;
+    }
+
+    public static Method use:"(LInvokeVerifyGood;Ljava/util/List;Ljava/lang/Runnable;)I"
+        stack 3 locals 3
+    {
+        aload_0;
+        iconst_1;
+        invokevirtual Method InvokeVerifyGood.inst:"(I)I";
+        pop;
+        aload_1;
+        aconst_null;
+        invokeinterface InterfaceMethod java/util/List.add:"(Ljava/lang/Object;)Z", 2;
+        pop;
+        aload_2;
+        invokeinterface InterfaceMethod java/lang/Runnable.run:"()V", 1;
+        iconst_0;
+        invokestatic Method java/lang/Integer.valueOf:"(I)Ljava/lang/Integer;";
+        pop;
+        bipush 7;
+        ireturn;
+    }
+}

@@ -1,0 +1,21 @@
+// JVMS 4.10.1.9: invokespecial <init> substitutes the initialized class type
+// for every occurrence of the uninitialized(offset) type in the frame; the
+// copy stored in local 0 is usable after the call.
+super public class SpecInitRewriteGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+
+    public static Method good:"()Ljava/lang/Object;"
+        stack 2 locals 1
+    {
+        new SpecInitRewriteGood;
+        dup;
+        astore_0;
+        invokespecial Method SpecInitRewriteGood."<init>":"()V";
+        aload_0;
+        areturn;
+    }
+}

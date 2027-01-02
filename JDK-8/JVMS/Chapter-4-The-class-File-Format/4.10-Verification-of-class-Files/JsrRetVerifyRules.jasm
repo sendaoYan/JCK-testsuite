@@ -1,0 +1,149 @@
+// JVMS 4.10.2.5: jsr/ret subroutine verification by type inference (version
+// 49.0).  One subroutine may be called from several jsr sites and its writes
+// are merged back; a subroutine reading a local that has incompatible types
+// at its call sites, two subroutines merging into one ret, recursive jsr, and
+// ret on a non-returnAddress local are rejected with VerifyError.
+
+super public class JsrRetGood
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Two call sites invoke the same subroutine; the subroutine writes local
+    // 2 and the value is read after the ret.
+    public static Method twoCallSites:"(I)I"
+        stack 2 locals 4
+    {
+        iconst_0;
+        istore_2;
+        iload_0;
+        ifeq Lsecond;
+        jsr Lsub;
+        goto Lafter;
+    Lsecond:
+        jsr Lsub;
+    Lafter:
+        iload_2;
+        ireturn;
+    Lsub:
+        astore_3;
+        bipush 42;
+        istore_2;
+        ret 3;
+    }
+}
+
+super public class JsrLocalTypeMismatch
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Local 2 is int at the first call site and String at the second; the
+    // subroutine reads it as int (iload_2).
+    public static Method bad:"(I)I"
+        stack 2 locals 4
+    {
+        iload_0;
+        ifeq Lref;
+        iconst_1;
+        istore_2;
+        jsr Lsub;
+        goto Lafter;
+    Lref:
+        ldc string "s";
+        astore_2;
+        jsr Lsub;
+    Lafter:
+        iconst_0;
+        ireturn;
+    Lsub:
+        astore_3;
+        iload_2;
+        pop;
+        ret 3;
+    }
+}
+
+super public class JsrTwoSubsOneRet
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Subroutine A jumps into the ret instruction shared with subroutine B.
+    public static Method bad:"(I)V"
+        stack 1 locals 2
+    {
+        iload_0;
+        ifeq LcallB;
+        jsr LsubA;
+        return;
+    LcallB:
+        jsr LsubB;
+        return;
+    LsubA:
+        astore_1;
+        goto Lshared;
+    LsubB:
+        astore_1;
+    Lshared:
+        ret 1;
+    }
+}
+
+super public class JsrRecursive
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // A subroutine invokes itself recursively.
+    public static Method bad:"()V"
+        stack 1 locals 2
+    {
+        jsr Lsub;
+        return;
+    Lsub:
+        astore_1;
+        jsr Lsub;
+        ret 1;
+    }
+}
+
+super public class JsrRetOnIntLocal
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // ret operand must hold a returnAddress, not an int.
+    public static Method bad:"()V"
+        stack 1 locals 1
+    {
+        iconst_0;
+        astore_0;
+        ret 0;
+    }
+}

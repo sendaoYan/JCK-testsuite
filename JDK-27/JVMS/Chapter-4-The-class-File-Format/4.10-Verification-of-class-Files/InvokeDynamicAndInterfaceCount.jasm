@@ -1,0 +1,34 @@
+// JVMS 4.10.1.9: an invokedynamic instruction must not name <init> or
+// <clinit> (Illegal call to internal method), and the Count operand of
+// invokeinterface must equal the argument size implied by the descriptor
+// (1 for ()Ljava/lang/String;).
+
+super public class BadIndyName
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()Ljava/lang/String;" stack 1 locals 0
+    {
+        invokedynamic InvokeDynamic REF_invokeStatic:Method InvokeDynamicNameAndInterfaceCountTest.bsm:"(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;":"<init>":"()Ljava/lang/String;" { };
+        areturn;
+    }
+}
+
+super public class BadCount
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"(LInvokeDynamicNameAndInterfaceCountTest$Intf;)Ljava/lang/String;" stack 1 locals 1
+    { aload_0; invokeinterface InterfaceMethod InvokeDynamicNameAndInterfaceCountTest$Intf.speak:"()Ljava/lang/String;", 2; areturn; }
+}
+
+super public class GoodCount
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method good:"(LInvokeDynamicNameAndInterfaceCountTest$Intf;)Ljava/lang/String;" stack 1 locals 1
+    { aload_0; invokeinterface InterfaceMethod InvokeDynamicNameAndInterfaceCountTest$Intf.speak:"()Ljava/lang/String;", 1; areturn; }
+}

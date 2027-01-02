@@ -1,0 +1,18 @@
+// JVMS 4.10.1.9: both dup copies of an uninitialized(offset) value are
+// rewritten to the initialized class type by invokespecial <init>.
+super public class SpecInitTwoCopiesGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+
+    public static Method good:"()Ljava/lang/Object;"
+        stack 2 locals 0
+    {
+        new SpecInitTwoCopiesGood;
+        dup;
+        invokespecial Method SpecInitTwoCopiesGood."<init>":"()V";
+        areturn;
+    }
+}

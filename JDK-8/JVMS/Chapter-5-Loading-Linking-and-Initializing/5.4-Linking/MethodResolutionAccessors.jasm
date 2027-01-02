@@ -1,0 +1,111 @@
+// JVMS 5.4.3.3 method resolution: a Methodref whose class is an interface
+// throws IncompatibleClassChangeError; superinterface maximally-specific
+// default methods are selected; inaccessible methods throw IllegalAccessError;
+// missing methods throw NoSuchMethodError.
+
+super public class InvokeStaticOnInterface
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"()V"
+        stack 0 locals 0
+    {
+        invokestatic Method java/lang/Runnable.run:"()V";
+        return;
+    }
+}
+
+super public class InvokeVirtualOnInterface
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"(Ljava/lang/Runnable;)V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokevirtual Method java/lang/Runnable.run:"()V";
+        return;
+    }
+}
+
+super public class InvokeSpecialOnInterface
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public Method call:"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Runnable.run:"()V";
+        return;
+    }
+}
+
+super public class MethodResolutionAccessor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method callC:"(LDefC;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokevirtual Method DefC.m:"()I";
+        ireturn;
+    }
+    public static Method callB:"(LDefB;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokeinterface InterfaceMethod DefB.m:"()I", 1;
+        ireturn;
+    }
+    public static Method callA:"(LDefA;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokeinterface InterfaceMethod DefA.m:"()I", 1;
+        ireturn;
+    }
+    public static Method hiddenClass:"()I"
+        stack 1 locals 0
+    {
+        invokestatic Method pkg/HiddenClass.m:"()I";
+        ireturn;
+    }
+    public static Method hiddenMethod:"()I"
+        stack 1 locals 0
+    {
+        invokestatic Method pkg/VisibleClass.hidden:"()I";
+        ireturn;
+    }
+    public static Method missing:"()I"
+        stack 1 locals 0
+    {
+        invokestatic Method java/lang/Object.noSuchMethodHere:"()I";
+        ireturn;
+    }
+}

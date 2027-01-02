@@ -1,0 +1,207 @@
+// JVMS 6.5: array creation and store truncation.
+//  - bastore truncates to the low 8 bits for byte[] and keeps value & 1 for
+//    boolean[]; castore/sastore truncate to 16 bits;
+//  - newarray supports the eight atype codes and default-initializes;
+//  - multianewarray stops allocating subsequent dimensions when a count is
+//    zero, creates only `dimensions` levels of a larger-dimensional type,
+//    and throws NegativeArraySizeException when any count is negative;
+//  - aastore/aaload throw NPE for null and ArrayIndexOutOfBoundsException
+//    for an out-of-range index.
+super public class ArrayCreationOps
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method bastoreInt:"([BII)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        iload_2;
+        bastore;
+        return;
+    }
+
+    public static Method baloadInt:"([BI)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        baload;
+        ireturn;
+    }
+
+    public static Method bastoreBool:"([ZII)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        iload_2;
+        bastore;
+        return;
+    }
+
+    public static Method baloadBool:"([ZI)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        baload;
+        ireturn;
+    }
+
+    public static Method castoreInt:"([CII)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        iload_2;
+        castore;
+        return;
+    }
+
+    public static Method caloadInt:"([CI)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        caload;
+        ireturn;
+    }
+
+    public static Method sastoreInt:"([SII)V"
+        stack 3 locals 3
+    {
+        aload_0;
+        iload_1;
+        iload_2;
+        sastore;
+        return;
+    }
+
+    public static Method saloadInt:"([SI)I"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        saload;
+        ireturn;
+    }
+
+    public static Method newBoolean:"(I)[Z"
+        stack 1 locals 1
+    {
+        iload_0;
+        newarray boolean;
+        areturn;
+    }
+
+    public static Method newChar:"(I)[C"
+        stack 1 locals 1
+    {
+        iload_0;
+        newarray char;
+        areturn;
+    }
+
+    public static Method newFloat:"(I)[F"
+        stack 1 locals 1
+    {
+        iload_0;
+        newarray float;
+        areturn;
+    }
+
+    public static Method newDouble:"(I)[D"
+        stack 1 locals 1
+    {
+        iload_0;
+        newarray double;
+        areturn;
+    }
+
+    public static Method newByte:"(I)[B"
+        stack 1 locals 1
+    {
+        iload_0;
+        newarray byte;
+        areturn;
+    }
+
+    public static Method newShort:"(I)[S"
+        stack 1 locals 1
+    {
+        iload_0;
+        newarray short;
+        areturn;
+    }
+
+    public static Method newInt:"(I)[I"
+        stack 1 locals 1
+    {
+        iload_0;
+        newarray int;
+        areturn;
+    }
+
+    public static Method newLong:"(I)[J"
+        stack 1 locals 1
+    {
+        iload_0;
+        newarray long;
+        areturn;
+    }
+
+    public static Method new2D:"(II)[[I"
+        stack 2 locals 2
+    {
+        iload_0;
+        iload_1;
+        multianewarray class "[[I", 2;
+        areturn;
+    }
+
+    public static Method new4D:"(III)[[[[I"
+        stack 3 locals 3
+    {
+        iload_0;
+        iload_1;
+        iload_2;
+        multianewarray class "[[[[I", 3;
+        areturn;
+    }
+
+    public static Method new3DTwoDims:"(II)[[[I"
+        stack 2 locals 2
+    {
+        iload_0;
+        iload_1;
+        multianewarray class "[[[I", 2;
+        areturn;
+    }
+
+    public static Method aastoreNull:"(Ljava/lang/Object;)V"
+        stack 3 locals 1
+    {
+        aconst_null;
+        iconst_0;
+        aload_0;
+        aastore;
+        return;
+    }
+
+    public static Method aaloadAt:"([Ljava/lang/Object;I)Ljava/lang/Object;"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        aaload;
+        areturn;
+    }
+}

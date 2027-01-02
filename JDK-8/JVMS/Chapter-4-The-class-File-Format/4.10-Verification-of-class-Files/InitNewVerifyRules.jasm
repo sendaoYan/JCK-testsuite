@@ -1,0 +1,171 @@
+// JVMS 4.10.2.4 (and the type-checking equivalent): a new object must be
+// initialized exactly once before use; in <init>, before invoking another
+// <init> on this, only fields declared in the current class may be assigned;
+// a handler covering an <init> call in a constructor must not return normally.
+
+super public class InitObj
+    version 52:0
+{
+    public Field f:"I";
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public Method m:"()I"
+        stack 1 locals 1
+    {
+        iconst_1;
+        ireturn;
+    }
+}
+
+super public class InitSuperTwice
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class InitSuperFieldBeforeSuper
+    extends InitObj
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 2 locals 1
+    {
+        aload_0;
+        iconst_1;
+        putfield Field InitObj.f:"I";
+        aload_0;
+        invokespecial Method InitObj."<init>":"()V";
+        return;
+    }
+}
+
+super public class InitOwnFieldBeforeSuper
+    version 52:0
+{
+    public Field own:"I";
+    public Method "<init>":"()V"
+        stack 2 locals 1
+    {
+        aload_0;
+        bipush 9;
+        putfield Field InitOwnFieldBeforeSuper.own:"I";
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class InitHandlerReturns
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 2 locals 2
+    {
+        aload_0;
+        try t1;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        endtry t1;
+        return;
+        catch t1 class java/lang/Throwable;
+    H: stack_frame_type full;
+        locals_map this;
+        stack_map class java/lang/Throwable;
+        pop;
+        return;
+    }
+}
+
+super public class InitHandlerUsesThis
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 2 locals 2
+    {
+        aload_0;
+        try t1;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        endtry t1;
+        return;
+        catch t1 class java/lang/Throwable;
+    H: stack_frame_type full;
+        locals_map this;
+        stack_map class java/lang/Throwable;
+        pop;
+        aload_0;
+        invokevirtual Method java/lang/Object.toString:"()Ljava/lang/String;";
+        pop;
+        return;
+    }
+}
+
+super public class InitUseBeforeInit
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()I"
+        stack 1 locals 1
+    {
+        new InitObj;
+        invokevirtual Method InitObj.m:"()I";
+        ireturn;
+    }
+}
+
+super public class InitTwice
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 2 locals 1
+    {
+        new InitObj;
+        dup;
+        invokespecial Method InitObj."<init>":"()V";
+        invokespecial Method InitObj."<init>":"()V";
+        pop;
+        return;
+    }
+}
+
+super public class InitReturnUninitialized
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()LInitObj;"
+        stack 1 locals 0
+    {
+        new InitObj;
+        areturn;
+    }
+}

@@ -1,0 +1,96 @@
+// JVMS 6.5: athrow and monitor instructions.
+//  - athrow discards the values left on the operand stack and pushes only the
+//    exception object at a matching handler;
+//  - a synchronized method releases its monitor when it completes abruptly
+//    via athrow as well as when it returns normally;
+//  - monitorenter blocks while another thread owns the monitor and proceeds
+//    once monitorexit releases it;
+//  - monitorexit with null throws NullPointerException, and monitorexit by a
+//    thread that does not own the monitor throws IllegalMonitorStateException.
+super public class MonitorBlockingOps
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // Extra values (a String and an int) remain on the stack when athrow
+    // executes; the handler must receive the thrown object itself.
+    public static Method throwClearsStack:"(Ljava/lang/Throwable;)Ljava/lang/Throwable;"
+        stack 5 locals 2
+    {
+        try t1;
+        ldc String "extra";
+        sipush 1234;
+        aload_0;
+        athrow;
+        endtry t1;
+        catch t1 class java/lang/Throwable;
+    H: stack_frame_type full;
+        stack_map class java/lang/Throwable;
+        areturn;
+    }
+
+    public synchronized Method throwSync:"()V"
+        stack 3 locals 1
+    {
+        new class java/lang/RuntimeException;
+        dup;
+        ldc String "sync-throw";
+        invokespecial Method java/lang/RuntimeException."<init>":"(Ljava/lang/String;)V";
+        athrow;
+    }
+
+    public synchronized Method returnSync:"()I"
+        stack 1 locals 1
+    {
+        bipush 3;
+        ireturn;
+    }
+
+    public static Method hold:"(Ljava/lang/Object;Ljava/util/concurrent/CountDownLatch;Ljava/util/concurrent/CountDownLatch;)V"
+        stack 1 locals 3
+    {
+        aload_0;
+        monitorenter;
+        aload_1;
+        invokevirtual Method java/util/concurrent/CountDownLatch.countDown:"()V";
+        aload_2;
+        invokevirtual Method java/util/concurrent/CountDownLatch.await:"()V";
+        aload_0;
+        monitorexit;
+        return;
+    }
+
+    public static Method enterSignal:"(Ljava/lang/Object;Ljava/util/concurrent/CountDownLatch;)V"
+        stack 1 locals 2
+    {
+        aload_0;
+        monitorenter;
+        aload_1;
+        invokevirtual Method java/util/concurrent/CountDownLatch.countDown:"()V";
+        aload_0;
+        monitorexit;
+        return;
+    }
+
+    public static Method exitNull:"()V"
+        stack 1 locals 0
+    {
+        aconst_null;
+        monitorexit;
+        return;
+    }
+
+    public static Method exitOnly:"(Ljava/lang/Object;)V"
+        stack 1 locals 1
+    {
+        aload_0;
+        monitorexit;
+        return;
+    }
+}

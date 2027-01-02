@@ -1,0 +1,123 @@
+// JVMS 4.9.2 structural constraints: each class below violates exactly one
+// structural rule and must be rejected with VerifyError.
+//   AthrowNotThrowable : athrow requires a Throwable on the operand stack
+//   CatchTypeString    : catch_type must name a subclass of Throwable
+//   AastoreInt         : aastore requires arrayref and value to be references
+//   JoinDepthMismatch  : paths joining at one instruction must have the same
+//                        operand stack depth
+//   CtorNoSuper        : a constructor must invoke another <init> before return
+//   HandlerUninit      : a copy of an uninitialized new-reference stored in a
+//                        local is unusable in an exception handler
+//   LongSlotSplit      : the two slots of a long/double local cannot be read
+//                        individually
+//   DoubleSlotSplit    : same for double
+
+super public class AthrowNotThrowable
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 1 locals 0
+    { ldc String "x"; athrow; }
+}
+
+super public class CatchTypeString
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 1 locals 0
+    {
+        try t1, t2;
+        nop;
+        endtry t1, t2;
+        catch t1 class java/lang/String;
+    H: stack_frame_type full;
+        stack_map class java/lang/String;
+        pop;
+        return;
+    }
+}
+
+super public class AastoreInt
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 3 locals 0
+    { iconst_1; iconst_1; iconst_1; aastore; return; }
+}
+
+super public class JoinDepthMismatch
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    // One path reaches Ljoin with an int on the stack, the other with an empty
+    // stack, while the frame at Ljoin declares one int.
+    public static Method bad:"(I)I" stack 2 locals 1
+    {
+        iload_0;
+        ifeq Lempty;
+        iconst_1;
+        goto Ljoin;
+    Lempty: stack_frame_type same;
+        nop;
+    Ljoin: stack_frame_type full;
+        locals_map int;
+        stack_map int;
+        ireturn;
+    }
+}
+
+super public class CtorNoSuper
+    version 71:0
+{
+    // Returns without invoking Object.<init> on this.
+    public Method "<init>":"()V" stack 1 locals 1
+    { return; }
+}
+
+super public class HandlerUninit
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public Method m:"()V" stack 1 locals 1
+    { return; }
+    public static Method bad:"()V" stack 2 locals 3
+    {
+        new HandlerUninit;
+        dup;
+        astore_1;
+        try t1, t2;
+        aload_1;
+        invokespecial Method HandlerUninit."<init>":"()V";
+        endtry t1, t2;
+        return;
+    H: stack_frame_type full;
+        locals_map; stack_map class java/lang/Throwable;
+        astore_2;
+        aload_1;
+        invokevirtual Method HandlerUninit.m:"()V";
+        return;
+    }
+}
+
+super public class LongSlotSplit
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"(J)J" stack 2 locals 2
+    { iload_1; pop; lload_0; lreturn; }
+}
+
+super public class DoubleSlotSplit
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"(D)D" stack 2 locals 2
+    { iload_1; pop; dload_0; dreturn; }
+}

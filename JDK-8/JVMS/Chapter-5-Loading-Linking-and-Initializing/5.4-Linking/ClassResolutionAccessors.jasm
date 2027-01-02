@@ -1,0 +1,92 @@
+// JVMS 5.4.3.1: resolving a class reference from D uses D's defining loader,
+// recursively resolves array element types, and checks accessibility.
+
+super public class ClassAccessor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method load:"()Ljava/lang/Class;"
+        stack 1 locals 0
+    {
+        ldc class pkg/Secret;
+        areturn;
+    }
+}
+
+super public class MethodAccessor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"()I"
+        stack 1 locals 0
+    {
+        invokestatic Method pkg/Secret.m:"()I";
+        ireturn;
+    }
+}
+
+super public class ArrayAccessor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method arrayClass:"()Ljava/lang/Class;"
+        stack 1 locals 0
+    {
+        ldc class "[Lpkg/Secret;";
+        areturn;
+    }
+}
+
+super public class MissingAccessor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method missing:"()I"
+        stack 1 locals 0
+    {
+        invokestatic Method NoSuchClassHere.foo:"()I";
+        ireturn;
+    }
+}
+
+super public class PublicAccessor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"()I"
+        stack 1 locals 0
+    {
+        invokestatic Method pkg/PublicThing.m:"()I";
+        ireturn;
+    }
+}

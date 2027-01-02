@@ -1,0 +1,39 @@
+// JVMS 5.4.3: resolution errors are thrown at the point of use and repeated
+// resolution of the same symbolic reference fails with the same error.
+// Each Mismatch method uses one instruction whose static/non-static kind does
+// not match the resolved member (ICCE), or names a missing field/method.
+super public class Target
+    version 71:0
+{
+    public Field f:"I";
+    public static Field sf:"I";
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public Method im:"()I" stack 1 locals 1
+    { iconst_1; ireturn; }
+    public static Method sm:"()I" stack 1 locals 0
+    { iconst_2; ireturn; }
+}
+
+super public class Mismatch
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method getfieldStatic:"()I" stack 1 locals 0
+    { aconst_null; getfield Field Target.sf:"I"; ireturn; }
+    public static Method putfieldStatic:"()V" stack 2 locals 0
+    { aconst_null; iconst_1; putfield Field Target.sf:"I"; return; }
+    public static Method getstaticInstance:"()I" stack 1 locals 0
+    { getstatic Field Target.f:"I"; ireturn; }
+    public static Method putstaticInstance:"()V" stack 1 locals 0
+    { iconst_1; putstatic Field Target.f:"I"; return; }
+    public static Method invokevirtualStatic:"()I" stack 1 locals 0
+    { aconst_null; invokevirtual Method Target.sm:"()I"; ireturn; }
+    public static Method invokestaticInstance:"()I" stack 1 locals 0
+    { invokestatic Method Target.im:"()I"; ireturn; }
+    public static Method missingField:"()I" stack 1 locals 0
+    { getstatic Field Target.nope:"I"; ireturn; }
+    public static Method missingMethod:"()I" stack 1 locals 0
+    { aconst_null; invokevirtual Method Target.nope2:"()I"; ireturn; }
+}

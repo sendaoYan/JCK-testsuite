@@ -1,0 +1,74 @@
+// JVMS 5.4.3.2 field resolution lookup order: C, then direct superinterfaces
+// (recursively), then superclass; failure yields NoSuchFieldError.
+
+super public class FieldOrderC
+    extends FieldOrderS
+    implements FieldOrderI
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method FieldOrderS."<init>":"()V";
+        return;
+    }
+}
+
+super public class FieldOrderC2
+    extends FieldOrderS
+    implements FieldOrderI
+    version 52:0
+{
+    public static Field x:"I";
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method FieldOrderS."<init>":"()V";
+        return;
+    }
+    public static Method "<clinit>":"()V"
+        stack 1 locals 0
+    {
+        iconst_3;
+        putstatic Field FieldOrderC2.x:"I";
+        return;
+    }
+}
+
+super public class FieldOrderAccessor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method c:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field FieldOrderC.x:"I";
+        ireturn;
+    }
+    public static Method c2:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field FieldOrderC2.x:"I";
+        ireturn;
+    }
+    public static Method viaIface:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field FieldOrderI.x:"I";
+        ireturn;
+    }
+    public static Method missing:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field java/lang/Object.noSuchFieldHere:"I";
+        ireturn;
+    }
+}

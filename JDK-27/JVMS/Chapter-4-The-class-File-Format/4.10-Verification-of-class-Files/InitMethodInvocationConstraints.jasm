@@ -1,0 +1,105 @@
+// JVMS 4.10.1.9: invokespecial on <init> -- an uninitializedThis receiver may
+// only invoke the <init> of the current class or its direct superclass, an
+// uninitialized object created by new may only be initialized once, and <init>
+// may only be called by invokespecial.  Each negative class is rejected with
+// VerifyError; GoodInit is the positive control.
+
+super public class Base
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class Middle extends Base
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method Base."<init>":"()V"; return; }
+}
+
+super public class Other
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+// Skips the direct superclass Middle and calls Base.<init> on uninitializedThis.
+super public class SkipMiddle extends Middle
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method Base."<init>":"()V"; return; }
+}
+
+// Calls an unrelated class's <init> on uninitializedThis.
+super public class CallOther extends Middle
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method Other."<init>":"()V"; return; }
+}
+
+// Initializes the same new-object instance twice.
+super public class DoubleInit
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 2 locals 0
+    {
+        new DoubleInit;
+        dup;
+        invokespecial Method DoubleInit."<init>":"()V";
+        invokespecial Method DoubleInit."<init>":"()V";
+        pop;
+        return;
+    }
+}
+
+// Invokes super.<init> on an already initialized this.
+super public class InitTwiceThis
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+// Calls <init> with invokevirtual.
+super public class InitInvokeVirtual
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 2 locals 0
+    {
+        new InitInvokeVirtual;
+        dup;
+        invokevirtual Method InitInvokeVirtual."<init>":"()V";
+        pop;
+        return;
+    }
+}
+
+// Positive control: new + single invokespecial <init>.
+super public class GoodInit
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method good:"()V" stack 2 locals 0
+    {
+        new GoodInit;
+        dup;
+        invokespecial Method GoodInit."<init>":"()V";
+        pop;
+        return;
+    }
+}

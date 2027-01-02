@@ -1,0 +1,28 @@
+// JVMS 4.10.1.6: a legal handler catching Exception with a matching frame;
+// m() throws Exception which is caught and handled.
+super public class ExcHandlerGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+
+    public static Method m:"()V"
+        stack 2 locals 0
+    {
+        try t1;
+        new java/lang/Exception;
+        dup;
+        invokespecial Method java/lang/Exception."<init>":"()V";
+        athrow;
+        endtry t1;
+    Lend: stack_frame_type same;
+        return;
+        catch t1 class java/lang/Exception;
+    H: stack_frame_type full;
+        locals_map;
+        stack_map class java/lang/Exception;
+        pop;
+        return;
+    }
+}

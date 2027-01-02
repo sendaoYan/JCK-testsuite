@@ -1,0 +1,137 @@
+// JVMS 4.10.1.2 verification type subtyping: null is assignable to any class,
+// array or Object; reference arrays are covariant; arrays are subtypes of
+// Object, Cloneable and Serializable; primitive arrays are invariant;
+// interfaces are treated like Object for assignment; uninitializedThis is
+// not assignable to Object.
+
+super public class SubtypingGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method nullStringArr:"()[Ljava/lang/String;"
+        stack 1 locals 0
+    {
+        aconst_null;
+        areturn;
+    }
+    public static Method nullCheckcastIntArr:"()[I"
+        stack 1 locals 0
+    {
+        aconst_null;
+        checkcast class "[I";
+        areturn;
+    }
+    public static Method nullObject:"()Ljava/lang/Object;"
+        stack 1 locals 0
+    {
+        aconst_null;
+        areturn;
+    }
+    public static Method stringArrToObjectArr:"([Ljava/lang/String;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokestatic Method SubtypingHelper.takeObjects:"([Ljava/lang/Object;)I";
+        ireturn;
+    }
+    public static Method intArrAsObject:"([I)Ljava/lang/String;"
+        stack 1 locals 2
+    {
+        aload_0;
+        astore_1;
+        aload_1;
+        invokevirtual Method java/lang/Object.toString:"()Ljava/lang/String;";
+        areturn;
+    }
+    public static Method intArrAsCloneable:"([I)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokestatic Method SubtypingHelper.takeCloneable:"(Ljava/lang/Cloneable;)I";
+        ireturn;
+    }
+    public static Method intArrAsSerializable:"([I)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokestatic Method SubtypingHelper.takeSerializable:"(Ljava/io/Serializable;)I";
+        ireturn;
+    }
+    public static Method implAsIface:"(LSubtypingHelper$Impl;)I"
+        stack 1 locals 2
+    {
+        aload_0;
+        astore_1;
+        aload_1;
+        invokestatic Method SubtypingHelper.takeIface:"(LSubtypingHelper$Iface;)I";
+        ireturn;
+    }
+    public static Method intArrAsObjectLocal:"([I)Ljava/lang/Object;"
+        stack 1 locals 2
+    {
+        aload_0;
+        astore_1;
+        aload_1;
+        areturn;
+    }
+}
+
+super public class IntArrToLongArr
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Primitive arrays are invariant: int[] is not a long[].
+    public static Method bad:"([I)[J"
+        stack 1 locals 1
+    {
+        aload_0;
+        areturn;
+    }
+}
+
+super public class IntArrToCloneableArr
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // int[] is not assignable to Cloneable[] (primitive element).
+    public static Method bad:"([I)[Ljava/lang/Cloneable;"
+        stack 1 locals 1
+    {
+        aload_0;
+        areturn;
+    }
+}
+
+super public class UninitThisAsObject
+    version 52:0
+{
+    // Passing uninitializedThis to a method expecting Object is rejected.
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokestatic Method SubtypingHelper.takeObject:"(Ljava/lang/Object;)I";
+        pop;
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}

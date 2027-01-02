@@ -1,0 +1,111 @@
+// JVMS 6.5: pop2 form 1 discards two category-1 values; dup, pop, swap and
+// dup_x1 cannot operate on category-2 (long/double) values and must be
+// rejected by verification with VerifyError.
+
+super public class StackCat2Verify
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // pop2 form 1: two category-1 ints are discarded, leaving an empty stack.
+    public static Method pop2TwoInts:"()I"
+        stack 2 locals 0
+    {
+        iconst_1;
+        iconst_2;
+        pop2;
+        bipush 9;
+        ireturn;
+    }
+}
+
+super public class DupOnLong
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 4 locals 0
+    {
+        lconst_1;
+        dup;
+        pop2;
+        pop2;
+        return;
+    }
+}
+
+super public class PopOnLong
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 2 locals 0
+    {
+        lconst_1;
+        pop;
+        return;
+    }
+}
+
+super public class SwapOnCat2
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 3 locals 0
+    {
+        lconst_1;
+        iconst_1;
+        swap;
+        pop;
+        pop2;
+        return;
+    }
+}
+
+super public class DupX1OnCat2
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 4 locals 0
+    {
+        lconst_1;
+        iconst_1;
+        dup_x1;
+        pop;
+        pop2;
+        pop;
+        return;
+    }
+}

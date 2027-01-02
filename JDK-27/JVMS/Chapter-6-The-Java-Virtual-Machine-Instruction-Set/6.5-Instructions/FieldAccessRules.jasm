@@ -1,0 +1,236 @@
+// JVMS 6.5: getfield/putfield/getstatic/putstatic rules.
+//  - putfield to byte/char/short/boolean truncates the int value
+//    (low 8/16 bits; boolean keeps only bit 0);
+//  - writing a final instance field outside <init>, or a final static field
+//    outside <clinit>, throws IllegalAccessError;
+//  - getfield/putfield on a null objectref throw NullPointerException;
+//  - getfield/putfield naming a static field, and getstatic/putstatic naming
+//    an instance field, throw IncompatibleClassChangeError;
+//  - getstatic triggers initialization of the declaring class exactly once.
+
+super public class FieldHolder
+    version 71:0
+{
+    public Field b:"B";
+    public Field c:"C";
+    public Field s:"S";
+    public Field z:"Z";
+    public Field x:"I";
+    public final Field fin:"I";
+    public static Field si:"I";
+    public static final Field sfin:"I";
+
+    static Method "<clinit>":"()V"
+        stack 1 locals 0
+    {
+        bipush 9;
+        putstatic Field FieldHolder.sfin:"I";
+        return;
+    }
+
+    public Method "<init>":"()V"
+        stack 2 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        aload_0;
+        bipush 7;
+        putfield Field FieldHolder.fin:"I";
+        return;
+    }
+
+    public Method getFinal:"()I"
+        stack 1 locals 1
+    {
+        aload_0;
+        getfield Field FieldHolder.fin:"I";
+        ireturn;
+    }
+
+    // final field written from a normal method (not <init>)
+    public Method setFinalOutside:"(I)V"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        putfield Field FieldHolder.fin:"I";
+        return;
+    }
+
+    // final static field written from a normal method (not <clinit>)
+    public static Method setStaticFinalOutside:"(I)V"
+        stack 1 locals 1
+    {
+        iload_0;
+        putstatic Field FieldHolder.sfin:"I";
+        return;
+    }
+}
+
+super public class InitHolder
+    version 71:0
+{
+    static Field clinitCount:"I";
+    static Field v:"I";
+
+    static Method "<clinit>":"()V"
+        stack 1 locals 0
+    {
+        iconst_1;
+        putstatic Field InitHolder.clinitCount:"I";
+        bipush 42;
+        putstatic Field InitHolder.v:"I";
+        return;
+    }
+
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class FieldAccessRules
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method setByte:"(LFieldHolder;I)V"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        putfield Field FieldHolder.b:"B";
+        return;
+    }
+
+    public static Method getByte:"(LFieldHolder;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        getfield Field FieldHolder.b:"B";
+        ireturn;
+    }
+
+    public static Method setBoolean:"(LFieldHolder;I)V"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        putfield Field FieldHolder.z:"Z";
+        return;
+    }
+
+    public static Method getBoolean:"(LFieldHolder;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        getfield Field FieldHolder.z:"Z";
+        ireturn;
+    }
+
+    public static Method setChar:"(LFieldHolder;I)V"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        putfield Field FieldHolder.c:"C";
+        return;
+    }
+
+    public static Method getChar:"(LFieldHolder;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        getfield Field FieldHolder.c:"C";
+        ireturn;
+    }
+
+    public static Method setShort:"(LFieldHolder;I)V"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        putfield Field FieldHolder.s:"S";
+        return;
+    }
+
+    public static Method getShort:"(LFieldHolder;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        getfield Field FieldHolder.s:"S";
+        ireturn;
+    }
+
+    public static Method nullGet:"(LFieldHolder;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        getfield Field FieldHolder.x:"I";
+        ireturn;
+    }
+
+    public static Method nullPut:"(LFieldHolder;I)V"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        putfield Field FieldHolder.x:"I";
+        return;
+    }
+
+    public static Method getFieldOnStatic:"(LFieldHolder;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        getfield Field FieldHolder.si:"I";
+        ireturn;
+    }
+
+    public static Method putFieldOnStatic:"(LFieldHolder;I)V"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        putfield Field FieldHolder.si:"I";
+        return;
+    }
+
+    public static Method getStaticOnInstance:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field FieldHolder.x:"I";
+        ireturn;
+    }
+
+    public static Method putStaticOnInstance:"(I)V"
+        stack 1 locals 1
+    {
+        iload_0;
+        putstatic Field FieldHolder.x:"I";
+        return;
+    }
+
+    public static Method initValueAfterGet:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field InitHolder.v:"I";
+        ireturn;
+    }
+
+    public static Method initCount:"()I"
+        stack 1 locals 0
+    {
+        getstatic Field InitHolder.clinitCount:"I";
+        ireturn;
+    }
+}

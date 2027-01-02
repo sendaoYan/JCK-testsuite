@@ -1,0 +1,13 @@
+// JVMS 4.10.1.8: invokevirtual on a protected superclass method of another
+// package via a receiver not assignable to the current class.
+super public class q/ProtectedBadCall extends p/A
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method p/A."<init>":"()V"; return; }
+
+    public static Method bad:"(Lp/A;)V"
+        stack 1 locals 1
+    { aload_0; invokevirtual Method p/A.m:"()V"; return; }
+}

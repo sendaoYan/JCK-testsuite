@@ -1,0 +1,43 @@
+// JVMS 4.10.1.7: modifyLocalVariable marks a long/double pair as long_2nd in
+// the second slot and overwriting either slot invalidates the other.  Each
+// Bad class below violates the rule and is rejected with VerifyError;
+// LongGood round-trips a long through its own slot pair and returns it.
+
+super public class LongSecond
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    // Reads the second slot of a long argument as an int.
+    public static Method bad:"(J)I" stack 1 locals 2
+    { iload_1; ireturn; }
+}
+
+super public class LongOverwrite
+    version 71:0
+{
+    public Method "<init>":"()V" stack 2 locals 2
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    // Overwrites the second slot (istore_1) and then reads the pair with lload_0.
+    public static Method bad:"(J)J" stack 2 locals 2
+    { lload_0; lstore_0; iconst_0; istore_1; lload_0; lreturn; }
+}
+
+super public class LongStoreThenLoad
+    version 71:0
+{
+    public Method "<init>":"()V" stack 2 locals 3
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    // Stores a long at 1 and then reads the second slot as an int.
+    public static Method bad:"(I)I" stack 2 locals 3
+    { iload_0; istore_0; lconst_0; lstore_1; iload_1; ireturn; }
+}
+
+super public class LongGood
+    version 71:0
+{
+    public Method "<init>":"()V" stack 2 locals 2
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method good:"(J)J" stack 2 locals 2
+    { lload_0; lstore_0; lload_0; lreturn; }
+}

@@ -1,0 +1,57 @@
+// JVMS 6.2: three opcodes are reserved for JVM implementation use and
+// cannot appear in valid class files: 202 (breakpoint), 254 (impdep1) and
+// 255 (impdep2).  Each class below places the reserved opcode in a method
+// body; verification must reject the class with VerifyError (JVMS 4.9.1).
+super public class IllegalOpcodeBreakpoint
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 0 locals 0
+    {
+        bytecode 202;
+        return;
+    }
+}
+
+super public class IllegalOpcodeImpdep1
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 0 locals 0
+    {
+        bytecode 254;
+        return;
+    }
+}
+
+super public class IllegalOpcodeImpdep2
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 0 locals 0
+    {
+        bytecode 255;
+        return;
+    }
+}

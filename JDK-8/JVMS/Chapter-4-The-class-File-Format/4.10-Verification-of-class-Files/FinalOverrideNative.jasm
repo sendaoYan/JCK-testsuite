@@ -1,0 +1,10 @@
+// JVMS 4.10.1.5: a native method may not override a final method.
+super public class FinalOverrideNative extends FinalBase
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method FinalBase."<init>":"()V"; return; }
+
+    public native Method m:"()V";
+}

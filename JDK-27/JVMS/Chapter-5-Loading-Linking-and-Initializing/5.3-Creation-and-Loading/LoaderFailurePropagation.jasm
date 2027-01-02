@@ -1,0 +1,31 @@
+// JVMS 5.3.2: loading a referenced class through a user-defined class loader.
+// p/User references p/Target from its bytecode; the custom loader in the test
+// varies what loadClass("p.Target") does (returns null, returns a class with a
+// different name, throws IllegalStateException, throws ClassNotFoundException,
+// or defines the real p/Target).
+super public class p/Target
+    version 71:0
+{
+    public static Field x:"I";
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class p/User
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method use:"()Ljava/lang/Object;" stack 2 locals 0
+    {
+        new class p/Target;
+        dup;
+        invokespecial Method p/Target."<init>":"()V";
+        areturn;
+    }
+    public static Method read:"()I" stack 1 locals 0
+    {
+        getstatic Field p/Target.x:"I";
+        ireturn;
+    }
+}

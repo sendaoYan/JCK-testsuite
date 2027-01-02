@@ -1,0 +1,12 @@
+// JVMS 4.10.1.8: protected method call with receiver assignable to current class.
+super public class q/ProtectedGoodCall extends p/A
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method p/A."<init>":"()V"; return; }
+
+    public static Method good:"(Lq/ProtectedGoodCall;)V"
+        stack 1 locals 1
+    { aload_0; invokevirtual Method p/A.m:"()V"; return; }
+}

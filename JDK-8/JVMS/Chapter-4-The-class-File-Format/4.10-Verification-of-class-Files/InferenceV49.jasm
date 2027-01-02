@@ -1,0 +1,238 @@
+// JVMS 4.10.2.1 / 4.10.2.2: class files of version 49.0 contain no
+// StackMapTable and are verified by type inference (data-flow analysis).
+// Positive classes exercise branches, loops, unusable merged locals, and
+// reference merges; negative classes each contain one inference failure.
+
+super public class InferenceV49Good
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // Loop: sum of 0..n-1.
+    public static Method sumTo:"(I)I"
+        stack 2 locals 3
+    {
+        iconst_0;
+        istore_1;
+        iconst_0;
+        istore_2;
+    Lloop:
+        iload_2;
+        iload_0;
+        if_icmpge Ldone;
+        iload_1;
+        iload_2;
+        iadd;
+        istore_1;
+        iinc 2, 1;
+        goto Lloop;
+    Ldone:
+        iload_1;
+        ireturn;
+    }
+
+    // Local 1 is int on one path and float on the other: merged to unusable,
+    // never read afterwards.
+    public static Method unusableLocal:"(I)I"
+        stack 1 locals 2
+    {
+        iload_0;
+        ifeq Lfloat;
+        iconst_1;
+        istore_1;
+        goto Ljoin;
+    Lfloat:
+        fconst_1;
+        fstore_1;
+    Ljoin:
+        bipush 7;
+        ireturn;
+    }
+
+    // Stack merge of String and Integer yields Object.
+    public static Method mergeToObject:"(I)Ljava/lang/Object;"
+        stack 3 locals 1
+    {
+        iload_0;
+        ifeq Lstr;
+        new java/lang/Integer;
+        dup;
+        iconst_1;
+        invokespecial Method java/lang/Integer."<init>":"(I)V";
+        goto Ljoin;
+    Lstr:
+        ldc string "hello";
+    Ljoin:
+        areturn;
+    }
+}
+
+super public class V49StackDepthMismatch
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"(I)I"
+        stack 2 locals 1
+    {
+        iload_0;
+        ifeq Ljoin;
+        iconst_1;
+    Ljoin:
+        ireturn;
+    }
+}
+
+super public class V49RefIntMerge
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"(I)Ljava/lang/Object;"
+        stack 1 locals 1
+    {
+        iload_0;
+        ifeq Lint;
+        aconst_null;
+        goto Ljoin;
+    Lint:
+        iconst_0;
+    Ljoin:
+        areturn;
+    }
+}
+
+super public class V49UnassignedLocal
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()I"
+        stack 1 locals 2
+    {
+        iload_1;
+        ireturn;
+    }
+}
+
+super public class V49InvokeWrongArg
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"(J)I"
+        stack 2 locals 2
+    {
+        lload_0;
+        invokestatic Method java/lang/Math.abs:"(I)I";
+        ireturn;
+    }
+}
+
+super public class V49FallOffEnd
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 1 locals 0
+    {
+        iconst_0;
+        pop;
+    }
+}
+
+super public class V49LongIadd
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"(J)I"
+        stack 2 locals 2
+    {
+        lload_0;
+        iadd;
+        ireturn;
+    }
+}
+
+super public class V49ReturnTypeMismatch
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()I"
+        stack 1 locals 0
+    {
+        aconst_null;
+        ireturn;
+    }
+}
+
+super public class V49MergeObjectToString
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"(I)Ljava/lang/String;"
+        stack 3 locals 1
+    {
+        iload_0;
+        ifeq Lstr;
+        new java/lang/Integer;
+        dup;
+        iconst_1;
+        invokespecial Method java/lang/Integer."<init>":"(I)V";
+        goto Ljoin;
+    Lstr:
+        ldc string "hello";
+    Ljoin:
+        areturn;
+    }
+}

@@ -1,0 +1,79 @@
+// JVMS 4.10.2: classes whose class file version is below 50.0 are verified by
+// type inference (no StackMapTable).  InferV49 has a branch and a jsr/ret
+// subroutine and verifies without stack map frames.  The Bad* classes each
+// violate one type-inference rule and are rejected by the old verifier.
+
+super public class InferV49
+    version 49:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method branch:"(I)I" stack 2 locals 2
+    {
+        iconst_0;
+        istore_1;
+        iload_0;
+        ifle Lend;
+        bipush 7;
+        istore_1;
+    Lend:
+        iload_1;
+        ireturn;
+    }
+    public static Method jsrSub:"()I" stack 2 locals 2
+    {
+        jsr Lsub;
+        bipush 7;
+        ireturn;
+    Lsub:
+        astore_1;
+        ret 1;
+    }
+}
+
+super public class BadNullRet
+    version 49:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()I" stack 1 locals 0
+    { aconst_null; ireturn; }
+}
+
+super public class BadLongSlot
+    version 49:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"(J)I" stack 1 locals 2
+    { iload_1; ireturn; }
+}
+
+super public class BadPopLong
+    version 49:0
+{
+    public Method "<init>":"()V" stack 2 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 2 locals 0
+    { lconst_0; pop; return; }
+}
+
+super public class BadUninit
+    version 49:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public Method m:"()V" stack 0 locals 1
+    { return; }
+    public static Method bad:"()V" stack 1 locals 0
+    { new BadUninit; invokevirtual Method BadUninit.m:"()V"; return; }
+}
+
+super public class BadFallOff
+    version 49:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method bad:"()V" stack 0 locals 0
+    { nop; }
+}

@@ -1,0 +1,472 @@
+// JVMS 4.10.1.9 pop/pop2/dup/dup_x1/dup_x2/dup2/dup2_x1/dup2_x2 category-1
+// and category-2 forms.  pop accepts only category 1, pop2 requires two
+// category-1 values or one category-2 value, and the dup family accepts only
+// the documented category combinations.  Each negative class is rejected with
+// VerifyError; the good class exercises every legal form.
+
+super public class PopOnLong
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // pop rejects the top word of a category-2 value (long).
+    public static Method bad:"()V"
+        stack 2 locals 0
+    {
+        lconst_0;
+        pop;
+        return;
+    }
+}
+
+super public class Pop2OnInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // pop2 needs two category-1 values or one category-2 value.
+    public static Method bad:"()V"
+        stack 1 locals 0
+    {
+        iconst_0;
+        pop2;
+        return;
+    }
+}
+
+super public class DupOnLong
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 4 locals 0
+    {
+        lconst_0;
+        dup;
+        return;
+    }
+}
+
+super public class Dup2OnSingleInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 4 locals 0
+    {
+        iconst_0;
+        dup2;
+        return;
+    }
+}
+
+super public class DupX1OnSingleInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()V"
+        stack 4 locals 0
+    {
+        iconst_0;
+        dup_x1;
+        return;
+    }
+}
+
+super public class DupX2OnTwoInts
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // dup_x2 form 1 needs three category-1 values and form 2 a category-2
+    // value under the top category-1 value; two ints match neither.
+    public static Method bad:"()V"
+        stack 4 locals 0
+    {
+        iconst_0;
+        iconst_1;
+        dup_x2;
+        return;
+    }
+}
+
+super public class Dup2X1Invalid
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Stack bottom-to-top is [long, int]: neither form 1 (three cat1) nor
+    // form 2 (cat2 under cat1) matches.
+    public static Method bad:"()V"
+        stack 5 locals 0
+    {
+        lconst_0;
+        iconst_0;
+        dup2_x1;
+        return;
+    }
+}
+
+super public class Dup2X2Invalid
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Stack bottom-to-top is [long, int]: none of the four dup2_x2 forms
+    // matches.
+    public static Method bad:"()V"
+        stack 6 locals 0
+    {
+        lconst_0;
+        iconst_0;
+        dup2_x2;
+        return;
+    }
+}
+
+super public class StackCategoryGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // pop cat1, pop2 two cat1, pop2 one cat2.
+    public static Method pops:"()I"
+        stack 4 locals 0
+    {
+        iconst_1;
+        pop;
+        iconst_2;
+        iconst_3;
+        pop2;
+        lconst_0;
+        pop2;
+        bipush 9;
+        ireturn;
+    }
+
+    // dup cat1: [5] -> [5,5] -> 10.
+    public static Method dupCat1:"()I"
+        stack 2 locals 0
+    {
+        iconst_5;
+        dup;
+        iadd;
+        ireturn;
+    }
+
+    // dup_x1: [1,2] -> [2,1,2] (bottom-to-top). Stores: l0=2,l1=1,l2=2.
+    public static Method dupX1:"()I"
+        stack 3 locals 3
+    {
+        iconst_1;
+        iconst_2;
+        dup_x1;
+        istore_0;
+        istore_1;
+        istore_2;
+        iload_0;
+        bipush 100;
+        imul;
+        iload_1;
+        bipush 10;
+        imul;
+        iadd;
+        iload_2;
+        iadd;
+        ireturn;
+    }
+
+    // dup_x2 form 1: [1,2,3] -> [3,1,2,3]. Stores: l0=3,l1=2,l2=1,l3=3.
+    public static Method dupX2Form1:"()I"
+        stack 4 locals 4
+    {
+        iconst_1;
+        iconst_2;
+        iconst_3;
+        dup_x2;
+        istore_0;
+        istore_1;
+        istore_2;
+        istore_3;
+        iload_0;
+        sipush 1000;
+        imul;
+        iload_1;
+        bipush 100;
+        imul;
+        iadd;
+        iload_2;
+        bipush 10;
+        imul;
+        iadd;
+        iload_3;
+        iadd;
+        ireturn;
+    }
+
+    // dup_x2 form 2: [long 1, int 5] -> [int 5, long 1, int 5].
+    // Stores: l0=5, l1=1(long), l3=5.  Returns 1*100 + 5*10 + 5 = 155.
+    public static Method dupX2Form2:"()I"
+        stack 4 locals 4
+    {
+        lconst_1;
+        iconst_5;
+        dup_x2;
+        istore_0;
+        lstore_1;
+        istore_3;
+        lload_1;
+        l2i;
+        bipush 100;
+        imul;
+        iload_0;
+        bipush 10;
+        imul;
+        iadd;
+        iload_3;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x1 form 1: [1,2,3] -> [2,3,1,2,3].
+    // Stores top-down: l0=3,l1=2,l2=1,l3=3,l4=2.
+    public static Method dup2X1Form1:"()I"
+        stack 5 locals 5
+    {
+        iconst_1;
+        iconst_2;
+        iconst_3;
+        dup2_x1;
+        istore_0;
+        istore_1;
+        istore_2;
+        istore_3;
+        istore 4;
+        iload_0;
+        sipush 10000;
+        imul;
+        iload_1;
+        sipush 1000;
+        imul;
+        iadd;
+        iload_2;
+        bipush 100;
+        imul;
+        iadd;
+        iload_3;
+        bipush 10;
+        imul;
+        iadd;
+        iload 4;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x1 form 2: [int 4, long 1] -> [long 1, int 4, long 1].
+    // Stores: l0=1(long), l2=4, l3=1(long). Returns 1*100 + 4*10 + 1 = 141.
+    public static Method dup2X1Form2:"()I"
+        stack 5 locals 5
+    {
+        iconst_4;
+        lconst_1;
+        dup2_x1;
+        lstore_0;
+        istore_2;
+        lstore_3;
+        lload_0;
+        l2i;
+        bipush 100;
+        imul;
+        iload_2;
+        bipush 10;
+        imul;
+        iadd;
+        lload_3;
+        l2i;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x2 form 1: [1,2,3,4] -> [3,4,1,2,3,4].
+    // Stores top-down: l0=4,l1=3,l2=2,l3=1,l4=4,l5=3 -> 432143.
+    public static Method dup2X2Form1:"()I"
+        stack 6 locals 6
+    {
+        iconst_1;
+        iconst_2;
+        iconst_3;
+        iconst_4;
+        dup2_x2;
+        istore_0;
+        istore_1;
+        istore_2;
+        istore_3;
+        istore 4;
+        istore 5;
+        iload_0;
+        ldc int 100000;
+        imul;
+        iload_1;
+        sipush 10000;
+        imul;
+        iadd;
+        iload_2;
+        sipush 1000;
+        imul;
+        iadd;
+        iload_3;
+        bipush 100;
+        imul;
+        iadd;
+        iload 4;
+        bipush 10;
+        imul;
+        iadd;
+        iload 5;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x2 form 2: [int 1, int 2, long 1] -> [long 1, int 1, int 2, long 1].
+    // Stores: l0=1(long), l2=2, l3=1, l4=1(long).
+    // Returns 1*1000 + 2*100 + 1*10 + 1 = 1211.
+    public static Method dup2X2Form2:"()I"
+        stack 6 locals 6
+    {
+        iconst_1;
+        iconst_2;
+        lconst_1;
+        dup2_x2;
+        lstore_0;
+        istore_2;
+        istore_3;
+        lstore 4;
+        lload_0;
+        l2i;
+        sipush 1000;
+        imul;
+        iload_2;
+        bipush 100;
+        imul;
+        iadd;
+        iload_3;
+        bipush 10;
+        imul;
+        iadd;
+        lload 4;
+        l2i;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x2 form 3: [long 1, int 2, int 3] -> [int 2, int 3, long 1, int 2, int 3].
+    // Stores: l0=3, l1=2, l2=1(long), l4=2, l5=3.
+    // Returns 3*10000 + 2*1000 + 1*100 + 3*10 + 2 = 32132.
+    public static Method dup2X2Form3:"()I"
+        stack 6 locals 6
+    {
+        lconst_1;
+        iconst_2;
+        iconst_3;
+        dup2_x2;
+        istore_0;
+        istore_1;
+        lstore_2;
+        istore 4;
+        istore 5;
+        iload_0;
+        ldc int 10000;
+        imul;
+        iload_1;
+        sipush 1000;
+        imul;
+        iadd;
+        lload_2;
+        l2i;
+        bipush 100;
+        imul;
+        iadd;
+        iload 4;
+        bipush 10;
+        imul;
+        iadd;
+        iload 5;
+        iadd;
+        ireturn;
+    }
+
+    // dup2_x2 form 4: [long 3, long 5] -> [long 5, long 3, long 5].
+    // Stores: l0=5, l2=3, l4=5. Returns 5*100 + 3*10 + 5 = 535.
+    public static Method dup2X2Form4:"()I"
+        stack 8 locals 6
+    {
+        ldc2_w long 3;
+        ldc2_w long 5;
+        dup2_x2;
+        lstore_0;
+        lstore_2;
+        lstore 4;
+        lload_0;
+        l2i;
+        bipush 100;
+        imul;
+        lload_2;
+        l2i;
+        bipush 10;
+        imul;
+        iadd;
+        lload 4;
+        l2i;
+        iadd;
+        ireturn;
+    }
+}

@@ -1,0 +1,18 @@
+// JVMS 5.4.1: a class whose verification fails with VerifyError.
+super public class BadVerifyRepeat
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"()I"
+        stack 1 locals 0
+    {
+        aconst_null;
+        ireturn;
+    }
+}

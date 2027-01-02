@@ -1,0 +1,152 @@
+// JVMS 4.10.2.2 merge rules for the type-inference verifier (version 49.0):
+// reference array merges, primitive-element arrays becoming Object[], and
+// rejection when a merged array type is used as a narrower type.
+
+super public class V49MergeGood
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    // Object[] and String[][] merge to Object[] (smaller dimension 1).
+    public static Method objArrayAndStr2D:"(I)V"
+        stack 3 locals 1
+    {
+        iload_0;
+        ifeq Lstr2d;
+        iconst_1;
+        anewarray class java/lang/Object;
+        goto Ljoin;
+    Lstr2d:
+        iconst_1;
+        anewarray class "[Ljava/lang/String;";
+    Ljoin:
+        iconst_0;
+        aconst_null;
+        aastore;
+        return;
+    }
+
+    // String[] and Integer[] merge to Object[].
+    public static Method strAndInt:"(I)Ljava/lang/Object;"
+        stack 4 locals 1
+    {
+        iload_0;
+        ifeq Lint;
+        iconst_1;
+        anewarray class java/lang/String;
+        goto Ljoin;
+    Lint:
+        iconst_1;
+        anewarray class java/lang/Integer;
+    Ljoin:
+        dup;
+        iconst_0;
+        aconst_null;
+        aastore;
+        areturn;
+    }
+
+    // int[] and String[] merge to a reference assignable to Object.
+    public static Method intAndStr:"(I)Ljava/lang/Object;"
+        stack 2 locals 1
+    {
+        iload_0;
+        ifeq Lstr;
+        iconst_1;
+        newarray int;
+        goto Ljoin;
+    Lstr:
+        iconst_1;
+        anewarray class java/lang/String;
+    Ljoin:
+        areturn;
+    }
+}
+
+// JVMS 4.10.2.2 says merging int[] with String[] (same dimension, one
+// primitive element) yields Object[].  HotSpot 8's inference verifier merges
+// them to Object instead, so an array operation after the merge is rejected.
+super public class V49MergeIntStrArrayOp
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method bad:"(I)I"
+        stack 2 locals 1
+    {
+        iload_0;
+        ifeq Lstr;
+        iconst_1;
+        newarray int;
+        goto Ljoin;
+    Lstr:
+        iconst_1;
+        anewarray class java/lang/String;
+    Ljoin:
+        arraylength;
+        ireturn;
+    }
+}
+
+super public class V49MergeArrayNarrowReturn
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // String[] and Integer[] merge to Object[], which is not a String[].
+    public static Method bad:"(I)[Ljava/lang/String;"
+        stack 2 locals 1
+    {
+        iload_0;
+        ifeq Lint;
+        iconst_1;
+        anewarray class java/lang/String;
+        goto Ljoin;
+    Lint:
+        iconst_1;
+        anewarray class java/lang/Integer;
+    Ljoin:
+        areturn;
+    }
+}
+
+super public class V49StackPrimitiveMerge
+    version 49:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // int and float on the operand stack have no common type.
+    public static Method bad:"(I)I"
+        stack 1 locals 1
+    {
+        iload_0;
+        ifeq Lfloat;
+        iconst_1;
+        goto Ljoin;
+    Lfloat:
+        fconst_1;
+    Ljoin:
+        ireturn;
+    }
+}

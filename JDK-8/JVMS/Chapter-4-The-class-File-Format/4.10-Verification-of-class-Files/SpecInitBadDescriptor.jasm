@@ -1,0 +1,17 @@
+// JVMS 4.10.1.9 / 4.4.2: an <init> method must return void.  HotSpot rejects
+// the malformed <init> descriptor during format checking (ClassFormatError).
+super public class SpecInitBadDescriptor
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+
+    public Method "<init>":"()I"
+        stack 1 locals 1
+    { iconst_1; ireturn; }
+
+    public static Method bad:"()V"
+        stack 1 locals 1
+    { new SpecInitBadDescriptor; invokespecial Method SpecInitBadDescriptor."<init>":"()I"; pop; return; }
+}

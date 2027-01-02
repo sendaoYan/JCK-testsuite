@@ -1,0 +1,107 @@
+// JVMS 5.5: initialization triggers and failure behavior.
+//   Flags records side effects of Parent/Child <clinit>.
+//   Parent.f is declared in Parent; Reader.get uses getstatic Child.f, which
+//   must initialize Parent (the declaring class) and not Child.
+//   ThrowError.<clinit> throws AssertionError (an Error) directly.
+//   P2.<clinit> throws RuntimeException; C2 and C3 extend P2.  First use of
+//   C2 wraps the failure in ExceptionInInitializerError and marks C2
+//   erroneous; after P2 itself fails, using C3 throws NoClassDefFoundError.
+super public class Flags
+    version 71:0
+{
+    public static Field parentInit:"I";
+    public static Field childInit:"I";
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class Parent
+    version 71:0
+{
+    public static Field f:"I";
+    static Method "<clinit>":"()V" stack 1 locals 0
+    { iconst_5; putstatic Field Parent.f:"I"; iconst_1; putstatic Field Flags.parentInit:"I"; return; }
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class Child extends Parent
+    version 71:0
+{
+    public static Field cInit:"I";
+    static Method "<clinit>":"()V" stack 1 locals 0
+    { iconst_1; putstatic Field Flags.childInit:"I"; iconst_1; putstatic Field Child.cInit:"I"; return; }
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method Parent."<init>":"()V"; return; }
+}
+
+super public class Reader
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()I" stack 1 locals 0
+    { getstatic Field Child.f:"I"; ireturn; }
+    public static Method flagsParent:"()I" stack 1 locals 0
+    { getstatic Field Flags.parentInit:"I"; ireturn; }
+    public static Method flagsChild:"()I" stack 1 locals 0
+    { getstatic Field Flags.childInit:"I"; ireturn; }
+    public static Method initChild:"()I" stack 1 locals 0
+    { getstatic Field Child.cInit:"I"; ireturn; }
+}
+
+super public class ThrowError
+    version 71:0
+{
+    public static Field x:"I";
+    static Method "<clinit>":"()V" stack 3 locals 0
+    { new class java/lang/AssertionError; dup; ldc String "boom"; invokespecial Method java/lang/AssertionError."<init>":"(Ljava/lang/Object;)V"; athrow; }
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()I" stack 1 locals 0
+    { getstatic Field ThrowError.x:"I"; ireturn; }
+}
+
+super public class P2
+    version 71:0
+{
+    public static Field p:"I";
+    static Method "<clinit>":"()V" stack 3 locals 0
+    { new class java/lang/RuntimeException; dup; ldc String "pboom"; invokespecial Method java/lang/RuntimeException."<init>":"(Ljava/lang/String;)V"; athrow; }
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()I" stack 1 locals 0
+    { getstatic Field P2.p:"I"; ireturn; }
+}
+
+super public class C2 extends P2
+    version 71:0
+{
+    public static Field c:"I";
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method P2."<init>":"()V"; return; }
+    public static Method get:"()I" stack 1 locals 0
+    { getstatic Field C2.c:"I"; ireturn; }
+}
+
+super public class P3
+    version 71:0
+{
+    public static Field p:"I";
+    static Method "<clinit>":"()V" stack 3 locals 0
+    { new class java/lang/RuntimeException; dup; ldc String "p3boom"; invokespecial Method java/lang/RuntimeException."<init>":"(Ljava/lang/String;)V"; athrow; }
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()I" stack 1 locals 0
+    { getstatic Field P3.p:"I"; ireturn; }
+}
+
+super public class C3 extends P3
+    version 71:0
+{
+    public static Field c:"I";
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method P3."<init>":"()V"; return; }
+    public static Method get:"()I" stack 1 locals 0
+    { getstatic Field C3.c:"I"; ireturn; }
+}

@@ -1,0 +1,110 @@
+// JVMS 6.5: IEEE 754 special-case matrix for fadd/dadd, fsub/dsub,
+// fmul/dmul, fdiv/ddiv, fneg/dneg and d2f.  Operands are passed as runtime
+// parameters so the Java compiler cannot constant-fold the results.
+super public class IeeeFloatArithOps
+    version 71:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method fadd:"(FF)F"
+        stack 2 locals 2
+    {
+        fload_0;
+        fload_1;
+        fadd;
+        freturn;
+    }
+
+    public static Method dadd:"(DD)D"
+        stack 4 locals 4
+    {
+        dload_0;
+        dload_2;
+        dadd;
+        dreturn;
+    }
+
+    public static Method fsub:"(FF)F"
+        stack 2 locals 2
+    {
+        fload_0;
+        fload_1;
+        fsub;
+        freturn;
+    }
+
+    public static Method dsub:"(DD)D"
+        stack 4 locals 4
+    {
+        dload_0;
+        dload_2;
+        dsub;
+        dreturn;
+    }
+
+    public static Method fmul:"(FF)F"
+        stack 2 locals 2
+    {
+        fload_0;
+        fload_1;
+        fmul;
+        freturn;
+    }
+
+    public static Method dmul:"(DD)D"
+        stack 4 locals 4
+    {
+        dload_0;
+        dload_2;
+        dmul;
+        dreturn;
+    }
+
+    public static Method fdiv:"(FF)F"
+        stack 2 locals 2
+    {
+        fload_0;
+        fload_1;
+        fdiv;
+        freturn;
+    }
+
+    public static Method ddiv:"(DD)D"
+        stack 4 locals 4
+    {
+        dload_0;
+        dload_2;
+        ddiv;
+        dreturn;
+    }
+
+    public static Method fneg:"(F)F"
+        stack 1 locals 1
+    {
+        fload_0;
+        fneg;
+        freturn;
+    }
+
+    public static Method dneg:"(D)D"
+        stack 2 locals 2
+    {
+        dload_0;
+        dneg;
+        dreturn;
+    }
+
+    public static Method d2f:"(D)F"
+        stack 2 locals 2
+    {
+        dload_0;
+        d2f;
+        freturn;
+    }
+}

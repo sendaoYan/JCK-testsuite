@@ -1,0 +1,34 @@
+// JVMS 6.5: drem and frem compute a remainder from a truncating division
+// (like C fmod), not the IEEE 754 rounding remainder.  The sign of the result
+// follows the dividend; NaN operands, an infinite dividend or a zero divisor
+// yield NaN; a zero dividend or a finite dividend with an infinite divisor
+// returns the dividend unchanged.  Neither instruction throws.
+super public class FloatRemainderOps
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method drem:"(DD)D"
+        stack 4 locals 4
+    {
+        dload_0;
+        dload_2;
+        drem;
+        dreturn;
+    }
+
+    public static Method frem:"(FF)F"
+        stack 2 locals 2
+    {
+        fload_0;
+        fload_1;
+        frem;
+        freturn;
+    }
+}

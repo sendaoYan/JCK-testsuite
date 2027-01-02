@@ -1,0 +1,227 @@
+// JVMS 6.5: instruction-specific linking exceptions.
+//  - getfield/putfield naming a static field, and getstatic/putstatic naming
+//    an instance field, throw IncompatibleClassChangeError;
+//  - writing a final field outside <init>/<clinit> of its declaring class
+//    throws IllegalAccessError;
+//  - invokevirtual on a static method, invokestatic on an instance method,
+//    and invokeinterface on a static or private interface method throw
+//    IncompatibleClassChangeError;
+//  - new on an interface or abstract class throws InstantiationError;
+//  - multianewarray whose element type is inaccessible throws
+//    IllegalAccessError;
+//  - ldc of a missing class throws NoClassDefFoundError.
+
+super class other/Secret
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+public interface LinkIface
+    version 52:0
+{
+    public abstract Method m:"()I";
+
+    public static Method sm:"()V"
+        stack 0 locals 0
+    {
+        return;
+    }
+
+    private Method p:"()I"
+        stack 1 locals 1
+    {
+        iconst_1;
+        ireturn;
+    }
+
+    // Called from the interface itself so access control allows resolving the
+    // private method; invokeinterface must then throw ICCE because the
+    // resolved method is private.
+    public static Method callPrivate:"(LLinkIface;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokeinterface InterfaceMethod LinkIface.p:"()I", 1;
+        ireturn;
+    }
+}
+
+super public class LinkImpl implements LinkIface
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public Method m:"()I"
+        stack 1 locals 1
+    {
+        iconst_1;
+        ireturn;
+    }
+}
+
+super public class OtherFinalHolder
+    version 52:0
+{
+    public final Field fin:"I";
+    public static final Field sfin:"I";
+
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class LinkErrors
+    version 52:0
+{
+    public Field inst:"I";
+    public final Field fin:"I";
+    public static Field stat:"I";
+    public static final Field sfin:"I";
+
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+
+    public static Method getfieldOnStatic:"()I"
+        stack 1 locals 0
+    {
+        aconst_null;
+        getfield Field LinkErrors.stat:"I";
+        ireturn;
+    }
+
+    public static Method putfieldOnStatic:"()V"
+        stack 2 locals 0
+    {
+        aconst_null;
+        iconst_1;
+        putfield Field LinkErrors.stat:"I";
+        return;
+    }
+
+    public static Method getstaticOnInstance:"(LLinkErrors;)I"
+        stack 2 locals 1
+    {
+        aload_0;
+        getstatic Field LinkErrors.inst:"I";
+        ireturn;
+    }
+
+    public static Method putstaticOnInstance:"()V"
+        stack 1 locals 0
+    {
+        iconst_1;
+        putstatic Field LinkErrors.inst:"I";
+        return;
+    }
+
+    public Method putfieldFinalOutside:"(I)V"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        putfield Field LinkErrors.fin:"I";
+        return;
+    }
+
+    public static Method putstaticFinalOutside:"(I)V"
+        stack 1 locals 1
+    {
+        iload_0;
+        putstatic Field LinkErrors.sfin:"I";
+        return;
+    }
+
+    public static Method invokeVirtualStatic:"()I"
+        stack 3 locals 0
+    {
+        aconst_null;
+        invokevirtual Method java/lang/System.currentTimeMillis:"()J";
+        l2i;
+        ireturn;
+    }
+
+    public static Method invokeStaticInstance:"()I"
+        stack 1 locals 0
+    {
+        invokestatic Method java/lang/Object.hashCode:"()I";
+        ireturn;
+    }
+
+    public static Method ifaceOnStatic:"()V"
+        stack 1 locals 0
+    {
+        aconst_null;
+        invokeinterface InterfaceMethod LinkIface.sm:"()V", 1;
+        return;
+    }
+
+    public static Method newInterface:"()V"
+        stack 1 locals 0
+    {
+        new class java/lang/Runnable;
+        pop;
+        return;
+    }
+
+    public static Method newAbstract:"()V"
+        stack 1 locals 0
+    {
+        new class java/util/AbstractList;
+        pop;
+        return;
+    }
+
+    public static Method multianewarrayInaccessible:"(I)Ljava/lang/Object;"
+        stack 1 locals 1
+    {
+        iload_0;
+        multianewarray class "[[Lother/Secret;", 1;
+        areturn;
+    }
+
+    public static Method ldcMissingClass:"()Ljava/lang/Class;"
+        stack 1 locals 0
+    {
+        ldc class no/such/Missing;
+        areturn;
+    }
+
+    public static Method putOtherFinalOutside:"(LOtherFinalHolder;I)V"
+        stack 2 locals 2
+    {
+        aload_0;
+        iload_1;
+        putfield Field OtherFinalHolder.fin:"I";
+        return;
+    }
+
+    public static Method putOtherStaticFinalOutside:"(I)V"
+        stack 1 locals 1
+    {
+        iload_0;
+        putstatic Field OtherFinalHolder.sfin:"I";
+        return;
+    }
+}

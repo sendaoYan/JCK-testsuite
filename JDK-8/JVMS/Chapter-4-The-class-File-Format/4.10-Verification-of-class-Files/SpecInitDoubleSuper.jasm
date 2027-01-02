@@ -1,0 +1,15 @@
+// JVMS 4.10.1.9/4.9.2: invokespecial <init> may be invoked only once on an
+// uninitialized instance; a second super.<init> on initialized this fails.
+super public class SpecInitDoubleSuper
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}

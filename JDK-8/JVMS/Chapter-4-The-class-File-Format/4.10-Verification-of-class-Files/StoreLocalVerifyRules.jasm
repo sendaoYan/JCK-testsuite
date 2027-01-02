@@ -1,0 +1,127 @@
+// JVMS 4.10.1.7: a store instruction pops a value matching Type and modifies
+// the local variable; writing a one-slot value into n invalidates a two-slot
+// value at n-1, and writing a two-slot value at n sets n+1 to top.
+
+super public class AstoreOnInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // astore requires a reference; the stack holds an int.
+    public static Method bad:"()V"
+        stack 1 locals 1
+    {
+        iconst_0;
+        astore_0;
+        return;
+    }
+}
+
+super public class LstoreOnInt
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // lstore requires a long (category 2); the stack holds an int.
+    public static Method bad:"()V"
+        stack 1 locals 2
+    {
+        iconst_0;
+        lstore_0;
+        return;
+    }
+}
+
+super public class StoreIntInvalidatesLong
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // istore_1 writes the second half of the long at 0, invalidating local 0.
+    public static Method bad:"(J)J"
+        stack 2 locals 2
+    {
+        lload_0;
+        iconst_0;
+        istore_1;
+        lload_0;
+        lreturn;
+    }
+}
+
+super public class StoreLongSetsSecondTop
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // lstore_0 sets local 1 to top, so iload_1 must fail.
+    public static Method bad:"(J)I"
+        stack 2 locals 2
+    {
+        lload_0;
+        lstore_0;
+        iload_1;
+        ireturn;
+    }
+}
+
+super public class StoreLocalGood
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    // Writing n+1 is allowed; the long at n-1 becomes unusable and the int
+    // stored at n+1 reads back correctly.
+    public static Method overwriteSecondHalf:"(J)I"
+        stack 2 locals 2
+    {
+        lload_0;
+        l2i;
+        istore_1;
+        iload_1;
+        ireturn;
+    }
+    // Writing a two-slot value at 0 and reading it back as a long works.
+    public static Method longRoundTrip:"(J)J"
+        stack 2 locals 2
+    {
+        lload_0;
+        lstore_0;
+        lload_0;
+        lreturn;
+    }
+    // A subtype (String) can be stored into a supertype (Object) local.
+    public static Method storeSubtype:"(Ljava/lang/String;)Ljava/lang/Object;"
+        stack 1 locals 2
+    {
+        aload_0;
+        astore_1;
+        aload_1;
+        areturn;
+    }
+}

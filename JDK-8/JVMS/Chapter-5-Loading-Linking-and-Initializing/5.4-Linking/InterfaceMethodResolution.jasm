@@ -1,0 +1,122 @@
+// JVMS 5.4.3.4 interface method resolution: step 1 C must be an interface;
+// step 2 a method declared by C; step 3 a public non-static Object method;
+// step 6 failure -> NoSuchMethodError; inaccessible private interface method
+// -> IllegalAccessError.
+
+super public class ToStringAcc
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"(LEmptyI;)Ljava/lang/String;"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokeinterface InterfaceMethod EmptyI.toString:"()Ljava/lang/String;", 1;
+        areturn;
+    }
+}
+
+super public class HashAcc
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"(LEmptyI;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokeinterface InterfaceMethod EmptyI.hashCode:"()I", 1;
+        ireturn;
+    }
+}
+
+super public class NonInterfaceAcc
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"(Ljava/lang/Object;)Ljava/lang/String;"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokeinterface InterfaceMethod java/lang/Object.toString:"()Ljava/lang/String;", 1;
+        areturn;
+    }
+}
+
+super public class MissingIfaceMethodAcc
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"(LEmptyI;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokeinterface InterfaceMethod EmptyI.nope:"()I", 1;
+        ireturn;
+    }
+}
+
+public interface PrivIface
+    version 52:0
+{
+    private Method secret:"()I"
+        stack 1 locals 1
+    {
+        iconst_1;
+        ireturn;
+    }
+}
+
+super public class PrivImpl implements PrivIface
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+}
+
+super public class PrivAcc
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method java/lang/Object."<init>":"()V";
+        return;
+    }
+    public static Method call:"(LPrivIface;)I"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokeinterface InterfaceMethod PrivIface.secret:"()I", 1;
+        ireturn;
+    }
+}

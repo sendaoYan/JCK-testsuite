@@ -1,0 +1,168 @@
+// JVMS 5.4.3.5: method handle resolution for all nine reference kinds and the
+// resolution constraints:
+//   Handles        : ldc MethodHandle for kinds 1..6, 8, 9 (kind 7 from an
+//                    unrelated class fails with IllegalAccessError)
+//   Sub            : REF_invokeSpecial to a superclass method (kind 7)
+//   BadGetStatic   : REF_getField naming a static field -> IllegalAccessError
+//   BadInvokeStatic: REF_invokeStatic naming an instance method -> ICCE
+//   BadNewInvokeSpecial : REF_newInvokeSpecial naming a non-<init> method is
+//                    rejected at format checking (JVMS 4.4.8)
+//   BadMethodType  : ldc MethodType naming an unresolvable class
+//   LdcVarargs     : REF_invokeStatic to an ACC_VARARGS method whose last
+//                    parameter is not an array -> ICCE
+//   LdcVarargsEmpty: same with an empty parameter list
+//   LdcVarargsOk   : ACC_VARARGS method with trailing array parameter
+//   pa/A, pb/C     : protected field handle from an unrelated class
+super public class H
+    version 71:0
+{
+    public Field f:"I";
+    public static Field sf:"I";
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public Method v:"()I" stack 1 locals 1
+    { iconst_3; ireturn; }
+    public static Method s:"(I)I" stack 2 locals 1
+    { iload_0; iconst_1; iadd; ireturn; }
+}
+
+super public class Handles
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method getField:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_getField:H.f:"I"; areturn; }
+    public static Method getStatic:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_getStatic:H.sf:"I"; areturn; }
+    public static Method putField:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_putField:H.f:"I"; areturn; }
+    public static Method putStatic:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_putStatic:H.sf:"I"; areturn; }
+    public static Method invokeVirtual:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_invokeVirtual:Methodref H.v:"()I"; areturn; }
+    public static Method invokeStatic:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_invokeStatic:Methodref H.s:"(I)I"; areturn; }
+    public static Method invokeSpecial:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_invokeSpecial:Methodref H.v:"()I"; areturn; }
+    public static Method newInvokeSpecial:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_newInvokeSpecial:Methodref H."<init>":"()V"; areturn; }
+    public static Method invokeInterface:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_invokeInterface:InterfaceMethodref java/lang/Runnable.run:"()V"; areturn; }
+}
+
+super public class Sub extends H
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method H."<init>":"()V"; return; }
+    public static Method special:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_invokeSpecial:Methodref H.v:"()I"; areturn; }
+}
+
+super public class BadGetStatic
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_getField:H.sf:"I"; areturn; }
+}
+
+super public class BadInvokeStatic
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_invokeStatic:Methodref H.v:"()I"; areturn; }
+}
+
+super public class BadNewInvokeSpecial
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_newInvokeSpecial:Methodref H.v:"()I"; areturn; }
+}
+
+super public class BadMethodType
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/invoke/MethodType;" stack 1 locals 0
+    { ldc MethodType "(Lno/such/C;)V"; areturn; }
+}
+
+super public class VarargsBad
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static varargs Method m:"(I)V" stack 0 locals 2
+    { return; }
+}
+
+super public class LdcVarargs
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_invokeStatic:Methodref VarargsBad.m:"(I)V"; areturn; }
+}
+
+super public class VarargsEmpty
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static varargs Method m:"()V" stack 0 locals 0
+    { return; }
+}
+
+super public class LdcVarargsEmpty
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_invokeStatic:Methodref VarargsEmpty.m:"()V"; areturn; }
+}
+
+super public class VarargsOk
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static varargs Method m:"([I)V" stack 0 locals 2
+    { return; }
+}
+
+super public class LdcVarargsOk
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_invokeStatic:Methodref VarargsOk.m:"([I)V"; areturn; }
+}
+
+super public class pa/A
+    version 71:0
+{
+    protected Field pf:"I";
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class pb/C
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public static Method get:"()Ljava/lang/invoke/MethodHandle;" stack 1 locals 0
+    { ldc MethodHandle REF_getField:pa/A.pf:"I"; areturn; }
+}

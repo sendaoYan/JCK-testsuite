@@ -1,0 +1,71 @@
+// JVMS 5.3.5: derivation checks.
+//   BadExtendsIface      : direct superclass is an interface -> ICCE
+//   BadExtendsFinal      : direct superclass is final -> ICCE
+//   BadSuperIfaceClass   : direct superinterface is a class -> ICCE
+//   BadOverride          : instance method overrides a final superclass
+//                          method -> ICCE
+//   YTarget              : positive control / bytes for name-mismatch check
+interface public Iface
+    version 71:0
+{
+}
+
+public final class FinalClass
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class PlainClass
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class BadExtendsIface extends Iface
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class BadExtendsFinal extends FinalClass
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method FinalClass."<init>":"()V"; return; }
+}
+
+super public class BadSuperIfaceClass implements PlainClass
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}
+
+super public class FinalMethodBase
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+    public final Method m:"()I" stack 1 locals 1
+    { iconst_1; ireturn; }
+}
+
+super public class BadOverride extends FinalMethodBase
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method FinalMethodBase."<init>":"()V"; return; }
+    public Method m:"()I" stack 1 locals 1
+    { iconst_2; ireturn; }
+}
+
+super public class YTarget
+    version 71:0
+{
+    public Method "<init>":"()V" stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+}

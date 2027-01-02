@@ -1,0 +1,13 @@
+// JVMS 4.10.1.9: an instance initialization method must never be invoked on
+// an initialized class instance.
+super public class SpecInitOnInitialized
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method java/lang/Object."<init>":"()V"; return; }
+
+    public static Method bad:"(LSpecInitOnInitialized;)V"
+        stack 1 locals 1
+    { aload_0; invokespecial Method SpecInitOnInitialized."<init>":"()V"; return; }
+}
