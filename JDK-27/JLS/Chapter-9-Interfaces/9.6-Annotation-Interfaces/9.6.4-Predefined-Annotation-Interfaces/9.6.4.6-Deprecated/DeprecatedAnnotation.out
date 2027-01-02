@@ -1,0 +1,3 @@
+DeprecatedAnnotation.java:20:31: compiler.warn.has.been.deprecated: OldApi, compiler.misc.unnamed.package
+DeprecatedAnnotation.java:24:22: compiler.warn.has.been.deprecated.for.removal: OldRemovable, compiler.misc.unnamed.package
+2 warnings

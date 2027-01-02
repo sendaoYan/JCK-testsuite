@@ -1,2 +1,2 @@
-AmbiguousMethod.java:14:9: compiler.err.cant.apply.symbols: kindname.method, f, java.lang.String,java.lang.String,{(compiler.misc.inapplicable.method: kindname.method, AmbiguousMethod, f(java.lang.String,int), (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.lang.String, int))),(compiler.misc.inapplicable.method: kindname.method, AmbiguousMethod, f(int,java.lang.String), (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.lang.String, int)))}
+AmbiguousMethod.java:14:9: compiler.err.ref.ambiguous: f, kindname.method, f(int,java.lang.Integer), AmbiguousMethod, kindname.method, f(java.lang.Integer,int), AmbiguousMethod
 1 error

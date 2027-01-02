@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 9.1.1.3 (Java SE 8): a member interface is implicitly static.
+ * @summary JLS 9.1.1 (Java SE 8): a member interface is implicitly static.
  * @run main NestedInterfaceImplicitlyStatic
  */
 

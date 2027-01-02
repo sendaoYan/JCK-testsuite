@@ -10,5 +10,4 @@ package p;
 import static q.Secret.x;
 
 class T {
-    int a = x;   // error: q.Secret is not accessible
 }

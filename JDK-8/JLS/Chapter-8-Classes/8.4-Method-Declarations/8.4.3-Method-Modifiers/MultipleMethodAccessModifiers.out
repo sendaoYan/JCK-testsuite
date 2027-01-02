@@ -1,2 +1,2 @@
-MultipleMethodAccessModifiers.java:8:25: compiler.err.illegal.combination.of.modifiers: public, private
+MultipleMethodAccessModifiers.java:9:25: compiler.err.illegal.combination.of.modifiers: public, private
 1 error

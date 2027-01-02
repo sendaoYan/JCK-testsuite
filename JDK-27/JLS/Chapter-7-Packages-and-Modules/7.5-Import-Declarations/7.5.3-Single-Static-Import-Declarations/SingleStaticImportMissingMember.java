@@ -8,7 +8,4 @@
 import static java.lang.Math.NO_SUCH_MEMBER;
 
 class SingleStaticImportMissingMember {
-    void m() {
-        double d = NO_SUCH_MEMBER;   // error: no such static member
-    }
 }

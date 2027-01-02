@@ -34,6 +34,11 @@ public class UnaryNumericPromotion {
         // Shift: left operand promoted, long distance does not promote left.
         byte shifted = (byte) 0x80;        // -128
         check(shifted << 4L == -2048, "byte << 4L promotes left operand to int only");
+        check((Object) (shifted << 4L) instanceof Integer,
+              "byte << 4L result type is int, not long");
+        int one = 1;
+        check((one << 33L) == 2,
+              "int left operand stays int with long shift distance (1 << 33L == 2, not 1L << 33)");
 
         // Wrapper unary promotion: Integer unboxed to int, then identity.
         Integer boxed = -5;

@@ -1,2 +1,2 @@
-MultipleFieldAccessModifiers.java:8:24: compiler.err.illegal.combination.of.modifiers: public, private
+MultipleFieldAccessModifiers.java:9:24: compiler.err.illegal.combination.of.modifiers: public, private
 1 error

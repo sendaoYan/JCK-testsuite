@@ -1,7 +1,8 @@
 /*
  * @test
- * @summary JLS 8.3.1 (Java SE 8): it is a compile-time error if a field declaration has more
- *          than one of the access modifiers public, protected, and private.
+ * @summary javac behavior (derived from the access-modifier applicability in JLS 8.3.1,
+ *          which does not state the mutual exclusion explicitly): a field declaration
+ *          may not have more than one of the access modifiers public, protected, private.
  * @compile/fail/ref=MultipleFieldAccessModifiers.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US MultipleFieldAccessModifiers.java
  */
 class MultipleFieldAccessModifiers {

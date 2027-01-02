@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 6.4 (Java SE 8): a parameter or local variable may shadow a field
+ * @summary JLS 6.4.1 (Java SE 8): a parameter or local variable may shadow a field
  *          with the same name; the field remains reachable as this.name.
  * @run main ShadowingTest
  */

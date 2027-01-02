@@ -1,0 +1,3 @@
+InterfaceImplicitObjectMethodsNoClone.java:13:10: compiler.err.cant.resolve.location.args: kindname.method, clone, , , (compiler.misc.location.1: kindname.variable, i, I)
+InterfaceImplicitObjectMethodsNoClone.java:14:10: compiler.err.cant.resolve.location.args: kindname.method, finalize, , , (compiler.misc.location.1: kindname.variable, i, I)
+2 errors

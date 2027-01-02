@@ -6,5 +6,5 @@
  */
 
 @interface AnnotationInterfaceCannotBeGeneric<T> {   // error: annotation type cannot be generic
-    T value();
+    int value();
 }

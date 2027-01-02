@@ -1,0 +1,2 @@
+NotEffectivelyFinalInInnerClass.java:14:25: compiler.err.cant.ref.non.effectively.final.var: x, (compiler.misc.inner.cls)
+1 error

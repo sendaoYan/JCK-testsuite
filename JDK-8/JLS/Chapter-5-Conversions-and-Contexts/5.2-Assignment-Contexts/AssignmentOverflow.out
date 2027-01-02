@@ -1,2 +1,6 @@
-AssignmentOverflow.java:9:14: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: int, byte)
-1 error
+AssignmentOverflow.java:11:14: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: int, byte)
+AssignmentOverflow.java:12:17: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: int, byte)
+AssignmentOverflow.java:13:15: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: int, short)
+AssignmentOverflow.java:14:14: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: int, char)
+AssignmentOverflow.java:15:18: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: int, java.lang.Byte)
+5 errors

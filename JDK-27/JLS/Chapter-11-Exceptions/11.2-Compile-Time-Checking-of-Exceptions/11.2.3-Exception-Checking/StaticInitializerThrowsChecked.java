@@ -7,6 +7,6 @@
 
 class StaticInitializerThrowsChecked {
     static {
-        throw new Exception();   // error: checked exception in static initializer
+        if (System.nanoTime() < 0) throw new Exception();   // error: checked exception in static initializer
     }
 }

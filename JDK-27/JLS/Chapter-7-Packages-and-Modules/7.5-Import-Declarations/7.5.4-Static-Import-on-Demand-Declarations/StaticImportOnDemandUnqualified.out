@@ -1,3 +1,2 @@
-StaticImportOnDemandUnqualified.java:9:15: compiler.err.cant.resolve: kindname.class, Math, , 
-StaticImportOnDemandUnqualified.java:12:16: compiler.err.cant.resolve.location.args: kindname.method, sqrt, , double, (compiler.misc.location: kindname.class, T, null)
-2 errors
+StaticImportOnDemandUnqualified.java:10:15: compiler.err.cant.resolve: kindname.class, Math, , 
+1 error

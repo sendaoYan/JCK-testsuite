@@ -2,7 +2,8 @@
  * @test
  * @summary JLS 8.3.1.4 (Java SE 8): a field may be declared volatile; the modifier is
  *          reflected in the field's flags and a volatile field can be declared
- *          without final (final+volatile is a compile-time error elsewhere).
+ *          without final (final+volatile is a compile-time error, covered by
+ *          VolatileFinalConflict.java).
  * @run main VolatileFieldModifier
  */
 import java.lang.reflect.Modifier;

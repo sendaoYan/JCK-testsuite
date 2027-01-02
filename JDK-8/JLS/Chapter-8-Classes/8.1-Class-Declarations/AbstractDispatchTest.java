@@ -1,11 +1,13 @@
 /*
  * @test
- * @summary JLS 8.1.1.1 (Java SE 8): an abstract class cannot be instantiated and
- *          may declare abstract methods implemented by subclasses.
- * @run main AbstractFinalTest
+ * @summary JLS 8.1.1.1 / 8.1.1.2 (Java SE 8): an abstract class may declare abstract
+ *          methods implemented by subclasses, and a final class may be instantiated
+ *          (the abstract+final modifier conflict is covered by
+ *          AbstractFinalModifierConflict.java).
+ * @run main AbstractDispatchTest
  */
 
-public class AbstractFinalTest {
+public class AbstractDispatchTest {
     abstract static class A { abstract int f(); }
     static class B extends A { int f() { return 1; } }
     final static class C { int g() { return 2; } }

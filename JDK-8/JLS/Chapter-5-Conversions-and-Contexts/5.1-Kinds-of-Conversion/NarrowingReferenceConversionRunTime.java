@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 5.1.6/5.1.6.3 (Java SE 8): narrowing reference conversions
+ * @summary JLS 5.1.6/5.5.3 (Java SE 8): narrowing reference conversions
  *          require a run-time test; if the actual value is not a legitimate
  *          value of the target type, ClassCastException is thrown. Examples:
  *          Object -> any type, interface -> non-final class, array covariance.

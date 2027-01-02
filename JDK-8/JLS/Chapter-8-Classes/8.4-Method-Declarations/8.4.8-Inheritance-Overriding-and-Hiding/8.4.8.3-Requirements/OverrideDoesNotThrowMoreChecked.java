@@ -10,9 +10,15 @@ public class OverrideDoesNotThrowMoreChecked extends Base {
     @Override void m() { }
     static int passed;
     static void check(boolean cond, String msg) { if (!cond) throw new AssertionError(msg); passed++; }
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         new OverrideDoesNotThrowMoreChecked().m();
-        check(true, "override may throw fewer checked exceptions");
+        Class<?>[] sub = OverrideDoesNotThrowMoreChecked.class
+                .getDeclaredMethod("m").getExceptionTypes();
+        Class<?>[] base = Base.class.getDeclaredMethod("m").getExceptionTypes();
+        check(base.length == 1 && base[0] == IOException.class,
+              "overridden method declares IOException");
+        check(sub.length == 0,
+              "override may throw fewer checked exceptions");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

@@ -1,0 +1,2 @@
+SafeVarargsMethod.java:21:36: compiler.warn.unchecked.varargs.non.reifiable.type: T
+1 warning

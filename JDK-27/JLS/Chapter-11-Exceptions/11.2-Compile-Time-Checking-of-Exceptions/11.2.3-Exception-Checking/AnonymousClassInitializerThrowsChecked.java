@@ -7,6 +7,7 @@
  */
 
 import java.io.IOException;
+import java.lang.reflect.Constructor;
 
 public class AnonymousClassInitializerThrowsChecked {
     static int passed;
@@ -30,7 +31,13 @@ public class AnonymousClassInitializerThrowsChecked {
         Runnable r = make();
         check(r != null, "anonymous class with throwing initializer compiles and runs");
         r.run();
-        check(true, "run() invoked without error");
+        boolean declaresIOException = false;
+        for (Constructor<?> c : r.getClass().getDeclaredConstructors()) {
+            for (Class<?> t : c.getExceptionTypes()) {
+                if (t == IOException.class) declaresIOException = true;
+            }
+        }
+        check(declaresIOException, "generated constructor declares IOException");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

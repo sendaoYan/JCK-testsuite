@@ -1,4 +1,3 @@
-SingleStaticImportUnqualified.java:9:15: compiler.err.cant.resolve: kindname.class, Math, , 
-SingleStaticImportUnqualified.java:9:1: compiler.err.static.imp.only.classes.and.interfaces
-SingleStaticImportUnqualified.java:12:13: compiler.err.cant.resolve.location.args: kindname.method, max, , int,int, (compiler.misc.location: kindname.class, T, null)
-3 errors
+SingleStaticImportUnqualified.java:10:15: compiler.err.cant.resolve: kindname.class, Math, , 
+SingleStaticImportUnqualified.java:10:1: compiler.err.static.imp.only.classes.and.interfaces
+2 errors

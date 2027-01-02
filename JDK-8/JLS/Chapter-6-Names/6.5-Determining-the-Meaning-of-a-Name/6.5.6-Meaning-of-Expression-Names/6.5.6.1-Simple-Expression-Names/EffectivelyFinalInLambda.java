@@ -1,10 +1,11 @@
 /*
  * @test
- * @summary JLS 6.5.6.1 / 15.27.2 (Java SE 8): a local variable used in a lambda
- *          body must be effectively final, so an effectively-final local may be
- *          captured by a simple expression name.
+ * @summary JLS 6.5.6.1 / 15.27.2 (Java SE 8): an effectively-final local variable
+ *          may be captured by a simple expression name inside a lambda body.
  * @run main EffectivelyFinalInLambda
  */
+
+import java.util.function.IntSupplier;
 
 public class EffectivelyFinalInLambda {
     static int passed = 0;
@@ -12,13 +13,8 @@ public class EffectivelyFinalInLambda {
 
     public static void main(String[] args) {
         int x = 10;             // effectively final (never reassigned)
-        Runnable r = new Runnable() {
-            public void run() {
-                // x captured by a simple expression name inside the lambda body
-            }
-        };
-        r.run();
-        check(x == 10, "effectively final local captured by simple name");
+        IntSupplier s = () -> x;   // x captured by a simple expression name inside the lambda body
+        check(s.getAsInt() == 10, "effectively final local captured by simple name in lambda");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

@@ -10,4 +10,4 @@ import java.lang.annotation.Repeatable;
 @Repeatable(FooContainer.class)
 @interface Foo {}
 
-@interface FooContainer { Object[] value(); }   // error: not a valid container for Foo
+@interface FooContainer { String[] value(); }   // error: String[] is not Foo[]

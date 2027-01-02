@@ -1,7 +1,8 @@
 /*
  * @test
- * @summary JLS 8.1.1 (Java SE 8): it is a compile-time error if a class declaration has
- *          more than one of the access modifiers public, protected, and private.
+ * @summary javac behavior (derived from the access-modifier applicability in JLS 8.1.1,
+ *          which does not state the mutual exclusion explicitly): a class declaration
+ *          may not have more than one of the access modifiers public, protected, private.
  * @compile/fail/ref=MultipleAccessModifiers.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US MultipleAccessModifiers.java
  */
 class MultipleAccessModifiers {

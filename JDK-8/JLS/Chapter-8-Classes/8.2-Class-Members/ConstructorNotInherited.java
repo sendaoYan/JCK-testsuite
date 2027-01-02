@@ -5,6 +5,7 @@
  */
 
 class Point {
+    Point() {}
     Point(int x, int y) {}
 }
 

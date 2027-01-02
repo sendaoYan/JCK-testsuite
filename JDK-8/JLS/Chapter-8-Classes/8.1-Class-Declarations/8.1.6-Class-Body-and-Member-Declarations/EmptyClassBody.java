@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 8.1.7 (Java SE 8): a class body may be empty; an empty class still gets an
+ * @summary JLS 8.1.6 (Java SE 8): a class body may be empty; an empty class still gets an
  *          implicitly declared default constructor.
  * @run main EmptyClassBody
  */

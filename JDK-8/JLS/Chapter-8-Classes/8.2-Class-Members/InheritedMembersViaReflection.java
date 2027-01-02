@@ -1,8 +1,9 @@
 /*
  * @test
  * @summary JLS 8.2 (Java SE 8): the members of a class include members inherited from its
- *          direct superclass type; public and protected members are inherited
- *          by subclasses in other packages.
+ *          direct superclass type; inherited public members are accessible via
+ *          reflection (cross-package inheritance is covered by
+ *          ProtectedPublicInheritedAcrossPackage/Use.java).
  * @run main InheritedMembersViaReflection
  */
 

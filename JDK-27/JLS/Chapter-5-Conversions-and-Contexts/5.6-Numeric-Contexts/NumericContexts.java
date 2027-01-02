@@ -14,10 +14,15 @@ public class NumericContexts {
         int complement = ~b;             // promotes byte to int
         if (complement != 0) throw new AssertionError("~byte == 0");
 
-        // Shift promotion: left operand promoted, shift distance not.
+        // Shift promotion: left operand promoted, shift distance not. A long
+        // shift distance does not promote the value being shifted to long.
         byte shift = (byte) 0x80;       // -128
-        int shifted = shift << 4;        // promotes to int; -128 << 4 == -2048
-        if (shifted != -2048) throw new AssertionError("byte << 4 promoted to int");
+        int shifted = shift << 4L;       // promotes to int; -128 << 4 == -2048
+        if (shifted != -2048) throw new AssertionError("byte << 4L promoted to int");
+        // Example 5.6-1: -1 << 4L == 0xfffffff0 (result type is int, not long).
+        int hex = b << 4L;
+        if (!Integer.toHexString(hex).equals("fffffff0"))
+            throw new AssertionError("b << 4L: 0x" + Integer.toHexString(hex));
 
         // Array dimension/index expression promotion.
         byte dim = 2;

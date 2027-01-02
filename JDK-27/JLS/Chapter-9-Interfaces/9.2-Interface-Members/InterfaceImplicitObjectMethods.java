@@ -2,19 +2,27 @@
  * @test
  * @summary JLS 9.2: an interface with no direct superinterfaces implicitly
  *          declares public abstract member methods corresponding to the public
- *          instance methods of Object.
- * @run main InterfaceImplicitObjectMethods
+ *          instance methods of Object; those methods are usable on an interface
+ *          type, and a redeclaration with the Override annotation is legal.
+ * @compile InterfaceImplicitObjectMethods.java
  */
 
 public class InterfaceImplicitObjectMethods {
-    interface I {}   // implicitly declares equals, hashCode, toString
+    interface I {}   // implicitly declares equals, hashCode, toString, getClass, notify, ...
 
-    public static void main(String[] args) {
-        I i = new I() {};
-        // The implicit members corresponding to Object methods are available.
-        if (!i.equals(i)) throw new AssertionError("equals");
-        if (i.hashCode() != i.hashCode()) throw new AssertionError("hashCode");
-        if (i.toString() == null) throw new AssertionError("toString");
-        System.out.println("PASS");
+    // Legal: Object's public instance method hashCode() is implicitly declared
+    // in interface J, so @Override is applicable.
+    interface J {
+        @Override
+        int hashCode();
+    }
+
+    // Compile-time check: public instance methods of Object are members of I.
+    void useImplicitObjectMethods(I i) {
+        i.equals(i);
+        i.hashCode();
+        i.toString();
+        i.getClass();
+        i.notify();
     }
 }

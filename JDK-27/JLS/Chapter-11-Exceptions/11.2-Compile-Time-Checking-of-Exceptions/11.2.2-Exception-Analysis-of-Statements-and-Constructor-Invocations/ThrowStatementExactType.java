@@ -1,37 +1,26 @@
 /*
  * @test
- * @summary JLS 11.2.2: a throw statement whose thrown expression has static type E
- *          can throw E (and only E, not a supertype), so a catch of a supertype
- *          after a catch of E is not "unreachable" but a catch of an unrelated
- *          checked type is.
- * @run main ThrowStatementExactType
+ * @summary JLS 11.2.2: precise rethrow - a final or effectively final catch
+ *          parameter can throw only exception classes that the try block can
+ *          throw, are assignment compatible with the catch parameter's type, and
+ *          are not assignment compatible with any catchable type of a catch
+ *          clause to the left. Here the left catch (IOException) excludes
+ *          FileNotFoundException, leaving only CloneNotSupportedException.
+ * @compile ThrowStatementExactType.java
  */
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
 public class ThrowStatementExactType {
-    static int passed;
-    static void check(boolean cond, String msg) {
-        if (!cond) throw new AssertionError(msg);
-        passed++;
-    }
-
-    public static void main(String[] args) {
-        // Legal: throw new FileNotFoundException() "can throw" only
-        // FileNotFoundException, not IOException, so catch IOException after it
-        // is not statically unreachable (a subtype could only be FileNotFoundException,
-        // but the compiler does not mark the supertype catch unreachable).
-        String r = null;
+    void m() throws CloneNotSupportedException {
         try {
-            throw new FileNotFoundException();
-        } catch (FileNotFoundException e) {
-            r = "fnf";
+            if (System.nanoTime() < 0) throw new FileNotFoundException();
+            if (System.nanoTime() > 0) throw new CloneNotSupportedException();
         } catch (IOException e) {
-            r = "ioe";
+            // catches FileNotFoundException (excluded from the precise rethrow)
+        } catch (Exception e) {
+            throw e;   // can throw only CloneNotSupportedException
         }
-        check("fnf".equals(r), "most specific catch handles FileNotFoundException");
-
-        System.out.println("PASS (" + passed + " assertions)");
     }
 }

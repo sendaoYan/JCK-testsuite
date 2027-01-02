@@ -4,6 +4,8 @@
  *          that implements the interface; it is invoked only through the interface.
  * @run main StaticInterfaceMethodNotInherited
  */
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 
 public class StaticInterfaceMethodNotInherited {
     static int passed;
@@ -17,17 +19,16 @@ public class StaticInterfaceMethodNotInherited {
     }
     static class Impl implements I {}
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
         check(I.m() == 42, "static method called through the interface");
-        check(!(Impl.class.getDeclaredMethods().length > 0 && hasM(Impl.class)),
-              "static interface method not inherited into class");
-        System.out.println("PASS (" + passed + " assertions)");
-    }
-
-    static boolean hasM(Class<?> c) {
-        for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
-            if (m.getName().equals("m")) return true;
+        Method im = I.class.getDeclaredMethod("m");
+        check(Modifier.isStatic(im.getModifiers()), "interface method is static");
+        try {
+            Impl.class.getMethod("m");
+            throw new AssertionError("static interface method must not be inherited by implementing class");
+        } catch (NoSuchMethodException expected) {
+            // expected: Impl does not inherit I.m()
         }
-        return false;
+        System.out.println("PASS (" + passed + " assertions)");
     }
 }

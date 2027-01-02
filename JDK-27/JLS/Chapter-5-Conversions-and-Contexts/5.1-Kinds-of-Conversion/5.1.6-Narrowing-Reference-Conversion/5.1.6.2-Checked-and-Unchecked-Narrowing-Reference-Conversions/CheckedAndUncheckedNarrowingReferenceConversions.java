@@ -39,6 +39,16 @@ public class CheckedAndUncheckedNarrowingReferenceConversions {
         ok.add("y");
         if (!ok.get(0).equals("y")) throw new AssertionError("partially unchecked downcast");
 
+        // A partially unchecked conversion still performs a run-time check on
+        // the raw (erased) types: HashSet is not an ArrayList, so the cast must
+        // throw ClassCastException.
+        try {
+            downcast(new java.util.HashSet<String>());
+            throw new AssertionError("downcast of HashSet should throw ClassCastException");
+        } catch (ClassCastException expected) {
+            // expected
+        }
+
         // A checked narrowing conversion (non-parameterized types) is fully
         // validated at run time (see 5.1.6.3).
         Object o = "str";

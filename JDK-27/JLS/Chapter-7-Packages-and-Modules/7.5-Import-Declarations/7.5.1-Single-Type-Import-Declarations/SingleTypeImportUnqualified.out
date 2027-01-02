@@ -1,2 +1,2 @@
-SingleTypeImportUnqualified.java:9:11: compiler.err.expected: '.'
+SingleTypeImportUnqualified.java:10:11: compiler.err.expected: '.'
 1 error

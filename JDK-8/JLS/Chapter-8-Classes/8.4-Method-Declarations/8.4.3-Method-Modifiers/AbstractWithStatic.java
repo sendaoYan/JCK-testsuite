@@ -6,6 +6,6 @@
  * @compile/fail/ref=AbstractWithStatic.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US AbstractWithStatic.java
  */
 
-class AbstractWithStatic {
+abstract class AbstractWithStatic {
     abstract static void m();   // error: illegal combination of modifiers
 }

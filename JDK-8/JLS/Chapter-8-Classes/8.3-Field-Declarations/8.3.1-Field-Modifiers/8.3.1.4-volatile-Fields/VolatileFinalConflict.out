@@ -1,0 +1,2 @@
+VolatileFinalConflict.java:8:24: compiler.err.illegal.combination.of.modifiers: final, volatile
+1 error

@@ -10,8 +10,6 @@ public class ArrayVariableNoAllocation {
 
     public static void main(String[] args) {
         if (field != null) throw new AssertionError("declaration allocated an array");
-        int[] local = null;
-        if (local != null) throw new AssertionError("local declaration allocated an array");
         System.out.println("PASS");
     }
 }

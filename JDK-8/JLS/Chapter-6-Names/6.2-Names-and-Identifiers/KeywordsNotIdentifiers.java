@@ -1,12 +1,10 @@
 /*
  * @test
- * @summary JLS 6.2 (Java SE 8): keywords are not identifiers, so they cannot be
- *          used as the name of a variable, field, method, class, or label.
+ * @summary JLS 6.2 (Java SE 8): keywords are not identifiers, so a keyword such
+ *          as class cannot be used as the name of a variable (here a field).
  * @compile/fail/ref=KeywordsNotIdentifiers.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US KeywordsNotIdentifiers.java
  */
 
 class KeywordsNotIdentifiers {
-    void m() {
-        int class = 1;   // error: <identifier> expected (class is a keyword)
-    }
+    int class;   // error: <identifier> expected (class is a keyword)
 }

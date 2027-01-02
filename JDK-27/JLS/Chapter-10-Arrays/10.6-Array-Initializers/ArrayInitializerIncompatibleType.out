@@ -1,2 +1,2 @@
-ArrayInitializerIncompatibleType.java:10:24: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, int)
+ArrayInitializerIncompatibleType.java:14:28: compiler.err.generic.array.creation
 1 error

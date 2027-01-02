@@ -23,14 +23,17 @@ public class ArraySupertypeVsSuperclass {
               "String[][] direct superclass is Object");
 
         // Supertype relation: Integer[] is a subtype of Number[] and Object[].
-        Number[] na = new Integer[3];
-        check(na instanceof Integer[], "Integer[] is instanceof Integer[]");
-        Object[] oa = new Integer[2];
-        check(oa instanceof Object[], "Integer[] is instanceof Object[]");
+        check(Number[].class.isAssignableFrom(Integer[].class),
+              "Integer[] is a subtype of Number[]");
+        check(Object[].class.isAssignableFrom(Integer[].class),
+              "Integer[] is a subtype of Object[]");
+        check(!Integer[].class.equals(Object[].class),
+              "Integer[] is not Object[]");
 
         // Object is a supertype of all array types, including primitive arrays.
         Object o = new int[1];
-        check(o != null, "int[] is an Object");
+        check(o.getClass().isArray() && o.getClass().getComponentType() == int.class,
+              "int[] is an Object whose runtime class is an array of int");
 
         // int[] is NOT a subtype of Object[] (primitive component types differ).
         check(!(Object[].class.isAssignableFrom(int[].class)),

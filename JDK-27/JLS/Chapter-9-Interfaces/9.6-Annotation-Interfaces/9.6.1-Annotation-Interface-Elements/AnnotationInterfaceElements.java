@@ -23,9 +23,24 @@ public class AnnotationInterfaceElements {
         String[] tags();    // array type
     }
 
-    public static void main(String[] args) {
+    static void checkReturnType(Class<?> iface, String name, Class<?> expected)
+            throws Exception {
+        Class<?> actual = iface.getDeclaredMethod(name).getReturnType();
+        if (actual != expected)
+            throw new AssertionError(name + " return type: " + actual + " != " + expected);
+    }
+
+    public static void main(String[] args) throws Exception {
         if (Meta.class.getDeclaredMethods().length != 6)
             throw new AssertionError("element count: " + Meta.class.getDeclaredMethods().length);
+        checkReturnType(Meta.class, "count", int.class);
+        checkReturnType(Meta.class, "label", String.class);
+        checkReturnType(Meta.class, "type", Class.class);
+        checkReturnType(Meta.class, "level", Level.class);
+        checkReturnType(Meta.class, "name", Name.class);
+        checkReturnType(Meta.class, "tags", String[].class);
+        checkReturnType(Name.class, "first", String.class);
+        checkReturnType(Name.class, "last", String.class);
         System.out.println("PASS");
     }
 }

@@ -1,0 +1,5 @@
+UncheckedConversionWarning.java:13:27: compiler.warn.prob.found.req: (compiler.misc.unchecked.assign), java.util.List, java.util.List<java.lang.String>
+UncheckedConversionWarning.java:14:32: compiler.warn.prob.found.req: (compiler.misc.unchecked.assign), java.util.List[], java.util.List<java.lang.String>[]
+- compiler.err.warnings.and.werror
+1 error
+2 warnings
