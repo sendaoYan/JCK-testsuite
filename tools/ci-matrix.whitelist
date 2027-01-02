@@ -1,0 +1,16 @@
+# tools/ci-matrix.sh 多维门禁白名单：已知接受（环境/平台性/非测试缺陷）的失败项。
+#
+# 语法（每行一条）：
+#   [scope]  substring
+# scope 形如 jdk=8|27|*,tree=API|JLS|JVMS|*,platform=linux-x64|linux-aarch64|windows|*
+#   （逗号分隔，可省略任一维度，缺省视为 *）
+# 裸 substring 行 = 全维度命中（scope=*）。
+# 匹配规则：substring 出现在 failed.txt 某行内即视为「已接受」，从门禁的 new（新增回归）中剔除。
+#
+# 增删白名单必须：人工逐条核验 + 注明理由。
+
+# Windows jdk8 全量：LinuxAttachProvider / LinuxVirtualMachine 在 @requires os.family=="linux"
+# 下被正确跳过，但 Windows 侧 summary 解析正则误收进 failed.txt（非真实回归）。
+# 参考 work/watchdog-state.md「已接受清单」。
+[jdk=8,platform=windows] LinuxAttachProvider
+[jdk=8,platform=windows] LinuxVirtualMachine
