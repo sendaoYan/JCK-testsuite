@@ -45,7 +45,6 @@ public class MessageInfoTest {
         // both static factories exist
         c.getDeclaredMethod("createOutgoing", SocketAddress.class, int.class);
         c.getDeclaredMethod("createOutgoing", com.sun.nio.sctp.Association.class, SocketAddress.class, int.class);
-        check(true, "both createOutgoing overloads present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

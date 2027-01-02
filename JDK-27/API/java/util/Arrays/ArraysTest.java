@@ -63,7 +63,6 @@ public class ArraysTest {
         c.getMethod("binarySearch", int[].class, int.class);
         c.getMethod("copyOf", int[].class, int.class);
         c.getMethod("equals", int[].class, int[].class);
-        check(true, "key public static methods present");
     }
 
     static void testSort() {

@@ -30,7 +30,6 @@ public class InvalidPreferencesFormatExceptionTest {
         c.getConstructor(Throwable.class);
         c.getConstructor(String.class);
         c.getConstructor(String.class, Throwable.class);
-        check(true, "(Throwable), (String), (String, Throwable) ctors present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

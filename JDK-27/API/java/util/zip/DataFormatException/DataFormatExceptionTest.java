@@ -28,7 +28,6 @@ public class DataFormatExceptionTest {
         check(c.getSuperclass() == Exception.class, "extends Exception");
         c.getConstructor();
         c.getConstructor(String.class);
-        check(true, "no-arg and String constructors present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

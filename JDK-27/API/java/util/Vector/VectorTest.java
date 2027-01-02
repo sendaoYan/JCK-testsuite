@@ -72,7 +72,6 @@ public class VectorTest {
         c.getMethod("addElement", Object.class);
         c.getMethod("capacity");
         c.getMethod("elements");
-        check(true, "key public methods present");
     }
 
     static void testCapacity() {

@@ -65,7 +65,6 @@ public class PreferencesTest {
         c.getMethod("addNodeChangeListener", java.util.prefs.NodeChangeListener.class);
         c.getMethod("exportNode", java.io.OutputStream.class);
         c.getMethod("exportSubtree", java.io.OutputStream.class);
-        check(true, "abstract API methods present");
     }
 
     // ---- in-memory backing store ----

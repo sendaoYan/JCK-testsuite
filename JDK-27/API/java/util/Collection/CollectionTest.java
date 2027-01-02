@@ -60,7 +60,6 @@ public class CollectionTest {
         c.getDeclaredMethod("clear");
         c.getDeclaredMethod("equals", Object.class);
         c.getDeclaredMethod("hashCode");
-        check(true, "declares core members");
         check(Modifier.isAbstract(c.getDeclaredMethod("size").getModifiers()), "size abstract");
         check(Modifier.isAbstract(c.getDeclaredMethod("iterator").getModifiers()), "iterator abstract");
         check(Modifier.isAbstract(c.getDeclaredMethod("add", Object.class).getModifiers()), "add abstract");

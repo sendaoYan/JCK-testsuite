@@ -35,7 +35,6 @@ public class CRC32CTest {
         c.getMethod("update", ByteBuffer.class);
         c.getMethod("reset");
         c.getMethod("getValue");
-        check(true, "update/reset/getValue methods present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

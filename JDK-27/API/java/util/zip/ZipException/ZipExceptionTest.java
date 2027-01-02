@@ -60,7 +60,6 @@ public class ZipExceptionTest {
         check(c.getSuperclass() == IOException.class, "extends IOException");
         c.getConstructor();
         c.getConstructor(String.class);
-        check(true, "no-arg and String constructors present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

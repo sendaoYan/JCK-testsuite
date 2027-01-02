@@ -54,7 +54,6 @@ public class InflaterInputStreamTest {
         c.getMethod("markSupported");
         c.getMethod("mark", int.class);
         c.getMethod("reset");
-        check(true, "constructors and stream methods present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

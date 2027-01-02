@@ -39,7 +39,6 @@ public class InflaterOutputStreamTest {
         c.getMethod("finish");
         c.getMethod("write", int.class);
         c.getMethod("write", byte[].class, int.class, int.class);
-        check(true, "constructors and stream methods present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

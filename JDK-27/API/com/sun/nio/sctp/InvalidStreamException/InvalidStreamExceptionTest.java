@@ -34,7 +34,6 @@ public class InvalidStreamExceptionTest {
         check(c.getSuperclass().getName().equals("java.lang.IllegalArgumentException"), "extends IllegalArgumentException");
         c.getDeclaredConstructor();
         c.getDeclaredConstructor(String.class);
-        check(true, "no-arg and String constructors present");
         // JDK-27 InvalidStreamException declares no streamNumber/association getters;
         // it is a pure unchecked marker exception (verified via javap + source).
         Set<String> m = methodNames(c);

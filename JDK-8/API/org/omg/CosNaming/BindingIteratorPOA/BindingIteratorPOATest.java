@@ -31,7 +31,6 @@ public class BindingIteratorPOATest {
         check(hasInvoke, "implements org.omg.CORBA.portable.InvokeHandler");
         try {
             org.omg.CosNaming.BindingIteratorPOA.class.getConstructor();
-            check(true, "public no-arg ctor declared");
         } catch (NoSuchMethodException impossible) {
             throw new AssertionError("POA base must declare public ctor");
         }

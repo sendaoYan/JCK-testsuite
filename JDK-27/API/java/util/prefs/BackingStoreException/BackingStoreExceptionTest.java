@@ -28,7 +28,6 @@ public class BackingStoreExceptionTest {
         check(ctors.length >= 2, "at least two public constructors");
         c.getConstructor(String.class);
         c.getConstructor(Throwable.class);
-        check(true, "(String) and (Throwable) ctors present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

@@ -30,7 +30,6 @@ public class BindingIteratorTest {
             java.lang.reflect.Method m2 = org.omg.CosNaming.BindingIterator.class.getMethod("next_n", int.class, org.omg.CosNaming.BindingListHolder.class);
             check(m2.getReturnType() == boolean.class, "next_n returns boolean");
             org.omg.CosNaming.BindingIterator.class.getMethod("destroy");
-            check(true, "destroy() present");
         } catch (NoSuchMethodException impossible) {
             throw new AssertionError("BindingIterator surface incomplete");
         }

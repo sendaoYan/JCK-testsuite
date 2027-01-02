@@ -71,7 +71,6 @@ public class ArrayListTest {
         c.getMethod("remove", int.class);
         c.getMethod("sort", java.util.Comparator.class);
         c.getMethod("spliterator");
-        check(true, "key public methods present");
     }
 
     static void testConstruction() {

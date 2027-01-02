@@ -38,7 +38,6 @@ public class ConcurrentModificationExceptionTest {
         c.getDeclaredConstructor(String.class);
         c.getDeclaredConstructor(Throwable.class);
         c.getDeclaredConstructor(String.class, Throwable.class);
-        check(true, "four constructors present");
     }
 
     static void testBlackBox() {

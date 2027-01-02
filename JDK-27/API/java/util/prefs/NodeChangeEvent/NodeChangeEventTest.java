@@ -32,7 +32,6 @@ public class NodeChangeEventTest {
         check(Modifier.isPublic(ctor.getModifiers()), "public (Preferences, Preferences) ctor");
         c.getMethod("getParent");
         c.getMethod("getChild");
-        check(true, "getParent/getChild present");
     }
 
     // in-memory node for constructing the event without touching real prefs

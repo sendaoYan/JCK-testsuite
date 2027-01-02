@@ -42,7 +42,6 @@ public class DeflaterOutputStreamTest {
         c.getMethod("finish");
         c.getMethod("close");
         c.getMethod("flush");
-        check(true, "constructors and stream methods present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

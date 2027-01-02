@@ -118,7 +118,6 @@ public class XMLDSigRITest {
         check(resolved == 47, "all 47 internal org.jcp classes resolve");
         try {
             Class.forName("org.jcp.xml.dsig.internal.dom.DOMRSAPSSSignatureMethod");
-            check(true, "RSASSA-PSS internal method present on this release (version difference vs JDK 8)");
         } catch (ClassNotFoundException unexpected) {
             check(false, "DOMRSAPSSSignatureMethod must resolve");
         }

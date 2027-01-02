@@ -104,7 +104,6 @@ public class AbstractPreferencesTest {
         c.getMethod("sync");
         c.getMethod("addPreferenceChangeListener", PreferenceChangeListener.class);
         c.getMethod("addNodeChangeListener", NodeChangeListener.class);
-        check(true, "public API methods present");
     }
 
     // In-memory AbstractPreferences backed by TreeMaps; no real prefs touched.

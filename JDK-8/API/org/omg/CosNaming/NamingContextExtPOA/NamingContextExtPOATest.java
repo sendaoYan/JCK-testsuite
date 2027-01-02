@@ -31,7 +31,6 @@ public class NamingContextExtPOATest {
         check(hasInvoke, "implements org.omg.CORBA.portable.InvokeHandler");
         try {
             org.omg.CosNaming.NamingContextExtPOA.class.getConstructor();
-            check(true, "public no-arg ctor declared");
         } catch (NoSuchMethodException impossible) {
             throw new AssertionError("POA base must declare public ctor");
         }

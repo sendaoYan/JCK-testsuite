@@ -71,7 +71,6 @@ public class PriorityQueueTest {
         c.getMethod("peek");
         c.getMethod("poll");
         c.getMethod("comparator");
-        check(true, "key public methods present");
     }
 
     static void testNaturalOrder() {

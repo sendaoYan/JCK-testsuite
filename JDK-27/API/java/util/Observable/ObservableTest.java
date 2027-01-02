@@ -33,7 +33,6 @@ public class ObservableTest {
         c.getDeclaredMethod("hasChanged");
         c.getDeclaredMethod("setChanged");
         c.getDeclaredMethod("clearChanged");
-        check(true, "all Observable methods present");
     }
 
     static void testBlackBox() {

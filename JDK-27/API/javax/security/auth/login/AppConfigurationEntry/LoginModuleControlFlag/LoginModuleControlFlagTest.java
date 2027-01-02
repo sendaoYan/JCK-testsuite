@@ -21,7 +21,6 @@ public class LoginModuleControlFlagTest {
         check(!c.isEnum(), "not an enum (four static final instances, no values/valueOf)");
         check(c.getSuperclass().getName().equals("java.lang.Object"), "extends Object");
         c.getMethod("toString");
-        check(true, "toString method present");
         check(c.getDeclaredConstructors().length > 0, "private constructor present");
         for (java.lang.reflect.Constructor<?> k : c.getDeclaredConstructors())
             check(java.lang.reflect.Modifier.isPrivate(k.getModifiers()), "constructor is private");

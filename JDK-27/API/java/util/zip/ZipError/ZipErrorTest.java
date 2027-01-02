@@ -25,7 +25,6 @@ public class ZipErrorTest {
         check(Modifier.isPublic(c.getModifiers()), "public class");
         check(c.getSuperclass() == InternalError.class, "extends InternalError");
         c.getConstructor(String.class);
-        check(true, "String constructor present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

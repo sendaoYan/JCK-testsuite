@@ -73,7 +73,6 @@ public class ArrayDequeTest {
         c.getMethod("removeFirst");
         c.getMethod("offerLast", Object.class);
         c.getMethod("descendingIterator");
-        check(true, "key public methods present");
     }
 
     static void testQueue() {

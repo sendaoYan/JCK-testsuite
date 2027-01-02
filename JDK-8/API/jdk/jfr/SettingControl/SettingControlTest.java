@@ -50,7 +50,7 @@ public class SettingControlTest {
         int abstractCount = 0;
         for (Method m : c.getDeclaredMethods()) if (Modifier.isAbstract(m.getModifiers())) abstractCount++;
         check(abstractCount == 3, "sc exactly 3 abstract methods (combine/setValue/getValue), got " + abstractCount);
-        try { SettingControl.class.getDeclaredConstructor(); check(true, "sc default ctor declared (protected)"); }
+        try { SettingControl.class.getDeclaredConstructor(); }
         catch (Throwable t) { check(false, "sc default ctor: " + t); }
         // SettingControl cannot be instantiated directly (abstract + protected ctor)
         try { Class.forName("jdk.jfr.SettingControl").newInstance(); check(false, "sc direct instantiation should fail"); }

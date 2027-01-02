@@ -74,7 +74,6 @@ public class LinkedListTest {
         c.getMethod("removeFirst");
         c.getMethod("descendingIterator");
         c.getMethod("offer", Object.class);
-        check(true, "key public methods present");
     }
 
     static void testContractChain() {

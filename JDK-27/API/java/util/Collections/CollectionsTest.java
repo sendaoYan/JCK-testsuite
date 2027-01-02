@@ -96,7 +96,6 @@ public class CollectionsTest {
         c.getMethod("sort", java.util.List.class);
         c.getMethod("binarySearch", java.util.List.class, Object.class);
         c.getMethod("reverse", java.util.List.class);
-        check(true, "key public static members present");
     }
 
     static void testSortBinarySearch() {

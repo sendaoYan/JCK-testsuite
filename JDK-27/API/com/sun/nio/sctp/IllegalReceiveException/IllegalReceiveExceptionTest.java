@@ -34,7 +34,6 @@ public class IllegalReceiveExceptionTest {
         check(c.getSuperclass().getName().equals("java.lang.IllegalStateException"), "extends IllegalStateException");
         c.getDeclaredConstructor();
         c.getDeclaredConstructor(String.class);
-        check(true, "no-arg and String constructors present");
         Set<String> f = fieldNames(c);
         check(f.contains("serialVersionUID"), "serialVersionUID field");
     }

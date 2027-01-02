@@ -33,7 +33,6 @@ public class PreferenceChangeEventTest {
         c.getMethod("getNode");
         c.getMethod("getKey");
         c.getMethod("getNewValue");
-        check(true, "getNode/getKey/getNewValue present");
     }
 
     // in-memory node for constructing the event without touching real prefs

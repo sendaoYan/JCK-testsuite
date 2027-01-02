@@ -52,7 +52,6 @@ public class LoginContextTest {
         c.getConstructor(String.class, CallbackHandler.class);
         c.getConstructor(String.class, Subject.class, CallbackHandler.class);
         c.getConstructor(String.class, Subject.class, CallbackHandler.class, Configuration.class);
-        check(true, "all 5 constructors present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

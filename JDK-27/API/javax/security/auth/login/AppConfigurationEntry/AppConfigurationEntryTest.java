@@ -36,7 +36,6 @@ public class AppConfigurationEntryTest {
         c.getMethod("getLoginModuleName");
         c.getMethod("getControlFlag");
         c.getMethod("getOptions");
-        check(true, "ctor + 3 accessor methods present");
     }
 
     // ---- Part 2: black-box (behavioral) ----

@@ -155,7 +155,6 @@ public class SemaphoreTest {
         hasMethod(c, "tryAcquire", int.class, long.class, TimeUnit.class);
         try {
             c.getDeclaredMethod("reducePermits", int.class); // protected member
-            check(true, "protected reducePermits(int) is declared");
         } catch (NoSuchMethodException e) {
             check(false, "reducePermits(int) missing");
         }

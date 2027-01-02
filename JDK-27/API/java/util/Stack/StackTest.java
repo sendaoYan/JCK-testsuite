@@ -68,7 +68,6 @@ public class StackTest {
         c.getMethod("peek");
         c.getMethod("empty");
         c.getMethod("search", Object.class);
-        check(true, "key public methods present");
     }
 
     static void testPushPop() {
