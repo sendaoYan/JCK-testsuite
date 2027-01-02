@@ -1,0 +1,2 @@
+TryWithResourcesVariableOutOfScopeNegative.java:16:20: compiler.err.cant.resolve.location: kindname.variable, in, , , (compiler.misc.location: kindname.class, TryWithResourcesVariableOutOfScopeNegative, null)
+1 error

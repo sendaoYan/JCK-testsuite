@@ -1,0 +1,2 @@
+ConstructorCannotUseInstanceFieldInInvocation.java:17:20: compiler.err.cant.ref.before.ctor.called: color
+1 error

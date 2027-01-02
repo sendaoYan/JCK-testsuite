@@ -1,0 +1,2 @@
+RedeclareLocalClassNegative.java:13:9: compiler.err.already.defined: kindname.class, L, kindname.method, m()
+1 error

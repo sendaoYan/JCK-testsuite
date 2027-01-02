@@ -1,0 +1,2 @@
+EnumMethodOverridesFinalName.java:10:19: compiler.err.override.meth: (compiler.misc.cant.override: name(), EnumMethodOverridesFinalName, name(), java.lang.Enum), final
+1 error

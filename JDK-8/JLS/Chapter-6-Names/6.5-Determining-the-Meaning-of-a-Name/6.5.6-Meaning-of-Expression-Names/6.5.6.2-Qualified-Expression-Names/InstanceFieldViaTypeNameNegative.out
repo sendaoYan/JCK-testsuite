@@ -1,0 +1,2 @@
+InstanceFieldViaTypeNameNegative.java:13:22: compiler.err.non-static.cant.be.ref: kindname.variable, x
+1 error

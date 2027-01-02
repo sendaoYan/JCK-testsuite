@@ -1,0 +1,2 @@
+InheritAbstractAndDefaultIncompatibleReturn.java:16:10: compiler.err.types.incompatible.diff.ret: X, A, m()
+1 error

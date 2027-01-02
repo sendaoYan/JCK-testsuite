@@ -1,0 +1,2 @@
+FunctionalInterfaceCloneNotExcluded.java:16:18: compiler.err.prob.found.req: (compiler.misc.not.a.functional.intf.1: FooClone, (compiler.misc.incompatible.abstracts: kindname.interface, FooClone))
+1 error

@@ -1,0 +1,2 @@
+FunctionalInterfaceErasureClash.java:13:1: compiler.err.name.clash.same.erasure.no.override: m(java.lang.Iterable<java.lang.Integer>), YI, m(java.lang.Iterable<java.lang.String>), XI
+1 error

@@ -1,0 +1,2 @@
+FieldObscuresPackageNegative.java:17:21: compiler.err.cant.resolve.location: kindname.variable, lang, , , (compiler.misc.location.1: kindname.variable, java, java.lang.Object)
+1 error

@@ -1,0 +1,5 @@
+VarargsHeapPollutionWarning.java:17:35: compiler.warn.unchecked.varargs.non.reifiable.type: java.util.List<java.lang.String>
+VarargsHeapPollutionWarning.java:25:10: compiler.warn.unchecked.generic.array.creation: java.util.List<java.lang.String>[]
+- compiler.err.warnings.and.werror
+1 error
+2 warnings

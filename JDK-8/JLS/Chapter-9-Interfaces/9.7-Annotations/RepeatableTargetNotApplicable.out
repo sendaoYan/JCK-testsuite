@@ -1,0 +1,2 @@
+RepeatableTargetNotApplicable.java:22:1: compiler.err.invalid.repeatable.annotation.incompatible.target: FooCont, FooR
+1 error

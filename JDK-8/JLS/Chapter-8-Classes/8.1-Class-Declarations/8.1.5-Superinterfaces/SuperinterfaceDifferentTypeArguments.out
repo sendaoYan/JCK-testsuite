@@ -1,0 +1,3 @@
+SuperinterfaceDifferentTypeArguments.java:11:1: compiler.err.cant.inherit.diff.arg: I, java.lang.String, java.lang.Integer
+SuperinterfaceDifferentTypeArguments.java:12:1: compiler.err.cant.inherit.diff.arg: I, , java.lang.Integer
+2 errors

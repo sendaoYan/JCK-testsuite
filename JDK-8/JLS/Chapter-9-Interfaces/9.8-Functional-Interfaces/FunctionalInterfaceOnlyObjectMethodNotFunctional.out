@@ -1,0 +1,2 @@
+FunctionalInterfaceOnlyObjectMethodNotFunctional.java:15:17: compiler.err.prob.found.req: (compiler.misc.not.a.functional.intf.1: NonFunc, (compiler.misc.no.abstracts: kindname.interface, NonFunc))
+1 error

@@ -1,0 +1,2 @@
+MarkerAnnotationMissingDefault.java:12:1: compiler.err.annotation.missing.default.value: MarkerMissingDefaultA, x
+1 error

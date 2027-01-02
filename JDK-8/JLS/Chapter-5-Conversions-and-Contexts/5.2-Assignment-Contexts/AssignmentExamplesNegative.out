@@ -1,0 +1,11 @@
+AssignmentExamplesNegative.java:23:23: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: Point, Point3D)
+AssignmentExamplesNegative.java:26:13: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: byte[], int[])
+AssignmentExamplesNegative.java:29:16: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: Point[], Point3D[])
+AssignmentExamplesNegative.java:32:14: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: Point, ColoredPoint)
+AssignmentExamplesNegative.java:33:13: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: Point, Colorable)
+AssignmentExamplesNegative.java:38:18: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: long[], java.lang.Long)
+AssignmentExamplesNegative.java:39:28: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: long[], short[])
+AssignmentExamplesNegative.java:43:17: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: Point[], ColoredPoint[])
+AssignmentExamplesNegative.java:47:19: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: short, char)
+AssignmentExamplesNegative.java:48:13: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: char, short)
+10 errors

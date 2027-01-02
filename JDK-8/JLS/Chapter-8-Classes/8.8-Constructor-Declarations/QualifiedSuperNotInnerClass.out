@@ -1,0 +1,2 @@
+QualifiedSuperNotInnerClass.java:12:10: compiler.err.illegal.qual.not.icls: QualifiedSuperBase
+1 error

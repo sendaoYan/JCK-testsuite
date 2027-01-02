@@ -1,0 +1,2 @@
+AmbiguousFieldInheritedNegative.java:14:13: compiler.err.ref.ambiguous: x, kindname.variable, x, A, kindname.variable, x, B
+1 error

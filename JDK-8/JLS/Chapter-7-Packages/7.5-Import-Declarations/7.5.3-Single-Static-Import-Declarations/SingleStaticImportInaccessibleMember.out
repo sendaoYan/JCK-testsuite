@@ -1,0 +1,2 @@
+SingleStaticImportInaccessibleMember.java:12:1: compiler.err.cant.resolve.location: kindname.static, pack, , , kindname.class, api.Api
+1 error

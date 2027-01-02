@@ -1,0 +1,2 @@
+RepeatableOnePlusTwoContainers.java:17:27: compiler.err.duplicate.annotation.missing.container: Fc2, java.lang.annotation.Repeatable
+1 error

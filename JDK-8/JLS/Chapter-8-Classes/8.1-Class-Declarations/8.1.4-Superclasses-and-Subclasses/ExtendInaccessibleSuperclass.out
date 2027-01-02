@@ -1,0 +1,2 @@
+ExtendInaccessibleSuperclass.java:10:46: compiler.err.not.def.public.cant.access: p1.InaccessibleSuperclass, p1
+1 error

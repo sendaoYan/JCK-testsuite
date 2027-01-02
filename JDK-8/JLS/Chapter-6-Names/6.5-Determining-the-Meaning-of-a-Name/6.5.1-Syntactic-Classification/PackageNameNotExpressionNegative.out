@@ -1,0 +1,2 @@
+PackageNameNotExpressionNegative.java:11:16: compiler.err.cant.resolve.location: kindname.variable, java, , , (compiler.misc.location: kindname.class, PackageNameNotExpressionNegative, null)
+1 error

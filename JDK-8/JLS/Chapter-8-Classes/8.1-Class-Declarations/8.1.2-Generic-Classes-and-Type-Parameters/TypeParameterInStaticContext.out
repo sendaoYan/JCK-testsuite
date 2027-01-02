@@ -1,0 +1,5 @@
+TypeParameterInStaticContext.java:11:12: compiler.err.non-static.cant.be.ref: kindname.type.variable, T
+TypeParameterInStaticContext.java:13:16: compiler.err.non-static.cant.be.ref: kindname.type.variable, T
+TypeParameterInStaticContext.java:16:9: compiler.err.non-static.cant.be.ref: kindname.type.variable, T
+TypeParameterInStaticContext.java:20:13: compiler.err.non-static.cant.be.ref: kindname.type.variable, T
+4 errors

@@ -1,0 +1,2 @@
+TryWithResourcesCloseThrowsChecked.java:14:24: compiler.err.unreported.exception.implicit.close: java.io.IOException, c
+1 error

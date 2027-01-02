@@ -1,0 +1,4 @@
+BooleanAndNullAreNotKeywords.java:11:8: compiler.err.expected: token.identifier
+BooleanAndNullAreNotKeywords.java:12:8: compiler.err.expected: token.identifier
+BooleanAndNullAreNotKeywords.java:13:8: compiler.err.expected: token.identifier
+3 errors

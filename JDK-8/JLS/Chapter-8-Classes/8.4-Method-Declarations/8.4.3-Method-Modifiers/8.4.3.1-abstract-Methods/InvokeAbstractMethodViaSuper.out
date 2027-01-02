@@ -1,0 +1,2 @@
+InvokeAbstractMethodViaSuper.java:15:21: compiler.err.abstract.cant.be.accessed.directly: kindname.method, toString(), Point
+1 error

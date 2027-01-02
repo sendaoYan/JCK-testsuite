@@ -1,0 +1,3 @@
+IntegerLiteralLongTooLarge.java:9:14: compiler.err.int.number.too.large: 10000000000000000000000000000000000000000000000000000000000000000
+IntegerLiteralLongTooLarge.java:10:14: compiler.err.int.number.too.large: 9223372036854775809
+2 errors

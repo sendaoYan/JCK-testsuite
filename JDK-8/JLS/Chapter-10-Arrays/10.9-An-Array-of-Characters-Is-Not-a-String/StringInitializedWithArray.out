@@ -1,0 +1,2 @@
+StringInitializedWithArray.java:10:20: compiler.err.illegal.initializer.for.type: java.lang.String
+1 error

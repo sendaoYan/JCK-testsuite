@@ -1,0 +1,2 @@
+StaticInitializerTypeVariable.java:10:9: compiler.err.non-static.cant.be.ref: kindname.type.variable, T
+1 error

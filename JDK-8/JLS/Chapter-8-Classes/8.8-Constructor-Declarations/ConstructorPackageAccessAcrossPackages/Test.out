@@ -1,0 +1,2 @@
+UseDefaultAccessCtor.java:4:16: compiler.err.not.def.public.cant.access: pkg.DefaultAccessCtor(), pkg.DefaultAccessCtor
+1 error

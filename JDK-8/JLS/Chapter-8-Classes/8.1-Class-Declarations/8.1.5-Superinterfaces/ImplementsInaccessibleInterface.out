@@ -1,0 +1,2 @@
+ImplementsInaccessibleInterface.java:9:52: compiler.err.not.def.public.cant.access: p1.InaccessibleInterface, p1
+1 error

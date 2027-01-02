@@ -1,0 +1,2 @@
+SonOfOuter.java:5:9: compiler.err.report.access: p1.Outer.Inner(), protected, p1.Outer.Inner
+1 error

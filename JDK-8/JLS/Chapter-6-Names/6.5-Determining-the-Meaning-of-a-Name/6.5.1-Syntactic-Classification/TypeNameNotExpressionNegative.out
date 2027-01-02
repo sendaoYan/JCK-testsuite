@@ -1,0 +1,2 @@
+TypeNameNotExpressionNegative.java:12:16: compiler.err.cant.resolve.location: kindname.variable, Math, , , (compiler.misc.location: kindname.class, TypeNameNotExpressionNegative, null)
+1 error

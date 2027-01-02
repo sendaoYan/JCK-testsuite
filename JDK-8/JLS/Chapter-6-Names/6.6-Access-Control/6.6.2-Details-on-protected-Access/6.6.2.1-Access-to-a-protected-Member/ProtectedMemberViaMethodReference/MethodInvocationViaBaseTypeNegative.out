@@ -1,0 +1,2 @@
+MethodInvocationViaBaseTypeNegative.java:17:18: compiler.err.report.access: getX(), protected, pmr1.Point
+1 error

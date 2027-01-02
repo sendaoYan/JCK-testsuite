@@ -1,0 +1,6 @@
+ProvablyDistinctParameterizedCastNegative.java:16:41: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.List<java.lang.Integer>, java.util.List<java.lang.String>)
+ProvablyDistinctParameterizedCastNegative.java:17:51: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.ArrayList<java.lang.Integer>, java.util.ArrayList<java.lang.String>)
+ProvablyDistinctParameterizedCastNegative.java:21:55: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, java.lang.Comparable<java.lang.Integer>)
+ProvablyDistinctParameterizedCastNegative.java:25:53: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.List<java.lang.String>, java.util.ArrayList<java.lang.Integer>)
+ProvablyDistinctParameterizedCastNegative.java:29:29: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Comparable<java.lang.Integer>, java.lang.String)
+5 errors

@@ -1,0 +1,2 @@
+GetClassTypeAssignmentFail.java:12:39: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Class<compiler.misc.type.captureof: 1, ? extends java.lang.String>, java.lang.Class<java.lang.String>)
+1 error

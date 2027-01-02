@@ -1,0 +1,2 @@
+EnumAbstractMethodNotImplemented.java:9:1: compiler.err.does.not.override.abstract: EnumAbstractMethodNotImplemented, m(), EnumAbstractMethodNotImplemented
+1 error

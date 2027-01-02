@@ -1,0 +1,3 @@
+BooleanCastToReferenceType.java:11:30: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: boolean, java.lang.Integer)
+BooleanCastToReferenceType.java:12:29: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: boolean, java.lang.String)
+2 errors

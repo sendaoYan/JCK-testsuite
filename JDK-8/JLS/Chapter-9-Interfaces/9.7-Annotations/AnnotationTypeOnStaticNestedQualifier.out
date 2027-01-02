@@ -1,0 +1,2 @@
+AnnotationTypeOnStaticNestedQualifier.java:20:15: compiler.err.cant.type.annotate.scoping.1: @ScopeTC
+1 error

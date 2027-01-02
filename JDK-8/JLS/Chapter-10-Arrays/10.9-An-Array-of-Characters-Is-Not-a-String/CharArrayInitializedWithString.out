@@ -1,0 +1,2 @@
+CharArrayInitializedWithString.java:10:20: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, char[])
+1 error

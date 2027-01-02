@@ -1,0 +1,4 @@
+UncheckedConversionPartialWildcardWarning.java:14:34: compiler.warn.prob.found.req: (compiler.misc.unchecked.assign), java.util.Map, java.util.Map<java.lang.String,?>
+- compiler.err.warnings.and.werror
+1 error
+1 warning

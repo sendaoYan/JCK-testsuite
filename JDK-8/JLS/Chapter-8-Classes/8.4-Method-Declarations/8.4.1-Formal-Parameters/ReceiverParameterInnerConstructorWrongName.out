@@ -1,0 +1,2 @@
+ReceiverParameterInnerConstructorWrongName.java:10:26: compiler.err.incorrect.constructor.receiver.name: Outer, Outer.Inner
+1 error

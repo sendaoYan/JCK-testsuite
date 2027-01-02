@@ -13,8 +13,9 @@ public class Comments {
     }
 
     public static void main(String[] args) {
-        // end-of-line comment containing /* does not start a block comment
+        // /* end-of-line comment: block-comment opener is ignored across lines
         int d = 4;
+        // */
         check(d == 4, "/* in an end-of-line comment has no special meaning");
 
         /* traditional comment: // has no special meaning here */

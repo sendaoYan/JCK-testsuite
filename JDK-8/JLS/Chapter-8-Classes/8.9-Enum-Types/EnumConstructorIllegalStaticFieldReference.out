@@ -1,0 +1,2 @@
+EnumConstructorIllegalStaticFieldReference.java:15:9: compiler.err.illegal.enum.static.ref
+1 error

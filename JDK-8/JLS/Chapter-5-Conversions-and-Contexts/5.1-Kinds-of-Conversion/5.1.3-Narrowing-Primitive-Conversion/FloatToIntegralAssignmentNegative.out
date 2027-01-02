@@ -1,0 +1,3 @@
+FloatToIntegralAssignmentNegative.java:11:18: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: float, long)
+FloatToIntegralAssignmentNegative.java:12:17: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: double, int)
+2 errors

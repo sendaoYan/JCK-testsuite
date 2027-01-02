@@ -1,0 +1,2 @@
+@PackageTA
+package pkg;

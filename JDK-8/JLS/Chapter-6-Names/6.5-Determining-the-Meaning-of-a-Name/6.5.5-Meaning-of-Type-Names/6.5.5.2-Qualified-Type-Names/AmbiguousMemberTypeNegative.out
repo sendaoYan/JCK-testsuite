@@ -1,0 +1,2 @@
+AmbiguousMemberTypeNegative.java:16:32: compiler.err.ref.ambiguous: T, kindname.class, A.T, A, kindname.class, B.T, B
+1 error

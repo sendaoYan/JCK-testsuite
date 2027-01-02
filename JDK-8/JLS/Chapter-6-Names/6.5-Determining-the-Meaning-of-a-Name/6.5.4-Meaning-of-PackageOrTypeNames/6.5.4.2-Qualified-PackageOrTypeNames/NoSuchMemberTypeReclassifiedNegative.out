@@ -1,0 +1,2 @@
+NoSuchMemberTypeReclassifiedNegative.java:13:11: compiler.err.cant.resolve.location: kindname.class, NoSuchType, , , (compiler.misc.location: kindname.class, NoSuchMemberTypeReclassifiedNegative.Holder, null)
+1 error

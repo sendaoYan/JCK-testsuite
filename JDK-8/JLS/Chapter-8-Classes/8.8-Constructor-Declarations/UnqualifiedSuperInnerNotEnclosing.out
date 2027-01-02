@@ -1,0 +1,2 @@
+UnqualifiedSuperInnerNotEnclosing.java:13:43: compiler.err.encl.class.required: EnclosingOuter.Inner
+1 error

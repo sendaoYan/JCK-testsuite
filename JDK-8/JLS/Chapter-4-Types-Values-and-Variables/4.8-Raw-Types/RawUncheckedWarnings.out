@@ -1,0 +1,6 @@
+RawUncheckedWarnings.java:37:14: compiler.warn.unchecked.call.mbr.of.raw.type: set(E), Cell
+RawUncheckedWarnings.java:38:10: compiler.warn.unchecked.assign.to.var: value, Cell
+RawUncheckedWarnings.java:43:42: compiler.warn.prob.found.req: (compiler.misc.unchecked.assign), java.util.Iterator, java.util.Iterator<java.lang.String>
+- compiler.err.warnings.and.werror
+1 error
+3 warnings

@@ -1,0 +1,2 @@
+EnumConstructorSuperInvocation.java:11:40: compiler.err.call.to.super.not.allowed.in.enum.ctor: EnumConstructorSuperInvocation
+1 error

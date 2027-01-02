@@ -1,0 +1,4 @@
+ErasureReturnTypeSubstitutable.java:14:12: compiler.warn.override.unchecked.ret: (compiler.misc.unchecked.override: m(), B, <T>m(), A), java.lang.Object, T
+- compiler.err.warnings.and.werror
+1 error
+1 warning

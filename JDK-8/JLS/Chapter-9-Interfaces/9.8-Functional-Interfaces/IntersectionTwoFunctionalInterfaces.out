@@ -1,0 +1,2 @@
+IntersectionTwoFunctionalInterfaces.java:12:63: compiler.err.prob.found.req: (compiler.misc.not.a.functional.intf.1: java.lang.Object&java.lang.Runnable&java.io.Serializable&java.lang.Comparable<T>, (compiler.misc.incompatible.abstracts: kindname.interface, java.lang.Object&java.lang.Runnable&java.io.Serializable&java.lang.Comparable<T>))
+1 error

@@ -1,0 +1,2 @@
+DefaultConstructorSuperclassPrivateConstructor.java:13:1: compiler.err.report.access: DcBase(), private, DcBase
+1 error

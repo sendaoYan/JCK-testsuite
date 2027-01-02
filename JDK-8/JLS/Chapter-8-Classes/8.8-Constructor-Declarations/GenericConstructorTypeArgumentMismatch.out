@@ -1,0 +1,2 @@
+GenericConstructorTypeArgumentMismatch.java:14:16: compiler.err.cant.apply.symbol: kindname.constructor, NG, T, int, kindname.class, NG, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: int, java.lang.String))
+1 error

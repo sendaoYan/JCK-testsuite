@@ -1,0 +1,2 @@
+NoSuchSubpackageChainNegative.java:11:28: compiler.err.doesnt.exist: java.util.nosuchpkg.sub
+1 error

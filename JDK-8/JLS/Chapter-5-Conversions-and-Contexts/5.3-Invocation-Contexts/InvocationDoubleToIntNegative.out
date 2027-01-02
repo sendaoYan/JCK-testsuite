@@ -1,0 +1,2 @@
+InvocationDoubleToIntNegative.java:13:9: compiler.err.cant.apply.symbol: kindname.method, take, int, double, kindname.class, InvocationDoubleToIntNegative, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.possible.loss.of.precision: double, int))
+1 error

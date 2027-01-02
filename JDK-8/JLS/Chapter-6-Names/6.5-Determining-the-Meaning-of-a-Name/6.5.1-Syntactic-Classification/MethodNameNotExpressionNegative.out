@@ -1,0 +1,2 @@
+MethodNameNotExpressionNegative.java:11:20: compiler.err.cant.resolve.location: kindname.variable, max, , , (compiler.misc.location: kindname.class, java.lang.Math, null)
+1 error

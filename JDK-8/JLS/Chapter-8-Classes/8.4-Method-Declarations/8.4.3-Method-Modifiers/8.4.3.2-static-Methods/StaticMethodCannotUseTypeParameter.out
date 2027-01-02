@@ -1,0 +1,3 @@
+StaticMethodCannotUseTypeParameter.java:9:19: compiler.err.non-static.cant.be.ref: kindname.type.variable, T
+StaticMethodCannotUseTypeParameter.java:10:23: compiler.err.non-static.cant.be.ref: kindname.type.variable, T
+2 errors

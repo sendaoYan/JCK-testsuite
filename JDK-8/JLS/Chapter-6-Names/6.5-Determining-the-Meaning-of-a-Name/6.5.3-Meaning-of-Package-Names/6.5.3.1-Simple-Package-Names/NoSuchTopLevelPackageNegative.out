@@ -1,0 +1,2 @@
+NoSuchTopLevelPackageNegative.java:9:14: compiler.err.doesnt.exist: nosuchpkg
+1 error

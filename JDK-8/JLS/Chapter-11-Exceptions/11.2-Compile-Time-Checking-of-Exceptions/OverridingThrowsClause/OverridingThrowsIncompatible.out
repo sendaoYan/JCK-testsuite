@@ -1,0 +1,2 @@
+OverridingThrowsIncompatible.java:16:17: compiler.err.override.meth.doesnt.throw: (compiler.misc.cant.implement: m(), OverridingThrowsIncompatible, m(), I2), java.io.IOException
+1 error

@@ -1,0 +1,2 @@
+ConstructorTypeParameterOutOfScopeNegative.java:13:9: compiler.err.cant.resolve.location: kindname.class, U, , , (compiler.misc.location: kindname.class, ConstructorTypeParameterOutOfScopeNegative<T>, null)
+1 error

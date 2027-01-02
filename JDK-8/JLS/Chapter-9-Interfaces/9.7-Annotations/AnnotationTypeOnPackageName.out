@@ -1,0 +1,2 @@
+AnnotationTypeOnPackageName.java:17:23: compiler.err.cant.type.annotate.scoping.1: @ScopeTA
+1 error

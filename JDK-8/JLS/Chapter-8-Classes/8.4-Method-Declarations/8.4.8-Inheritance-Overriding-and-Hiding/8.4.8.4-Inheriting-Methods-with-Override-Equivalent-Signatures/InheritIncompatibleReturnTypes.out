@@ -1,0 +1,2 @@
+InheritIncompatibleReturnTypes.java:14:10: compiler.err.types.incompatible.diff.ret: Y, X, m()
+1 error

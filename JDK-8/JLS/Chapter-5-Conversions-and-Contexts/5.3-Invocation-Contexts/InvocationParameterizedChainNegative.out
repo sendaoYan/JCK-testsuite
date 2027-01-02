@@ -1,0 +1,2 @@
+InvocationParameterizedChainNegative.java:14:9: compiler.err.cant.apply.symbol: kindname.method, take, java.lang.Comparable<java.lang.String>, java.lang.Comparable<java.lang.Integer>, kindname.class, InvocationParameterizedChainNegative, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: java.lang.Comparable<java.lang.Integer>, java.lang.Comparable<java.lang.String>))
+1 error

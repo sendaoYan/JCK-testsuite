@@ -1,0 +1,2 @@
+SingleTypeImportNonCanonicalName.java:12:12: compiler.err.import.requires.canonical: p.O1.I
+1 error

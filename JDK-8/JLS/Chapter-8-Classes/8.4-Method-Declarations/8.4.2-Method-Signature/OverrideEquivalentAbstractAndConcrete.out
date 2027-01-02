@@ -1,0 +1,2 @@
+OverrideEquivalentAbstractAndConcrete.java:10:10: compiler.err.already.defined: kindname.method, move(int,int), kindname.class, Point
+1 error

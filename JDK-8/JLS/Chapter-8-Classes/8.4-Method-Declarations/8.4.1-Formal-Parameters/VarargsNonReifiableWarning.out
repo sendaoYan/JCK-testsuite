@@ -1,0 +1,5 @@
+VarargsNonReifiableWarning.java:14:32: compiler.warn.unchecked.varargs.non.reifiable.type: java.util.List<java.lang.String>
+VarargsNonReifiableWarning.java:16:14: compiler.warn.unchecked.generic.array.creation: java.util.List<java.lang.String>[]
+- compiler.err.warnings.and.werror
+1 error
+2 warnings

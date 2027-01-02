@@ -1,0 +1,6 @@
+WildcardInExplicitTypeArgument.java:13:29: compiler.err.illegal.start.of.type
+WildcardInExplicitTypeArgument.java:13:30: compiler.err.expected: token.identifier
+WildcardInExplicitTypeArgument.java:13:31: compiler.err.illegal.start.of.expr
+WildcardInExplicitTypeArgument.java:13:40: compiler.err.illegal.start.of.expr
+WildcardInExplicitTypeArgument.java:13:41: compiler.err.expected: ';'
+5 errors

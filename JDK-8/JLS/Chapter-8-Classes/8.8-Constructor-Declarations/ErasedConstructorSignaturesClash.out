@@ -1,0 +1,2 @@
+ErasedConstructorSignaturesClash.java:10:5: compiler.err.name.clash.same.erasure: ErasedConstructorSignaturesClash(java.util.List<java.lang.Integer>), ErasedConstructorSignaturesClash(java.util.List<java.lang.String>)
+1 error

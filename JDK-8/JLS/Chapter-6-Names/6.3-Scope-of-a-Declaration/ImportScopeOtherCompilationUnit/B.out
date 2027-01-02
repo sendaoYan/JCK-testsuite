@@ -1,0 +1,2 @@
+B.java:14:5: compiler.err.cant.resolve.location: kindname.class, List, , , (compiler.misc.location: kindname.class, imp2.B, null)
+1 error

@@ -1,0 +1,2 @@
+FunctionTypeRawExplicitParamMismatch.java:14:15: compiler.err.prob.found.req: (compiler.misc.incompatible.arg.types.in.lambda)
+1 error

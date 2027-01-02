@@ -1,0 +1,3 @@
+PackageAccessAbstractMethodNotOverridden.java:13:1: compiler.err.does.not.override.abstract: b.PackageAccessAbstractMethodNotOverridden, m(), a.AbsP
+PackageAccessAbstractMethodNotOverridden.java:15:1: compiler.err.does.not.override.abstract: b.AlsoDeclaresM, m(), a.AbsP
+2 errors

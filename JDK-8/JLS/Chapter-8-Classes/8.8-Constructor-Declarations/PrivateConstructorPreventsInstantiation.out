@@ -1,0 +1,2 @@
+PrivateConstructorPreventsInstantiation.java:13:19: compiler.err.report.access: ClassOnly(), private, ClassOnly
+1 error

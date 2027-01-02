@@ -1,0 +1,2 @@
+FunctionalInterfaceGenericNotFunctional.java:17:15: compiler.err.prob.found.req: (compiler.misc.not.a.functional.intf.1: BarFg, (compiler.misc.incompatible.abstracts: kindname.interface, BarFg))
+1 error

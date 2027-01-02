@@ -1,0 +1,4 @@
+UncheckedReturnTypeOverrideWarning.java:16:10: compiler.warn.override.unchecked.ret: (compiler.misc.unchecked.override: toList(java.util.Collection), Overrider, toList(java.util.Collection<java.lang.String>), StringSorter), java.util.List, java.util.List<java.lang.String>
+- compiler.err.warnings.and.werror
+1 error
+1 warning

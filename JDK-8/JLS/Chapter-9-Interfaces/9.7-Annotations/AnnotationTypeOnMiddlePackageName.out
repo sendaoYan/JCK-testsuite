@@ -1,0 +1,2 @@
+AnnotationTypeOnMiddlePackageName.java:16:9: compiler.err.cant.resolve.location: kindname.class, lang, , , (compiler.misc.location: kindname.package, java, null)
+1 error

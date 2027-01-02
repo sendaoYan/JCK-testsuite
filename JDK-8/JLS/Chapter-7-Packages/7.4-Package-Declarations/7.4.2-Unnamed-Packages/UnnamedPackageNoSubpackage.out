@@ -1,0 +1,2 @@
+UnnamedPackageNoSubpackage.java:11:5: compiler.err.cant.resolve.location: kindname.class, C, , , (compiler.misc.location: kindname.class, UnnamedPackageNoSubpackage, null)
+1 error

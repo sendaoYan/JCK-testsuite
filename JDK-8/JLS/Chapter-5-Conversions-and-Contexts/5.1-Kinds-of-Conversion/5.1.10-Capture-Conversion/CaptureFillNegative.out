@@ -1,0 +1,2 @@
+CaptureFillNegative.java:15:20: compiler.err.cant.apply.symbol: kindname.method, fill, java.util.List<? super T>,T, java.util.List<compiler.misc.type.captureof: 1, ?>,java.lang.Object, kindname.class, java.util.Collections, (compiler.misc.infer.no.conforming.assignment.exists: T, (compiler.misc.inconvertible.types: java.util.List<compiler.misc.type.captureof: 1, ?>, java.util.List<? super T>))
+1 error

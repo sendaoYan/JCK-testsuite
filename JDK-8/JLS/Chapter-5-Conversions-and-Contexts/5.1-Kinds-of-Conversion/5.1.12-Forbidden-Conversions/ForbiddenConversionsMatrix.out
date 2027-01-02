@@ -1,0 +1,7 @@
+ForbiddenConversionsMatrix.java:12:18: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: float, long)
+ForbiddenConversionsMatrix.java:13:17: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: double, int)
+ForbiddenConversionsMatrix.java:14:29: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: long, java.lang.Integer)
+ForbiddenConversionsMatrix.java:15:32: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, int)
+ForbiddenConversionsMatrix.java:16:30: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: compiler.misc.type.null, int)
+ForbiddenConversionsMatrix.java:17:39: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: boolean, java.lang.String)
+6 errors

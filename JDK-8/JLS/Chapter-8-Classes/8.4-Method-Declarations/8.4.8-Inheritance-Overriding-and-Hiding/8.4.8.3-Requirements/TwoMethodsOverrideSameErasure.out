@@ -1,0 +1,3 @@
+TwoMethodsOverrideSameErasure.java:17:19: compiler.err.name.clash.same.erasure.no.override.1: id(java.lang.String), D, id(T), I, id(T), C
+TwoMethodsOverrideSameErasure.java:18:20: compiler.err.name.clash.same.erasure.no.override.1: id(java.lang.Integer), D, id(T), C, id(T), I
+2 errors

@@ -1,0 +1,2 @@
+AbstractStrictfpMethod.java:8:28: compiler.err.illegal.combination.of.modifiers: abstract, strictfp
+1 error

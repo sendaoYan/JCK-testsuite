@@ -1,0 +1,2 @@
+ReceiverParameterInnerConstructorWrongType.java:10:15: compiler.err.incorrect.constructor.receiver.type: Outer, Outer.Inner
+1 error

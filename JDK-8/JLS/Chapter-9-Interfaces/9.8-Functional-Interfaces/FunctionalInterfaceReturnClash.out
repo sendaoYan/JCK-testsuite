@@ -1,0 +1,2 @@
+FunctionalInterfaceReturnClash.java:14:1: compiler.err.types.incompatible.diff.ret: YR, XR, m()
+1 error

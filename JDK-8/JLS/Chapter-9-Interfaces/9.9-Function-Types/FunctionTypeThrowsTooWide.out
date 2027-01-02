@@ -1,0 +1,2 @@
+FunctionTypeThrowsTooWide.java:17:21: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+1 error

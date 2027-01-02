@@ -1,0 +1,2 @@
+OverrideEquivalentGenericAndErased.java:11:10: compiler.err.name.clash.same.erasure: m(java.lang.Object), <T>m(T)
+1 error

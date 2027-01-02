@@ -1,0 +1,2 @@
+EnumConstantBodyAbstractMethod.java:9:5: compiler.err.does.not.override.abstract: compiler.misc.anonymous.class: EnumConstantBodyAbstractMethod$1, m(), compiler.misc.anonymous.class: EnumConstantBodyAbstractMethod$1
+1 error

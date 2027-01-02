@@ -1,0 +1,2 @@
+HideFinalStaticMethod.java:11:17: compiler.err.override.meth: (compiler.misc.cant.override: m(), B, m(), A), static,final
+1 error

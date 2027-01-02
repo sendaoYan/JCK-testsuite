@@ -1,0 +1,2 @@
+UseVectorNegative.java:16:19: compiler.err.cant.resolve.location: kindname.variable, marker, , , (compiler.misc.location: kindname.class, java.util.Vector, null)
+1 error

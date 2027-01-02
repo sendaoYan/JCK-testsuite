@@ -1,0 +1,2 @@
+ConstructorCannotUseSuperInInvocation.java:12:15: compiler.err.cant.ref.before.ctor.called: super
+1 error

@@ -1,0 +1,4 @@
+QualifiedSuperWildcardTypeArguments.java:14:14: compiler.err.expected: '.'
+QualifiedSuperWildcardTypeArguments.java:14:15: compiler.err.illegal.start.of.type
+QualifiedSuperWildcardTypeArguments.java:14:16: compiler.err.expected: token.identifier
+3 errors

@@ -1,0 +1,2 @@
+ForLoopVariableRedeclarationNegative.java:13:18: compiler.err.already.defined: kindname.variable, i, kindname.method, m()
+1 error

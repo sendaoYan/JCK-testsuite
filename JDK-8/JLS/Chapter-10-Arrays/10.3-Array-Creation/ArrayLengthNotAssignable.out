@@ -1,0 +1,2 @@
+ArrayLengthNotAssignable.java:13:10: compiler.err.cant.assign.val.to.final.var: length
+1 error

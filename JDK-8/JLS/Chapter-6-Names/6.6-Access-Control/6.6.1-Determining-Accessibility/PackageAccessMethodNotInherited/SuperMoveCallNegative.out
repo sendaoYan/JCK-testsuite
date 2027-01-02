@@ -1,0 +1,2 @@
+SuperMoveCallNegative.java:14:14: compiler.err.not.def.public.cant.access: move(int,int), pnt.Point
+1 error

@@ -1,0 +1,3 @@
+IntersectionTypeCastNegative.java:11:54: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, java.lang.Object&java.lang.Runnable&java.io.Serializable)
+IntersectionTypeCastNegative.java:12:41: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.CharSequence, java.lang.Integer&java.lang.Runnable)
+2 errors

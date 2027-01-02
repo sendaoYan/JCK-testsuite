@@ -1,0 +1,2 @@
+EnumInstanceVariableInitializerIllegalStaticFieldReference.java:11:13: compiler.err.illegal.enum.static.ref
+1 error

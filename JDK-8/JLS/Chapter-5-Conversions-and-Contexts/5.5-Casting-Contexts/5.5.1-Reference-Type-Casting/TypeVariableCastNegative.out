@@ -1,0 +1,6 @@
+TypeVariableCastNegative.java:12:20: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Integer, T)
+TypeVariableCastNegative.java:16:20: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Runnable, T)
+TypeVariableCastNegative.java:20:20: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: int[], T)
+TypeVariableCastNegative.java:24:25: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: T, java.lang.String)
+TypeVariableCastNegative.java:28:25: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: T, java.lang.String)
+5 errors

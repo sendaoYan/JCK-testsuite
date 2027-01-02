@@ -1,0 +1,3 @@
+InterfaceToFinalClassCastNegative.java:12:29: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Runnable, java.lang.String)
+InterfaceToFinalClassCastNegative.java:16:29: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Comparable<java.lang.Integer>, java.lang.String)
+2 errors

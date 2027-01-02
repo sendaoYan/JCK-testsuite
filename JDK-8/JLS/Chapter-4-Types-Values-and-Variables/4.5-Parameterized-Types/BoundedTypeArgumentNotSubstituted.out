@@ -1,0 +1,2 @@
+BoundedTypeArgumentNotSubstituted.java:16:30: compiler.err.not.within.bounds: java.util.ArrayList<java.lang.String>, U
+1 error

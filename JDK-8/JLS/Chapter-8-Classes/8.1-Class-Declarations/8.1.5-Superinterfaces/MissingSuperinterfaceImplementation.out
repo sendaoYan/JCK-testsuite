@@ -1,0 +1,2 @@
+MissingSuperinterfaceImplementation.java:12:1: compiler.err.does.not.override.abstract: ColoredPoint, getColor(), Colorable
+1 error

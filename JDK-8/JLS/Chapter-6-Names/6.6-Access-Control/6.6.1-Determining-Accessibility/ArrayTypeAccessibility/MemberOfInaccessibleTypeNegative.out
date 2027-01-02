@@ -1,0 +1,2 @@
+MemberOfInaccessibleTypeNegative.java:14:17: compiler.err.not.def.public.cant.access: pacc1.PkgHidden, pacc1
+1 error

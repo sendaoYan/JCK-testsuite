@@ -1,0 +1,2 @@
+MemberTypeAmbiguousInheritance.java:13:5: compiler.err.ref.ambiguous: C, kindname.class, AmbA.C, AmbA, kindname.class, AmbB.C, AmbB
+1 error

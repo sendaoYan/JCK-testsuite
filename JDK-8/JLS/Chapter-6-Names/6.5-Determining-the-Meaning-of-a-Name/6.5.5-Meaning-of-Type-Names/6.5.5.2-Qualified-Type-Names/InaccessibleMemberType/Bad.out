@@ -1,0 +1,2 @@
+Bad.java:12:13: compiler.err.report.access: pa.Outer.PrivateInner, private, pa.Outer
+1 error

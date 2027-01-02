@@ -1,0 +1,2 @@
+ExtendWithWrongNumberTypeArguments.java:8:69: compiler.err.wrong.number.type.args: 1
+1 error

@@ -1,0 +1,2 @@
+FunctionalInterfaceGenericParameterizedNotImplementable.java:17:40: compiler.err.override.incompatible.ret: (compiler.misc.cant.implement: m(java.lang.Class), compiler.misc.anonymous.class: FunctionalInterfaceGenericParameterizedNotImplementable$, m(java.lang.Class<?>), J), java.lang.Object, java.lang.String
+1 error

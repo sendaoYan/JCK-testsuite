@@ -1,0 +1,2 @@
+QualifiedNewNegative.java:18:18: compiler.err.report.access: pcq1.Outer.Inner(int), protected, pcq1.Outer.Inner
+1 error

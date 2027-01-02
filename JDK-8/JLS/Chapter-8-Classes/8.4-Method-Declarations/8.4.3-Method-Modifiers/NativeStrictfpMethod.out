@@ -1,0 +1,2 @@
+NativeStrictfpMethod.java:8:26: compiler.err.illegal.combination.of.modifiers: native, strictfp
+1 error

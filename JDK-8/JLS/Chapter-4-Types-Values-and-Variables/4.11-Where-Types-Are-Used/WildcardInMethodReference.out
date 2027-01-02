@@ -1,0 +1,2 @@
+WildcardInMethodReference.java:13:41: compiler.err.type.found.req: ?, (compiler.misc.type.req.exact)
+1 error

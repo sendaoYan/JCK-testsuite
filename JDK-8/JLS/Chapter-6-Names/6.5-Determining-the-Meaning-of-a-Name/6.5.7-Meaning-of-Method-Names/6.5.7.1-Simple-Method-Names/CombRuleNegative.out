@@ -1,0 +1,3 @@
+CombRuleNegative.java:24:17: compiler.err.cant.apply.symbol: kindname.method, f2, java.lang.String, int, kindname.class, Super, (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: int, java.lang.String))
+CombRuleNegative.java:25:17: compiler.err.cant.apply.symbols: kindname.method, f3, int,{(compiler.misc.inapplicable.method: kindname.method, Super, f3(java.lang.String), (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: int, java.lang.String))),(compiler.misc.inapplicable.method: kindname.method, Super, f3(int,int), (compiler.misc.arg.length.mismatch))}
+2 errors
