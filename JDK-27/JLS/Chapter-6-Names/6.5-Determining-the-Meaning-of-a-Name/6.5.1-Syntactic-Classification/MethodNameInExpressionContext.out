@@ -1,0 +1,2 @@
+MethodNameInExpressionContext.java:12:22: compiler.err.cant.resolve.location: kindname.variable, toString, , , (compiler.misc.location: kindname.class, MethodNameInExpressionContext, null)
+1 error

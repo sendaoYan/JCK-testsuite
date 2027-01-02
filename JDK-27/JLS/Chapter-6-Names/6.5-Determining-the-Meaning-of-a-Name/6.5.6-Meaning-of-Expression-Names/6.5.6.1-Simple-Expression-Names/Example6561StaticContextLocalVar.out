@@ -1,0 +1,3 @@
+Example6561StaticContextLocalVar.java:15:30: compiler.err.non-static.cant.be.ref: kindname.variable, args
+Example6561StaticContextLocalVar.java:23:29: compiler.err.non-static.cant.be.ref: kindname.variable, first
+2 errors

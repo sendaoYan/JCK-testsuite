@@ -1,0 +1,2 @@
+CatchParameterizedType.java:15:21: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: Box<java.lang.String>, java.lang.Throwable)
+1 error

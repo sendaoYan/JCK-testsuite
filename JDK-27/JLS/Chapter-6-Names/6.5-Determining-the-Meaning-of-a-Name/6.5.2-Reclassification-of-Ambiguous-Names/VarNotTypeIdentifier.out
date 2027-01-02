@@ -1,0 +1,2 @@
+VarNotTypeIdentifier.java:9:7: compiler.err.restricted.type.not.allowed: var, 10
+1 error

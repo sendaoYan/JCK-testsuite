@@ -1,0 +1,2 @@
+Main.java:3:8: compiler.err.package.not.visible: pub, (compiler.misc.not.def.access.not.exported.to.module: pub, provider, other)
+1 error

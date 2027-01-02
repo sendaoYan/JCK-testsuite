@@ -1,0 +1,3 @@
+PrimitiveVariableLossyFail.java:12:18: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: int, byte)
+PrimitiveVariableLossyFail.java:13:17: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: long, int)
+2 errors

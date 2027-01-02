@@ -1,0 +1,2 @@
+SingleStaticImportClassSameNameConflict.java:14:5: compiler.err.ref.ambiguous: Entry, kindname.class, q.Holder.Entry, q.Holder, kindname.interface, java.util.Map.Entry, java.util.Map
+1 error

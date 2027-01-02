@@ -1,0 +1,2 @@
+Main.java:4:5: compiler.err.package.not.visible: q, (compiler.misc.not.def.access.not.exported: q, m)
+1 error

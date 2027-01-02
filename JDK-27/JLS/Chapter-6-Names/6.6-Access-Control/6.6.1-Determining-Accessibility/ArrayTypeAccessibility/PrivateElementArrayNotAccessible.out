@@ -1,0 +1,2 @@
+PrivateElementArrayNotAccessible.java:15:11: compiler.err.report.access: Holder.P, private, Holder
+1 error

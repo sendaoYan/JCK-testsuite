@@ -1,0 +1,4 @@
+PrimitiveToWrapperCastForbidden.java:11:46: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.Integer, java.lang.Boolean)
+PrimitiveToWrapperCastForbidden.java:12:27: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: int, java.lang.Short)
+PrimitiveToWrapperCastForbidden.java:13:31: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: long, java.lang.Integer)
+3 errors

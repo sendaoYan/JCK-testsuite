@@ -1,0 +1,2 @@
+CatchParameterRedeclare.java:13:17: compiler.err.already.defined: kindname.variable, e, kindname.method, m()
+1 error

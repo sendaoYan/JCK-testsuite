@@ -1,0 +1,2 @@
+Example52ReferenceAssignmentError.java:15:23: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: Point, Point3D)
+1 error

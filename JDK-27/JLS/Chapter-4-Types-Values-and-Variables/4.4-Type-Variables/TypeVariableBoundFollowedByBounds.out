@@ -1,0 +1,2 @@
+TypeVariableBoundFollowedByBounds.java:10:23: compiler.err.type.var.may.not.be.followed.by.other.bounds
+1 error

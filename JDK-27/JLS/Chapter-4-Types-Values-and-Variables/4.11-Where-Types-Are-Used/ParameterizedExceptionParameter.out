@@ -1,0 +1,2 @@
+ParameterizedExceptionParameter.java:15:27: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.ArrayList<java.lang.String>, java.lang.Throwable)
+1 error

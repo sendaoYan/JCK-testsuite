@@ -1,0 +1,2 @@
+Point.java:17:14: compiler.err.report.access: z, protected, threePoint.Point3d
+1 error

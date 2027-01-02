@@ -1,0 +1,3 @@
+module transitive {
+    exports p;
+}

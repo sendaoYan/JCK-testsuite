@@ -1,0 +1,2 @@
+LocalClassRedeclareInScope.java:12:13: compiler.err.already.defined: kindname.class, L, kindname.method, m()
+1 error

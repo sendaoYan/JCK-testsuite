@@ -1,0 +1,5 @@
+FalseNullLiteralsNotIdentifiers.java:10:9: compiler.err.not.stmt
+FalseNullLiteralsNotIdentifiers.java:10:12: compiler.err.expected: ';'
+FalseNullLiteralsNotIdentifiers.java:11:9: compiler.err.not.stmt
+FalseNullLiteralsNotIdentifiers.java:11:12: compiler.err.expected: ';'
+4 errors

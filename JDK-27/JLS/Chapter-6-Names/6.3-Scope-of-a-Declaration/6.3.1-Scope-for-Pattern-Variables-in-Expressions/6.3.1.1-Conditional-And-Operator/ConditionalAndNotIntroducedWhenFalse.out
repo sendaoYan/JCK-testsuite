@@ -1,0 +1,2 @@
+ConditionalAndNotIntroducedWhenFalse.java:12:9: compiler.err.cant.resolve.location: kindname.variable, s, , , (compiler.misc.location: kindname.class, ConditionalAndNotIntroducedWhenFalse, null)
+1 error

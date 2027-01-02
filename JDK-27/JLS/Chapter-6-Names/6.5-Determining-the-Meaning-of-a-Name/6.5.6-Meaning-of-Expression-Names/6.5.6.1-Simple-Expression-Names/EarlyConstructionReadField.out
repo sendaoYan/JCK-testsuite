@@ -1,0 +1,2 @@
+EarlyConstructionReadField.java:13:17: compiler.err.cant.ref.before.ctor.called: x
+1 error

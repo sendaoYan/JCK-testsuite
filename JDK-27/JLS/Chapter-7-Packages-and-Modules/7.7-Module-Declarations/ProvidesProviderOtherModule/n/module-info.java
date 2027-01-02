@@ -1,0 +1,3 @@
+module n {
+    exports n;
+}

@@ -1,0 +1,4 @@
+UncheckedCastWildcardWarning.java:13:41: compiler.warn.prob.found.req: (compiler.misc.unchecked.cast.to.type), java.util.List<compiler.misc.type.captureof: 1, ?>, java.util.List<java.lang.String>
+- compiler.err.warnings.and.werror
+1 error
+1 warning

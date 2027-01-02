@@ -1,0 +1,2 @@
+@Deprecated
+public package p;

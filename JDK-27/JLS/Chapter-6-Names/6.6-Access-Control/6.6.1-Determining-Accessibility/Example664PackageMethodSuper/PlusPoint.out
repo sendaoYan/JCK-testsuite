@@ -1,0 +1,2 @@
+PlusPoint.java:5:14: compiler.err.not.def.public.cant.access: move(int,int), points.Point
+1 error

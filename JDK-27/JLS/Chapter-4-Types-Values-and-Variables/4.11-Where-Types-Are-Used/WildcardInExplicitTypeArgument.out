@@ -1,0 +1,4 @@
+WildcardInExplicitTypeArgument.java:13:29: compiler.err.illegal.start.of.type
+WildcardInExplicitTypeArgument.java:13:30: compiler.err.illegal.start.of.expr
+WildcardInExplicitTypeArgument.java:13:42: compiler.err.expected: :
+3 errors

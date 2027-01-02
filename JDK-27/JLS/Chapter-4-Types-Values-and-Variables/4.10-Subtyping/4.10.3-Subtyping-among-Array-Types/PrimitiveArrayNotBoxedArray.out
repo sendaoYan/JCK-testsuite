@@ -1,0 +1,2 @@
+PrimitiveArrayNotBoxedArray.java:11:24: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: int[], java.lang.Integer[])
+1 error

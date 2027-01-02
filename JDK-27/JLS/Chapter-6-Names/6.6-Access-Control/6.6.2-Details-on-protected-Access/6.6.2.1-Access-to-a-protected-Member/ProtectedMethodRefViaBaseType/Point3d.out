@@ -1,0 +1,2 @@
+Point3d.java:19:19: compiler.err.prob.found.req: (compiler.misc.invalid.mref: kindname.method, (compiler.misc.report.access: move(int,int), protected, points.Point))
+1 error

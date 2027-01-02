@@ -1,0 +1,2 @@
+LabeledBreakNegative.java:17:9: compiler.err.cant.resolve.location: kindname.variable, s, , , (compiler.misc.location: kindname.class, LabeledBreakNegative, null)
+1 error

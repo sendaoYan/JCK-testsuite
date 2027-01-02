@@ -1,0 +1,2 @@
+NumericConditionalOverflow.java:13:23: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: int, byte)
+1 error

@@ -1,0 +1,2 @@
+CaptureNotRecursiveNegative.java:13:32: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.List<compiler.misc.type.captureof: 1, ?>, java.util.List<java.lang.String>)
+1 error

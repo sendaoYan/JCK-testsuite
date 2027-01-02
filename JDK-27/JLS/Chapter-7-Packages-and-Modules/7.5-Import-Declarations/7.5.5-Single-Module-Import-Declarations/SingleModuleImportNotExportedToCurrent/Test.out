@@ -1,0 +1,2 @@
+C.java:6:5: compiler.err.cant.resolve.location: kindname.class, A3, , , (compiler.misc.location: kindname.class, q.C, null)
+1 error

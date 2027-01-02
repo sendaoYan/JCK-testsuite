@@ -1,0 +1,2 @@
+BooleanFromDoubleCast.java:10:26: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: double, boolean)
+1 error

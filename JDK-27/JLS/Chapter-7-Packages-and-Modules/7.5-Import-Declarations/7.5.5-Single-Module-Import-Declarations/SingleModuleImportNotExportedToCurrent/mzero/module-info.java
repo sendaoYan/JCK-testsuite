@@ -1,0 +1,3 @@
+module mzero {
+    requires mone;
+}

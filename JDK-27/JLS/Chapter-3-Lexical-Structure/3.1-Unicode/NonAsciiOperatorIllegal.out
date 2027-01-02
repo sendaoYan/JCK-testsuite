@@ -1,0 +1,2 @@
+NonAsciiOperatorIllegal.java:10:15: compiler.err.illegal.char: \uff0b
+1 error

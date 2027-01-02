@@ -1,0 +1,4 @@
+ThrowsParameterizedType.java:12:24: compiler.err.expected2: '{', ';'
+ThrowsParameterizedType.java:12:27: compiler.err.expected: ';'
+ThrowsParameterizedType.java:13:2: compiler.err.premature.eof
+3 errors

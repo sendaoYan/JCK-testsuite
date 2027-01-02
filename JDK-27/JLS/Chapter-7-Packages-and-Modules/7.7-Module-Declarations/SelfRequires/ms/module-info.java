@@ -1,0 +1,3 @@
+module ms {
+    requires ms;
+}

@@ -1,0 +1,4 @@
+ValueNotVariable.java:15:10: compiler.err.cant.assign.val.to.var: static final, K
+ValueNotVariable.java:16:9: compiler.err.cant.assign.val.to.var: final, finalF
+ValueNotVariable.java:17:10: compiler.err.cant.assign.val.to.var: final, length
+3 errors

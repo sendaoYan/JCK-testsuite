@@ -1,0 +1,2 @@
+WhileBreakNegative.java:15:9: compiler.err.cant.resolve.location: kindname.variable, s, , , (compiler.misc.location: kindname.class, WhileBreakNegative, null)
+1 error

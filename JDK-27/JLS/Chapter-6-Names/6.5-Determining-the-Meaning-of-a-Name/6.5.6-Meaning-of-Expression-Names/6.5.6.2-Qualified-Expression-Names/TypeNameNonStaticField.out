@@ -1,0 +1,2 @@
+TypeNameNonStaticField.java:13:14: compiler.err.non-static.cant.be.ref: kindname.variable, x
+1 error

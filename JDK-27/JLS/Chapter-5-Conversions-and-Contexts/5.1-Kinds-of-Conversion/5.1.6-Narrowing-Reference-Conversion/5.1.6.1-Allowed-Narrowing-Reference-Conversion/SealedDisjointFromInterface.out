@@ -1,0 +1,2 @@
+SealedDisjointFromInterface.java:16:19: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: S, I)
+1 error

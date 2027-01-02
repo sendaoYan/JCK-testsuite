@@ -1,0 +1,2 @@
+InstanceMethodFromStaticNested.java:14:13: compiler.err.non-static.cant.be.ref: kindname.method, inst()
+1 error

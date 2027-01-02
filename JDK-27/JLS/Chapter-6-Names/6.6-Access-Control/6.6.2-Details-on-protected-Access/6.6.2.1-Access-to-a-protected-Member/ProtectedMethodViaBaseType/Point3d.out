@@ -1,0 +1,2 @@
+Point3d.java:20:10: compiler.err.report.access: move(int,int), protected, points.Point
+1 error

@@ -1,0 +1,2 @@
+YieldNotTypeIdentifier.java:9:7: compiler.err.restricted.type.not.allowed: yield, 14
+1 error

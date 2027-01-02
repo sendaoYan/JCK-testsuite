@@ -1,0 +1,3 @@
+module-info.java:2:14: compiler.err.cyclic.requires: mb
+module-info.java:2:14: compiler.err.cyclic.requires: ma
+2 errors

@@ -1,0 +1,2 @@
+ConditionalIntCondition.java:11:16: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: int, boolean)
+1 error

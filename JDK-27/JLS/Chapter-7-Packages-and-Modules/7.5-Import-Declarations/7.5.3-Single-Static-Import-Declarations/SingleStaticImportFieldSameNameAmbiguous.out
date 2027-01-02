@@ -1,0 +1,2 @@
+SingleStaticImportFieldSameNameAmbiguous.java:13:16: compiler.err.ref.ambiguous: PI, kindname.variable, PI, java.lang.Math, kindname.variable, PI, java.lang.StrictMath
+1 error

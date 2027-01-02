@@ -1,0 +1,2 @@
+NestedNonReifiableInstanceof.java:14:16: compiler.err.instanceof.reifiable.not.safe: java.lang.Object, X<?>.Y<java.lang.Object>
+1 error

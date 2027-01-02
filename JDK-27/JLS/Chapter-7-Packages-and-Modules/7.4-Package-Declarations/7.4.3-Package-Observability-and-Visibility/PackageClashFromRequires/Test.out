@@ -1,0 +1,2 @@
+module-info.java:1:1: compiler.err.package.clash.from.requires: m3, p, m1, m2
+1 error

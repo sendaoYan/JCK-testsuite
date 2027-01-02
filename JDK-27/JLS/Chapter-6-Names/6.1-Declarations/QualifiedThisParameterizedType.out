@@ -1,0 +1,3 @@
+QualifiedThisParameterizedType.java:11:29: compiler.err.this.as.identifier
+QualifiedThisParameterizedType.java:11:33: compiler.err.illegal.start.of.type
+2 errors

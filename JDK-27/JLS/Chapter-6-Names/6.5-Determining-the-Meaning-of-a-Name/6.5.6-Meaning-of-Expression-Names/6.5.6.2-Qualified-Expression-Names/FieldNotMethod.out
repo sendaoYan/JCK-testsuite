@@ -1,0 +1,2 @@
+FieldNotMethod.java:14:10: compiler.err.cant.resolve.location.args: kindname.method, nPoints, , , (compiler.misc.location.1: kindname.variable, p, Point)
+1 error

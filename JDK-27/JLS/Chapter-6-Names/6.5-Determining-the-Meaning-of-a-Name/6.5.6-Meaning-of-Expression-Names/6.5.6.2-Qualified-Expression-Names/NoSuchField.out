@@ -1,0 +1,2 @@
+NoSuchField.java:13:18: compiler.err.cant.resolve.location: kindname.variable, nosuch, , , (compiler.misc.location.1: kindname.variable, p, Point)
+1 error

@@ -1,0 +1,5 @@
+Example52ArrayAssignmentErrors.java:17:13: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: byte[], int[])
+Example52ArrayAssignmentErrors.java:20:18: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: long[], java.lang.Long)
+Example52ArrayAssignmentErrors.java:21:28: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: long[], short[])
+Example52ArrayAssignmentErrors.java:25:16: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: Point[], Point3D[])
+4 errors

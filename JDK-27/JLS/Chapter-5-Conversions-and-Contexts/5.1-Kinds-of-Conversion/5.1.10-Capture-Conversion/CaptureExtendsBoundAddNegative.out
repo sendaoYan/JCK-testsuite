@@ -1,0 +1,2 @@
+CaptureExtendsBoundAddNegative.java:12:11: compiler.err.cant.apply.symbols: kindname.method, add, int,{(compiler.misc.inapplicable.method: kindname.method, java.util.List, add(compiler.misc.type.captureof: 1, ? extends java.lang.Number), (compiler.misc.no.conforming.assignment.exists: (compiler.misc.inconvertible.types: int, compiler.misc.type.captureof: 1, ? extends java.lang.Number))),(compiler.misc.inapplicable.method: kindname.method, java.util.List, add(int,compiler.misc.type.captureof: 1, ? extends java.lang.Number), (compiler.misc.arg.length.mismatch))}
+1 error

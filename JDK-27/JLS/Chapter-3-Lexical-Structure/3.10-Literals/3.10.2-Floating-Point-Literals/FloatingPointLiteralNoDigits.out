@@ -1,0 +1,5 @@
+FloatingPointLiteralNoDigits.java:10:15: compiler.err.illegal.start.of.expr
+FloatingPointLiteralNoDigits.java:10:18: compiler.err.expected: token.identifier
+FloatingPointLiteralNoDigits.java:11:16: compiler.err.invalid.hex.number
+FloatingPointLiteralNoDigits.java:11:21: compiler.err.expected: token.identifier
+4 errors

@@ -2,7 +2,8 @@
  * @test
  * @summary JLS 7.7.5: an ordinary compilation unit that is not associated with a
  *          named module is associated with an unnamed module, which reads every
- *          observable module.
+ *          observable module and exports and opens every package associated with
+ *          it.
  * @run main UnnamedModule
  */
 
@@ -16,6 +17,11 @@ public class UnnamedModule {
         if (unnamed.isNamed()) throw new AssertionError("expected unnamed module");
         if (unnamed.getName() != null) throw new AssertionError("name: " + unnamed.getName());
         if (unnamed.getDescriptor() != null) throw new AssertionError("unnamed module has a descriptor");
+
+        // 7.7.5: an unnamed module exports and opens every package whose
+        // ordinary compilation units are associated with it.
+        if (!unnamed.isExported("")) throw new AssertionError("unnamed module does not export unnamed package");
+        if (!unnamed.isOpen("")) throw new AssertionError("unnamed module does not open unnamed package");
 
         // 7.7.5: an unnamed module reads every observable module.
         Module javaSql = ModuleLayer.boot().findModule("java.sql")

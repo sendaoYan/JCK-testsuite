@@ -1,0 +1,2 @@
+module-info.java:4:30: compiler.err.service.implementation.is.inner: p.Outer.P
+1 error

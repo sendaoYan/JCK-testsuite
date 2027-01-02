@@ -1,0 +1,3 @@
+module mb {
+    requires ma;
+}

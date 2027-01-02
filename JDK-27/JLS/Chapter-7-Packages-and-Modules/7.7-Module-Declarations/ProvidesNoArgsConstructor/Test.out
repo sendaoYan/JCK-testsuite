@@ -1,0 +1,2 @@
+module-info.java:4:24: compiler.err.service.implementation.doesnt.have.a.no.args.constructor: p.P
+1 error

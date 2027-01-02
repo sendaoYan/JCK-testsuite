@@ -1,0 +1,2 @@
+TypeVariablePrivateMemberAccess.java:18:10: compiler.err.cant.resolve.location.args: kindname.method, mCPrivate, , , (compiler.misc.location.1: kindname.variable, t, T)
+1 error

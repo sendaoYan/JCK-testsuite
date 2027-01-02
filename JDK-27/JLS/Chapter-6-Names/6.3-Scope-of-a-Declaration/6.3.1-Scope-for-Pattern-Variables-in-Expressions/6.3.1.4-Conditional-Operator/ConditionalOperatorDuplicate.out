@@ -1,0 +1,7 @@
+ConditionalOperatorDuplicate.java:13:45: compiler.err.match.binding.exists
+ConditionalOperatorDuplicate.java:17:45: compiler.err.match.binding.exists
+ConditionalOperatorDuplicate.java:21:46: compiler.err.match.binding.exists
+ConditionalOperatorDuplicate.java:25:46: compiler.err.match.binding.exists
+ConditionalOperatorDuplicate.java:29:23: compiler.err.match.binding.exists
+ConditionalOperatorDuplicate.java:33:23: compiler.err.match.binding.exists
+6 errors

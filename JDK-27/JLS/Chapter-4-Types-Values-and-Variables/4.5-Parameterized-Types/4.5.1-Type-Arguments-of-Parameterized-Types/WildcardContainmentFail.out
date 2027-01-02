@@ -1,0 +1,2 @@
+WildcardContainmentFail.java:13:34: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.List<compiler.misc.type.captureof: 1, ? extends java.lang.String>, java.util.List<? super java.lang.String>)
+1 error

@@ -1,0 +1,2 @@
+StaticImportOnDemandInheritedAmbiguous.java:15:13: compiler.err.ref.ambiguous: x, kindname.variable, x, p.I1, kindname.variable, x, p.I2
+1 error

@@ -1,0 +1,2 @@
+CaptureSuperBoundGetNegative.java:13:27: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: compiler.misc.type.captureof: 1, ? super java.lang.Integer, java.lang.Integer)
+1 error
