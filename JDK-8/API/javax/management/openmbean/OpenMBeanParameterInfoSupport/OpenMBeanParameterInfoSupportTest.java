@@ -143,7 +143,7 @@ public class OpenMBeanParameterInfoSupportTest {
         } catch (UnsupportedOperationException expected) {
             passed++;
         }
-        check(p.getLegalValues() == p.getLegalValues(), "getLegalValues stable reference");
+        check(p.getLegalValues().equals(new java.util.HashSet<Object>(java.util.Arrays.asList(1, 2, 3))), "getLegalValues content {1,2,3}");
         // descriptor carries legalValues
         Object descLegal = p.getDescriptor().getFieldValue("legalValues");
         check(descLegal instanceof Set, "descriptor legalValues is Set");

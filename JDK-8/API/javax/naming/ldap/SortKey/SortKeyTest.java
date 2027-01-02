@@ -51,7 +51,7 @@ public class SortKeyTest {
         SortKey b = new SortKey("cn", true, null);
         check(!a.equals(b), "same-valued keys are distinct (no equals override)");
         check(a.equals(a), "identity equality");
-        check(a.hashCode() == a.hashCode(), "identity hashCode stable");
+        check(a.hashCode() == System.identityHashCode(a), "identity hashCode matches System.identityHashCode");
         check(a.toString().startsWith("javax.naming.ldap.SortKey@"), "Object.toString form");
     }
 

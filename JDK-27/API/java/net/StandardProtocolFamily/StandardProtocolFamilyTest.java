@@ -114,7 +114,7 @@ public class StandardProtocolFamilyTest {
         check(StandardProtocolFamily.INET.equals(StandardProtocolFamily.INET), "equals self");
         check(!StandardProtocolFamily.INET.equals(StandardProtocolFamily.UNIX), "not equals other");
         check(!StandardProtocolFamily.UNIX.equals(null), "not equals null");
-        check(StandardProtocolFamily.UNIX.hashCode() == StandardProtocolFamily.UNIX.hashCode(), "hashCode stable");
+        check(StandardProtocolFamily.UNIX.hashCode() == System.identityHashCode(StandardProtocolFamily.UNIX), "hashCode is identity hashCode");
         check(StandardProtocolFamily.INET.getDeclaringClass() == StandardProtocolFamily.class, "declaring class");
         StandardProtocolFamily[] a1 = StandardProtocolFamily.values();
         StandardProtocolFamily[] a2 = StandardProtocolFamily.values();

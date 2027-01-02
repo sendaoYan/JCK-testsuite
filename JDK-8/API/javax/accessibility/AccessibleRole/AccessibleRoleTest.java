@@ -76,7 +76,7 @@ public class AccessibleRoleTest {
         check("bouton".equals(javax.accessibility.AccessibleRole.PUSH_BUTTON.toDisplayString(java.util.Locale.FRENCH)), "French bouton");
         check(javax.accessibility.AccessibleRole.LABEL.equals(javax.accessibility.AccessibleRole.LABEL), "self equals");
         check(!javax.accessibility.AccessibleRole.LABEL.equals(javax.accessibility.AccessibleRole.PUSH_BUTTON), "distinct roles unequal");
-        check(javax.accessibility.AccessibleRole.LABEL.hashCode() == javax.accessibility.AccessibleRole.LABEL.hashCode(), "hashCode stable");
+        check(javax.accessibility.AccessibleRole.LABEL.hashCode() == System.identityHashCode(javax.accessibility.AccessibleRole.LABEL), "inherited Object.hashCode matches identityHashCode");
         java.lang.reflect.Field kf = javax.accessibility.AccessibleBundle.class.getDeclaredField("key");
         try {
             kf.setAccessible(true);

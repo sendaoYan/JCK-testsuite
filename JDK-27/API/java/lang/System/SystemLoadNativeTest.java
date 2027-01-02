@@ -11,7 +11,7 @@
  *          java.library.path, relative and empty paths are rejected, and null
  *          arguments throw NullPointerException.
  * @library /lib
- * @run main/othervm --enable-native-access=ALL-UNNAMED -Djava.library.path=/tmp/jck-sysload-native SystemLoadNativeTest full
+ * @run main/othervm --enable-native-access=ALL-UNNAMED -Djava.library.path=. SystemLoadNativeTest full
  * @run main/othervm SystemLoadNativeTest bare
  */
 
@@ -23,7 +23,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * System.load / System.loadLibrary conformance against real native libraries.
  *
- * Two libraries are produced into a scratch directory under java.io.tmpdir:
+ * Two libraries are produced into the jtreg scratch directory (user.dir):
  * libjcksyslife.so implements Java_SystemLoadNativeTest_jckAdd, and
  * libjcknosym.so deliberately exports no JNI symbols at all.  The C sources
  * are embedded as string constants so the repository keeps no binaries; each
@@ -66,27 +66,13 @@ public class SystemLoadNativeTest {
 
     static native long jckMissing2(int a, long b);
 
-    // Native scratch directory under java.io.tmpdir.  The @run line points
-    // java.library.path at /tmp/jck-sysload-native so the loadLibrary("jcksyslife")
-    // assertion still resolves libjcksyslife.so through java.library.path.
-    static Path nativeDir;
-
-    static Path scratch() throws java.io.IOException {
-        if (nativeDir == null) {
-            nativeDir = Paths.get(System.getProperty("java.io.tmpdir"), "jck-sysload-native");
-            Files.createDirectories(nativeDir);
-        }
-        return nativeDir;
-    }
-
     // ------------------------------------------------------------------
     // Library acquisition: prefer a prebuilt library from jtreg's
     // -nativepath (property test.nativepath) so cross-arch runs (e.g. a
     // foreign-arch JDK under qemu) never invoke the host gcc; the prebuilt
-    // .so is staged into the scratch dir under java.io.tmpdir so the
-    // loadLibrary/java.library.path assertions keep working unchanged.
-    // Without test.nativepath the test self-compiles from the embedded C
-    // source against this JDK's own jni.h.
+    // .so is staged into user.dir so the loadLibrary/java.library.path
+    // assertions keep working unchanged. Without test.nativepath the test
+    // self-compiles from the embedded C source against this JDK's own jni.h.
     // ------------------------------------------------------------------
     static Path obtain() throws Exception {
         String np = System.getProperty("test.nativepath");
@@ -94,11 +80,11 @@ public class SystemLoadNativeTest {
             Path pre = Paths.get(np).resolve("libjcksyslife.so");
             if (!Files.exists(pre))
                 throw new AssertionError("test.nativepath set but libjcksyslife.so missing (run: make native)");
-            Path staged = scratch().resolve("libjcksyslife.so");
+            Path staged = Paths.get(System.getProperty("user.dir")).resolve("libjcksyslife.so");
             Files.copy(pre, staged, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             // keep the assertion count identical to the self-compile mode,
             // whose compile() contributes a produced-file check
-            check(Files.exists(staged), "prebuilt library staged into scratch dir");
+            check(Files.exists(staged), "prebuilt library staged into user.dir");
             return staged;
         }
         return compile(C_SRC, "jcksyslife.c", "libjcksyslife.so");
@@ -129,7 +115,7 @@ public class SystemLoadNativeTest {
     }
 
     static Path compile(String cSource, String cName, String soName) throws Exception {
-        Path dir = scratch();
+        Path dir = Paths.get(System.getProperty("user.dir"));
         Path cFile = dir.resolve(cName);
         Path so = dir.resolve(soName);
         Files.write(cFile, cSource.getBytes("UTF-8"));
@@ -194,7 +180,7 @@ public class SystemLoadNativeTest {
             check(jckAdd(7, 8) == 15, "loadLibrary by name recognises the loaded path");
 
             // A non-shared-object file is rejected when loaded.
-            Path junk = scratch().resolve("jckjunk.so");
+            Path junk = Paths.get(System.getProperty("user.dir")).resolve("jckjunk.so");
             Files.write(junk, new byte[]{0x12, 0x34, 0x56, 0x78, 0x1a, 0x2b, 0x00, 0x42, 0x7f});
             try {
                 System.load(junk.toAbsolutePath().toString());
@@ -278,12 +264,11 @@ public class SystemLoadNativeTest {
     }
 
     static void cleanup() {
-        if (nativeDir == null) return;
-        try { Files.deleteIfExists(nativeDir.resolve("libjcksyslife.so")); } catch (java.io.IOException ignore) { }
-        try { Files.deleteIfExists(nativeDir.resolve("jcksyslife.c")); } catch (java.io.IOException ignore) { }
-        try { Files.deleteIfExists(nativeDir.resolve("libjcknosym.so")); } catch (java.io.IOException ignore) { }
-        try { Files.deleteIfExists(nativeDir.resolve("jcknosym.c")); } catch (java.io.IOException ignore) { }
-        try { Files.deleteIfExists(nativeDir.resolve("jckjunk.so")); } catch (java.io.IOException ignore) { }
-        try { Files.delete(nativeDir); } catch (java.io.IOException ignore) { }
+        Path dir = Paths.get(System.getProperty("user.dir"));
+        try { Files.deleteIfExists(dir.resolve("libjcksyslife.so")); } catch (java.io.IOException ignore) { }
+        try { Files.deleteIfExists(dir.resolve("jcksyslife.c")); } catch (java.io.IOException ignore) { }
+        try { Files.deleteIfExists(dir.resolve("libjcknosym.so")); } catch (java.io.IOException ignore) { }
+        try { Files.deleteIfExists(dir.resolve("jcknosym.c")); } catch (java.io.IOException ignore) { }
+        try { Files.deleteIfExists(dir.resolve("jckjunk.so")); } catch (java.io.IOException ignore) { }
     }
 }

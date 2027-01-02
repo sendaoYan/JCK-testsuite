@@ -57,8 +57,8 @@ public class UnixSystemTest {
         check(again.length == groups.length, "groups clone same length");
         check(again != groups, "groups returns a fresh array");
 
-        check(u.getUid() == u.getUid(), "uid accessor stable");
-        check(u.getGid() == u.getGid(), "gid accessor stable");
+        com.sun.security.auth.module.UnixSystem u2 = new com.sun.security.auth.module.UnixSystem(); check(u.getUid() == u2.getUid(), "uid accessor stable across instances");
+        check(u.getGid() == u2.getGid(), "gid accessor stable across instances");
     }
 
     public static void main(String[] args) throws Exception {

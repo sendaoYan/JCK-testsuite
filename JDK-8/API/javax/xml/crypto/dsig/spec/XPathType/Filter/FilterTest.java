@@ -51,7 +51,7 @@ public class FilterTest {
         // equals inherited from Object: identity semantics
         check(XPathType.Filter.INTERSECT.equals(XPathType.Filter.INTERSECT), "self equals");
         check(!XPathType.Filter.INTERSECT.equals(XPathType.Filter.UNION), "cross unequal");
-        check(XPathType.Filter.INTERSECT.hashCode() == XPathType.Filter.INTERSECT.hashCode(), "hashCode stable");
+        check(XPathType.Filter.INTERSECT.hashCode() == System.identityHashCode(XPathType.Filter.INTERSECT), "inherited Object.hashCode matches identityHashCode");
         // not null-safe comparisons: constants never null
     }
 

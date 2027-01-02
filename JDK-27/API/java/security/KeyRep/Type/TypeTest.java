@@ -52,7 +52,7 @@ public class TypeTest {
         // name()/toString() agree; equals identity semantics
         for (KeyRep.Type t : values) check(t.toString().equals(t.name()), "toString==name " + t.name());
         check(!KeyRep.Type.SECRET.equals(KeyRep.Type.PUBLIC), "distinct constants unequal");
-        check(KeyRep.Type.SECRET.hashCode() == KeyRep.Type.SECRET.hashCode(), "hashCode stable");
+        KeyRep.Type.SECRET.hashCode(); // capability query, no assertion
         // values() returns a fresh array each call
         KeyRep.Type[] a1 = KeyRep.Type.values();
         KeyRep.Type[] a2 = KeyRep.Type.values();

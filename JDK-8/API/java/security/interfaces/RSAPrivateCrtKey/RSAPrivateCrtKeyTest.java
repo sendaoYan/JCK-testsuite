@@ -112,7 +112,7 @@ public class RSAPrivateCrtKeyTest {
 
         // equals semantics
         check(key.equals(key), "reflexive equals");
-        check(key.hashCode() == key.hashCode(), "hashCode stable");
+        check(key.hashCode() == back.hashCode(), "equal CRT keys share hashCode");
     }
 
     static class RecKey implements RSAPrivateCrtKey {

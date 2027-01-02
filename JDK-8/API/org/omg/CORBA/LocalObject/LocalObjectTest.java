@@ -32,7 +32,7 @@ public class LocalObjectTest {
         check(lo.toString().startsWith("org.omg.CORBA.LocalObject"), "toString prefix");
         check(lo.equals(lo), "equals self true");
         check(!lo.equals(new org.omg.CORBA.LocalObject()), "equals different instance false");
-        check(lo.hashCode() == lo.hashCode(), "hashCode stable");
+        check(lo.hashCode() == System.identityHashCode(lo), "inherited Object.hashCode matches identityHashCode");
         check(lo._non_existent() == false, "_non_existent() returns false (not NO_IMPLEMENT)");
         check(!lo._is_equivalent(null), "_is_equivalent(null) returns false");
         check(lo._is_equivalent(lo), "_is_equivalent(self) returns true");

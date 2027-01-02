@@ -149,7 +149,7 @@ public class FileStoreAttributeViewTest {
             check(st.supportsFileAttributeView("basic"), "store supports basic");
             if (java.io.File.separatorChar == '\\') {
                 check(!st.supportsFileAttributeView("posix"), "store lacks posix on Windows");
-                st.supportsFileAttributeView("acl"); // capability query, no assertion
+                check(st.supportsFileAttributeView("acl") == st.supportsFileAttributeView(java.nio.file.attribute.AclFileAttributeView.class), "store acl support agrees by name and by class");
                 check(!st.supportsFileAttributeView(PosixFileAttributeView.class),
                       "store lacks PosixFileAttributeView.class on Windows");
             } else {

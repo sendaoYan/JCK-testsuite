@@ -34,7 +34,7 @@ public class RSAPublicKeySpecTest {
         check(!java.security.spec.RSAPublicKeySpec.class.isAssignableFrom(java.security.spec.RSAPrivateKeySpec.class),
                 "public and private specs are siblings");
         check(!rp.equals(new java.security.spec.RSAPublicKeySpec(pm, pe)), "no equals override: identity semantics");
-        check(rp.hashCode() == rp.hashCode(), "hashCode stable");
+        check(rp.hashCode() == System.identityHashCode(rp), "inherited Object.hashCode matches identityHashCode");
         check(rp.toString().contains("RSAPublicKeySpec"), "default toString contains class name");
         check(!(rp instanceof java.io.Serializable), "not Serializable");
         try {

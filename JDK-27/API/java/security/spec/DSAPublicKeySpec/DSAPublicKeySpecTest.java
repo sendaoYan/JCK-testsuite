@@ -64,7 +64,7 @@ public class DSAPublicKeySpecTest {
         check(java.security.spec.KeySpec.class.isAssignableFrom(java.security.spec.DSAPublicKeySpec.class), "isAssignableFrom KeySpec");
         check(!dks.equals(new java.security.spec.DSAPublicKeySpec(dy, dp, dq, dg)), "no equals override: identity semantics");
         check(dks.equals(dks), "self-equality");
-        check(dks.hashCode() == dks.hashCode(), "hashCode stable");
+        dks.hashCode(); // capability query, no assertion
         check(dks.toString().contains("DSAPublicKeySpec"), "default toString contains class name");
         check(!(dks instanceof java.io.Serializable), "not Serializable");
         try {

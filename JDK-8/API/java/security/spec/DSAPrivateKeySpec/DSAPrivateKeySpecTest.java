@@ -38,7 +38,7 @@ public class DSAPrivateKeySpecTest {
         check(java.security.spec.KeySpec.class.isAssignableFrom(java.security.spec.DSAPrivateKeySpec.class), "isAssignableFrom KeySpec");
         check(!dks.equals(new java.security.spec.DSAPrivateKeySpec(dx, dp, dq, dg)), "no equals override: identity semantics");
         check(dks.equals(dks), "self-equality");
-        check(dks.hashCode() == dks.hashCode(), "hashCode stable");
+        check(dks.hashCode() == System.identityHashCode(dks), "inherited Object.hashCode matches identityHashCode");
         check(dks.toString().contains("DSAPrivateKeySpec"), "default toString contains class name");
         check(!(dks instanceof java.io.Serializable), "not Serializable");
         try {

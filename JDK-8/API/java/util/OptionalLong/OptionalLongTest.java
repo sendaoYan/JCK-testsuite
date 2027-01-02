@@ -101,8 +101,8 @@ public class OptionalLongTest {
         check(!OptionalLong.of(10L).equals(OptionalLong.of(11L)), "!equals different");
         check(!OptionalLong.of(10L).equals(OptionalLong.empty()), "!equals present vs empty");
         check(!OptionalLong.empty().equals(OptionalLong.of(10L)), "!equals empty vs present");
-        check(OptionalLong.of(10L).hashCode() == OptionalLong.of(10L).hashCode(), "hashCode stable");
-        check(OptionalLong.empty().hashCode() == OptionalLong.empty().hashCode(), "empty hashCode stable");
+        check(OptionalLong.of(10L).hashCode() == Long.hashCode(10L), "hashCode == Long.hashCode(value)");
+        check(OptionalLong.empty().hashCode() == 0, "empty hashCode == 0");
         check(OptionalLong.of(10L).toString().equals("OptionalLong[10]"), "toString present");
         check(OptionalLong.empty().toString().equals("OptionalLong.empty"), "toString empty");
     }

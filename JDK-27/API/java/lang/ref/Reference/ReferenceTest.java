@@ -211,7 +211,7 @@ public class ReferenceTest {
         check(!a.equals(b), "two references to the same referent are not equal");
         check(!b.equals(a), "identity equality symmetric across distinct refs");
         check(!a.equals(null), "equals(null) is false");
-        check(a.hashCode() == a.hashCode(), "hashCode stable across calls");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
         String ts = a.toString();
         check(ts.startsWith("java.lang.ref.WeakReference@"), "Object.toString form: prefix");
         check(ts.endsWith(Integer.toHexString(a.hashCode())), "Object.toString form: identity hash");

@@ -434,7 +434,7 @@ public class StackWalkerTest {
         check(callerOne() == StackWalkerTest.class, "getCallerClass from test method");
         check(callerTwo() == StackWalkerTest.class, "getCallerClass through a helper chain");
         check(CallerInner.deep() == CallerInner.class, "getCallerClass from a nested class");
-        check(callerOne() == callerOne(), "getCallerClass stable across calls");
+        check(callerOne() == StackWalkerTest.class, "getCallerClass stable across calls");
     }
 
     // toStackTraceElement agrees with Throwable.getStackTrace for the same physical frame.

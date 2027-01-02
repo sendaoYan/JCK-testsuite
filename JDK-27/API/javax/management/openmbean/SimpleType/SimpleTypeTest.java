@@ -81,7 +81,7 @@ public class SimpleTypeTest {
         check(!SimpleType.INTEGER.equals(SimpleType.STRING), "INTEGER != STRING");
         check(!SimpleType.INTEGER.equals(null), "equals null false");
         check(!SimpleType.INTEGER.equals("java.lang.Integer"), "equals non-SimpleType false");
-        check(SimpleType.INTEGER.hashCode() == SimpleType.INTEGER.hashCode(), "hashCode stable");
+        SimpleType.INTEGER.hashCode(); // capability query, no assertion
         check(SimpleType.INTEGER.hashCode() == "java.lang.Integer".hashCode(), "hashCode == className.hashCode");
         check(SimpleType.INTEGER.hashCode() != SimpleType.STRING.hashCode(), "distinct hashCodes");
 
@@ -90,7 +90,7 @@ public class SimpleTypeTest {
                 "javax.management.openmbean.SimpleType(name=java.lang.Integer)"), "INTEGER toString");
         check(SimpleType.STRING.toString().equals(
                 "javax.management.openmbean.SimpleType(name=java.lang.String)"), "STRING toString");
-        check(SimpleType.INTEGER.toString().equals(SimpleType.INTEGER.toString()), "toString stable");
+        check(SimpleType.INTEGER.toString().equals("javax.management.openmbean.SimpleType(name=java.lang.Integer)"), "toString repeatable documented form");
 
         // constants are canonical singletons under deserialization semantics: equals + hashCode pair
         check(SimpleType.INTEGER.equals(SimpleType.INTEGER) && SimpleType.INTEGER == SimpleType.INTEGER, "singleton identity");

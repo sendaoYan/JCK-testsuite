@@ -85,7 +85,7 @@ public class HTTPExceptionTest {
         check(neg.getStatusCode() == -1, "negative status carried as-is (no validation)");
         // 多次读取一致
         HTTPException once = new HTTPException(418);
-        check(once.getStatusCode() == once.getStatusCode(), "getStatusCode stable");
+        check(once.getStatusCode() == 418, "getStatusCode returns constructor status");
         // 抛出/捕获不改变状态
         int caught = -1;
         try {

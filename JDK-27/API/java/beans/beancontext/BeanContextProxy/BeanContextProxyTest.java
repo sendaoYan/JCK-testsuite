@@ -116,7 +116,7 @@ public class BeanContextProxyTest {
         };
         check(peer == p.getBeanContextProxy(), "getBeanContextProxy");
         // repeated invocation returns the same peer (a proxy is a stable delegate)
-        check(p.getBeanContextProxy() == p.getBeanContextProxy(), "stable peer identity");
+        check(p.getBeanContextProxy() == peer, "repeated call returns the same peer");
         // null is a legal direct return (validation happens at BeanContextSupport.add time)
         check(new NullProxyBean().getBeanContextProxy() == null, "null return allowed by the interface itself");
     }

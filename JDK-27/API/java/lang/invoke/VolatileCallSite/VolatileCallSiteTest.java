@@ -143,7 +143,7 @@ public class VolatileCallSiteTest {
     // IllegalStateException until a real target is installed.
     static void testPlaceholderSemantics() throws Throwable {
         VolatileCallSite site = new VolatileCallSite(MethodType.methodType(int.class));
-        check(site.getTarget() == site.getTarget(), "placeholder stable until replaced");
+        check(site.getTarget().type() == MethodType.methodType(int.class), "placeholder target has the declared type");
         checkThrowsMsg(IllegalStateException.class,
                 () -> { int v = (int) site.getTarget().invoke(); },
                 "uninitialized call site", "placeholder invoke ISE");

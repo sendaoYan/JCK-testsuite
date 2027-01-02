@@ -93,7 +93,7 @@ public class ClassFileVersionTest {
         check(!a.equals(b2), "two of(52,0) NOT equals (identity semantics, 实测)");
         check(!a.equals(null), "equals(null) false");
         check(!a.equals(ClassFileVersion.of(71, 0)), "different version not equals");
-        check(a.hashCode() == a.hashCode(), "hashCode self-consistent");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
         // 层次：ClassElement + ClassFileElement
         check(a instanceof ClassElement, "ClassFileVersion instanceof ClassElement");
         check(a instanceof ClassFileElement, "ClassFileVersion instanceof ClassFileElement");

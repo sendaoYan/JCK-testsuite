@@ -166,7 +166,7 @@ public class NetPermissionTest {
         check(p.equals(q), "equal names equal");
         check(q.equals(p), "symmetric");
         check(p.hashCode() == q.hashCode(), "equal => equal hashCode");
-        check(p.hashCode() == p.hashCode(), "hashCode stable");
+        check(p.hashCode() == p.getName().hashCode(), "BasicPermission hashCode is the name hashCode");
         check(!p.equals(new NetPermission("setProxySelector")), "different names unequal");
         check(!p.equals(null), "equals(null) false");
         check(!p.equals("setDefaultAuthenticator"), "not equal to String");

@@ -95,7 +95,7 @@ public class ZipEntryTest {
         ZipEntry b = new ZipEntry("x");
         check(!a.equals(b), "no name-based equals (identity semantics)");
         check(a.equals(a), "equals self");
-        check(a.hashCode() == a.hashCode(), "hashCode self-consistent");
+        check(a.hashCode() == "x".hashCode(), "hashCode is name.hashCode()");
         check(!a.equals(null), "not equal to null");
         check(!a.equals("x"), "not equal to string");
     }

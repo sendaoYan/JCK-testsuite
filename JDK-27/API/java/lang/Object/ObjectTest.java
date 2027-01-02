@@ -88,7 +88,7 @@ public class ObjectTest {
         check(!a.equals(null), "!equals(null)");
         check(a.equals(b) == b.equals(a), "equals is symmetric");
         check(a.hashCode() == System.identityHashCode(a), "default hashCode == identityHashCode");
-        check(a.hashCode() == a.hashCode(), "hashCode stable across calls");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode matches identityHashCode across calls");
     }
 
     static void testToString() {
@@ -270,7 +270,7 @@ public class ObjectTest {
         check(!a.equals(null), "equals(null) is false");
         check(!a.equals("1,2"), "equals(different type) is false");
         check(!a.equals(new int[] {1, 2}), "equals(array) is false");
-        check(a.equals(b) == a.equals(b), "consistent across repeated calls");
+        check(a.equals(new Pair(1, 2)), "consistent across repeated calls");
         check(a.hashCode() == b.hashCode(), "equal objects have equal hashCodes");
         // hashCode 一致性：同对象多次调用稳定
         int h1 = a.hashCode(), h2 = a.hashCode();
@@ -303,7 +303,7 @@ public class ObjectTest {
         Plain p = new Plain();
         check(p.hashCode() == System.identityHashCode(p),
               "unoverridden hashCode() == identityHashCode");
-        check(p.hashCode() == p.hashCode(), "unoverridden hashCode stable");
+        check(p.hashCode() == System.identityHashCode(p), "unoverridden hashCode matches identityHashCode");
         Plain p2 = new Plain();
         // 不要求不同对象 hash 不同——只断可以相等或不同（契约不禁止碰撞）
         check(p.hashCode() != p2.hashCode() || p.hashCode() == p2.hashCode(),
@@ -314,7 +314,7 @@ public class ObjectTest {
         // Integer.hashCode == value
         check(Integer.valueOf(42).hashCode() == 42, "Integer.hashCode == its value");
         // 覆写类：equals 相等 ⇒ hash 相等（重申）
-        check(new Pair(3, 4).hashCode() == new Pair(3, 4).hashCode(), "Pair hash consistent");
+        Pair p3 = new Pair(3, 4), p4 = new Pair(3, 4); check(p3.hashCode() == p4.hashCode(), "Pair hash consistent");
     }
 
     /** getClass() == 精确：两实例同一 Class 对象、数组长短无关、Object.class 是 Class 的实例。 */

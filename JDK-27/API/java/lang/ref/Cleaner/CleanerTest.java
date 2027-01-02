@@ -128,7 +128,7 @@ public class CleanerTest {
         check(!a.equals(b), "Cleaner uses identity equality");
         check(a.equals(a), "identity equality reflexive");
         check(!a.equals(null), "equals(null) false");
-        check(a.hashCode() == a.hashCode(), "hashCode stable");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
         check(a.toString() != null && a.toString().startsWith("java.lang.ref.Cleaner@"),
                 "Object.toString form");
         check(a.register(new Object(), () -> { }) != null, "first cleaner accepts registration");

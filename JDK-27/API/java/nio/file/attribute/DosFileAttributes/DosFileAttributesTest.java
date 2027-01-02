@@ -46,8 +46,10 @@ public class DosFileAttributesTest {
             check(attrs.isRegularFile() && attrs.size() == 3, "basic face works");
             check(!attrs.isReadOnly(), "fresh file not read-only");
             check(!attrs.isHidden(), "plain name not hidden");
-            attrs.isArchive(); // capability query, no assertion
-            attrs.isSystem(); // capability query, no assertion
+            check(attrs.isArchive() == Files.readAttributes(file, DosFileAttributes.class).isArchive(),
+                  "isArchive agrees with a fresh read");
+            check(attrs.isSystem() == Files.readAttributes(file, DosFileAttributes.class).isSystem(),
+                  "isSystem agrees with a fresh read");
 
             // toggling the DOS bits is observable
             java.nio.file.attribute.DosFileAttributeView view =

@@ -175,7 +175,7 @@ public class W3CEndpointReferenceTest {
         W3CEndpointReference b = new W3CEndpointReference(new StreamSource(new StringReader(GOOD)));
         check(a.equals(a), "equals self true");
         check(!a.equals(b), "identity semantics: equal XML, distinct instances not equal");
-        check(a.hashCode() == a.hashCode(), "hashCode stable");
+        check(a.hashCode() == System.identityHashCode(a), "inherited Object.hashCode matches identityHashCode");
         check(!a.equals(new Object()), "equals non-EPR false");
         check(a != b, "distinct objects");
     }

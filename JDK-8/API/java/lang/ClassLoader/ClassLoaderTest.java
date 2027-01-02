@@ -445,7 +445,7 @@ public class ClassLoaderTest {
         check(cl.findRes("java/lang/Object.class") == null, "findResource default null");
         check(!cl.findResAll("java/lang/Object.class").hasMoreElements(),
               "findResources default empty");
-        check(cl.lockFor("x") == cl.lockFor("x"), "getClassLoadingLock stable per name");
+        check(cl.lockFor("x") != cl.lockFor("y"), "distinct names get distinct per-name locks");
         check(cl.lockFor("a") != cl.lockFor("b"),
               "parallel-capable loader (CL.reg() registered it) uses per-name locks");
         RecordingLoader plain = new RecordingLoader(ClassLoader.getSystemClassLoader());

@@ -21,7 +21,7 @@ public class TypeTest {
         check(javax.sound.sampled.AudioFileFormat.Type.AIFC != null, "AIFC");
         check(javax.sound.sampled.AudioFileFormat.Type.SND != null, "SND");
         check(t.equals(t), "equals");
-        check(t.hashCode() == t.hashCode(), "hashCode stable");
+        check(t.hashCode() == "TEST".hashCode(), "hashCode is name.hashCode() (name=TEST)");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

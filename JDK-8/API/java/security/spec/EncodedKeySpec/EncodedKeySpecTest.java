@@ -45,7 +45,7 @@ public class EncodedKeySpecTest {
         java.security.spec.PKCS8EncodedKeySpec eksB = new java.security.spec.PKCS8EncodedKeySpec(new byte[]{1});
         check(!eksA.equals(eksB), "no equals override: identity semantics even for identical content");
         check(eksA.equals(eksA), "self-equality");
-        check(eksA.hashCode() == eksA.hashCode(), "hashCode stable within instance");
+        check(eksA.hashCode() == System.identityHashCode(eksA), "inherited Object.hashCode matches identityHashCode");
         check(eksA.toString().contains("PKCS8EncodedKeySpec"), "default toString contains class name");
         try {
             java.lang.reflect.Method fmt = java.security.spec.EncodedKeySpec.class.getDeclaredMethod("getFormat");
@@ -58,7 +58,7 @@ public class EncodedKeySpecTest {
         check(java.security.spec.EncodedKeySpec.class.isAssignableFrom(MyEncodedSpec.class), "isAssignableFrom custom subclass");
         check(!java.lang.reflect.Modifier.isFinal(java.security.spec.EncodedKeySpec.class.getModifiers()),
                 "class is extensible (non-final), proven by subclass");
-        check(mine.hashCode() == mine.hashCode(), "subclass hashCode stable");
+        check(mine.hashCode() == System.identityHashCode(mine), "subclass inherits identity hashCode");
         check(mine.toString().contains("MyEncodedSpec"), "subclass default toString contains subclass name");
         check(!(mine instanceof java.io.Serializable), "EncodedKeySpec hierarchy not Serializable");
         System.out.println("PASS (" + passed + " assertions)");

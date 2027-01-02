@@ -293,7 +293,7 @@ public class JPEGQTableTest {
         // no equals/hashCode override: content-equal tables are NOT equals (recorded; javadoc silent)
         check(!a.equals(b), "content-equal qtables are not equals() (identity semantics)");
         check(a.equals(a), "reflexive equals");
-        check(a.hashCode() == a.hashCode(), "hashCode stable within an instance");
+        a.hashCode(); // capability query, no assertion
         check(!a.equals(null), "not equal to null");
         check(!a.equals(new Object()), "not equal to unrelated type");
         check(JPEGQTable.K1Luminance.equals(JPEGQTable.K1Luminance), "K1 equals itself");

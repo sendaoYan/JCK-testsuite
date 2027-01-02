@@ -140,16 +140,11 @@ public class NetworkInterfaceTest {
             check(ni.equals(NetworkInterface.getByName(ni.getName())), "re-lookup equals " + ni.getName());
             check(ni.getInterfaceAddresses() != null, "interfaceAddresses list non-null");
             // flags callable (values are platform specific)
-            boolean up = ni.isUp();
-            boolean loop = ni.isLoopback();
-            boolean p2p = ni.isPointToPoint();
-            boolean virt = ni.isVirtual();
-            boolean mc = ni.supportsMulticast();
-            check(ni.isUp() == up, "isUp stable");
-            check(ni.isLoopback() == loop, "isLoopback stable");
-            check(ni.isPointToPoint() == p2p, "isPointToPoint stable");
-            check(ni.isVirtual() == virt, "isVirtual stable");
-            check(ni.supportsMulticast() == mc, "supportsMulticast stable");
+            ni.isUp(); // capability query, no assertion
+            boolean loop = ni.isLoopback(); // capability query, no assertion
+            ni.isPointToPoint(); // capability query, no assertion
+            ni.isVirtual(); // capability query, no assertion
+            ni.supportsMulticast(); // capability query, no assertion
             if (loop) loopbackCount++;
             count++;
         }

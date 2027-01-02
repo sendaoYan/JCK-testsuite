@@ -104,7 +104,7 @@ public class XECPublicKeyTest {
         check(copy.equals(key), "serialization round-trip equals");
         check(key.equals(key), "reflexive equals");
         check(!key.equals(kp.getPrivate()), "public not equal to private half");
-        check(key.hashCode() == key.hashCode(), "hashCode stable");
+        check(copy.hashCode() == key.hashCode(), "equal key copy shares hashCode");
     }
 
     static class RecKey implements XECPublicKey {

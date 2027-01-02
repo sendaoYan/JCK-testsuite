@@ -148,7 +148,8 @@ public class FileSystemTest {
         Set<String> views = fs.supportedFileAttributeViews();
         check(views.contains("basic"), "basic view");
         check(views.contains("owner"), "owner view");
-        views.contains("posix"); // capability query, no assertion
+        check(views.contains("posix") == (java.io.File.separatorChar == '/'),
+              "posix view present exactly on Unix-like systems");
         check(views.contains("user"), "user view");
         check(!views.contains("nope-view"), "unknown view not reported");
 

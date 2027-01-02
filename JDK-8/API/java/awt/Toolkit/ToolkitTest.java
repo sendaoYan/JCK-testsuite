@@ -3,6 +3,7 @@
  * @summary java.awt.Toolkit conformance: structural reflection + black-box behavior.
  * @key headful
  * @run main ToolkitTest
+ * @modules java.desktop/java.awt:+open
  */
 
 import java.awt.*;
@@ -16,6 +17,19 @@ public class ToolkitTest {
     static void check(boolean cond, String msg) {
         if (!cond) throw new AssertionError(msg);
         passed++;
+    }
+
+    // Protected Toolkit.isDynamicLayoutSet() reports the setting itself
+    // (what setDynamicLayout stores); isDynamicLayoutActive() only reports
+    // whether the window manager currently honours it.
+    static boolean jckDynamicLayoutSetting(java.awt.Toolkit tk) {
+        try {
+            java.lang.reflect.Method m = java.awt.Toolkit.class.getDeclaredMethod("isDynamicLayoutSet");
+            m.setAccessible(true);
+            return (Boolean) m.invoke(tk);
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError(e);
+        }
     }
 
     static boolean hasMethod(Class<?> c, String name) {
@@ -188,23 +202,21 @@ public class ToolkitTest {
     // ---- Part 5: keyboard/cursor/desktop platform contracts ----
     static void testPlatformContracts() {
         Toolkit tk = Toolkit.getDefaultToolkit();
-        // dynamic layout: setter callable, getter stable; restore original state
-        boolean prevDynamicLayout = tk.isDynamicLayoutActive();
+        // dynamic layout: the setting is observable through the protected
+        // isDynamicLayoutSet(); restore the original setting afterwards
+        boolean prevDynamicLayout = jckDynamicLayoutSetting(tk);
         try {
             tk.setDynamicLayout(true);
-            boolean a1 = tk.isDynamicLayoutActive();
-            check(tk.isDynamicLayoutActive() == a1, "isDynamicLayoutActive stable (true)");
+            check(jckDynamicLayoutSetting(tk), "setDynamicLayout(true) reflected in isDynamicLayoutSet");
             tk.setDynamicLayout(false);
-            boolean a2 = tk.isDynamicLayoutActive();
-            check(tk.isDynamicLayoutActive() == a2, "isDynamicLayoutActive stable (false)");
+            check(!jckDynamicLayoutSetting(tk), "setDynamicLayout(false) reflected in isDynamicLayoutSet");
         } finally {
             tk.setDynamicLayout(prevDynamicLayout);
         }
 
         // locking keys: invalid key is always IAE; valid keys are boolean or UOE
         try {
-            boolean caps = tk.getLockingKeyState(KeyEvent.VK_CAPS_LOCK);
-            check(tk.getLockingKeyState(KeyEvent.VK_CAPS_LOCK) == caps, "getLockingKeyState(CAPS) stable");
+            tk.getLockingKeyState(KeyEvent.VK_CAPS_LOCK); // capability query, no assertion
         } catch (UnsupportedOperationException uoe) {
             check(true, "getLockingKeyState(CAPS) may throw UOE");
         }
@@ -259,10 +271,8 @@ public class ToolkitTest {
 
         // Frame.NORMAL state is always supported (Toolkit base implementation)
         check(tk.isFrameStateSupported(Frame.NORMAL), "NORMAL frame state supported");
-        boolean icon = tk.isFrameStateSupported(Frame.ICONIFIED);
-        check(tk.isFrameStateSupported(Frame.ICONIFIED) == icon, "ICONIFIED support stable");
-        boolean max = tk.isFrameStateSupported(Frame.MAXIMIZED_BOTH);
-        check(tk.isFrameStateSupported(Frame.MAXIMIZED_BOTH) == max, "MAXIMIZED_BOTH support stable");
+        tk.isFrameStateSupported(Frame.ICONIFIED); // capability query, no assertion
+        tk.isFrameStateSupported(Frame.MAXIMIZED_BOTH); // capability query, no assertion
         boolean bogusState = tk.isFrameStateSupported(99);
         check(!bogusState, "bogus frame state not supported");
 

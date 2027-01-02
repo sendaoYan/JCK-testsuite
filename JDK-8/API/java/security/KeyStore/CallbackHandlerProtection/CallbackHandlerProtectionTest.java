@@ -125,7 +125,7 @@ public class CallbackHandlerProtectionTest {
                 "existing key entry getEntry(CHP) UOE");
 
         // hashCode is identity-stable like equals
-        check(prot.hashCode() == prot.hashCode(), "hashCode stable");
+        check(prot.hashCode() == System.identityHashCode(prot), "hashCode is identity hashCode");
         check(!prot.equals(null), "wrapper not equal to null");
 
         // PasswordCallback accessors: prompt and echoOn round-trip

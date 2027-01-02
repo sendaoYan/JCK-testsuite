@@ -96,7 +96,7 @@ public class ExtendedSocketOptionsTest {
         }
         // 3. 两两互异（4 选 2 全对）+ hashCode 两次调用稳定
         for (int i = 0; i < all.length; i++) {
-            check(all[i].hashCode() == all[i].hashCode(), n[i] + " hashCode stable");
+            check(all[i].hashCode() == System.identityHashCode(all[i]), n[i] + " hashCode is identity hashCode");
             for (int j = i + 1; j < all.length; j++)
                 check(!all[i].equals(all[j]), n[i] + " != " + n[j]);
         }

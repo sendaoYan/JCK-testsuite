@@ -134,7 +134,7 @@ public class OfEnumTest {
     // ---- 深化 F: equals/hashCode/toString ----
     static void testDeepEqualsHashCodeToString() {
         check(AnnotationValue.ofEnum(CD_RP, "A").equals(AnnotationValue.ofEnum(CD_RP, "A")), "deep F: 同形 equals");
-        check(AnnotationValue.ofEnum(CD_RP, "A").hashCode() == AnnotationValue.ofEnum(CD_RP, "A").hashCode(), "deep F: hashCode 一致");
+        { var h1 = AnnotationValue.ofEnum(CD_RP, "A"); var h2 = AnnotationValue.ofEnum(CD_RP, "A"); check(h1.hashCode() == h2.hashCode(), "deep F: hashCode 一致"); }
         check(!AnnotationValue.ofEnum(CD_RP, "A").equals(AnnotationValue.ofEnum(CD_RP, "B")), "deep F: 异常量名不 equals");
         check(!AnnotationValue.ofEnum(CD_RP, "A").equals(AnnotationValue.ofEnum(ClassDesc.of("Other"), "A")), "deep F: 异类不 equals");
         check(!AnnotationValue.ofEnum(CD_RP, "A").equals(null), "deep F: equals(null) false");

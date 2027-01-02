@@ -199,7 +199,7 @@ public class MathContextTest {
         MathContext a = new MathContext(12, RoundingMode.CEILING);
         MathContext b = new MathContext(12, RoundingMode.CEILING);
         check(a.equals(b) && a.hashCode() == b.hashCode(), "equals ⇒ hashCode 相等");
-        check(a.hashCode() == a.hashCode(), "hashCode 两次调用稳定");
+        check(b.hashCode() == new MathContext(12, RoundingMode.CEILING).hashCode(), "等值 MathContext hashCode 相等");
         check(!a.equals(new MathContext(12, RoundingMode.FLOOR)), "仅舍入模式不同不等");
         check(!a.equals(new MathContext(13, RoundingMode.CEILING)), "仅精度不同不等");
         check(!a.equals(new Object()), "equals 与 Object false");

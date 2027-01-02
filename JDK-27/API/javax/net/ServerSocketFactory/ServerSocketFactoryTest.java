@@ -54,7 +54,7 @@ public class ServerSocketFactoryTest {
         }
         try (ServerSocket p1 = def.createServerSocket(0)) {
             check(p1.isBound() && p1.getLocalPort() > 0, "createServerSocket(0) bound to ephemeral port");
-            p1.getInetAddress().isLoopbackAddress(); // capability query, no assertion
+            check(p1.getInetAddress().isAnyLocalAddress(), "createServerSocket(0) binds the wildcard address");
         }
         try (ServerSocket p2 = def.createServerSocket(0, 4)) {
             check(p2.isBound(), "createServerSocket(0, backlog) bound");

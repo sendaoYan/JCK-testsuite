@@ -138,7 +138,11 @@ public class DOMValidateContextTest {
         vc.put("k", "v");
         check("v".equals(vc.get("k")), "put/get round-trip");
         check(vc.get("missing") == null, "missing mapping null");
-        vc.iterator().hasNext(); // capability query, no assertion
+        java.util.Iterator<?> idIt = vc.iterator();
+        check(idIt.hasNext(), "iterator exposes registered id mapping");
+        java.util.Map.Entry<?, ?> idEntry = (java.util.Map.Entry<?, ?>) idIt.next();
+        check("x1".equals(idEntry.getKey()) && idEntry.getValue() == withId, "iterator entry maps x1 to registered element");
+        check(!idIt.hasNext(), "iterator has exactly one registered id");
 
         // --- dual delivery channels: selector vs context key, both validate a real signature ---
         Document sd = signedDoc(kp);

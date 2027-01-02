@@ -73,7 +73,7 @@ public class SerializablePermissionTest {
         SerializablePermission sub2 = new SerializablePermission("enableSubclassImplementation");
         check(sub.equals(sub2) && sub.hashCode() == sub2.hashCode(), "equal with equal hash");
         check(!sub.equals(null), "not equal to null");
-        check(sub.hashCode() == sub.hashCode(), "stable hashCode");
+        check(sub.hashCode() == sub.getName().hashCode(), "BasicPermission hashCode is the name hashCode");
 
         // 6. wildcard names do not act as wildcards for implies in this class
         SerializablePermission star = new SerializablePermission("enable*");

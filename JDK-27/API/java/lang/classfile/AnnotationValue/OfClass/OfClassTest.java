@@ -140,7 +140,7 @@ public class OfClassTest {
     // ---- 深化 F: equals/hashCode/toString ----
     static void testDeepEqualsHashCodeToString() {
         check(AnnotationValue.ofClass(ClassDesc.of("A")).equals(AnnotationValue.ofClass(ClassDesc.of("A"))), "deep F: 同形 equals");
-        check(AnnotationValue.ofClass(ClassDesc.of("A")).hashCode() == AnnotationValue.ofClass(ClassDesc.of("A")).hashCode(), "deep F: hashCode 一致");
+        { var h1 = AnnotationValue.ofClass(ClassDesc.of("A")); var h2 = AnnotationValue.ofClass(ClassDesc.of("A")); check(h1.hashCode() == h2.hashCode(), "deep F: hashCode 一致"); }
         check(!AnnotationValue.ofClass(ClassDesc.of("A")).equals(AnnotationValue.ofClass(ClassDesc.of("B"))), "deep F: 异类不 equals");
         check(!AnnotationValue.ofClass(ClassDesc.of("A")).equals(null), "deep F: equals(null) false");
         check(AnnotationValue.ofClass(ClassDesc.of("java.lang.String")).toString().contains("Ljava/lang/String;"), "deep F: toString 含描述符");

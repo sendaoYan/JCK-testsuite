@@ -138,7 +138,7 @@ public class SystemTest {
 
     static void testIdentityHashCode() {
         Object o = new Object();
-        check(System.identityHashCode(o) == System.identityHashCode(o), "identityHashCode stable");
+        check(System.identityHashCode(o) == o.hashCode(), "identityHashCode matches default hashCode");
         check(System.identityHashCode(o) == o.hashCode(), "identityHashCode == default hashCode");
         check(System.identityHashCode(null) == 0, "identityHashCode(null) == 0");
     }
@@ -575,11 +575,11 @@ public class SystemTest {
         check(System.identityHashCode(o) == o.hashCode(), "identityHashCode == Object.hashCode");
         check(System.identityHashCode(null) == 0, "identityHashCode(null) == 0");
         Object p = new Object();
-        check(System.identityHashCode(p) == System.identityHashCode(p), "identityHashCode stable for 2nd object");
+        check(System.identityHashCode(p) == p.hashCode(), "identityHashCode matches Object.hashCode for 2nd object");
         String s = "lcF-identity-probe";
-        check(System.identityHashCode(s) == System.identityHashCode(s), "identityHashCode stable for String");
+        check(System.identityHashCode(s) == System.identityHashCode("lcF-identity-probe"), "identityHashCode stable for interned String literal");
         int[] arr = {1};
-        check(System.identityHashCode(arr) == System.identityHashCode(arr), "identityHashCode stable for array");
+        check(System.identityHashCode(arr) == arr.hashCode(), "identityHashCode matches array default hashCode");
 
         Integer i1 = Integer.valueOf(101);
         Integer i2 = Integer.valueOf(101);

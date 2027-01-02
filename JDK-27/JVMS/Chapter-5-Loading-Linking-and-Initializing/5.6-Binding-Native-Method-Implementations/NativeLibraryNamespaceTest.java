@@ -12,7 +12,7 @@
  *          lib<name>.so through java.library.path.
  * @library /lib
  * @modules jdk.compiler
- * @run main/othervm --enable-native-access=ALL-UNNAMED -Djava.library.path=/tmp/jck-ns-native NativeLibraryNamespaceTest
+ * @run main/othervm --enable-native-access=ALL-UNNAMED -Djava.library.path=. NativeLibraryNamespaceTest
  */
 
 import java.lang.reflect.InvocationTargetException;
@@ -53,26 +53,13 @@ public class NativeLibraryNamespaceTest {
 
     static native int nsAdd(int a, int b);
 
-    // Native scratch directory under java.io.tmpdir.  The @run line points
-    // java.library.path at /tmp/jck-ns-native so the loadLibrary("jcknsa")
-    // assertion still resolves libjcknsa.so through java.library.path.
-    static Path nativeDir;
-
-    static Path scratch() throws java.io.IOException {
-        if (nativeDir == null) {
-            nativeDir = Paths.get(System.getProperty("java.io.tmpdir"), "jck-ns-native");
-            Files.createDirectories(nativeDir);
-        }
-        return nativeDir;
-    }
-
     static Path jdkHome() {
         Path p = Paths.get(System.getProperty("java.home"));
         return p.endsWith("jre") ? p.getParent() : p;
     }
 
     static Path compile(String soName) throws Exception {
-        Path dir = scratch();
+        Path dir = Paths.get(System.getProperty("user.dir"));
         Path cFile = dir.resolve("jckns.c");
         Path so = dir.resolve(soName);
         Files.write(cFile, C_SRC.getBytes("UTF-8"));
@@ -142,7 +129,8 @@ public class NativeLibraryNamespaceTest {
             check(nsAdd(2, 3) == 5, "loadLibrary by name binds the method");
 
             // Build the helper class off the test classpath.
-            Path nsDir = scratch().resolve("nsloader");
+            Path dir = Paths.get(System.getProperty("user.dir"));
+            Path nsDir = dir.resolve("nsloader");
             Files.createDirectories(nsDir);
             Files.write(nsDir.resolve("LibLoad.java"), LIB_LOAD_SRC.getBytes("UTF-8"));
             javax.tools.JavaCompiler jc = javax.tools.ToolProvider.getSystemJavaCompiler();
@@ -197,14 +185,13 @@ public class NativeLibraryNamespaceTest {
     }
 
     static void cleanup() {
-        if (nativeDir == null) return;
-        try { Files.deleteIfExists(nativeDir.resolve("jckns.c")); } catch (java.io.IOException ignore) { }
-        try { Files.deleteIfExists(nativeDir.resolve("libjcknsa.so")); } catch (java.io.IOException ignore) { }
-        try { Files.deleteIfExists(nativeDir.resolve("libjcknsb.so")); } catch (java.io.IOException ignore) { }
-        Path ns = nativeDir.resolve("nsloader");
+        Path dir = Paths.get(System.getProperty("user.dir"));
+        try { Files.deleteIfExists(dir.resolve("jckns.c")); } catch (java.io.IOException ignore) { }
+        try { Files.deleteIfExists(dir.resolve("libjcknsa.so")); } catch (java.io.IOException ignore) { }
+        try { Files.deleteIfExists(dir.resolve("libjcknsb.so")); } catch (java.io.IOException ignore) { }
+        Path ns = dir.resolve("nsloader");
         if (Files.exists(ns)) {
             try { Files.walk(ns).sorted(java.util.Comparator.reverseOrder()).forEach(p -> { try { Files.deleteIfExists(p); } catch (java.io.IOException ignore) { } }); } catch (java.io.IOException ignore) { }
         }
-        try { Files.delete(nativeDir); } catch (java.io.IOException ignore) { }
     }
 }

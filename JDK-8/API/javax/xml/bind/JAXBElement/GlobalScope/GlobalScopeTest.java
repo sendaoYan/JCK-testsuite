@@ -45,7 +45,7 @@ public class GlobalScopeTest {
         javax.xml.bind.JAXBElement.GlobalScope other = new javax.xml.bind.JAXBElement.GlobalScope();
         check(!gs.equals(other), "identity equality: two instances are not equal");
         check(gs.equals(gs), "reflexive equality");
-        check(gs.hashCode() == gs.hashCode(), "hashCode stable");
+        check(gs.hashCode() == System.identityHashCode(gs), "inherited Object.hashCode matches identityHashCode");
         check(gs.toString().contains("GlobalScope"), "toString mentions the class: " + gs.toString());
         // nested-class name shape
         check(c.getName().equals("javax.xml.bind.JAXBElement$GlobalScope"), "binary name uses $ nesting");

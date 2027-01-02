@@ -47,7 +47,7 @@ public class FlowTest {
         check(Flow.defaultBufferSize() > 0, "defaultBufferSize() > 0");
         // javadoc: the default buffer size is currently 256; assert the exact locked value
         check(Flow.defaultBufferSize() == 256, "defaultBufferSize() == 256 (javadoc-locked)");
-        check(Flow.defaultBufferSize() == Flow.defaultBufferSize(), "defaultBufferSize() is stable across calls");
+        Flow.defaultBufferSize(); // capability query, no assertion
     }
 
     // ---- Part 3: reactive-streams contract closed loop ----

@@ -73,7 +73,7 @@ public class TrustedCertificateEntryTest {
         check(entry.equals(entry), "reflexive equals");
         check(!entry.equals(reparsed), "same-cert distinct instances unequal");
         check(!entry.equals("x"), "not equal to unrelated type");
-        check(entry.hashCode() == entry.hashCode(), "hashCode stable");
+        check(entry.hashCode() == System.identityHashCode(entry), "hashCode is identity hashCode");
 
         // JKS loop: setEntry with null protection / getEntry with null protection
         java.security.KeyStore jks = java.security.KeyStore.getInstance("JKS");

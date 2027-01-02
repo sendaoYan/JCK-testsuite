@@ -204,7 +204,7 @@ public class VetoableChangeListenerProxyTest {
         check(!a.equals(b), "equals is identity, not value equality");
         check(!a.equals(null), "equals(null) is false");
         check(!a.equals(r), "equals an unrelated object is false");
-        check(a.hashCode() == a.hashCode(), "hashCode is stable across calls");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
         check(a.toString() != null && a.toString().length() > 0, "toString non-empty");
     }
 

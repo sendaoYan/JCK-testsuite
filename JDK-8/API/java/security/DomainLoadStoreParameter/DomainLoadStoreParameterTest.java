@@ -96,7 +96,7 @@ public class DomainLoadStoreParameterTest {
                 uri, new java.util.LinkedHashMap<String, java.security.KeyStore.ProtectionParameter>(src));
         check(!d.equals(other), "identity equals: same content still unequal");
         check(d.equals(d), "reflexive equals");
-        check(d.hashCode() == d.hashCode(), "hashCode stable");
+        check(d.hashCode() == System.identityHashCode(d), "hashCode is identity hashCode");
 
         // exact getter surface: 3 public getters
         int getters = 0;

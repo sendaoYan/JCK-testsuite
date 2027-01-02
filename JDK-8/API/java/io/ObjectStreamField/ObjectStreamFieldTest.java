@@ -220,7 +220,7 @@ public class ObjectStreamFieldTest {
         check(a.equals(a), "self-equality");
         check(!a.equals(null), "not equal to null");
         check(!a.equals("x"), "not equal to a foreign type");
-        check(a.hashCode() == a.hashCode(), "hashCode stable within an instance");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
     }
 
     // ---- toString covers every kind ----

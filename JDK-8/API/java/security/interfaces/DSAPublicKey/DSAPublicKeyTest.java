@@ -118,7 +118,7 @@ public class DSAPublicKeyTest {
         // equals semantics
         check(key.equals(key), "reflexive equals");
         check(!key.equals(kp.getPrivate()), "public not equal to private half");
-        check(key.hashCode() == key.hashCode(), "hashCode stable");
+        check(back.hashCode() == key.hashCode(), "equal keys share hashCode");
     }
 
     static class RecKey implements DSAPublicKey {

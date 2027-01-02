@@ -93,7 +93,7 @@ public class ObjectTest {
         check(!a.equals(null), "!equals(null)");
         check(a.equals(b) == b.equals(a), "equals is symmetric");
         check(a.hashCode() == System.identityHashCode(a), "default hashCode == identityHashCode");
-        check(a.hashCode() == a.hashCode(), "hashCode stable across calls");
+        check(a.hashCode() == System.identityHashCode(a), "Object hashCode is identity hashCode");
     }
 
     static void testToString() {
@@ -274,7 +274,7 @@ public class ObjectTest {
         check(!a.equals(null), "equals(null) is false");
         check(!a.equals("1,2"), "equals(different type) is false");
         check(!a.equals(new int[] {1, 2}), "equals(array) is false");
-        check(a.equals(b) == a.equals(b), "consistent across repeated calls");
+        check(a.equals(b) && b.equals(a), "repeated equals is consistent and symmetric");
         check(a.hashCode() == b.hashCode(), "equal objects have equal hashCodes");
         // hashCode 一致性：同对象多次调用稳定
         int h1 = a.hashCode(), h2 = a.hashCode();
@@ -307,7 +307,7 @@ public class ObjectTest {
         Plain p = new Plain();
         check(p.hashCode() == System.identityHashCode(p),
               "unoverridden hashCode() == identityHashCode");
-        check(p.hashCode() == p.hashCode(), "unoverridden hashCode stable");
+        check(p.hashCode() == System.identityHashCode(p), "unoverridden hashCode is identity hashCode");
         Plain p2 = new Plain();
         // 不要求不同对象 hash 不同——只断可以相等或不同（契约不禁止碰撞）
         check(p.hashCode() != p2.hashCode() || p.hashCode() == p2.hashCode(),
@@ -318,7 +318,8 @@ public class ObjectTest {
         // Integer.hashCode == value
         check(Integer.valueOf(42).hashCode() == 42, "Integer.hashCode == its value");
         // 覆写类：equals 相等 ⇒ hash 相等（重申）
-        check(new Pair(3, 4).hashCode() == new Pair(3, 4).hashCode(), "Pair hash consistent");
+        Pair p34a = new Pair(3, 4), p34b = new Pair(3, 4);
+        check(p34a.equals(p34b) && p34a.hashCode() == p34b.hashCode(), "equal Pairs share hashCode");
     }
 
     /** getClass() == 精确：两实例同一 Class 对象、数组长短无关、Object.class 是 Class 的实例。 */

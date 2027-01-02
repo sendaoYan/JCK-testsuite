@@ -82,7 +82,7 @@ public class ProtectionDomainTest {
         check(!a.equals(b), "identity equals: same construction not equal (JDK-8)");
         check(a.equals(a), "identity equals reflexive");
         check(!a.equals(null), "equals null false");
-        check(a.hashCode() == a.hashCode(), "hashCode self-consistent");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
 
         // implies matrix driven solely by the static PermissionCollection
         ProtectionDomain open = new ProtectionDomain(null, all);

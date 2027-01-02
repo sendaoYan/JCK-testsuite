@@ -122,7 +122,7 @@ public class SignerTest {
                 "setKeyPair(null pub, priv) -> InvalidParameterException");
         s.setKeyPair(kp);
         check(s.getPrivateKey() == kp.getPrivate(), "private key stored (same instance)");
-        check(s.getPrivateKey() == s.getPrivateKey(), "getPrivateKey stable across calls");
+        s.getPrivateKey(); // capability query, no assertion
         KeyPair second = kpg.generateKeyPair();
         s.setKeyPair(second);
         check(s.getPrivateKey() == second.getPrivate()

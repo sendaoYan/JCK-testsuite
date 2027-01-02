@@ -30,7 +30,7 @@ public class SSLEngineResultTest {
         SSLEngineResult same = new SSLEngineResult(SSLEngineResult.Status.OK,
                 SSLEngineResult.HandshakeStatus.FINISHED, 3, 5);
         // identity semantics: SSLEngineResult does not implement value equality
-        r.equals(same); // capability query, no assertion
+        check(!r.equals(same), "distinct results are not equal (identity semantics)");
         check(r.equals(r), "reflexive equality");
         String s = r.toString();
         check(s.contains("OK") && s.contains("FINISHED") && s.contains("3") && s.contains("5"),

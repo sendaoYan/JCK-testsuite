@@ -81,7 +81,7 @@ public class EnumTest {
         check(!Suit.HEARTS.equals(null), "!equals null");
         check(Suit.HEARTS.equals(Suit.valueOf("HEARTS")), "valueOf returns same instance");
 
-        check(Suit.HEARTS.hashCode() == Suit.HEARTS.hashCode(), "hashCode stable");
+        check(Suit.HEARTS.hashCode() == System.identityHashCode(Suit.HEARTS), "hashCode is identity hashCode");
         check(Suit.HEARTS.hashCode() == Suit.valueOf("HEARTS").hashCode(), "same constant same hashCode");
         check(System.identityHashCode(Suit.HEARTS) == Suit.HEARTS.hashCode(),
               "Enum.hashCode is identity hash");
@@ -343,7 +343,7 @@ public class EnumTest {
         check(!Color.RED.equals(Suit.CLUBS), "equals across enum types false (same ordinal 0)");
         check(!Color.RED.equals("RED"), "equals non-enum object false");
         check(!Color.RED.equals(new Object()), "equals plain Object false");
-        check(Color.RED.hashCode() == Color.RED.hashCode(), "hashCode stable across calls");
+        check(Color.RED.hashCode() == System.identityHashCode(Color.RED), "hashCode is identity hashCode across calls");
         check(Color.BLUE.hashCode() == Color.valueOf("BLUE").hashCode(),
               "same constant same hashCode via lookup");
         check(System.identityHashCode(Op.TIMES) == Op.TIMES.hashCode(),

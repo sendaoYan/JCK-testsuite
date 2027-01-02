@@ -82,7 +82,7 @@ public class InputSubsetTest {
         check(java.awt.im.InputSubset.LATIN instanceof Character.Subset, "LATIN is Character.Subset");
         check(java.awt.im.InputSubset.LATIN.equals(java.awt.im.InputSubset.LATIN), "LATIN equals self");
         check(!java.awt.im.InputSubset.LATIN.equals(java.awt.im.InputSubset.LATIN_DIGITS), "distinct subsets");
-        check(java.awt.im.InputSubset.LATIN.hashCode() == java.awt.im.InputSubset.LATIN.hashCode(), "Subset hashCode stable");
+        check(java.awt.im.InputSubset.LATIN.hashCode() == System.identityHashCode(java.awt.im.InputSubset.LATIN), "Subset hashCode is identity hashCode");
         check(java.awt.im.InputSubset.LATIN.toString().equals("LATIN"), "LATIN toString is its name");
         // all documented constants present and distinct
         java.awt.im.InputSubset[] subs = {java.awt.im.InputSubset.LATIN, java.awt.im.InputSubset.LATIN_DIGITS,

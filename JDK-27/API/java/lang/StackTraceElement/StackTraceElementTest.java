@@ -317,7 +317,7 @@ public class StackTraceElementTest {
         check(!n1.equals(a), "null file != non-null file");
         check(!a.equals(null), "equals(null) false");
         check(!a.equals("C.m(F.java:42)"), "equals(other type) false");
-        check(a.hashCode() == a.hashCode(), "hashCode stable across calls");
+        check(a.hashCode() == new StackTraceElement("C", "m", "F.java", 42).hashCode(), "equal StackTraceElements share hashCode");
         check((a.hashCode() == n1.hashCode()) == a.equals(n1) || !a.equals(n1),
               "unequal pair need not share hashCode");
     }

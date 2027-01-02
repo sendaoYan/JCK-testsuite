@@ -92,7 +92,7 @@ public class ClassDefinitionTest {
         check(!c1.equals(c2), "identity semantics: equal-looking instances differ");
         check(!c1.equals(null), "equals(null) false");
         check(c1.toString() != null, "toString non-null");
-        check(c1.hashCode() == c1.hashCode(), "hashCode stable");
+        check(c1.hashCode() == System.identityHashCode(c1), "hashCode is identity hashCode");
     }
 
     public static void main(String[] args) throws Exception {

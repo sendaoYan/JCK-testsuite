@@ -394,7 +394,7 @@ public class DatagramPacketTest {
         DatagramPacket q = new DatagramPacket(buf, 4);
         check(p.equals(p), "reflexive equals");
         check(!p.equals(q), "distinct packets not equal (no value equals)");
-        check(p.hashCode() == p.hashCode(), "hashCode stable");
+        check(p.hashCode() == System.identityHashCode(p), "hashCode is identity hashCode");
         check(p.toString() != null && p.toString().contains("DatagramPacket"), "toString mentions class");
     }
 

@@ -93,7 +93,7 @@ public class GlyphVectorTest {
         check(!gv.equals(null), "equals null false");
         check(gv.equals(f.createGlyphVector(frc, "abc")), "equal vectors from equal input");
         check(!gv.equals(f.createGlyphVector(frc, "abd")), "different text not equal");
-        check(gv.hashCode() == gv.hashCode(), "hashCode stable");
+        check(gv.hashCode() == f.createGlyphVector(frc, "abc").hashCode(), "equal glyph vectors share hashCode");
 
         // Mutability.
         gv.setGlyphPosition(0, new Point2D.Float(7f, 8f));

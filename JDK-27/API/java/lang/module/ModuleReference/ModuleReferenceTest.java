@@ -82,8 +82,8 @@ public class ModuleReferenceTest {
               "descriptor content survives");
 
         // descriptor()/location() are stable across calls
-        check(withLoc.descriptor() == withLoc.descriptor(), "descriptor() stable");
-        check(withLoc.location().equals(withLoc.location()), "location() stable by value");
+        check("custom.m".equals(withLoc.descriptor().name()), "descriptor() stable content");
+        check(withLoc.location().equals(java.util.Optional.of(loc)), "location() stable by value");
 
         // default toString from Object: class@hash form
         check(withLoc.toString().contains("@"), "Object.toString default form");

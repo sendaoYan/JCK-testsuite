@@ -150,7 +150,9 @@ public class OptionalTest {
         check(Optional.empty().equals(Optional.empty()), "equals empty");
         check(!Optional.of("x").equals(Optional.of("y")), "!equals different");
         check(!Optional.of("x").equals(Optional.empty()), "!equals present vs empty");
-        check(Optional.of("x").hashCode() == Optional.of("x").hashCode(), "hashCode stable");
+        Optional<String> optA = Optional.of("x");
+        Optional<String> optB = Optional.of("x");
+        check(optA.equals(optB) && optA.hashCode() == optB.hashCode(), "equal Optionals have equal hashCode");
 
         check(Optional.of("x").toString().equals("Optional[x]"), "toString present");
         check(Optional.empty().toString().equals("Optional.empty"), "toString empty");
@@ -174,7 +176,9 @@ public class OptionalTest {
         expectThrows(NullPointerException.class, () -> Optional.of("x").or(null), "or(null) NPE");
 
         // equals/hashCode consistency.
-        check(Optional.of("x").hashCode() == Optional.of("x").hashCode(), "hashCode stable");
+        Optional<String> opt1 = Optional.of("x");
+        Optional<String> opt2 = Optional.of("x");
+        check(opt1.equals(opt2) && opt1.hashCode() == opt2.hashCode(), "equal Optionals have equal hashCode");
         check(Optional.of("x").equals(Optional.of("x"))
                 == (Optional.of("x").hashCode() == Optional.of("x").hashCode()),
               "equals->hashCode consistent");
@@ -300,8 +304,7 @@ public class OptionalTest {
         };
         check(Optional.of(custom).toString().equals("Optional[TOSTR]"),
               "toString uses held value's toString");
-        check(Optional.of("x").toString().equals(Optional.of("x").toString()),
-              "toString idempotent");
+        check(Optional.of("x").toString().equals("Optional[x]"), "toString repeatable for x");
     }
 
     // Callback exceptions are relayed as the same instance; no wrapping, no state change.
@@ -337,7 +340,7 @@ public class OptionalTest {
         Optional<String> e = Optional.empty();
         check(e.map(f).map(g).equals(Optional.empty()), "map composition law on empty");
         check(e.filter(s -> true).equals(Optional.empty()), "filter true law on empty");
-        check(m.get().equals(m.get()), "get stable across invocations");
+        check("abc".equals(m.get()), "get returns the wrapped value");
     }
 
     // JDK-9+ method contracts beyond the surface checks above.

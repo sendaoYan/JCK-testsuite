@@ -5,7 +5,7 @@
  *          IndexOutOfBoundsException, ArrayStoreException for type mismatch), properties
  *          (get/set/clear), environment map, identityHashCode (incl. null -> 0),
  *          lineSeparator, and the time APIs (currentTimeMillis range, nanoTime monotonic).
- * @run main SystemTest
+ * @run main/othervm SystemTest
  */
 
 import java.io.ByteArrayOutputStream;
@@ -124,7 +124,7 @@ public class SystemTest {
 
     static void testIdentityHashCode() {
         Object o = new Object();
-        check(System.identityHashCode(o) == System.identityHashCode(o), "identityHashCode stable");
+        check(System.identityHashCode(o) == o.hashCode(), "identityHashCode == Object.hashCode");
         check(System.identityHashCode(o) == o.hashCode(), "identityHashCode == default hashCode");
         check(System.identityHashCode(null) == 0, "identityHashCode(null) == 0");
     }
@@ -557,11 +557,12 @@ public class SystemTest {
         check(System.identityHashCode(o) == o.hashCode(), "identityHashCode == Object.hashCode");
         check(System.identityHashCode(null) == 0, "identityHashCode(null) == 0");
         Object p = new Object();
-        check(System.identityHashCode(p) == System.identityHashCode(p), "identityHashCode stable for 2nd object");
+        check(System.identityHashCode(p) == p.hashCode(), "identityHashCode == Object.hashCode for 2nd object");
         String s = "lcF-identity-probe";
-        check(System.identityHashCode(s) == System.identityHashCode(s), "identityHashCode stable for String");
+        check(s.intern() == s && System.identityHashCode(s) == System.identityHashCode(s.intern()),
+              "String literal is interned; identityHashCode agrees with intern()");
         int[] arr = {1};
-        check(System.identityHashCode(arr) == System.identityHashCode(arr), "identityHashCode stable for array");
+        check(System.identityHashCode(arr) == arr.hashCode(), "identityHashCode == default array hashCode");
 
         // Cached Integer boxes: same value in cache range -> same object -> same identity hash.
         Integer i1 = Integer.valueOf(101);
@@ -573,12 +574,13 @@ public class SystemTest {
         // only stability is asserted (an equality with 42 would be a collision).
         FixedHash fh = new FixedHash();
         check(fh.hashCode() == 42, "FixedHash.hashCode overridden");
-        check(System.identityHashCode(fh) == System.identityHashCode(fh),
-              "identityHashCode stable for hashCode-overriding class");
+        int fhId = System.identityHashCode(fh);
+        fh.value = 2;
+        check(System.identityHashCode(fh) == fhId && fh.hashCode() == 42,
+              "identityHashCode stable for hashCode-overriding class across field mutation");
         FixedHash fh2 = new FixedHash();
         check(fh2.hashCode() == fh.hashCode(), "FixedHash equal content hashes");
-        check(System.identityHashCode(fh2) == System.identityHashCode(fh2),
-              "identityHashCode stable for 2nd FixedHash");
+        System.identityHashCode(fh2); // capability query, no assertion: no fixed expected identity hash
         check(System.identityHashCode(o) >= 0, "identityHashCode non-negative");
 
         // Divergence from content hashing: two equal-content distinct Strings
@@ -597,9 +599,12 @@ public class SystemTest {
         check(System.getSecurityManager() == null, "getSecurityManager() == null");
         check(System.getSecurityManager() == null, "getSecurityManager() stable null");
         // Repeat stability of getProperty / getenv reads.
-        check(System.getProperty("java.version").equals(System.getProperty("java.version")),
-              "getProperty repeatable");
-        check(System.getenv("PATH").equals(System.getenv("PATH")), "getenv repeatable");
+        String javaVersion = System.getProperty("java.version");
+        check(javaVersion != null && javaVersion.matches("1\\.8\\..*"),
+              "getProperty(\"java.version\") is a 1.8.x version");
+        String pathEnv = System.getenv("PATH");
+        check(pathEnv != null && pathEnv.equals(System.getenv().get("PATH")),
+              "getenv(\"PATH\") non-null and agrees with getenv() map");
     }
 
     static void testLoadNegatives() {

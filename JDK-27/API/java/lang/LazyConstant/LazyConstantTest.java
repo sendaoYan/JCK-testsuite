@@ -39,7 +39,7 @@ public class LazyConstantTest {
     static void testContract() {
         LazyConstant<String> lc = LazyConstant.of(() -> "v");
         check(lc.equals(lc), "equals self");
-        check(lc.hashCode() == lc.hashCode(), "hashCode stable");
+        check(lc.hashCode() == System.identityHashCode(lc), "hashCode is identity hashCode");
         check(lc.toString() != null, "toString non-null");
     }
 
@@ -120,7 +120,7 @@ public class LazyConstantTest {
         check(!a.equals("v"), "equals(other type) false");
         a.get();
         check(a.equals(a), "self-equality survives evaluation");
-        check(a.hashCode() == a.hashCode(), "hashCode stable after evaluation");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode after evaluation");
     }
 
     // toString evolves from "computing function=..." to "[value]" (impl-pinned on 27.0.1).

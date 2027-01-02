@@ -37,7 +37,8 @@ public class CallSiteDescriptorTest {
         check(csd.getMethodType().equals(mt), "method type");
         check(csd.changeOperation(StandardOperation.SET).getOperation() == StandardOperation.SET, "changeOperation");
         check(csd.changeMethodType(mt).getMethodType().equals(mt), "changeMethodType");
-        check(csd.hashCode() == csd.hashCode(), "hashCode stable");
+        CallSiteDescriptor csd2 = new CallSiteDescriptor(lk, StandardOperation.GET, mt);
+        check(csd2.equals(csd) && csd2.hashCode() == csd.hashCode(), "equal CallSiteDescriptors have equal hashCode");
         check(csd.equals(csd), "equals self");
         check(csd.toString() != null, "toString");
 

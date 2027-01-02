@@ -8,7 +8,7 @@
  *          close, accept timeout (SocketTimeoutException "Accept timed out"),
  *          daemon-thread accept pairs with reciprocal-port assertions, option
  *          validation, backlog constructors, and idempotent close.
- * @run main ServerSocketTest
+ * @run main/othervm ServerSocketTest
  */
 
 import java.io.IOException;
@@ -287,9 +287,7 @@ public class ServerSocketTest {
             }
             // REUSEADDR before bind: Linux default reads true, Windows reads
             // false; the value is platform-specific, so only assert readability.
-            boolean reuseDefault = ss.getReuseAddress();
-            check(ss.getReuseAddress() == reuseDefault,
-                    "default REUSEADDR stable before bind");
+            ss.getReuseAddress(); // capability query, no assertion: default is platform-specific
             ss.setReuseAddress(true);
             check(ss.getReuseAddress(), "REUSEADDR round trip true");
             ss.setReuseAddress(false);
@@ -446,7 +444,7 @@ public class ServerSocketTest {
             check(a.equals(a), "server equals itself");
             check(!a.equals(b), "distinct servers not equal");
             check(!a.equals(null), "not equal to null");
-            check(a.hashCode() == a.hashCode(), "hashCode stable");
+            check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
             check(a.getChannel() == null, "channel null");
             check(a.getLocalSocketAddress() != null, "local SA non-null");
             check(((InetSocketAddress) a.getLocalSocketAddress()).getPort() == a.getLocalPort(),

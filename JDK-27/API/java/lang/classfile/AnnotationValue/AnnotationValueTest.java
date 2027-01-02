@@ -186,9 +186,9 @@ public class AnnotationValueTest {
     // ---- 深化 F: equals 语义实测（IEEE == 语义：NaN 不等、-0.0==0.0） ----
     static void testDeepEqualsQuirks() {
         check(!AnnotationValue.ofFloat(Float.NaN).equals(AnnotationValue.ofFloat(Float.NaN)), "deep F: ofFloat(NaN) equals false（IEEE ==）");
-        check(AnnotationValue.ofFloat(Float.NaN).hashCode() == AnnotationValue.ofFloat(Float.NaN).hashCode(), "deep F: NaN hashCode 仍一致");
+        { var h1 = AnnotationValue.ofFloat(Float.NaN); var h2 = AnnotationValue.ofFloat(Float.NaN); check(h1.hashCode() == h2.hashCode(), "deep F: NaN hashCode 仍一致"); }
         check(!AnnotationValue.ofDouble(Double.NaN).equals(AnnotationValue.ofDouble(Double.NaN)), "deep F: ofDouble(NaN) equals false");
-        check(AnnotationValue.ofDouble(Double.NaN).hashCode() == AnnotationValue.ofDouble(Double.NaN).hashCode(), "deep F: double NaN hashCode 一致");
+        { var h1 = AnnotationValue.ofDouble(Double.NaN); var h2 = AnnotationValue.ofDouble(Double.NaN); check(h1.hashCode() == h2.hashCode(), "deep F: double NaN hashCode 一致"); }
         check(AnnotationValue.ofFloat(-0.0f).equals(AnnotationValue.ofFloat(0.0f)), "deep F: ofFloat(-0.0)==ofFloat(0.0)（IEEE ==）");
         check(AnnotationValue.ofDouble(-0.0).equals(AnnotationValue.ofDouble(0.0)), "deep F: ofDouble(-0.0)==ofDouble(0.0)");
         check(AnnotationValue.ofDouble(1.5).equals(AnnotationValue.ofDouble(1.5)), "deep F: 常规 double equals");

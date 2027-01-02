@@ -107,7 +107,7 @@ public class PropertyEditorTest {
         check(!pe.isPaintable() && !pe.supportsCustomEditor(), "defaults");
         pe.setValue("y");
         check("y".equals(pe.getAsText()), "value replaced");
-        check(pe.getValue() == pe.getValue(), "getValue stable");
+        check("y".equals(pe.getValue()), "getValue returns the last value set");
         Object marker = new Object();
         pe.setValue(marker);
         check(pe.getValue() == marker, "identity round-trip for arbitrary Object");

@@ -303,7 +303,7 @@ public class StackTraceElementTest {
         check(!n1.equals(a), "null file != non-null file");
         check(!a.equals(null), "equals(null) false");
         check(!a.equals("C.m(F.java:42)"), "equals(other type) false");
-        check(a.hashCode() == a.hashCode(), "hashCode stable across calls");
+        check(a.hashCode() == b.hashCode(), "equal stack trace elements share hashCode");
         // equal-if-and-only-if hashCode observed equal on the locked pairs
         check((a.hashCode() == n1.hashCode()) == a.equals(n1) || !a.equals(n1),
               "unequal pair need not share hashCode");

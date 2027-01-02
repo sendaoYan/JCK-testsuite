@@ -195,7 +195,7 @@ public class InetAddressResolverProviderTest {
         // Identity semantics inherited from Object.
         check(p1 != p2 && !p1.equals(p2), "two providers distinct");
         check(p1.equals(p1), "equals reflexive");
-        check(p1.hashCode() == p1.hashCode(), "hashCode stable");
+        check(p1.hashCode() == System.identityHashCode(p1), "hashCode is identity hashCode");
         check(p1.toString().contains("NamedProvider"), "default toString names subclass");
         check(InetAddressResolverProvider.class.isInstance(p1),
                 "SPI class isInstance accepts subclass");

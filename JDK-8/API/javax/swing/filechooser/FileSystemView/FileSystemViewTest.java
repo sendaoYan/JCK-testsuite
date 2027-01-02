@@ -94,7 +94,7 @@ public class FileSystemViewTest {
             check("definitely-missing-file.txt".equals(v.getSystemDisplayName(missing)),
                   "getSystemDisplayName(nonexistent) is bare name");
             // Unix returns null (no type description); Windows returns a display string.
-            v.getSystemTypeDescription(home); // callable, no assertion: null or non-null (platform-dependent)
+            check(java.io.File.separatorChar == '\\' || v.getSystemTypeDescription(home) == null, "Unix getSystemTypeDescription(home) is null (Windows returns a display string)");
             // Windows delegates icon lookup to the shell icon handler, which may
             // legitimately return null (no registered image / no desktop session).
             // On Unix the platform view must always provide an icon.

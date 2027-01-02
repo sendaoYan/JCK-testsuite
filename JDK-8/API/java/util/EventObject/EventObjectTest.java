@@ -70,7 +70,7 @@ public class EventObjectTest {
     static void testSourceStability() {
         Object src = new Object();
         EventObject e = new EventObject(src);
-        check(e.getSource() == e.getSource(), "getSource stable across calls");
+        check(e.getSource() == src, "getSource returns constructor source");
         SubEvent sub = new SubEvent(src);
         check(sub.getSource() == src, "getSource works in subclass");
         // any non-null object is a valid source
@@ -85,7 +85,7 @@ public class EventObjectTest {
         check(!a.equals(b), "same source does not imply equality (identity equals)");
         check(a.equals(a), "identity equals reflexive");
         check(!a.equals(null) && !a.equals("x"), "equals(null)/other type false");
-        check(a.hashCode() == a.hashCode(), "hashCode stable");
+        check(a.hashCode() == System.identityHashCode(a), "identity hashCode matches System.identityHashCode");
     }
 
     static void testSerializable() throws Exception {

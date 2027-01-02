@@ -41,7 +41,7 @@ public class EventTypeTest {
         check(t.getCategoryNames() != null, "categories");
         check(t.getAnnotationElements() != null, "annotation elements");
         check(t.getSettingDescriptors() != null, "setting descriptors");
-        t.isEnabled(); // capability query, no assertion
+        check(!t.isEnabled(), "event type not enabled with no active recording");
     }
 
     public static void main(String[] args) throws Exception {

@@ -50,7 +50,7 @@ public class PackageTest {
         check(p.getImplementationTitle() != null, "implementation title non-null");
         check(p.getImplementationVersion() != null, "implementation version non-null");
         check(p.getImplementationVendor() != null, "implementation vendor non-null");
-        check(p.hashCode() == p.hashCode(), "hashCode stable");
+        check(p.hashCode() == p.getName().hashCode(), "package hashCode equals name hashCode");
         check(p.toString() != null && p.toString().contains("java.lang"), "toString");
     }
 
@@ -135,7 +135,7 @@ public class PackageTest {
         check(hasLang, "getPackages includes java.lang");
         check(hasUtil, "getPackages includes java.util");
         check(p.hashCode() == "java.lang".hashCode(), "package hashCode is the name hashCode");
-        check(p.hashCode() == p.hashCode(), "hashCode stable across calls");
+        check(p.hashCode() == p.getName().hashCode(), "package hashCode matches name hashCode");
         check(p.equals(p), "equals reflexive");
         check(!p.equals(util), "different packages not equal");
         check(!p.equals(null), "equals(null) false");

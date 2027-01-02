@@ -40,7 +40,9 @@ public class EdECPublicKeyTest {
         EdECPoint pt = pub.getPoint();
         check(pt.getY().signum() >= 0, "y non-negative");
         check(pt.getY().bitLength() <= 255, "y fits in 255 bits");
-        pt.isXOdd(); // capability query, no assertion
+        EdECPublicKey rebuilt = (EdECPublicKey) KeyFactory.getInstance("EdDSA")
+                .generatePublic(new EdECPublicKeySpec(pub.getParams(), new EdECPoint(pt.isXOdd(), pt.getY())));
+        check(rebuilt.equals(pub), "isXOdd() round-trips through EdECPoint and KeyFactory");
         check(pub.getParams().getName().equals("Ed25519"), "params name");
         check(pub.getFormat().equals("X.509"), "X.509 format");
         // Ed448 coordinate space is larger
@@ -104,7 +106,7 @@ public class EdECPublicKeyTest {
         check(copy.equals(key), "serialization round-trip equals");
         check(key.equals(key), "reflexive equals");
         check(!key.equals(kp.getPrivate()), "public not equal to private half");
-        check(key.hashCode() == key.hashCode(), "hashCode stable");
+        check(copy.hashCode() == key.hashCode(), "equal key copy shares hashCode");
     }
 
     static class RecKey implements EdECPublicKey {

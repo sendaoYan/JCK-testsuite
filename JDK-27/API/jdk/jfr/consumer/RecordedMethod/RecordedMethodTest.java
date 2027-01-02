@@ -58,7 +58,7 @@ public class RecordedMethodTest {
         check(m.getName() != null, "method name");
         check(m.getDescriptor() != null, "descriptor");
         check(m.getType() != null, "declaring class");
-        m.isHidden(); // capability query, no assertion
+        check(!m.isHidden(), "committing test method is not hidden");
     }
 
     // ---- deepening: precise method identity from the committing frame ----

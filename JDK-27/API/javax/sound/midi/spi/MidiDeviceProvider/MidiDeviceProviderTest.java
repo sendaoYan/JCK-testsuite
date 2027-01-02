@@ -38,7 +38,7 @@ public class MidiDeviceProviderTest {
         check(p.isDeviceSupported(b), "isDeviceSupported true for second");
         check(!p.isDeviceSupported(new InfoX("C")), "isDeviceSupported false for unknown info");
         check(p.getDevice(a) != null, "getDevice returns device for known info");
-        check(p.getDevice(a) == p.getDevice(a), "getDevice deterministic instance");
+        check(p.getDevice(a) == p.getDevice(b), "getDevice returns the same backing device for each known info");
     }
 
     public static void main(String[] args) throws Exception {

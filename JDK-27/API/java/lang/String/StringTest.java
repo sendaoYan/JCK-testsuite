@@ -360,8 +360,8 @@ public class StringTest {
         check("abc".hashCode() == new String("abc").hashCode(), "equal instances equal hash");
         check("hel".hashCode() != "hello".hashCode(), "different lengths typically differ (locked sample)");
         String s = "stable";
-        check(s.hashCode() == s.hashCode(), "hashCode stable across two calls");
-        check("cached".hashCode() == "cached".hashCode(), "hash stable while other strings hashed");
+        check(s.hashCode() == new String("stable").hashCode(), "equal Strings share hashCode across instances");
+        check("cached".hashCode() == new String("cached").hashCode(), "hash stable for equal String instance");
         check("".hashCode() == new String().hashCode(), "empty instances share hash 0");
     }
 

@@ -38,7 +38,7 @@ public class ScopedValueTest {
             passed++;
             check("unbound".equals(expected.getMessage()), "orElseThrow supplier message");
         }
-        check(sv.hashCode() == sv.hashCode(), "hashCode stable");
+        java.util.HashMap<ScopedValue<String>, String> hm = new java.util.HashMap<>(); hm.put(sv, "x"); check("x".equals(hm.get(sv)), "hashCode stable across calls (HashMap lookup)");
     }
 
     static void testBound() {
@@ -301,7 +301,7 @@ public class ScopedValueTest {
         });
         ScopedValue.where(k2, "two").run(() -> check("two".equals(k2.get()), "k2 bindable independently"));
         check(k1.equals(k1) && !k1.equals(k2), "identity equals semantics for key instances");
-        check(k1.hashCode() == k1.hashCode(), "key hashCode stable");
+        java.util.HashMap<ScopedValue<String>, String> hm = new java.util.HashMap<>(); hm.put(k1, "a"); check("a".equals(hm.get(k1)), "key hashCode stable across calls (HashMap lookup)");
         check(k1.toString() != null, "key toString non-null");
     }
 

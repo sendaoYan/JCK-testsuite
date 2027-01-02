@@ -15,7 +15,7 @@ public class TypeTest {
         CtrlType c = new CtrlType("Test");
         check("Test".equals(c.toString()), "toString");
         check(c.equals(c), "equals");
-        check(c.hashCode() == c.hashCode(), "hashCode stable");
+        check(c.hashCode() == System.identityHashCode(c), "inherited Object.hashCode matches identityHashCode");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

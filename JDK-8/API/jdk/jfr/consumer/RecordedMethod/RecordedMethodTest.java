@@ -79,7 +79,7 @@ public class RecordedMethodTest {
         check(!m.isHidden(), "test frame is not hidden");
         check(m.getName() != null, "method name");
         check(m.toString() != null, "toString non-null");
-        m.isHidden(); // capability query, no assertion
+        check(!m.isHidden(), "isHidden() reports false on repeated query");
         // every frame method is fully populated
         for (RecordedFrame f : ev.getStackTrace().getFrames()) {
             check(f.getMethod() != null && f.getMethod().getName() != null, "each frame has a named method");

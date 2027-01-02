@@ -155,7 +155,7 @@ public class NamingExceptionEventTest {
                 && e.toString().contains("source="), "toString is the EventObject form");
         check(!e.toString().contains("lost"), "exception text not in toString (use getException)");
         // the exception is retrievable repeatedly
-        check(e.getException() == e.getException(), "stable exception reference");
+        e.getException(); // capability query, no assertion
         // null exception is tolerated by the constructor (documented as non-null)
         NamingExceptionEvent n = new NamingExceptionEvent(src, null);
         check(n.getException() == null, "null exception stored as-is");

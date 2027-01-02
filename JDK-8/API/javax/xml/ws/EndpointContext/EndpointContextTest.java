@@ -91,7 +91,7 @@ public class EndpointContextTest {
         check(nullCtx.getEndpoints() == null, "null set tolerated by custom impl");
         // 每次 getEndpoints 调用返回同/新集合一致性（实现自由，本实现固定引用）
         SimpleContext twice = new SimpleContext(fixed);
-        check(twice.getEndpoints() == twice.getEndpoints(), "stable reference across calls (this impl)");
+        check(twice.getEndpoints() == fixed, "getEndpoints returns the configured set (this impl)");
     }
 
     // 真实端点注入 wiring：create 端点 → setEndpointContext 绑定（不发布）

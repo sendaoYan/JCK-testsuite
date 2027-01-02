@@ -113,7 +113,7 @@ public class CacheRequestTest {
         };
         check(r1.equals(r1), "identity equals inherited from Object");
         check(!r1.equals(r2), "two instances are not equal (Object identity)");
-        check(r1.hashCode() == r1.hashCode(), "hashCode stable");
+        check(r1.hashCode() == System.identityHashCode(r1), "hashCode is identity hashCode");
         check(r1.toString() != null && !r1.toString().isEmpty(), "toString non-empty");
         // anonymous subclasses can capture state and expose it via getBody ordering
         final boolean[] abortBeforeBody = { false };

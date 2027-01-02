@@ -163,7 +163,7 @@ public class PhantomReferenceTest {
         check(a.equals(a), "identity equals: reflexive");
         check(!a.equals(b), "two phantoms for the same referent are not equal");
         check(!a.equals(null), "equals(null) false");
-        check(a.hashCode() == a.hashCode(), "hashCode stable");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
         String ts = a.toString();
         check(ts.startsWith("java.lang.ref.PhantomReference@"), "Object.toString form: prefix");
         check(ts.endsWith(Integer.toHexString(a.hashCode())), "Object.toString form: identity hash");

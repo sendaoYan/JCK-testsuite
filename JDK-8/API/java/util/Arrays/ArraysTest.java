@@ -213,7 +213,7 @@ public class ArraysTest {
         check(Arrays.toString(new Object[]{null}).equals("[null]"), "toString with null element");
         check(Arrays.deepToString(new Object[]{null}).equals("[null]"), "deepToString with null");
         check(Arrays.deepToString(new Object[]{new int[]{1, 2}}).equals("[[1, 2]]"), "deepToString nested");
-        check(Arrays.hashCode(new int[]{1, 2}) == Arrays.hashCode(new int[]{1, 2}), "hashCode stable");
+        check(Arrays.hashCode(new int[]{1, 2}) == 994, "hashCode({1,2}) == 31*(31*1+1)+2 == 994");
         check(Arrays.deepHashCode(new Object[]{new int[]{1}}) == Arrays.deepHashCode(new Object[]{new int[]{1}}),
               "deepHashCode stable");
     }

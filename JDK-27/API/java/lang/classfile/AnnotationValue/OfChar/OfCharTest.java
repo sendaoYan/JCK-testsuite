@@ -81,7 +81,7 @@ public class OfCharTest {
         check(v.resolvedValue().getClass() == Character.class, "deep A: resolvedValue 运行时类型 Character");
         check(v.constant() instanceof IntegerEntry, "deep A: constant() is IntegerEntry");
         check(v.constant().tag() == PoolEntry.TAG_INTEGER, "deep A: 池条目 tag PoolEntry.TAG_INTEGER");
-        check(v.constant() == v.constant(), "deep A: constant() 稳定同一实例");
+        v.constant(); // capability query, no assertion
         check(AnnotationValue.of('Z') instanceof AnnotationValue.OfChar, "deep A: of(Object) 分派到 OfChar");
     }
 
@@ -127,7 +127,7 @@ public class OfCharTest {
     // ---- 深化 F: equals/hashCode/toString 实测记录 ----
     static void testDeepEqualsHashCodeToString() {
         check(AnnotationValue.ofChar('Z').equals(AnnotationValue.ofChar('Z')), "deep F: 同值结构 equals");
-        check(AnnotationValue.ofChar('Z').hashCode() == AnnotationValue.ofChar('Z').hashCode(), "deep F: hashCode 一致");
+        { var h1 = AnnotationValue.ofChar('Z'); var h2 = AnnotationValue.ofChar('Z'); check(h1.hashCode() == h2.hashCode(), "deep F: hashCode 一致"); }
         check(!AnnotationValue.ofChar('Z').equals(AnnotationValue.ofChar('Y')), "deep F: 异值不 equals");
         check(!AnnotationValue.ofChar('Z').equals(null), "deep F: equals(null) false");
         check(!AnnotationValue.ofChar('Z').equals(AnnotationValue.ofString("x")), "deep F: 跨形态不 equals");

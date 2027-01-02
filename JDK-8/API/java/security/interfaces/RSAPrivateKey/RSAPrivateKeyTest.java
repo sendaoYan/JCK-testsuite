@@ -113,7 +113,7 @@ public class RSAPrivateKeyTest {
         // equals semantics
         check(key.equals(key), "reflexive equals");
         check(!key.equals(kp.getPublic()), "private not equal to public half");
-        check(key.hashCode() == key.hashCode(), "hashCode stable");
+        check(key.hashCode() == copy.hashCode(), "equal serialized keys share hashCode");
     }
 
     static class RecKey implements RSAPrivateKey {

@@ -353,8 +353,8 @@ public class ThreadGroupTest {
         ThreadGroup b = new ThreadGroup("eq-a");
         check(a.equals(a), "identity equals");
         check(!a.equals(b), "distinct groups not equal despite same name");
-        check(a.hashCode() == a.hashCode(), "hashCode stable");
-        check(b.hashCode() == b.hashCode(), "hashCode stable (second group)");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
+        check(b.hashCode() == System.identityHashCode(b), "hashCode is identity hashCode (second group)");
     }
 
     static void testUncaughtRoutingDeep() throws Exception {

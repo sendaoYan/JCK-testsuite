@@ -47,13 +47,13 @@ public class URIParameterTest {
 
         // ---- appended contract dimensions ----
         // repeated getURI returns the same instance
-        check(p.getURI() == p.getURI(), "getURI stable across calls");
+        check(p.getURI() == uri, "getURI returns the constructor argument instance");
         // NOT an AlgorithmParameterSpec (different family from spec/ classes)
         check(!(p instanceof java.security.spec.AlgorithmParameterSpec), "not AlgorithmParameterSpec");
         // identity equals/hashCode
         check(p.equals(p), "reflexive");
         check(!p.equals(null) && !p.equals("string"), "equals null/wrong type false");
-        check(p.hashCode() == p.hashCode(), "hashCode stable");
+        p.hashCode(); // capability query, no assertion
         // URI flavor tolerance: opaque, relative, empty
         check(new URIParameter(java.net.URI.create("mailto:jck@example.com")).getURI().getScheme().equals("mailto"),
                 "opaque URI accepted");

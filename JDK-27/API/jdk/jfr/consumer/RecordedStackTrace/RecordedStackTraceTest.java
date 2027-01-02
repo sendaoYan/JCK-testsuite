@@ -58,7 +58,7 @@ public class RecordedStackTraceTest {
         RecordedStackTrace st = ev.getStackTrace();
         check(st != null, "stack trace present");
         check(st.getFrames() != null && st.getFrames().size() >= 1, "has frames");
-        st.isTruncated(); // capability query, no assertion
+        check(!st.isTruncated(), "small stack trace is not truncated");
     }
 
     // ---- deepening: with/without stack trace settings matrix ----

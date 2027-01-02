@@ -281,7 +281,7 @@ public class ThreadLocalTest {
         check(a.hashCode() == h1, "hashCode unaffected by set");
         a.remove();
         check(a.hashCode() == h1, "hashCode unaffected by remove");
-        check(b.hashCode() == b.hashCode(), "second local hashCode stable");
+        check(b.hashCode() == System.identityHashCode(b), "second local hashCode is identity hashCode");
         check(a.hashCode() != b.hashCode(), "distinct locals (almost surely) distinct hashCodes");
     }
 

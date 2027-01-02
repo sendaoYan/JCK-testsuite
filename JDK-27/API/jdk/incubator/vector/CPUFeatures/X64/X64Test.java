@@ -23,7 +23,7 @@ public class X64Test {
             check(f.getType() == boolean.class, f.getName() + " boolean");
             check(Modifier.isPublic(f.getModifiers()) && Modifier.isStatic(f.getModifiers()), f.getName() + " public static");
             check(!Modifier.isFinal(f.getModifiers()), f.getName() + " intentionally non-final");
-            check(f.getBoolean(null) == f.getBoolean(null), f.getName() + " reads consistently");
+            check(f.getBoolean(null) == ((Boolean) f.get(null)).booleanValue(), f.getName() + " getBoolean agrees with get");
         }
         Class<?> outer = Class.forName("jdk.incubator.vector.CPUFeatures");
         check(!Modifier.isPublic(outer.getModifiers()), "CPUFeatures package-private");

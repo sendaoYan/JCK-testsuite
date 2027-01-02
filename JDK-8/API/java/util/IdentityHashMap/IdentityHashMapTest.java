@@ -289,7 +289,7 @@ public class IdentityHashMapTest {
         IdentityHashMap<String, String> b = new IdentityHashMap<>();
         b.put(shared, "v");
         check(a.equals(b) && a.hashCode() == b.hashCode(), "same references equal + same hashCode");
-        check(a.hashCode() == a.hashCode(), "hashCode stable across calls");
+        check(a.hashCode() == (System.identityHashCode(shared) ^ System.identityHashCode("v")), "hashCode is XOR of identity hashes of key and value");
     }
 
     // ---- views: fail-fast + write channels + toString ------------------------

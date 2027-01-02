@@ -275,7 +275,7 @@ public class MethodSignatureTest {
     // ---- Part 9: equals/hashCode 值语义 ----
     static void testEqualityContract() {
         check(MethodSignature.parseFrom("(I)V").equals(MethodSignature.parseFrom("(I)V")), "value equals");
-        check(MethodSignature.parseFrom("(I)V").hashCode() == MethodSignature.parseFrom("(I)V").hashCode(), "hashCode consistent");
+        { var h1 = MethodSignature.parseFrom("(I)V"); var h2 = MethodSignature.parseFrom("(I)V"); check(h1.hashCode() == h2.hashCode(), "hashCode consistent"); }
         check(!MethodSignature.parseFrom("(I)V").equals(MethodSignature.parseFrom("(I)I")), "different result not equals");
         check(!MethodSignature.parseFrom("(I)V").equals(MethodSignature.parseFrom("()V")), "different args not equals");
         check(!MethodSignature.parseFrom("(I)V").equals(null), "not equals null");

@@ -91,7 +91,7 @@ public class GcInfoTest {
         check(all != null && all.length == 4, "getAll length");
         check(gi.toString() != null, "toString non-null");
         check(gi.equals(gi), "equals self");
-        check(gi.hashCode() == gi.hashCode(), "hashCode stable");
+        check(gi.hashCode() == gi.toCompositeData(null).hashCode(), "hashCode matches CompositeData view");
 
         // CompositeDataView round-trip.
         CompositeData cd = gi.toCompositeData(null);

@@ -604,7 +604,7 @@ public class BigIntegerTest {
         check(BigInteger.valueOf(123).hashCode() == new BigInteger("123").hashCode(),
               "等值实例 hashCode 相等");
         BigInteger hv = new BigInteger("987654321");
-        check(hv.hashCode() == hv.hashCode(), "hashCode 两次调用稳定");
+        check(hv.hashCode() == 987654321, "BigInteger hashCode 等于其 int 值");
         // min/max
         check(BigInteger.valueOf(5).max(BigInteger.valueOf(-5)).intValue() == 5, "max(5,-5)");
         check(BigInteger.valueOf(5).min(BigInteger.valueOf(-5)).intValue() == -5, "min(5,-5)");

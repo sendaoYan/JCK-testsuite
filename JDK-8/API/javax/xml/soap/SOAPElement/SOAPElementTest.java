@@ -178,7 +178,7 @@ public class SOAPElementTest {
     static void testNamespaceFamily() throws Exception {
         javax.xml.soap.SOAPEnvelope envelope = env();
         javax.xml.soap.SOAPElement e = envelope.getBody().addChildElement(new javax.xml.namespace.QName("http://y/", "nsel", "qy"));
-        e.getNamespaceURI("qy"); // callable, no assertion: getNamespaceURI callable
+        check("http://y/".equals(e.getNamespaceURI("qy")), "getNamespaceURI resolves the QName prefix");
         e.addNamespaceDeclaration("pn", "http://np/");
         check("http://np/".equals(e.getNamespaceURI("pn")), "addNamespaceDeclaration/getNamespaceURI round-trip");
         check(e.getNamespaceURI("no-such-prefix") == null, "getNamespaceURI unknown prefix null");

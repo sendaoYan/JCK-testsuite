@@ -90,7 +90,7 @@ public class AbstractChronologyTest {
         check(IsoChronology.INSTANCE.equals(Chronology.of("ISO")), "ISO equals of(ISO)");
         check(IsoChronology.INSTANCE.equals(IsoChronology.INSTANCE), "ISO self equals");
         check(!IsoChronology.INSTANCE.equals(HijrahChronology.INSTANCE), "ISO not equals Hijrah");
-        check(IsoChronology.INSTANCE.hashCode() == IsoChronology.INSTANCE.hashCode(), "hashCode stable");
+        check(IsoChronology.INSTANCE.hashCode() == Chronology.of("ISO").hashCode(), "equal chronologies share hashCode");
         check(JapaneseChronology.INSTANCE.dateEpochDay(19889L).toString().equals("Japanese Reiwa 6-06-15"), "dateEpochDay 19889");
         check(HijrahChronology.INSTANCE.dateEpochDay(19557L).toString().equals("Hijrah-umalqura AH 1445-01-01"), "dateEpochDay 19557");
         check(MinguoChronology.INSTANCE.dateYearDay(113, 167).toString().equals("Minguo ROC 113-06-15"), "dateYearDay 167");

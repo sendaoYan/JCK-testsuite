@@ -127,7 +127,7 @@ public class ECPublicKeyTest {
         // equals semantics
         check(key.equals(key), "reflexive equals");
         check(!key.equals(kp.getPrivate()), "public not equal to private half");
-        check(key.hashCode() == key.hashCode(), "hashCode stable");
+        check(key.hashCode() == back.hashCode(), "equal public keys share hashCode");
     }
 
     static class RecKey implements ECPublicKey {

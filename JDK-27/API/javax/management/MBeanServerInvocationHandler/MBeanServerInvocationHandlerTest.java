@@ -152,7 +152,7 @@ public class MBeanServerInvocationHandlerTest {
         // Object methods are answered by the proxy itself, not routed to the server
         check(proxy.equals(proxy), "proxy equals itself");
         check(!proxy.equals(new Meter()), "proxy not equal to an unrelated object");
-        check(proxy.hashCode() == proxy.hashCode(), "proxy hashCode stable across calls");
+        check(proxy.hashCode() == on.hashCode() + server.hashCode(), "proxy hashCode is objectName.hashCode() + connection.hashCode()");
         check(proxy.toString().contains("jck.px:type=Meter"), "proxy toString mentions the ObjectName");
     }
 

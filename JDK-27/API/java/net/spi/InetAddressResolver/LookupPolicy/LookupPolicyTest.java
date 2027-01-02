@@ -224,7 +224,7 @@ public class LookupPolicyTest {
         check(!a.equals(b), "equals not value-based: two policies with same bits differ (probed)");
         check(a.equals(a), "identity equals is reflexive");
         check(!a.equals(null), "equals(null) false");
-        check(a.hashCode() == a.hashCode(), "hashCode stable across calls");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
         String ts = a.toString();
         check(ts != null && ts.contains("LookupPolicy"),
                 "default toString contains simple class name");

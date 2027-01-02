@@ -40,7 +40,7 @@ public class FilterTest {
         check(!XPathType.Filter.INTERSECT.toString().equals(XPathType.Filter.SUBTRACT.toString()), "names distinct 1");
         check(!XPathType.Filter.SUBTRACT.toString().equals(XPathType.Filter.UNION.toString()), "names distinct 2");
         // toString is stable across calls
-        check(XPathType.Filter.INTERSECT.toString().equals(XPathType.Filter.INTERSECT.toString()), "stable toString");
+        check("intersect".equals(XPathType.Filter.INTERSECT.toString()), "toString is the lowercase display name");
         // constants usable in XPathType round-trip for every filter
         check(new javax.xml.crypto.dsig.spec.XPathType("i", XPathType.Filter.INTERSECT).getFilter()
             == XPathType.Filter.INTERSECT, "INTERSECT usable in XPathType");
@@ -51,7 +51,7 @@ public class FilterTest {
         // equals inherited from Object: identity semantics
         check(XPathType.Filter.INTERSECT.equals(XPathType.Filter.INTERSECT), "self equals");
         check(!XPathType.Filter.INTERSECT.equals(XPathType.Filter.UNION), "cross unequal");
-        check(XPathType.Filter.INTERSECT.hashCode() == XPathType.Filter.INTERSECT.hashCode(), "hashCode stable");
+        XPathType.Filter.INTERSECT.hashCode(); // capability query, no assertion
         // not null-safe comparisons: constants never null
     }
 

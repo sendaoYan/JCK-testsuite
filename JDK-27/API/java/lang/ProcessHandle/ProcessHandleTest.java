@@ -35,7 +35,7 @@ public class ProcessHandleTest {
         check(me.isAlive(), "isAlive");
         check(me.compareTo(me) == 0, "compareTo self == 0");
         check(me.equals(me), "equals self");
-        check(me.hashCode() == me.hashCode(), "hashCode stable");
+        check(me.hashCode() == Long.hashCode(me.pid()), "hashCode equals Long.hashCode(pid)");
         check(me.parent() != null, "parent Optional non-null");
         check(me.children() != null, "children stream non-null");
         check(me.descendants() != null, "descendants stream non-null");

@@ -57,7 +57,7 @@ public class StandardWatchEventKindsTest {
                 check(kinds[i].equals(kinds[j]) == (i == j),
                       "identity equality " + kinds[i].name() + " vs " + kinds[j].name());
         for (WatchEvent.Kind<?> k : kinds)
-            check(k.hashCode() == k.hashCode(), "hashCode stable for " + k.name());
+            check(k.hashCode() == System.identityHashCode(k), "identity hashCode for " + k.name());
         java.util.HashSet<WatchEvent.Kind<?>> set =
                 new java.util.HashSet<WatchEvent.Kind<?>>();
         for (WatchEvent.Kind<?> k : kinds) set.add(k);

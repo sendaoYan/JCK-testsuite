@@ -21,7 +21,7 @@ public class InfoTest {
         MixInfo i2 = new MixInfo("n", "v", "d", "1.0");
         check(i1.equals(i1), "equals self");
         check(!i1.equals(i2), "not equals distinct");
-        check(i1.hashCode() == i1.hashCode(), "hashCode stable");
+        check(i1.hashCode() == System.identityHashCode(i1), "inherited Object.hashCode matches identityHashCode");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

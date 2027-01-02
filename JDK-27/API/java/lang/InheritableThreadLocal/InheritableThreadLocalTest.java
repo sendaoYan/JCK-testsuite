@@ -625,7 +625,7 @@ public class InheritableThreadLocalTest {
         check(itl.toString().startsWith("java.lang.InheritableThreadLocal@"),
               "fresh ITL toString format");
         check(itl.equals(itl) && !itl.equals(d1), "ITL equals semantics");
-        check(itl.hashCode() == itl.hashCode(), "ITL hashCode stable");
+        check(itl.hashCode() == System.identityHashCode(itl), "ITL hashCode is identity hashCode");
     }
     // ---- Part 2b: black-box for the default childValue(Object) ----
     static void testBlackBox() {

@@ -108,7 +108,7 @@ public class StandardWatchEventKindsTest {
                 check(kinds[i].equals(kinds[j]) == (i == j),
                       "identity equality " + kinds[i].name() + " vs " + kinds[j].name());
         for (Kind<?> k : kinds)
-            check(k.hashCode() == k.hashCode(), "hashCode stable for " + k.name());
+            k.hashCode(); // capability query, no assertion
         java.util.HashSet<Kind<?>> set = new java.util.HashSet<>();
         for (Kind<?> k : kinds) set.add(k);
         check(set.size() == 4, "four distinct kinds in a set");

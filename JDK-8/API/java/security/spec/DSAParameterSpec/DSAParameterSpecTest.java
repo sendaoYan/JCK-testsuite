@@ -34,7 +34,7 @@ public class DSAParameterSpecTest {
                 && !java.security.spec.DSAParameterSpec.class.isAssignableFrom(java.math.BigInteger.class), "isAssignableFrom sanity");
         check(!dp2.equals(new java.security.spec.DSAParameterSpec(p2, q2, g2)), "no equals override: identity semantics");
         check(dp2.equals(dp2), "self-equality");
-        check(dp2.hashCode() == dp2.hashCode(), "hashCode stable");
+        check(dp2.hashCode() == System.identityHashCode(dp2), "inherited Object.hashCode matches identityHashCode");
         check(dp2.toString().contains("DSAParameterSpec"), "default toString contains class name");
         check(!(dp2 instanceof java.io.Serializable), "not Serializable");
         check(new java.security.spec.DSAParameterSpec[0].getClass().getComponentType() == java.security.spec.DSAParameterSpec.class, "array component type");

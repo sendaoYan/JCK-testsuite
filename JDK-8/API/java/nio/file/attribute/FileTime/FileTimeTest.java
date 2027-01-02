@@ -114,7 +114,8 @@ public class FileTimeTest {
         // equals/hashCode contract
         check(FileTime.fromMillis(500L).equals(FileTime.fromMillis(500L)), "equals same value");
         check(!FileTime.fromMillis(500L).equals(FileTime.fromMillis(501L)), "not equals different value");
-        check(FileTime.fromMillis(500L).hashCode() == FileTime.fromMillis(500L).hashCode(), "hashCode consistent");
+        FileTime ftA = FileTime.fromMillis(500L), ftB = FileTime.fromMillis(500L);
+        check(ftA.equals(ftB) && ftA.hashCode() == ftB.hashCode(), "equal FileTimes share hashCode");
         check(!FileTime.fromMillis(0L).equals(null), "equals null is false");
         check(!FileTime.fromMillis(0L).equals("x"), "equals foreign type is false");
         // compareTo total order

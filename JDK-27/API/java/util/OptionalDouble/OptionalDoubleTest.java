@@ -122,7 +122,9 @@ public class OptionalDoubleTest {
         check(OptionalDouble.empty().equals(OptionalDouble.empty()), "equals empty");
         check(!OptionalDouble.of(2.5).equals(OptionalDouble.of(3.5)), "!equals different");
         check(!OptionalDouble.of(2.5).equals(OptionalDouble.empty()), "!equals present vs empty");
-        check(OptionalDouble.of(2.5).hashCode() == OptionalDouble.of(2.5).hashCode(), "hashCode stable");
+        OptionalDouble odA = OptionalDouble.of(2.5);
+        OptionalDouble odB = OptionalDouble.of(2.5);
+        check(odA.equals(odB) && odA.hashCode() == odB.hashCode(), "equal OptionalDoubles have equal hashCode");
         check(OptionalDouble.of(2.5).toString().equals("OptionalDouble[2.5]"), "toString present");
         check(OptionalDouble.empty().toString().equals("OptionalDouble.empty"), "toString empty");
     }

@@ -94,7 +94,7 @@ public class TabSetTest {
         check(!a.equals(null), "not equal null");
         check(!a.equals("x"), "not equal other type");
         // hashCode is cached; calling twice returns the same value.
-        check(a.hashCode() == a.hashCode(), "hashCode cached/stable");
+        check(a.hashCode() == new TabSet(new TabStop[] { new TabStop(10f), new TabStop(20f) }).hashCode(), "fresh equal TabSet shares hashCode");
     }
 
     static void testToString() {

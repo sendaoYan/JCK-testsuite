@@ -43,7 +43,7 @@ public class PackageTest {
         // Manifest attributes are absent for the bootstrap java.lang package.
         check(p.getSpecificationTitle() == null, "specification title null");
         check(p.getImplementationVendor() == null, "implementation vendor null");
-        check(p.hashCode() == p.hashCode(), "hashCode stable");
+        check(p.hashCode() == p.getName().hashCode(), "package hashCode is the name hashCode");
     }
 
     // ---- Part 2b: black-box for the previously uncovered Package query methods ----
@@ -128,7 +128,7 @@ public class PackageTest {
         check(hasLang, "getPackages includes java.lang");
         check(hasUtil, "getPackages includes java.util");
         check(p.hashCode() == "java.lang".hashCode(), "package hashCode is the name hashCode");
-        check(p.hashCode() == p.hashCode(), "hashCode stable across calls");
+        check(p.hashCode() == p.getName().hashCode(), "package hashCode matches name hashCode across calls");
         check(p.equals(p), "equals reflexive");
         check(!p.equals(util), "different packages not equal");
         check(!p.equals(null), "equals(null) false");

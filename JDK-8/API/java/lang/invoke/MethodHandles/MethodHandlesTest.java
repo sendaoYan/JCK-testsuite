@@ -103,7 +103,8 @@ public class MethodHandlesTest {
         Object v = new Object();
         MethodHandle id = MethodHandles.identity(Object.class);
         check(id.invoke(v) == v, "identity returns same reference");
-        check(id.invoke(v) == id.invoke(v), "identity stable across calls");
+        Integer boxed = Integer.valueOf(7);
+        check(id.invoke(boxed) == boxed, "identity returns the same Integer reference");
         check(id.invoke(null) == null, "identity passes null");
         check(id.type().equals(MethodType.methodType(Object.class, Object.class)),
                 "identity type");

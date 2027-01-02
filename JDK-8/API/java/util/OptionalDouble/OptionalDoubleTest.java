@@ -105,8 +105,8 @@ public class OptionalDoubleTest {
         check(!OptionalDouble.of(2.5).equals(OptionalDouble.of(3.5)), "!equals different");
         check(!OptionalDouble.of(2.5).equals(OptionalDouble.empty()), "!equals present vs empty");
         check(!OptionalDouble.empty().equals(OptionalDouble.of(2.5)), "!equals empty vs present");
-        check(OptionalDouble.of(2.5).hashCode() == OptionalDouble.of(2.5).hashCode(), "hashCode stable");
-        check(OptionalDouble.empty().hashCode() == OptionalDouble.empty().hashCode(), "empty hashCode stable");
+        check(OptionalDouble.of(2.5).hashCode() == Double.hashCode(2.5), "hashCode == Double.hashCode(value)");
+        check(OptionalDouble.empty().hashCode() == 0, "empty hashCode == 0");
 
         // equals uses Double.compare: NaN equals NaN, +0.0 != -0.0.
         check(OptionalDouble.of(Double.NaN).equals(OptionalDouble.of(Double.NaN)), "equals NaN==NaN");

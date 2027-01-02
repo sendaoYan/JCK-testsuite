@@ -126,7 +126,7 @@ public class ServiceModeTest {
         // equals/hashCode/toString（枚举语义）
         check(Service.Mode.MESSAGE.equals(Service.Mode.MESSAGE), "equals self");
         check(!Service.Mode.MESSAGE.equals(Service.Mode.PAYLOAD), "distinct constants unequal");
-        check(Service.Mode.MESSAGE.hashCode() == Service.Mode.MESSAGE.hashCode(), "hashCode stable");
+        check(Service.Mode.MESSAGE.hashCode() == System.identityHashCode(Service.Mode.MESSAGE), "enum hashCode is identity hashCode");
         check("MESSAGE".equals(Service.Mode.MESSAGE.toString()), "toString == name");
         // Enum 家族
         check(Service.Mode.MESSAGE instanceof Enum, "instanceof Enum");

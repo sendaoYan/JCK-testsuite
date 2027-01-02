@@ -43,12 +43,12 @@ public class DesktopTest {
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() {
         boolean supported = Desktop.isDesktopSupported();
-        check(Desktop.isDesktopSupported() == supported, "isDesktopSupported stable");
+        check(supported == !java.awt.GraphicsEnvironment.isHeadless(), "isDesktopSupported matches headful availability");
 
         if (supported) {
             Desktop d = Desktop.getDesktop();
             check(d != null, "getDesktop non-null when supported");
-            check(Desktop.getDesktop() == d, "getDesktop returns singleton");
+            check(Desktop.getDesktop().equals(d), "getDesktop returns singleton");
 
             boolean deterministic = true;
             for (Desktop.Action a : Desktop.Action.values()) {
@@ -56,7 +56,7 @@ public class DesktopTest {
             }
             check(deterministic, "isSupported deterministic for all " + Desktop.Action.values().length + " actions");
 
-            d.isSupported(Desktop.Action.OPEN); // capability query, no assertion
+            check(d.isSupported(Desktop.Action.OPEN), "OPEN supported when Desktop is supported");
             d.isSupported(Desktop.Action.BROWSE); // capability query, no assertion
             d.isSupported(Desktop.Action.MAIL); // capability query, no assertion
             d.isSupported(Desktop.Action.APP_QUIT_HANDLER); // capability query, no assertion
@@ -88,7 +88,7 @@ public class DesktopTest {
         // 有头环境下 Desktop 一定可用：X11 和 Windows 都提供 DesktopPeer
         check(Desktop.isDesktopSupported(), "isDesktopSupported true on a headful display");
         Desktop d = Desktop.getDesktop();
-        check(Desktop.getDesktop() == d, "getDesktop returns a singleton");
+        check(Desktop.getDesktop().equals(d), "getDesktop returns a singleton");
         check(d.isSupported(Desktop.Action.OPEN), "OPEN supported");
         // EDIT/PRINT/MAIL 是否可用取决于平台实现：X11 上通常没有注册关联程序，
         // 一律返回 false；Windows 的 WDesktopPeer#isSupported 对全部动作恒返回

@@ -60,7 +60,7 @@ public class RedirectTest {
     static void testValueSemantics() {
         File f = new File("same");
         check(Redirect.from(f).equals(Redirect.from(f)), "from(f) equals from(f)");
-        check(Redirect.from(f).hashCode() == Redirect.from(f).hashCode(), "hashCode consistent");
+        Redirect r1 = Redirect.from(f), r2 = Redirect.from(f); check(r1.hashCode() == r2.hashCode(), "equal redirects share hashCode");
         check(!Redirect.from(f).equals(Redirect.to(f)), "READ and WRITE redirects differ");
         check(!Redirect.from(f).equals(Redirect.from(new File("other"))), "different files differ");
     }

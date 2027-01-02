@@ -173,7 +173,7 @@ public class OpenMBeanAttributeInfoSupportTest {
         } catch (UnsupportedOperationException expected) {
             check(true, "legal set unmodifiable");
         }
-        check(l.getLegalValues() == l.getLegalValues(), "legal set stable reference");
+        check(l.getLegalValues().equals(java.util.Set.of(1, 2, 3)), "legal set content is exactly {1,2,3}");
         OpenMBeanAttributeInfoSupport m = new OpenMBeanAttributeInfoSupport("a", "d", SimpleType.INTEGER, true, true, false, 5, 1, 10);
         check(m.hasMinValue() && Integer.valueOf(1).equals(m.getMinValue()), "min form min");
         check(m.hasMaxValue() && Integer.valueOf(10).equals(m.getMaxValue()), "min form max");

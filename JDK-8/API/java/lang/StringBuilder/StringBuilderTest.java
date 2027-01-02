@@ -911,7 +911,7 @@ public class StringBuilderTest {
         check(a.equals(a), "equals is reflexive");
         check(!a.equals(null), "equals(null) is false");
         check(!a.equals("a"), "equals against a String is false");
-        check(a.hashCode() == a.hashCode(), "hashCode is stable across calls");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
         check(a.toString().equals(b.toString()), "toString().equals bridges equal content");
         check(!a.equals(b), "contrast locked: content equal, instances not");
     }

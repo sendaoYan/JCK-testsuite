@@ -62,7 +62,7 @@ public class RecordedFrameTest {
         RecordedFrame fr = ev.getStackTrace().getFrames().get(0);
         check(fr.getType() != null, "frame type");
         check(fr.getMethod() != null, "frame method");
-        fr.isJavaFrame(); // capability query, no assertion
+        check(fr.isJavaFrame(), "top frame is a Java frame");
         check(fr.getLineNumber() >= -1, "line number >= -1");
     }
 

@@ -79,7 +79,7 @@ public class DataFlavorTest {
         check(f.isMimeTypeEqual("text/plain"), "isMimeTypeEqual(String)");
         check(f.match(new java.awt.datatransfer.DataFlavor("text/plain; charset=utf-8")), "match");
         check(f.equals(f), "equals reflexive");
-        check(f.hashCode() == f.hashCode(), "hashCode stable");
+        check(f.hashCode() == new java.awt.datatransfer.DataFlavor("text/plain; charset=utf-8").hashCode(), "equal DataFlavors share hashCode");
         java.awt.datatransfer.DataFlavor typed = new java.awt.datatransfer.DataFlavor(String.class, "text/plain");
         check(typed.getRepresentationClass() == String.class, "Class ctor representationClass");
         check(typed.isRepresentationClassSerializable(), "String serializable");

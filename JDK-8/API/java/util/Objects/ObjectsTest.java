@@ -122,7 +122,7 @@ public class ObjectsTest {
     static void testHashCode() {
         check(Objects.hashCode(null) == 0, "hashCode(null) == 0");
         check(Objects.hashCode("x") == "x".hashCode(), "hashCode delegates");
-        check(Objects.hash("a", "b") == Objects.hash("a", "b"), "hash varargs stable");
+        check(Objects.hash("a", "b") == 4066, "hash(a,b) == 31*(31*1+97)+98 == 4066");
         check(Objects.hash() == 1, "hash() == 1");
         // hash == Arrays.hashCode of the same sequence, incl. null elements.
         check(Objects.hash("k", null, "v") == Arrays.hashCode(new Object[]{"k", null, "v"}),
@@ -186,7 +186,7 @@ public class ObjectsTest {
         check(Objects.hash("x", "y") != Objects.hash("x", "z"), "hash varies with elements");
         Object o = new Object();
         check(Objects.hashCode(o) == o.hashCode(), "hashCode delegates identity for plain Object");
-        check(Objects.hashCode(o) == Objects.hashCode(o), "hashCode stable across calls");
+        check(Objects.hashCode(o) == System.identityHashCode(o), "hashCode(plain Object) == identityHashCode");
     }
 
     static void testEqualsMore() {

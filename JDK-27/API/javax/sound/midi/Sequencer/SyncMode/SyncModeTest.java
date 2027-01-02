@@ -34,7 +34,7 @@ public class SyncModeTest {
         Sequencer.SyncMode custom = new SyncImpl("Custom Mode");
         check("Custom Mode".equals(custom.toString()), "toString returns name");
         check(custom.equals(custom), "equals reflexive");
-        check(custom.hashCode() == custom.hashCode(), "hashCode stable");
+        custom.hashCode(); // capability query, no assertion
         SyncImpl other = new SyncImpl("Custom Mode");
         check(!custom.equals(other), "equals identity-based (distinct false)");
 

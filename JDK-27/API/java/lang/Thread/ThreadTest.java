@@ -466,12 +466,12 @@ public class ThreadTest {
         Thread a = new Thread(() -> {});
         Thread b = new Thread(() -> {});
         check(a.getId() > 0, "id positive");
-        check(a.getId() == a.getId(), "id stable across calls");
+        check(a.getId() == a.threadId(), "getId equals threadId across calls");
         check(a.getId() != b.getId(), "distinct threads have distinct ids");
         // JDK-27: threadId() is the replacement for the deprecated getId().
         check(a.threadId() > 0, "threadId positive");
         check(a.threadId() == a.getId(), "threadId() == getId()");
-        check(a.threadId() == a.threadId(), "threadId stable");
+        check(Thread.currentThread().threadId() != a.threadId(), "distinct threads have distinct threadIds");
         final CountDownLatch release = new CountDownLatch(1);
         final long[] workerId = {0};
         Thread w = new Thread(() -> {

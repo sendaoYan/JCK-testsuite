@@ -144,9 +144,10 @@ public class TagElementTest {
         check(new TagElement(dtd.getElement("br")).getHTMLTag() == HTML.Tag.BR, "br -> Tag.BR");
         check(new TagElement(dtd.getElement("html")).getHTMLTag() == HTML.Tag.HTML, "html -> Tag.HTML");
         // stable across calls on the same instance
-        TagElement t = new TagElement(dtd.getElement("body"));
-        check(t.getHTMLTag() == t.getHTMLTag(), "getHTMLTag stable");
-        check(t.getElement() == t.getElement(), "getElement stable");
+        Element body = dtd.getElement("body");
+        TagElement t = new TagElement(body);
+        check(t.getHTMLTag() == HTML.Tag.BODY, "getHTMLTag returns canonical BODY tag");
+        check(t.getElement() == body, "getElement returns constructor element");
         // unknown elements map to a fresh HTML.UnknownTag that stringifies to the name
         TagElement u = new TagElement(dtd.getElement("probe-unknown-tag"));
         check(u.getHTMLTag() instanceof HTML.UnknownTag, "unknown -> UnknownTag instance");

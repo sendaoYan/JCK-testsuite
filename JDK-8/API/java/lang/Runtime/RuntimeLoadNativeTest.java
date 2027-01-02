@@ -12,7 +12,7 @@
  *          failure paths, and the observation that System.load and
  *          Runtime.load share one registry per class loader.
  * @library /lib
- * @run main/othervm -Djava.library.path=/tmp/jck-rtload-native RuntimeLoadNativeTest full
+ * @run main/othervm -Djava.library.path=. RuntimeLoadNativeTest full
  * @run main/othervm RuntimeLoadNativeTest bare
  */
 
@@ -23,8 +23,8 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Runtime.load / Runtime.loadLibrary conformance against a real native
- * library compiled into a scratch directory under java.io.tmpdir.  The C
- * source is embedded; each JDK under test builds the library against its own jni.h.
+ * library compiled into the jtreg scratch directory.  The C source is
+ * embedded; each JDK under test builds the library against its own jni.h.
  */
 public class RuntimeLoadNativeTest {
     static int passed;
@@ -55,37 +55,22 @@ public class RuntimeLoadNativeTest {
 
     static native int jckMul(int a, int b);
 
-    // Native scratch directory under java.io.tmpdir.  The @run line points
-    // java.library.path at /tmp/jck-rtload-native so the
-    // rt.loadLibrary("jckrtlife") assertion still resolves libjckrtlife.so
-    // through java.library.path.
-    static Path nativeDir;
-
-    static Path scratch() throws java.io.IOException {
-        if (nativeDir == null) {
-            nativeDir = Paths.get(System.getProperty("java.io.tmpdir"), "jck-rtload-native");
-            Files.createDirectories(nativeDir);
-        }
-        return nativeDir;
-    }
-
     static Path jdkHome() {
         Path p = Paths.get(System.getProperty("java.home"));
         return p.endsWith("jre") ? p.getParent() : p;
     }
 
     // Cross-arch support: with jtreg -nativepath set (property
-    // test.nativepath) stage the prebuilt library into the scratch dir under
-    // java.io.tmpdir (keeping the rt.loadLibrary/java.library.path assertions
-    // working) instead of invoking the host gcc; without it the test
-    // self-compiles as before.
+    // test.nativepath) stage the prebuilt library into user.dir (keeping the
+    // rt.loadLibrary/java.library.path assertions working) instead of
+    // invoking the host gcc; without it the test self-compiles as before.
     static Path obtain() throws Exception {
         String np = System.getProperty("test.nativepath");
         if (np != null) {
             Path pre = Paths.get(np).resolve("libjckrtlife.so");
             if (!Files.exists(pre))
                 throw new AssertionError("test.nativepath set but libjckrtlife.so missing (run: make native)");
-            Path staged = scratch().resolve("libjckrtlife.so");
+            Path staged = Paths.get(System.getProperty("user.dir")).resolve("libjckrtlife.so");
             Files.copy(pre, staged, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
             return staged;
         }
@@ -93,7 +78,7 @@ public class RuntimeLoadNativeTest {
     }
 
     static Path compile() throws Exception {
-        Path dir = scratch();
+        Path dir = Paths.get(System.getProperty("user.dir"));
         Path cFile = dir.resolve("jckrtlife.c");
         Path so = dir.resolve("libjckrtlife.so");
         Files.write(cFile, C_SRC.getBytes("UTF-8"));
@@ -196,7 +181,8 @@ public class RuntimeLoadNativeTest {
                 check(true, "Runtime.loadLibrary(\"\") -> UnsatisfiedLinkError");
             }
             try {
-                rt.load(scratch().resolve("libjckdefinitelymissing.so").toAbsolutePath().toString());
+                rt.load(Paths.get(System.getProperty("user.dir"))
+                        .resolve("libjckdefinitelymissing.so").toAbsolutePath().toString());
                 check(false, "Runtime.load(missing file) must throw");
             } catch (UnsatisfiedLinkError expected) {
                 check(true, "Runtime.load(missing file) -> UnsatisfiedLinkError");
@@ -215,9 +201,8 @@ public class RuntimeLoadNativeTest {
     }
 
     static void cleanup() {
-        if (nativeDir == null) return;
-        try { Files.deleteIfExists(nativeDir.resolve("libjckrtlife.so")); } catch (java.io.IOException ignore) { }
-        try { Files.deleteIfExists(nativeDir.resolve("jckrtlife.c")); } catch (java.io.IOException ignore) { }
-        try { Files.delete(nativeDir); } catch (java.io.IOException ignore) { }
+        Path dir = Paths.get(System.getProperty("user.dir"));
+        try { Files.deleteIfExists(dir.resolve("libjckrtlife.so")); } catch (java.io.IOException ignore) { }
+        try { Files.deleteIfExists(dir.resolve("jckrtlife.c")); } catch (java.io.IOException ignore) { }
     }
 }

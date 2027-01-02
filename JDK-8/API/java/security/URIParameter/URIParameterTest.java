@@ -46,7 +46,7 @@ public class URIParameterTest {
 
         // repeated getURI returns the same instance with identical content
         check(param.getURI() == uri, "getURI identity");
-        check(param.getURI() == param.getURI(), "getURI stable across calls");
+        check("file".equals(param.getURI().getScheme()), "getURI scheme preserved");
         check(uri.equals(param.getURI()), "getURI content");
 
         // null rejected at construction
@@ -65,7 +65,7 @@ public class URIParameterTest {
         check(param.equals(param), "reflexive equals");
         check(!param.equals(null), "equals null false");
         check(!param.equals("string"), "equals wrong type false");
-        check(param.hashCode() == param.hashCode(), "hashCode stable");
+        check(param.hashCode() == System.identityHashCode(param), "hashCode is identity hashCode");
 
         // URI flavor tolerance: hierarchical, opaque, with fragment/scheme-specific parts
         java.net.URI[] accepted = {

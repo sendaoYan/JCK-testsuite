@@ -105,7 +105,7 @@ public class SignerTest {
         s.setKeyPair(kp);
         check(s.getPrivateKey() == kp.getPrivate(), "private key stored (same instance)");
         check(s.getPublicKey().equals(kp.getPublic()), "public key installed");
-        check(s.getPrivateKey() == s.getPrivateKey(), "getPrivateKey stable across calls");
+        check(s.getPrivateKey() == kp.getPrivate(), "getPrivateKey returns stored private key");
         KeyPair second = kpg.generateKeyPair();
         s.setKeyPair(second);
         check(s.getPrivateKey() == second.getPrivate()

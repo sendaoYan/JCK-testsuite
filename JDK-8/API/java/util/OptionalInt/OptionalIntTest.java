@@ -101,8 +101,8 @@ public class OptionalIntTest {
         check(!OptionalInt.of(5).equals(OptionalInt.of(6)), "!equals different");
         check(!OptionalInt.of(5).equals(OptionalInt.empty()), "!equals present vs empty");
         check(!OptionalInt.empty().equals(OptionalInt.of(5)), "!equals empty vs present");
-        check(OptionalInt.of(5).hashCode() == OptionalInt.of(5).hashCode(), "hashCode stable");
-        check(OptionalInt.empty().hashCode() == OptionalInt.empty().hashCode(), "empty hashCode stable");
+        check(OptionalInt.of(5).hashCode() == 5, "hashCode == value (5)");
+        check(OptionalInt.empty().hashCode() == 0, "empty hashCode == 0");
         check(OptionalInt.of(5).toString().equals("OptionalInt[5]"), "toString present");
         check(OptionalInt.empty().toString().equals("OptionalInt.empty"), "toString empty");
     }

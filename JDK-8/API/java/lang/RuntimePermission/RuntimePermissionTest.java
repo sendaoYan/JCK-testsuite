@@ -113,7 +113,7 @@ public class RuntimePermissionTest {
         check(!a.equals("exitVM"), "!equals non-permission object");
         check(!a.equals(new java.util.PropertyPermission("exitVM", "read")), "!equals other type");
         check(a.hashCode() == b.hashCode(), "hashCode equal for equal names");
-        check(a.hashCode() == a.hashCode(), "hashCode stable");
+        check(a.hashCode() == a.getName().hashCode(), "Permission hashCode equals name hashCode");
         check(a != b, "distinct instances despite equality");
     }
 

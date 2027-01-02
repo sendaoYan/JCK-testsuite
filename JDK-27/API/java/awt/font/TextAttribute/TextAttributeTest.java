@@ -87,7 +87,7 @@ public class TextAttributeTest {
         check(TextAttribute.SIZE != TextAttribute.WEIGHT, "SIZE and WEIGHT are distinct keys");
         check(!TextAttribute.SIZE.equals(TextAttribute.WEIGHT), "keys unequal");
         check(TextAttribute.SIZE.equals(TextAttribute.SIZE), "key equals itself");
-        check(TextAttribute.SIZE.hashCode() == TextAttribute.SIZE.hashCode(), "hashCode stable");
+        check(TextAttribute.SIZE.hashCode() == System.identityHashCode(TextAttribute.SIZE), "Attribute hashCode is identity hashCode");
 
         // Value constants: exact documented values and value classes.
         checkValue("WEIGHT_EXTRA_LIGHT", 0.5f, Float.class);

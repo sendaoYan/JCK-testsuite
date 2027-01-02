@@ -208,7 +208,7 @@ public class AbstractSelectableChannelTest {
               "provider() returns the constructor argument");
         check(p.isBlocking(), "channels start in blocking mode");
         check(p.blockingLock() != null, "blocking lock is non-null");
-        check(p.blockingLock() == p.blockingLock(), "blocking lock identity is stable");
+        Object lock1 = p.blockingLock(), lock2 = p.blockingLock(); check(lock1 == lock2, "blocking lock identity is stable");
         p.configureBlocking(false);
         check(!p.isBlocking(), "switched to non-blocking");
         check(p.hookCalled, "implConfigureBlocking hook invoked");

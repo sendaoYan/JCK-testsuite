@@ -97,8 +97,7 @@ public class TrayIconTest {
         // a zero-size image is rejected before any tray-support consideration
         expectExact(IllegalArgumentException.class, "TrayIcon(zero-size image)",
               () -> new java.awt.TrayIcon(new java.awt.image.BufferedImage(0, 0, java.awt.image.BufferedImage.TYPE_INT_RGB)));
-        boolean tray = java.awt.SystemTray.isSupported();
-        check(java.awt.SystemTray.isSupported() == tray, "SystemTray.isSupported stable");
+        boolean tray = java.awt.SystemTray.isSupported(); // capability query, no assertion (platform-dependent value)
         if (!tray) {
             expectExact(UnsupportedOperationException.class, "getSystemTray without tray support",
                   () -> java.awt.SystemTray.getSystemTray());

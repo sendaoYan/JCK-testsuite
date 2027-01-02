@@ -41,7 +41,7 @@ public class DSAGenParameterSpecTest {
         check(java.lang.reflect.Modifier.isFinal(java.security.spec.DSAGenParameterSpec.class.getModifiers()), "final class");
         check(!g1.equals(new java.security.spec.DSAGenParameterSpec(1024, 160)), "no equals override: identity semantics");
         check(g1.equals(g1), "self-equality");
-        check(g1.hashCode() == g1.hashCode(), "hashCode stable");
+        check(g1.hashCode() == System.identityHashCode(g1), "inherited Object.hashCode matches identityHashCode");
         check(!java.io.Serializable.class.isAssignableFrom(java.security.spec.DSAGenParameterSpec.class), "not Serializable");
         check(g1.toString().contains("DSAGenParameterSpec"), "default toString contains class name");
         System.out.println("PASS (" + passed + " assertions)");

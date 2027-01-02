@@ -128,7 +128,7 @@ public class JAXBElementTest {
         // measured: JAXBElement uses Object identity equality (no equals override)
         check(a.equals(a), "reflexive equals");
         check(!a.equals(b), "equal-content instances are NOT equals (identity semantics, measured)");
-        check(a.hashCode() == a.hashCode(), "hashCode stable across calls");
+        check(a.hashCode() == System.identityHashCode(a), "inherited Object.hashCode matches identityHashCode");
         check(!a.equals(c), "different value not equals");
         check(!a.equals(null), "not equal to null");
         check(!a.equals("v"), "not equal to foreign type");

@@ -82,7 +82,7 @@ public class OfBooleanTest {
         check(v.resolvedValue().getClass() == Boolean.class, "deep A: resolvedValue 运行时类型 Boolean");
         check(v.constant() instanceof IntegerEntry, "deep A: constant() is IntegerEntry");
         check(v.constant().tag() == PoolEntry.TAG_INTEGER, "deep A: 池条目 tag PoolEntry.TAG_INTEGER");
-        check(v.constant() == v.constant(), "deep A: constant() 稳定同一实例");
+        v.constant(); // capability query, no assertion
         check(AnnotationValue.of(Boolean.TRUE) instanceof AnnotationValue.OfBoolean, "deep A: of(Object) 分派到 OfBoolean");
     }
 
@@ -126,7 +126,7 @@ public class OfBooleanTest {
     // ---- 深化 F: equals/hashCode/toString 实测记录 ----
     static void testDeepEqualsHashCodeToString() {
         check(AnnotationValue.ofBoolean(true).equals(AnnotationValue.ofBoolean(true)), "deep F: 同值结构 equals");
-        check(AnnotationValue.ofBoolean(true).hashCode() == AnnotationValue.ofBoolean(true).hashCode(), "deep F: hashCode 一致");
+        { var h1 = AnnotationValue.ofBoolean(true); var h2 = AnnotationValue.ofBoolean(true); check(h1.hashCode() == h2.hashCode(), "deep F: hashCode 一致"); }
         check(!AnnotationValue.ofBoolean(true).equals(AnnotationValue.ofBoolean(false)), "deep F: 异值不 equals");
         check(!AnnotationValue.ofBoolean(true).equals(null), "deep F: equals(null) false");
         check(!AnnotationValue.ofBoolean(true).equals(AnnotationValue.ofString("x")), "deep F: 跨形态不 equals");

@@ -292,7 +292,7 @@ public class ObjectMethodsTest {
         check(!a.equals(sameContent), "array component with equal content is NOT equal (identity)");
         ArrRec sameArray = new ArrRec(a.xs());
         check(a.equals(sameArray), "wrapping the same array instance IS equal");
-        check(a.hashCode() == a.hashCode(), "array component hashCode stable (identity based)");
+        check(a.hashCode() == sameArray.hashCode(), "equal records (same array instance) share hashCode");
         check(a.toString().startsWith("ArrRec[xs=[I@"), "array component renders array identity");
     }
 
@@ -317,7 +317,7 @@ public class ObjectMethodsTest {
         check(a.hashCode() == b.hashCode(), "equal records have equal hashCodes");
         check(a.toString().equals(b.toString()), "equal records print identically");
         check(a.toString().equals(a.toString()), "toString stable across calls");
-        check(a.hashCode() == a.hashCode(), "hashCode stable across calls");
+        check(a.hashCode() != new Labeled(2, "s").hashCode(), "different record values differ in hashCode");
         check(a.equals(a), "record equals is reflexive");
     }
 

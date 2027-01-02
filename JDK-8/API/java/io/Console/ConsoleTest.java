@@ -32,7 +32,7 @@ public class ConsoleTest {
         check(System.out != null && System.err != null && System.in != null,
               "standard streams still exist");
         // The factory is deterministic within one JVM session.
-        check(System.console() == System.console(), "System.console() is stable across calls");
+        check(System.console() == null, "System.console() remains null on later calls");
     }
 
     // ---- deepening: structural contract ----

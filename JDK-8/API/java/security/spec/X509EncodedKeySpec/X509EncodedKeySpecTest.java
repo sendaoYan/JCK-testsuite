@@ -39,7 +39,7 @@ public class X509EncodedKeySpecTest {
         specA.getEncoded()[0] = 6;
         check(specB.getEncoded()[0] == 5, "two specs over the same array are fully independent");
         check(!s1.equals(s2), "no equals override: same content, different instances unequal");
-        check(s1.hashCode() == s1.hashCode(), "hashCode stable");
+        check(s1.hashCode() == System.identityHashCode(s1), "inherited Object.hashCode matches identityHashCode");
         check(s1.toString().contains("X509EncodedKeySpec"), "default toString contains class name");
         check(!(s1 instanceof java.io.Serializable), "not Serializable");
         check(s1 instanceof java.security.spec.EncodedKeySpec && s1 instanceof java.security.spec.KeySpec,

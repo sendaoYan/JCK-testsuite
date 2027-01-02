@@ -53,7 +53,7 @@ public class CryptoPrimitiveTest {
         // equals/hashCode identity semantics; name()/toString() agree
         for (java.security.CryptoPrimitive p : vs) {
             check(p.toString().equals(p.name()), "toString==name " + p.name());
-            check(p.hashCode() == p.hashCode(), "hashCode stable " + p.name());
+            check(p.hashCode() == System.identityHashCode(p), "identity hashCode " + p.name());
         }
         check(!java.security.CryptoPrimitive.MAC.equals(java.security.CryptoPrimitive.SIGNATURE),
                 "distinct constants unequal");

@@ -57,7 +57,7 @@ public class NVListTest {
         check(nl.item(3).name().isEmpty(), "add(flags) name is empty string");
 
         // ---- item(i) identity: stable across repeated calls ----
-        check(nl.item(0) == nl.item(0), "item(0) stable identity");
+        check(nl.item(0) == v1, "item(0) keeps first value identity after later adds");
         check(nl.item(1) == v2 && nl.item(2) == v3, "items keep add-order positions");
 
         // ---- out-of-bounds -> org.omg.CORBA.Bounds (checked exception) ----

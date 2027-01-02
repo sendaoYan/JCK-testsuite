@@ -195,7 +195,7 @@ public class JPEGHuffmanTableTest {
         check(!a.equals(b), "content-equal tables are not equals() (identity semantics)");
         check(a.equals(a), "reflexive equals");
         check(b.equals(b), "reflexive equals (b)");
-        check(a.hashCode() == a.hashCode(), "hashCode stable within an instance");
+        check(a.hashCode() == System.identityHashCode(a), "inherited Object.hashCode matches identityHashCode");
         check(a.equals(JPEGHuffmanTable.StdDCLuminance) == false, "never equals an unrelated instance");
         check(!a.equals(null), "not equal to null");
         check(!a.equals(new Object()), "not equal to an unrelated type");

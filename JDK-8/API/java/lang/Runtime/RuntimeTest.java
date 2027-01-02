@@ -225,7 +225,7 @@ public class RuntimeTest {
         check(Runtime.getRuntime() == main, "singleton call site 6");
         check(main.getClass().getName().equals("java.lang.Runtime"), "runtime class name");
         check(main.equals(main), "runtime equals self");
-        check(main.hashCode() == main.hashCode(), "runtime hashCode stable");
+        check(main.hashCode() == System.identityHashCode(main), "runtime hashCode is identity hashCode");
         final Runtime[] seen = new Runtime[2];
         Thread t1 = new Thread(() -> { seen[0] = Runtime.getRuntime(); });
         t1.start();

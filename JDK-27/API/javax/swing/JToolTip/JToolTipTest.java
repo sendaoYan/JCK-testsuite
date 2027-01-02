@@ -85,7 +85,9 @@ public class JToolTipTest {
 
             // accessibility context exists and is stable across construction
             check(tip.getAccessibleContext() != null, "getAccessibleContext non-null");
-            check(tip.getAccessibleContext() == tip.getAccessibleContext(), "accessible context stable instance");
+            check(tip.getAccessibleContext().getAccessibleRole()
+                    == javax.accessibility.AccessibleRole.TOOL_TIP,
+                  "accessible context role is TOOL_TIP");
 
             // setToolTipText is the JComponent-level property, distinct from setTipText
             tip.setToolTipText("x");

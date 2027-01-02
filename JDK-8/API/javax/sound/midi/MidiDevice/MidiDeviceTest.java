@@ -72,7 +72,7 @@ public class MidiDeviceTest {
         check(noPublic, "Info has no public constructor");
         javax.sound.midi.MidiDevice.Info a = infos[0], b = infos[1];
         check(a.equals(a) && !a.equals(b) && !a.equals("x") && !a.equals(null), "equals guard");
-        check(a.hashCode() == a.hashCode(), "hashCode stable");
+        check(a.hashCode() == System.identityHashCode(a), "inherited Object.hashCode matches identityHashCode");
         check(a.toString().equals(a.getName()), "Info toString is name");
         return true;
     }

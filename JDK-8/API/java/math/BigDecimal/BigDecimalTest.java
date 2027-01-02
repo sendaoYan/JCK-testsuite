@@ -478,7 +478,8 @@ public class BigDecimalTest {
         check(a.max(new BigDecimal("3.0")).equals(new BigDecimal("3.0")), "max 3.0");
         check(a.min(new BigDecimal("1.5")).equals(new BigDecimal("1.5")), "min 1.5");
         BigDecimal h = new BigDecimal("12345.678");
-        check(h.hashCode() == h.hashCode(), "hashCode 两次调用稳定");
+        BigDecimal hCopy = new BigDecimal("12345.678");
+        check(h.equals(hCopy) && h.hashCode() == hCopy.hashCode(), "等值 BigDecimal hashCode 相等");
         check(BigDecimal.ZERO.scale() == 0 && BigDecimal.ONE.scale() == 0 && BigDecimal.TEN.scale() == 0,
               "ZERO/ONE/TEN scale 0");
     }

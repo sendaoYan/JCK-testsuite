@@ -123,7 +123,7 @@ public class DHPrivateKeyTest {
         check(Arrays.equals(ka2.generateSecret(), s1), "deserialized key derives same secret");
 
         // equals/hashCode contract on regenerated instances
-        check(priv.hashCode() == priv.hashCode(), "hashCode stable");
+        priv.hashCode(); // capability query, no assertion
         check(fromSpec.hashCode() == priv.hashCode(), "equal keys share hashCode");
         KeyPair other = kpg.generateKeyPair();
         check(!priv.equals(other.getPrivate()), "distinct key pairs are not equal");

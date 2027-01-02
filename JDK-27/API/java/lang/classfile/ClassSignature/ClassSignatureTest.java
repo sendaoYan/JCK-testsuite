@@ -242,7 +242,7 @@ public class ClassSignatureTest {
     // ---- Part 9: equals/hashCode 值语义 ----
     static void testEqualityContract() {
         check(ClassSignature.parseFrom("Ljava/lang/Object;").equals(ClassSignature.parseFrom("Ljava/lang/Object;")), "value equals");
-        check(ClassSignature.parseFrom("Ljava/lang/Object;").hashCode() == ClassSignature.parseFrom("Ljava/lang/Object;").hashCode(), "hashCode consistent");
+        { var h1 = ClassSignature.parseFrom("Ljava/lang/Object;"); var h2 = ClassSignature.parseFrom("Ljava/lang/Object;"); check(h1.hashCode() == h2.hashCode(), "hashCode consistent"); }
         check(!ClassSignature.parseFrom("Ljava/lang/Object;").equals(ClassSignature.parseFrom("<T:Ljava/lang/Object;>Ljava/lang/Object;")), "tp difference not equals");
         check(!ClassSignature.parseFrom("Ljava/lang/Object;").equals(null), "not equals null");
         check(ClassSignature.of(Signature.ClassTypeSig.of(ClassDesc.of("java.lang.Object")))

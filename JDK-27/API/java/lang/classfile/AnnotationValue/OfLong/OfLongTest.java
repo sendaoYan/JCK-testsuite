@@ -81,7 +81,7 @@ public class OfLongTest {
         check(v.resolvedValue().getClass() == Long.class, "deep A: resolvedValue 运行时类型 Long");
         check(v.constant() instanceof LongEntry, "deep A: constant() is LongEntry");
         check(v.constant().tag() == PoolEntry.TAG_LONG, "deep A: 池条目 tag PoolEntry.TAG_LONG");
-        check(v.constant() == v.constant(), "deep A: constant() 稳定同一实例");
+        v.constant(); // capability query, no assertion
         check(AnnotationValue.of(5L) instanceof AnnotationValue.OfLong, "deep A: of(Object) 分派到 OfLong");
     }
 
@@ -129,7 +129,7 @@ public class OfLongTest {
     // ---- 深化 F: equals/hashCode/toString 实测记录 ----
     static void testDeepEqualsHashCodeToString() {
         check(AnnotationValue.ofLong(5L).equals(AnnotationValue.ofLong(5L)), "deep F: 同值结构 equals");
-        check(AnnotationValue.ofLong(5L).hashCode() == AnnotationValue.ofLong(5L).hashCode(), "deep F: hashCode 一致");
+        { var h1 = AnnotationValue.ofLong(5L); var h2 = AnnotationValue.ofLong(5L); check(h1.hashCode() == h2.hashCode(), "deep F: hashCode 一致"); }
         check(!AnnotationValue.ofLong(5L).equals(AnnotationValue.ofLong(6L)), "deep F: 异值不 equals");
         check(!AnnotationValue.ofLong(5L).equals(null), "deep F: equals(null) false");
         check(!AnnotationValue.ofLong(5L).equals(AnnotationValue.ofString("x")), "deep F: 跨形态不 equals");

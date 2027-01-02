@@ -91,7 +91,7 @@ public class ConsoleTest {
     // ---- headless factory contract ----
     static void testHeadlessContract() {
         check(System.console() == null, "System.console() is null without a terminal");
-        check(System.console() == System.console(), "System.console() is stable across calls");
+        check(System.console() == null, "System.console() remains null across calls");
         check(System.in != null && System.out != null && System.err != null,
               "standard streams exist independently of the console");
         // Console.class is usable reflectively even when no instance exists

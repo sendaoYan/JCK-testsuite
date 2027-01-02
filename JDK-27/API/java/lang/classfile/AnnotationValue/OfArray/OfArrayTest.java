@@ -78,7 +78,7 @@ public class OfArrayTest {
         check(v.values().size() == 2, "deep A: 元素数");
         check(((AnnotationValue.OfInt) v.values().get(0)).intValue() == 1, "deep A: 顺序 0");
         check(((AnnotationValue.OfString) v.values().get(1)).stringValue().equals("x"), "deep A: 顺序 1");
-        check(v.values() == v.values(), "deep A: values() 稳定同一实例");
+        check(v.values().equals(java.util.List.of(AnnotationValue.ofInt(1), AnnotationValue.ofString("x"))), "deep A: values() returns the two elements in order");
         try { v.values().add(AnnotationValue.ofInt(9)); check(false, "deep A: values() add 必须 UOE"); }
         catch (UnsupportedOperationException e) { check(true, "deep A: values() 只读 UOE"); }
         check(AnnotationValue.ofArray().values().isEmpty(), "deep A: varargs 空数组");

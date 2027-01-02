@@ -191,7 +191,7 @@ public class MethodHandleProxiesTest {
         check(p1.equals(p1), "proxy equals itself");
         check(!p1.equals(p2), "same-handle proxies are not equal");
         check(!p2.equals(p1), "not symmetric-equal either");
-        check(p1.hashCode() == p1.hashCode(), "hashCode stable across calls");
+        check(p1.hashCode() == System.identityHashCode(p1), "proxy hashCode is identity hashCode");
         check(p1.toString() != null && p1.toString().length() > 0, "toString non-empty");
         // On JDK-8 the wrapper is a java.lang.reflect.Proxy over the SAM.
         check(Proxy.isProxyClass(p1.getClass()), "wrapper class is a Proxy (JDK-8)");

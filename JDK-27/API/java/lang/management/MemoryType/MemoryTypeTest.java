@@ -56,7 +56,7 @@ public class MemoryTypeTest {
         check(MemoryType.NON_HEAP.compareTo(MemoryType.HEAP) > 0, "NON_HEAP > HEAP");
         check(MemoryType.HEAP.compareTo(MemoryType.HEAP) == 0, "compareTo self == 0");
         check(MemoryType.HEAP.getDeclaringClass() == MemoryType.class, "getDeclaringClass");
-        check(MemoryType.HEAP.hashCode() == MemoryType.HEAP.hashCode(), "hashCode stable (Enum uses identity hash)");
+        check(MemoryType.HEAP.hashCode() == System.identityHashCode(MemoryType.HEAP), "hashCode is identity hashCode");
         check(!MemoryType.HEAP.equals(MemoryType.NON_HEAP), "distinct constants not equal");
         check(!MemoryType.HEAP.equals(null), "equals(null) false");
         try {

@@ -30,7 +30,7 @@ public class UIDTest {
         UID u2 = new UID();
         check(!u1.equals(u2), "no-arg UIDs unique");
         check(u1.equals(u1), "self equals");
-        check(u1.hashCode() == u1.hashCode(), "hashCode stable");
+        check(new UID((short) 5).hashCode() == 5, "well-known UID hashCode equals its count");
     }
 
     static void testWellKnown() {

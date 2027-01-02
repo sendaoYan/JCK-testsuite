@@ -78,7 +78,7 @@ public class SAXParseExceptionTest {
         check(thrown != null && seen[0] != null && thrown.getLineNumber() == seen[0].getLineNumber(), "parse failure throws a SAXParseException matching the one handed to fatalError (fresh instance, line=1)");
         check(thrown.getLineNumber() == 1 && thrown.getColumnNumber() > 0, "real failure carries line=1 and a column");
         check(thrown.getPublicId() == null && thrown.getSystemId() == null, "ids null for an anonymous stream source");
-        thrown.getException(); // callable, no assertion: getException accessible on real failures
+        check(thrown.getException() == null, "parser-generated SAXParseException has no embedded exception");
         check(thrown.toString().contains("lineNumber: 1") && thrown.toString().contains("columnNumber: 12"), "toString embeds the live position (lineNumber: 1; columnNumber: 12)");
         // constructor round-trip preserves the position quadruple
         org.xml.sax.SAXParseException manual = new org.xml.sax.SAXParseException("m", "pub", "sys", 7, 9);

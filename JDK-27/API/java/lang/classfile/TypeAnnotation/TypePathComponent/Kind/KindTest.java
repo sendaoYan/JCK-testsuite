@@ -91,7 +91,7 @@ public class KindTest {
         for (int i = 0; i < 3; i++)
             check(vs[i].compareTo(vs[i + 1]) < 0, "compareTo ordering at " + i);
         check(vs[0].equals(vs[0]) && !vs[0].equals(vs[1]), "equals same/different");
-        check(vs[0].hashCode() == vs[0].hashCode(), "hashCode stable");
+        check(vs[0].hashCode() == System.identityHashCode(vs[0]), "hashCode is identity hashCode");
         try { TypeAnnotation.TypePathComponent.Kind.valueOf("NOPE"); check(false, "valueOf(NOPE) must IAE"); }
         catch (IllegalArgumentException e) { check(e.getMessage().contains("No enum constant"), "valueOf(NOPE) IAE msg"); }
         try { TypeAnnotation.TypePathComponent.Kind.valueOf(null); check(false, "valueOf(null) must NPE"); }

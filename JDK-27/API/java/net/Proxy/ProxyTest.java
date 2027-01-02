@@ -212,8 +212,8 @@ public class ProxyTest {
         check(set.size() == 3, "NO_PROXY kept");
         set.add(Proxy.NO_PROXY);
         check(set.size() == 3, "NO_PROXY deduped");
-        check(a.address() == a.address(), "address() stable reference");
-        check(a.type() == a.type(), "type() stable");
+        check(a.address().equals(new InetSocketAddress("127.0.0.1", 8080)), "address() returns constructor address");
+        check(a.type() == Proxy.Type.HTTP, "type() returns constructor type");
     }
 
     public static void main(String[] args) throws Exception {

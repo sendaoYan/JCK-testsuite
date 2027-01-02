@@ -201,7 +201,7 @@ public class ArrayTypeSigTest {
     // ---- Part 9: equals/hashCode 值语义 ----
     static void testEqualityContract() {
         check(Signature.parseFrom("[I").equals(Signature.parseFrom("[I")), "value equals");
-        check(Signature.parseFrom("[I").hashCode() == Signature.parseFrom("[I").hashCode(), "hashCode consistent");
+        { var h1 = Signature.parseFrom("[I"); var h2 = Signature.parseFrom("[I"); check(h1.hashCode() == h2.hashCode(), "hashCode consistent"); }
         check(!Signature.parseFrom("[I").equals(Signature.parseFrom("[[I")), "depth difference not equals");
         check(!Signature.parseFrom("[I").equals(Signature.parseFrom("[J")), "element difference not equals");
         check(Signature.ArrayTypeSig.of(2, Signature.BaseTypeSig.of('J'))

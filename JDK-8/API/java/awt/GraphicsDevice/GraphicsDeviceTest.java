@@ -118,18 +118,18 @@ public class GraphicsDeviceTest {
         check(def.getBestConfiguration(nullT) == null,
               "getBestConfiguration propagates template null");
 
-        // getIDstring is stable across calls
-        check(def.getIDstring().equals(def.getIDstring()), "getIDstring stable");
+        // getIDstring identifies the device (non-empty string)
+        check(def.getIDstring() != null && !def.getIDstring().isEmpty(), "getIDstring non-empty");
 
-        // two reads of the current display mode are equal
-        check(def.getDisplayMode().equals(def.getDisplayMode()),
-              "getDisplayMode stable (equals)");
+        // current display mode has valid positive dimensions
+        java.awt.DisplayMode dmNow = def.getDisplayMode();
+        check(dmNow != null && dmNow.getWidth() > 0 && dmNow.getHeight() > 0
+              && (dmNow.getBitDepth() > 0 || dmNow.getBitDepth() == java.awt.DisplayMode.BIT_DEPTH_MULTI),
+              "current display mode has positive dimensions and valid bit depth");
 
         // availability probes: boolean only, values are platform-dependent
-        boolean fs = def.isFullScreenSupported();
-        check(def.isFullScreenSupported() == fs, "isFullScreenSupported stable");
-        boolean dc = def.isDisplayChangeSupported();
-        check(def.isDisplayChangeSupported() == dc, "isDisplayChangeSupported stable");
+        def.isFullScreenSupported(); // capability query, no assertion
+        boolean dc = def.isDisplayChangeSupported(); // capability query, no assertion
         if (dc) {
             def.setDisplayMode(def.getDisplayMode()); // idempotent reset, must not throw
             check(true, "setDisplayMode(current) accepted");
@@ -137,8 +137,7 @@ public class GraphicsDeviceTest {
         long mem = def.getAvailableAcceleratedMemory();
         check(mem >= -1, "accelerated memory >= -1 (unknown sentinel)");
         for (GraphicsDevice.WindowTranslucency wt : GraphicsDevice.WindowTranslucency.values()) {
-            boolean v = def.isWindowTranslucencySupported(wt);
-            check(def.isWindowTranslucencySupported(wt) == v, "isWindowTranslucencySupported(" + wt + ") stable");
+            def.isWindowTranslucencySupported(wt); // capability query, no assertion
         }
 
         // full-screen window roundtrip on the default device

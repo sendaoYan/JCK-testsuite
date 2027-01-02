@@ -101,7 +101,9 @@ public class ManagementFactoryTest {
         check(tm.getTotalStartedThreadCount() >= 1, "total started >= 1");
         check(tm.getCurrentThreadCpuTime() >= -1, "current thread cpu time >= -1");
         check(tm.getCurrentThreadUserTime() >= -1, "current thread user time >= -1");
-        tm.isCurrentThreadCpuTimeSupported(); // capability query, no assertion
+        boolean cpuSupported = tm.isCurrentThreadCpuTimeSupported();
+        check(!cpuSupported || tm.getCurrentThreadCpuTime() >= 0,
+              "cpu time supported implies non-negative current thread cpu time");
     }
 
     static void testClassLoadingMXBean() {
@@ -190,7 +192,7 @@ public class ManagementFactoryTest {
         check(u.toString() != null && u.toString().contains("50"),
                 "MemoryUsage toString contains used");
         check(!u.equals(null) && u.equals(u), "MemoryUsage equals");
-        check(u.hashCode() == u.hashCode(), "MemoryUsage hashCode stable");
+        check(u.hashCode() == System.identityHashCode(u), "MemoryUsage hashCode is identity hashCode");
 
         // max == -1 is the unspecified sentinel
         MemoryUsage u2 = new MemoryUsage(-1L, 1L, 2L, -1L);

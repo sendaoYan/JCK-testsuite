@@ -166,7 +166,7 @@ public class TypeArgTest {
     static void testEqualityContract() {
         Signature.RefTypeSig num = (Signature.RefTypeSig) Signature.parseFrom("Ljava/lang/Number;");
         check(Signature.TypeArg.of(num).equals(Signature.TypeArg.of(num)), "Bounded value equals");
-        check(Signature.TypeArg.of(num).hashCode() == Signature.TypeArg.of(num).hashCode(), "hashCode consistent");
+        { var h1 = Signature.TypeArg.of(num); var h2 = Signature.TypeArg.of(num); check(h1.hashCode() == h2.hashCode(), "hashCode consistent"); }
         check(Signature.TypeArg.extendsOf(num).equals(
                 Signature.TypeArg.bounded(Signature.TypeArg.Bounded.WildcardIndicator.EXTENDS, num)), "extendsOf == bounded(EXTENDS)");
         check(!Signature.TypeArg.of(num).equals(Signature.TypeArg.extendsOf(num)), "NONE vs EXTENDS not equals");

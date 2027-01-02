@@ -92,7 +92,10 @@ public class ECKeyTest {
         check(pub.equals(pub), "reflexive equals");
         check(!pub.equals(kp.getPrivate()), "public half not equal to private half");
         check(!pub.equals(rec), "real key not equal to record impl");
-        check(pub.hashCode() == pub.hashCode(), "hashCode stable");
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        new ObjectOutputStream(bos).writeObject(pub);
+        Object copy = new ObjectInputStream(new ByteArrayInputStream(bos.toByteArray())).readObject();
+        check(copy.equals(pub) && copy.hashCode() == pub.hashCode(), "serialization copy equals and shares hashCode");
     }
 
     static class RecECKey implements ECKey {

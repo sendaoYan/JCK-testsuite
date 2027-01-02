@@ -384,7 +384,7 @@ public class CookieManagerTest {
         check(asHandler.get(u, new HashMap<String, List<String>>()).get("Cookie").contains("stable=2"),
             "polymorphic get via CookieHandler reference");
         // store reflectively reachable handle matches getCookieStore
-        check(cm7.getCookieStore() == cm7.getCookieStore(), "getCookieStore stable identity");
+        check(cm7.getCookieStore().getCookies().size() == 2, "getCookieStore returns store holding both cookies");
     }
 
     public static void main(String[] args) throws Exception {

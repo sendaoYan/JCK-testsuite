@@ -143,7 +143,8 @@ public class MutableCallSiteTest {
         check(site.type() == MethodType.methodType(String.class), "type ctor type exact");
         check(site.getTarget().type() == MethodType.methodType(String.class),
               "placeholder type matches");
-        check(site.getTarget() == site.getTarget(), "placeholder stable until replaced");
+        check(site.getTarget() != null && site.getTarget().type() == site.type(),
+              "placeholder target is non-null and has the site type");
         checkThrowsMsg(IllegalStateException.class,
               () -> { Object o = site.getTarget().invoke(); },
               "uninitialized call site", "placeholder invoke ISE");

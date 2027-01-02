@@ -374,7 +374,7 @@ public class InetAddressResolverTest {
         check(a.equals(a), "implementation equals reflexive");
         check(a.toString() != null && a.toString().contains("RecordingResolver"),
                 "default toString names the implementation class");
-        check(a.hashCode() == a.hashCode(), "hashCode stable");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
         // Interface reference is assignable from any implementer.
         check(InetAddressResolver.class.isInstance(a), "isInstance accepts named subclass");
         List<InetAddressResolver> rs = new ArrayList<>();

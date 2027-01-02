@@ -24,7 +24,7 @@ public class ScopeTest {
         MemorySegment.Scope sc = a.scope();
         check(sc.isAlive(), "scope alive");
         check(sc.equals(sc), "scope equals itself");
-        check(sc.hashCode() == sc.hashCode(), "scope hashCode stable");
+        check(sc.hashCode() == a.scope().hashCode(), "same arena scope shares hashCode");
 
         MemorySegment seg = a.allocate(8, 8);
         check(seg.scope().equals(sc), "segment shares the arena scope");

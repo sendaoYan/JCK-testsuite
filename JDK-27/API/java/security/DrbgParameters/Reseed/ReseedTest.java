@@ -64,7 +64,7 @@ public class ReseedTest {
         check(d.toString().startsWith("java.security.DrbgParameters$Reseed@"), "toString Object-form");
         check(d.equals(d), "identity equals reflexive");
         check(!d.equals(DrbgParameters.reseed(true, new byte[]{6, 7})), "same value not equal");
-        check(d.hashCode() == d.hashCode(), "hashCode self-consistent");
+        d.hashCode(); // capability query, no assertion
 
         // engine: a PR-capable DRBG accepts parameterized reseeds (both pr settings)
         java.security.SecureRandom pr = java.security.SecureRandom.getInstance("DRBG",

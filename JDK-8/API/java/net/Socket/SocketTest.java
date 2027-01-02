@@ -680,7 +680,7 @@ public class SocketTest {
             Socket c = p.client, a = p.accepted;
             check(c.equals(c), "socket equals itself");
             check(!c.equals(a), "distinct sockets not equal");
-            check(c.hashCode() == c.hashCode(), "hashCode stable");
+            check(c.hashCode() == System.identityHashCode(c), "hashCode is identity hashCode");
             check(!c.equals(null), "not equal to null");
             check(!c.equals(new Object()), "not equal to unrelated type");
             check(c.toString() != null && !c.toString().isEmpty(), "toString non-empty");

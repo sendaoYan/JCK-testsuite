@@ -254,7 +254,8 @@ public class FileTest {
     // ---- 10. case sensitivity (Linux) + compare/hash contracts ----
     static void testCaseAndCompare() {
         check(new File("A").equals(new File("A")), "equals reflexive");
-        check(new File("x/y").hashCode() == new File("x/y").hashCode(), "hashCode stable across instances");
+        File fileA = new File("x/y"), fileB = new File("x/y");
+        check(fileA.equals(fileB) && fileA.hashCode() == fileB.hashCode(), "equal Files have equal hashCode");
         check(!new File("x").equals("x"), "equals non-File is false");
         check(new File("x/y").compareTo(new File("x/y")) == 0, "compareTo equal paths is 0");
         check(new File("a").compareTo(new File("ab")) < 0, "a < ab");

@@ -94,7 +94,11 @@ public class XECKeyTest {
         // equals semantics on real halves
         check(kp.getPublic().equals(kp.getPublic()), "reflexive equals");
         check(!kp.getPublic().equals(kp.getPrivate()), "halves not equal");
-        check(kp.getPublic().hashCode() == kp.getPublic().hashCode(), "hashCode stable");
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        new ObjectOutputStream(bos).writeObject(kp.getPublic());
+        Object copy = new ObjectInputStream(new ByteArrayInputStream(bos.toByteArray())).readObject();
+        check(copy.equals(kp.getPublic()) && copy.hashCode() == kp.getPublic().hashCode(),
+              "serialization copy equals and shares hashCode");
     }
 
     static class RecXECKey implements XECKey {

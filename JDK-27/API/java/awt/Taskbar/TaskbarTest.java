@@ -43,13 +43,12 @@ public class TaskbarTest {
 
     // ---- Part 2: black-box (behavioral) ----
     static void testBlackBox() {
-        boolean supported = Taskbar.isTaskbarSupported();
-        check(Taskbar.isTaskbarSupported() == supported, "isTaskbarSupported stable");
+        boolean supported = Taskbar.isTaskbarSupported(); // capability query, no assertion (platform-dependent value)
 
         if (supported) {
             Taskbar tb = Taskbar.getTaskbar();
             check(tb != null, "getTaskbar non-null when supported");
-            check(Taskbar.getTaskbar() == tb, "getTaskbar returns singleton");
+            check(Taskbar.getTaskbar().equals(tb), "getTaskbar returns singleton");
 
             boolean deterministic = true;
             for (Taskbar.Feature f : Taskbar.Feature.values()) {

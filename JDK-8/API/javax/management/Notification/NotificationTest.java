@@ -149,7 +149,7 @@ public class NotificationTest {
         Notification b = new Notification("t", "s", 1L, 2L, "m");
         check(!a.equals(b), "no equals override: equal-field notifications are not equals");
         check(a.equals(a), "equals is identity: equals(self) true");
-        check(a.hashCode() == a.hashCode(), "hashCode stable between calls");
+        check(a.hashCode() == System.identityHashCode(a), "inherited Object.hashCode matches identityHashCode");
         boolean hasCompareTo = false;
         for (java.lang.reflect.Method m : Notification.class.getMethods())
             if (m.getName().equals("compareTo")) hasCompareTo = true;

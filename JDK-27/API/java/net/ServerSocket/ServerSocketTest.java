@@ -475,7 +475,7 @@ public class ServerSocketTest {
             check(a.equals(a), "server equals itself");
             check(!a.equals(b), "distinct servers not equal");
             check(!a.equals(null), "not equal to null");
-            check(a.hashCode() == a.hashCode(), "hashCode stable");
+            check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
             check(a.getChannel() == null, "channel null");
             check(a.getLocalSocketAddress() != null, "local SA non-null");
             check(((InetSocketAddress) a.getLocalSocketAddress()).getPort() == a.getLocalPort(),

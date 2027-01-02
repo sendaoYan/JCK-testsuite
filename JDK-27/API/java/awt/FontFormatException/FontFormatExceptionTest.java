@@ -37,7 +37,7 @@ public class FontFormatExceptionTest {
         java.awt.FontFormatException e = new java.awt.FontFormatException("msg");
         check(e.getMessage() != null, "getMessage non-null");
         java.awt.FontFormatException e2 = new java.awt.FontFormatException("msg");
-        e.equals(e2); // capability query, no assertion
+        check(!e.equals(e2), "distinct exceptions with equal message are not equal (identity equals)");
         check(e.toString() != null, "toString non-null");
         check(java.lang.Exception.class.isInstance(e), "instanceof java.lang.Exception");
     }

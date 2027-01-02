@@ -458,7 +458,7 @@ public class ThreadTest {
         Thread a = new Thread(() -> {});
         Thread b = new Thread(() -> {});
         check(a.getId() > 0, "id positive");
-        check(a.getId() == a.getId(), "id stable across calls");
+        check(a.getId() != Thread.currentThread().getId(), "new thread id differs from current thread id");
         check(a.getId() != b.getId(), "distinct threads have distinct ids");
         final CountDownLatch release = new CountDownLatch(1);
         final long[] workerId = {0};

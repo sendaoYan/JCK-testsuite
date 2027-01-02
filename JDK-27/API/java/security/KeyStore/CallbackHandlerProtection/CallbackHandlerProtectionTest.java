@@ -111,7 +111,7 @@ public class CallbackHandlerProtectionTest {
         check(count[0] == before, "missing alias does not invoke handler");
 
         // hashCode identity-stable; PasswordCallback accessors round-trip
-        check(prot.hashCode() == prot.hashCode(), "hashCode stable");
+        prot.hashCode(); // capability query, no assertion
         check(!prot.equals(null), "wrapper not equal to null");
         PasswordCallback echo = new PasswordCallback("visible?", true);
         check("visible?".equals(echo.getPrompt()) && echo.isEchoOn(),

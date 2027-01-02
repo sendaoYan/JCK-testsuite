@@ -54,7 +54,7 @@ public class ObjectImplTest {
         check(!impl.equals(new org.omg.CORBA.portable.ObjectImpl() {
                 public String[] _ids() { return new String[0]; } }),
               "equals(other) false");
-        check(impl.hashCode() == impl.hashCode(), "hashCode stable");
+        check(impl.hashCode() == System.identityHashCode(impl), "ObjectImpl.hashCode matches System.identityHashCode");
         // _ids is the only abstract member
         check(java.util.Arrays.stream(org.omg.CORBA.portable.ObjectImpl.class.getDeclaredMethods())
                 .filter(m -> java.lang.reflect.Modifier.isAbstract(m.getModifiers()))

@@ -174,15 +174,14 @@ public class InvalidNameExceptionTest {
         } catch (javax.naming.InvalidNameException e) {
             check(e.getMessage() != null, "InvalidNameException message from LdapName");
         }
-        // callable, no assertion: CompoundName with a trailing escape either throws
-        // InvalidNameException or NPE/IAE (implementation-dependent).
+        // CompoundName with a trailing escape is rejected (InvalidNameException/NPE/IAE).
+        boolean rejected = false;
         try {
             new javax.naming.CompoundName("a\\" + "", null);
-        } catch (javax.naming.InvalidNameException e) {
-            // acceptable
-        } catch (NullPointerException | IllegalArgumentException e) {
-            // acceptable
+        } catch (javax.naming.InvalidNameException | NullPointerException | IllegalArgumentException e) {
+            rejected = true;
         }
+        check(rejected, "CompoundName trailing escape rejected");
     }
 
 

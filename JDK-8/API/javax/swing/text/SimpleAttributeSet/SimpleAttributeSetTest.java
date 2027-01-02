@@ -145,7 +145,8 @@ public class SimpleAttributeSetTest {
         check(child2.isEqual(flat), "resolve-only child.isEqual(flat) true");
         check(!flat.isEqual(child2), "flat.isEqual(child) false (resolve entry value)");
         check(child2.equals(flat), "equals delegates to isEqual");
-        check(child.hashCode() == child.hashCode(), "hashCode stable");
+        SimpleAttributeSet childCopy = new SimpleAttributeSet(child);
+        check(childCopy.equals(child) && childCopy.hashCode() == child.hashCode(), "equal copy shares hashCode");
 
         child.setResolveParent(null);
         check(child.getResolveParent() == null, "null parent clears link");

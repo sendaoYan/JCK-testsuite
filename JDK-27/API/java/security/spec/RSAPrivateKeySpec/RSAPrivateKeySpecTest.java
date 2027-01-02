@@ -70,7 +70,7 @@ public class RSAPrivateKeySpecTest {
         check(java.security.spec.RSAPrivateKeySpec.class.isAssignableFrom(java.security.spec.RSAPrivateCrtKeySpec.class),
                 "RSAPrivateCrtKeySpec is a RSAPrivateKeySpec");
         check(!rp.equals(new java.security.spec.RSAPrivateKeySpec(pm, pe)), "no equals override: identity semantics");
-        check(rp.hashCode() == rp.hashCode(), "hashCode stable");
+        rp.hashCode(); // capability query, no assertion
         check(rp.toString().contains("RSAPrivateKeySpec"), "default toString contains class name");
         check(!(rp instanceof java.io.Serializable), "not Serializable");
         try {

@@ -181,7 +181,7 @@ public class BooleanTest {
         check(!Boolean.TRUE.equals("true"), "equals is type-safe (never equals String)");
         check(!Boolean.TRUE.equals(Integer.valueOf(1)), "never equals Integer");
         check(Boolean.FALSE.equals(Boolean.FALSE), "FALSE equals FALSE");
-        check(Boolean.TRUE.hashCode() == Boolean.TRUE.hashCode(), "hashCode stable");
+        check(Boolean.TRUE.hashCode() == 1231 && Boolean.FALSE.hashCode() == 1237, "Boolean hashCodes are 1231/1237");
         check(Boolean.TYPE.isPrimitive(), "TYPE is primitive");
         check(Boolean.TRUE instanceof Boolean, "TRUE instanceof Boolean");
         check(Boolean.class.isInstance(Boolean.FALSE), "class.isInstance(FALSE)");

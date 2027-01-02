@@ -19,7 +19,7 @@ public class SyncModeTest {
         check(javax.sound.midi.Sequencer.SyncMode.MIDI_TIME_CODE != null, "MIDI_TIME_CODE");
         check(javax.sound.midi.Sequencer.SyncMode.NO_SYNC != null, "NO_SYNC");
         check(s.equals(s), "equals self");
-        check(s.hashCode() == s.hashCode(), "hashCode stable");
+        check(s.hashCode() == System.identityHashCode(s), "inherited Object.hashCode matches identityHashCode");
         System.out.println("PASS (" + passed + " assertions)");
     }
 }

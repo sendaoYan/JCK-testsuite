@@ -50,7 +50,7 @@ public class RSAPrivateCrtKeySpecTest {
                 "extends RSAPrivateKeySpec, hence KeySpec");
         check(!crt.equals(new java.security.spec.RSAPrivateCrtKeySpec(cm, ce, cd, cp, cq, cdp, cdq, cc)),
                 "no equals override: identity semantics");
-        check(crt.hashCode() == crt.hashCode(), "hashCode stable");
+        check(crt.hashCode() == System.identityHashCode(crt), "inherited Object.hashCode matches identityHashCode");
         check(crt.toString().contains("RSAPrivateCrtKeySpec"), "default toString contains class name");
         check(!(crt instanceof java.io.Serializable), "not Serializable");
         java.security.spec.RSAPrivateCrtKeySpec crtNulls = new java.security.spec.RSAPrivateCrtKeySpec(null, null, null, null, null, null, null, null);

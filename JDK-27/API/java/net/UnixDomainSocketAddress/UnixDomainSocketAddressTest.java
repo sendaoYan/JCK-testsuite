@@ -182,7 +182,7 @@ public class UnixDomainSocketAddressTest {
         check(a.hashCode() == b.hashCode(), "equal objects equal hashCodes");
         check(a.hashCode() == Path.of("/tmp/e1.sock").hashCode(),
                 "hashCode delegates to the path (probed)");
-        check(a.hashCode() == a.hashCode(), "hashCode stable across calls");
+        check(a.hashCode() == UnixDomainSocketAddress.of("/tmp/e1.sock").hashCode(), "equal socket addresses share hashCode");
         // Path semantics: dot components are not normalized away (probed).
         check(!UnixDomainSocketAddress.of("/tmp/./e1.sock").equals(a), "dot segment not normalized in equals");
         // Unicode paths compare by exact text.

@@ -103,7 +103,7 @@ public class EdECPrivateKeyTest {
         Object copy = new ObjectInputStream(new ByteArrayInputStream(bos.toByteArray())).readObject();
         check(copy.equals(key), "serialization round-trip equals");
         check(key.equals(key), "reflexive equals");
-        check(key.hashCode() == key.hashCode(), "hashCode stable");
+        check(copy.hashCode() == key.hashCode(), "equal key copy shares hashCode");
     }
 
     static class RecKey implements EdECPrivateKey {

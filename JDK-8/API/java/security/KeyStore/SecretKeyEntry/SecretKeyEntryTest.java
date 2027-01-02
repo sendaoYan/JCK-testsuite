@@ -69,7 +69,7 @@ public class SecretKeyEntryTest {
         check(entry.equals(entry), "reflexive equals");
         check(!entry.equals(same), "same-key distinct instances unequal (identity equality)");
         check(!entry.equals(equal2), "value-equal keys still unequal (identity equality)");
-        check(entry.hashCode() == entry.hashCode(), "hashCode stable");
+        check(entry.hashCode() == System.identityHashCode(entry), "hashCode is identity hashCode");
         check(!entry.equals("x"), "not equal to unrelated type");
 
         // JKS rejects secret keys outright

@@ -73,7 +73,7 @@ public class SocketAddressTest {
         SocketAddress b2 = new SocketAddress() { };
         check(b1.equals(b1), "anonymous self equals");
         check(!b1.equals(b2), "distinct anonymous instances unequal");
-        check(b1.hashCode() == b1.hashCode(), "hashCode stable");
+        check(b1.hashCode() == System.identityHashCode(b1), "hashCode is identity hashCode");
         check(b1.toString() != null, "toString non-null");
     }
 

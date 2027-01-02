@@ -85,7 +85,7 @@ public class StatusTest {
         // 7. equals/hashCode/clone 契约
         check(first.equals(first), "enum equals self identity");
         check(!first.equals(last), "enum constants distinct");
-        check(first.hashCode() == first.hashCode(), "hashCode stable");
+        check(first.hashCode() == System.identityHashCode(first), "enum hashCode is identity hashCode");
         check(first == vals[0], "getEnumConstants stable identity");
         // 8. 类结构：final 枚举
         check(Modifier.isFinal(c.getModifiers()), "Status is final");

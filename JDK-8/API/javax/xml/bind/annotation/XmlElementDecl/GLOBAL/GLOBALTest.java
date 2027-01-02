@@ -66,7 +66,7 @@ public class GLOBALTest {
         check(!g1.equals(g2), "default Object.equals: distinct instances not equals()");
         check(g1.equals(g1), "reflexive equals");
         check(g1.toString() != null && g1.toString().contains("GLOBAL"), "toString mentions GLOBAL");
-        check(g1.hashCode() == g1.hashCode(), "hashCode stable within instance");
+        check(g1.hashCode() == System.identityHashCode(g1), "inherited Object.hashCode matches identityHashCode");
         Class<?> c = javax.xml.bind.annotation.XmlElementDecl.GLOBAL.class;
         check(c.isInstance(g1), "isInstance for its own instance");
         check(!c.isInstance("str"), "isInstance false for unrelated type");

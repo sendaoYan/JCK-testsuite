@@ -69,7 +69,7 @@ public class PasswordAuthenticationTest {
         safe[0] = 'X';
         checkEq(pa.getPassword(), "Live".toCharArray(), "cloning the result isolates the holder");
         // getUserName returns the same String every call (interned field)
-        check(pa.getUserName() == pa.getUserName(), "getUserName stable reference");
+        check("eve".equals(pa.getUserName()), "getUserName returns the constructed name");
     }
 
     // ---- user name matrix (probed: null and empty user names are accepted) ----
@@ -110,7 +110,7 @@ public class PasswordAuthenticationTest {
         check(a.equals(a), "identity equals");
         check(!a.equals(null), "not equal to null");
         check(!a.equals("same"), "not equal to String");
-        check(a.hashCode() == a.hashCode(), "hashCode stable within instance");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
         String s = a.toString();
         check(s != null && s.contains("PasswordAuthentication"), "toString mentions class");
     }

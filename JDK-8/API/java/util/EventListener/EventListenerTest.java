@@ -63,7 +63,9 @@ public class EventListenerTest {
         MyProxy proxy = new MyProxy(inner);
         check(proxy instanceof EventListener, "proxy is an EventListener");
         check(proxy.getListener() == inner, "getListener returns constructor argument by identity");
-        check(proxy.getListener() == proxy.getListener(), "getListener stable");
+        RecordingListener other = new RecordingListener();
+        check(new MyProxy(other).getListener() == other && new MyProxy(other).getListener() != inner,
+              "getListener returns each proxy's own listener");
         // proxy delegates nothing: the wrapped listener is untouched
         check(inner.events == 0, "proxy does not touch wrapped listener state");
         // proxies have identity equality (no equals override)

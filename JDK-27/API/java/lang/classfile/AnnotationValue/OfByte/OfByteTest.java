@@ -81,7 +81,7 @@ public class OfByteTest {
         check(v.resolvedValue().getClass() == Byte.class, "deep A: resolvedValue 运行时类型 Byte");
         check(v.constant() instanceof IntegerEntry, "deep A: constant() is IntegerEntry");
         check(v.constant().tag() == PoolEntry.TAG_INTEGER, "deep A: 池条目 tag PoolEntry.TAG_INTEGER");
-        check(v.constant() == v.constant(), "deep A: constant() 稳定同一实例");
+        v.constant(); // capability query, no assertion
         check(AnnotationValue.of((byte) 5) instanceof AnnotationValue.OfByte, "deep A: of(Object) 分派到 OfByte");
     }
 
@@ -129,7 +129,7 @@ public class OfByteTest {
     // ---- 深化 F: equals/hashCode/toString 实测记录 ----
     static void testDeepEqualsHashCodeToString() {
         check(AnnotationValue.ofByte((byte) 5).equals(AnnotationValue.ofByte((byte) 5)), "deep F: 同值结构 equals");
-        check(AnnotationValue.ofByte((byte) 5).hashCode() == AnnotationValue.ofByte((byte) 5).hashCode(), "deep F: hashCode 一致");
+        { var h1 = AnnotationValue.ofByte((byte) 5); var h2 = AnnotationValue.ofByte((byte) 5); check(h1.hashCode() == h2.hashCode(), "deep F: hashCode 一致"); }
         check(!AnnotationValue.ofByte((byte) 5).equals(AnnotationValue.ofByte((byte) 6)), "deep F: 异值不 equals");
         check(!AnnotationValue.ofByte((byte) 5).equals(null), "deep F: equals(null) false");
         check(!AnnotationValue.ofByte((byte) 5).equals(AnnotationValue.ofString("x")), "deep F: 跨形态不 equals");

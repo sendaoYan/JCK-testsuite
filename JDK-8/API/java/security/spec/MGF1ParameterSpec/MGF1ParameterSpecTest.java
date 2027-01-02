@@ -37,7 +37,7 @@ public class MGF1ParameterSpecTest {
         check(!new java.security.spec.MGF1ParameterSpec("SHA-256").equals(new java.security.spec.MGF1ParameterSpec("SHA-256")),
                 "no equals override: identity semantics");
         java.security.spec.MGF1ParameterSpec mgfOne = new java.security.spec.MGF1ParameterSpec("SHA-256");
-        check(mgfOne.hashCode() == mgfOne.hashCode(), "hashCode stable");
+        check(mgfOne.hashCode() == System.identityHashCode(mgfOne), "inherited Object.hashCode matches identityHashCode");
         check(mgfOne.toString().contains("MGF1ParameterSpec"), "toString contains class name");
         check(!(mgfOne instanceof java.io.Serializable), "not Serializable");
         java.security.spec.MGF1ParameterSpec[] allConstants = {

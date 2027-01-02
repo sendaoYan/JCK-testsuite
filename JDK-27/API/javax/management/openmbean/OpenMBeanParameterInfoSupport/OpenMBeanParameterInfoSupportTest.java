@@ -213,7 +213,7 @@ public class OpenMBeanParameterInfoSupportTest {
         } catch (UnsupportedOperationException expected) {
             check(true, "legal set unmodifiable");
         }
-        check(p.getLegalValues() == p.getLegalValues(), "getLegalValues stable reference");
+        check(p.getLegalValues().equals(java.util.Set.of(1, 2, 3)), "legal set content is exactly {1,2,3}");
         Object descLegal = p.getDescriptor().getFieldValue("legalValues");
         check(descLegal instanceof Set, "descriptor legalValues is Set");
         check(((Set<?>) descLegal).size() == 3, "descriptor legalValues size");

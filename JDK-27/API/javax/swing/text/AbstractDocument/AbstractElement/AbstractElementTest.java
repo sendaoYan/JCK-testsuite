@@ -171,7 +171,7 @@ public class AbstractElementTest {
         d.locked(() -> el.addAttribute("k", "v"));
         check(el.getAttribute("k") != null, "locked mutation lands");
         // TreeNode surface
-        el.getParent(); // callable, no assertion: TreeNode parent accessible
+        check(el.getParent() == root, "TreeNode getParent is the parent element");
         check(el.getChildCount() == 0, "childless TreeNode count");
         check(el.getIndex((javax.swing.tree.TreeNode) root) == -1, "root not a child of this element");
         check(el.getName() != null, "name non-null");

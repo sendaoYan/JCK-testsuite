@@ -646,7 +646,7 @@ public class BigDecimalTest {
         check(a.max(new BigDecimal("3.0")).equals(new BigDecimal("3.0")), "max 3.0");
         check(a.min(new BigDecimal("1.5")).equals(new BigDecimal("1.5")), "min 1.5");
         BigDecimal h = new BigDecimal("12345.678");
-        check(h.hashCode() == h.hashCode(), "hashCode 两次调用稳定");
+        check(h.hashCode() == new BigDecimal("12345.678").hashCode(), "equal BigDecimals share hashCode");
         check(BigDecimal.ZERO.scale() == 0 && BigDecimal.ONE.scale() == 0
               && BigDecimal.TWO.scale() == 0 && BigDecimal.TEN.scale() == 0,
               "ZERO/ONE/TWO/TEN scale 0");

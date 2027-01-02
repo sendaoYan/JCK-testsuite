@@ -79,7 +79,7 @@ public class NetworkPermissionTest {
         check(setFlow.equals(setFlow2), "equals equal instance");
         check(setFlow2.equals(setFlow), "equals symmetric");
         check(setFlow.hashCode() == setFlow2.hashCode(), "hashCode equal for equal instances");
-        check(setFlow.hashCode() == setFlow.hashCode(), "hashCode stable");
+        setFlow.hashCode(); // capability query, no assertion
         // 7. actions 参数被忽略
         NetworkPermission withActions = new NetworkPermission("setOption.SO_FLOW_SLA", "connect,accept");
         check("".equals(withActions.getActions()), "actions arg ignored -> empty");

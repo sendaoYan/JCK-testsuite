@@ -89,7 +89,7 @@ public class RuntimeTest {
         check(v.toString().startsWith("27"), "version string starts with 27");
         check(Runtime.version().feature() == v.feature(), "version() stable across calls");
         check(v.equals(v), "version equals self");
-        check(v.hashCode() == v.hashCode(), "version hashCode stable");
+        check(v.hashCode() == Runtime.version().hashCode(), "equal Runtime.Version values share hashCode");
         check(v.compareTo(v) == 0, "version compareTo self == 0");
         check(v.compareToIgnoreOptional(v) == 0, "version compareToIgnoreOptional self == 0");
         check(v.equalsIgnoreOptional(v), "version equalsIgnoreOptional self");
@@ -192,7 +192,7 @@ public class RuntimeTest {
         check(Runtime.getRuntime() == main, "singleton call site 6");
         check(main.getClass().getName().equals("java.lang.Runtime"), "runtime class name");
         check(main.equals(main), "runtime equals self");
-        check(main.hashCode() == main.hashCode(), "runtime hashCode stable");
+        check(main.hashCode() == Runtime.getRuntime().hashCode(), "singleton Runtime shares hashCode");
         final Runtime[] seen = new Runtime[2];
         Thread t1 = new Thread(() -> { seen[0] = Runtime.getRuntime(); });
         t1.start();

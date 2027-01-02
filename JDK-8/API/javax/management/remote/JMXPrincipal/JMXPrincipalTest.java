@@ -19,9 +19,10 @@ public class JMXPrincipalTest {
     }
     // ==== deepened (2026-11, batch m): null semantics, equals/hashCode, toString, Subject, serialization ====
     static void testDeepened() throws Exception {
-        JMXPrincipal p = new JMXPrincipal("alice");
+        String rawName = new String("alice");
+        JMXPrincipal p = new JMXPrincipal(rawName);
         check("alice".equals(p.getName()), "d-name");
-        check(p.getName() == p.getName(), "d-getName stable reference");
+        check(p.getName() == rawName, "d-getName returns stored name reference");
         check("JMXPrincipal:  alice".equals(p.toString()), "d-toString format (two spaces)");
         check(p.hashCode() == new JMXPrincipal("alice").hashCode(), "d-hashCode equal for same name");
         check(p.equals(new JMXPrincipal("alice")), "d-equals same name");

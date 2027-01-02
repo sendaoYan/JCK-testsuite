@@ -34,7 +34,7 @@ public class _IDLTypeStubTest {
               "toString names the stub class even without delegate");
         check(stub.toString().contains("no delegate set"), "toString mentions missing delegate");
         check(stub.equals(stub), "equals(self) true without delegate");
-        check(stub.hashCode() == stub.hashCode(), "hashCode stable");
+        check(stub.hashCode() == System.identityHashCode(stub), "ObjectImpl.hashCode matches System.identityHashCode");
         check(!stub.equals(new org.omg.CORBA._IDLTypeStub()), "equals(other stub) false");
 
         try {

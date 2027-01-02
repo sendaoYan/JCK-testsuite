@@ -77,13 +77,14 @@ public class RunnableTest {
     /** run() 直接调用在当前线程执行（不开新线程）。 */
     static void testDirectRunOnCallingThread() {
         Thread caller = Thread.currentThread();
+        boolean callerDaemon = caller.isDaemon();
         final Thread[] runner = new Thread[1];
         Runnable r = new Runnable() {
             public void run() { runner[0] = Thread.currentThread(); }
         };
         r.run();
         check(runner[0] == caller, "run() executes on the caller's thread");
-        runner[0].isDaemon(); // capability query, no assertion
+        check(runner[0].isDaemon() == callerDaemon, "run() leaves daemon status unchanged");
         // run() 是普通方法调用：不抛 IllegalThreadStateException、不改变线程状态
         r.run();
         check(runner[0] == caller, "second direct run() still on caller thread");

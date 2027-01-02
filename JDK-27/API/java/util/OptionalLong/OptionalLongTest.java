@@ -123,7 +123,9 @@ public class OptionalLongTest {
         check(OptionalLong.empty().equals(OptionalLong.empty()), "equals empty");
         check(!OptionalLong.of(10L).equals(OptionalLong.of(11L)), "!equals different");
         check(!OptionalLong.of(10L).equals(OptionalLong.empty()), "!equals present vs empty");
-        check(OptionalLong.of(10L).hashCode() == OptionalLong.of(10L).hashCode(), "hashCode stable");
+        OptionalLong olA = OptionalLong.of(10L);
+        OptionalLong olB = OptionalLong.of(10L);
+        check(olA.equals(olB) && olA.hashCode() == olB.hashCode(), "equal OptionalLongs have equal hashCode");
         check(OptionalLong.of(10L).toString().equals("OptionalLong[10]"), "toString present");
         check(OptionalLong.empty().toString().equals("OptionalLong.empty"), "toString empty");
     }
@@ -144,7 +146,9 @@ public class OptionalLongTest {
         }
 
         // equals/hashCode consistency.
-        check(OptionalLong.of(7L).hashCode() == OptionalLong.of(7L).hashCode(), "hashCode stable");
+        OptionalLong ol7A = OptionalLong.of(7L);
+        OptionalLong ol7B = OptionalLong.of(7L);
+        check(ol7A.equals(ol7B) && ol7A.hashCode() == ol7B.hashCode(), "equal OptionalLongs have equal hashCode");
         check(OptionalLong.of(7L).equals(OptionalLong.of(7L)), "equals present");
 
         // stream round-trip recovers the wrapped value.

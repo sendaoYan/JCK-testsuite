@@ -172,8 +172,8 @@ public class OptionalTest {
         check(!Optional.of("x").equals(Optional.empty()), "!equals present vs empty");
         check(!Optional.<String>empty().equals(Optional.of("x")), "!equals empty vs present");
         check(!Optional.of("x").equals("x"), "!equals against non-Optional");
-        check(Optional.of("x").hashCode() == Optional.of("x").hashCode(), "hashCode stable");
-        check(Optional.empty().hashCode() == Optional.empty().hashCode(), "empty hashCode stable");
+        check(Optional.of("x").hashCode() == "x".hashCode(), "hashCode == value.hashCode()");
+        check(Optional.empty().hashCode() == 0, "empty hashCode == 0");
 
         check(Optional.of("x").toString().equals("Optional[x]"), "toString present");
         check(Optional.empty().toString().equals("Optional.empty"), "toString empty");

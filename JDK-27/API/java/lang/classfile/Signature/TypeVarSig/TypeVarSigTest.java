@@ -170,7 +170,7 @@ public class TypeVarSigTest {
     // ---- Part 7: equals/hashCode 值语义 ----
     static void testEqualityContract() {
         check(Signature.TypeVarSig.of("T").equals(Signature.TypeVarSig.of("T")), "value equals");
-        check(Signature.TypeVarSig.of("T").hashCode() == Signature.TypeVarSig.of("T").hashCode(), "hashCode consistent");
+        { var h1 = Signature.TypeVarSig.of("T"); var h2 = Signature.TypeVarSig.of("T"); check(h1.hashCode() == h2.hashCode(), "hashCode consistent"); }
         check(!Signature.TypeVarSig.of("T").equals(Signature.TypeVarSig.of("U")), "different id not equals");
         check(!Signature.TypeVarSig.of("T").equals(null), "not equals null");
         check(!Signature.TypeVarSig.of("T").equals(Signature.parseFrom("Ljava/lang/String;")), "typevar vs class not equals");

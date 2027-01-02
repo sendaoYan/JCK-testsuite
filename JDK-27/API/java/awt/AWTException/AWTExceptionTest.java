@@ -37,7 +37,7 @@ public class AWTExceptionTest {
         java.awt.AWTException e = new java.awt.AWTException("msg");
         check(e.getMessage() != null, "getMessage non-null");
         java.awt.AWTException e2 = new java.awt.AWTException("msg");
-        e.equals(e2); // capability query, no assertion
+        check(!e.equals(e2), "distinct exceptions with equal message are not equal (identity equals)");
         check(e.toString() != null, "toString non-null");
         check(java.lang.Exception.class.isInstance(e), "instanceof java.lang.Exception");
     }

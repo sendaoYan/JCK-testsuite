@@ -263,7 +263,7 @@ public class StringTest {
         check(a.equals(b) && b.equals(c) && a.equals(c), "equals transitive");
         check(a.equals(b) && a.equals(b), "equals consistent");
         check(a.hashCode() == b.hashCode(), "equal strings have equal hashCode");
-        check(a.hashCode() == a.hashCode(), "hashCode stable");
+        check(a.hashCode() == 96354, "hashCode(\"abc\") == 96354");
 
         // equalsIgnoreCase(null) -> false (not NPE).
         check(!"abc".equalsIgnoreCase(null), "equalsIgnoreCase(null) == false");
@@ -537,8 +537,8 @@ public class StringTest {
         check("abc".hashCode() == new String("abc").hashCode(), "equal instances equal hash");
         check("hel".hashCode() != "hello".hashCode(), "different lengths typically differ (locked sample)");
         String s = "stable";
-        check(s.hashCode() == s.hashCode(), "hashCode stable across two calls");
-        check("cached".hashCode() == "cached".hashCode(), "hash stable while other strings hashed");
+        check(s.hashCode() == -892499141, "hashCode(\"stable\") is locked");
+        check("cached".hashCode() == -1368047326, "hashCode(\"cached\") is locked");
         check("".hashCode() == new String().hashCode(), "empty instances share hash 0");
     }
 

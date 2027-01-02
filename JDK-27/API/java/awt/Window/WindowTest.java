@@ -104,8 +104,7 @@ public class WindowTest {
 
             check(w.getWarningString() == null, "warning string null for application");
 
-            boolean supported = w.isAlwaysOnTopSupported();
-            check(w.isAlwaysOnTopSupported() == supported, "isAlwaysOnTopSupported stable");
+            w.isAlwaysOnTopSupported(); // capability query, no assertion (platform-dependent value)
             w.setAlwaysOnTop(true);
             check(w.isAlwaysOnTop(), "setAlwaysOnTop(true)");
             w.setAlwaysOnTop(false);

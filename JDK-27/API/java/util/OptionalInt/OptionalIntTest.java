@@ -124,7 +124,9 @@ public class OptionalIntTest {
         check(OptionalInt.empty().equals(OptionalInt.empty()), "equals empty");
         check(!OptionalInt.of(5).equals(OptionalInt.of(6)), "!equals different");
         check(!OptionalInt.of(5).equals(OptionalInt.empty()), "!equals present vs empty");
-        check(OptionalInt.of(5).hashCode() == OptionalInt.of(5).hashCode(), "hashCode stable");
+        OptionalInt oiA = OptionalInt.of(5);
+        OptionalInt oiB = OptionalInt.of(5);
+        check(oiA.equals(oiB) && oiA.hashCode() == oiB.hashCode(), "equal OptionalInts have equal hashCode");
         check(OptionalInt.of(5).toString().equals("OptionalInt[5]"), "toString present");
         check(OptionalInt.empty().toString().equals("OptionalInt.empty"), "toString empty");
     }
@@ -145,7 +147,9 @@ public class OptionalIntTest {
         }
 
         // equals/hashCode consistency.
-        check(OptionalInt.of(7).hashCode() == OptionalInt.of(7).hashCode(), "hashCode stable");
+        OptionalInt oi7A = OptionalInt.of(7);
+        OptionalInt oi7B = OptionalInt.of(7);
+        check(oi7A.equals(oi7B) && oi7A.hashCode() == oi7B.hashCode(), "equal OptionalInts have equal hashCode");
         check(OptionalInt.of(7).equals(OptionalInt.of(7)), "equals present");
 
         // stream round-trip recovers the wrapped value.

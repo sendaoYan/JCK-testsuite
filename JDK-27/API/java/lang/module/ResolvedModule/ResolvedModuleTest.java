@@ -213,7 +213,7 @@ public class ResolvedModuleTest {
         check(!base.equals(null), "null unequal");
         check(!base.equals("java.base"), "foreign type unequal");
         check(!base.equals(sql) && !sql.equals(base), "symmetric inequality");
-        check(base.hashCode() == base.hashCode(), "hashCode stable in-run");
+        check(base.hashCode() == boot.findModule("java.base").orElseThrow().hashCode(), "equal module references share hashCode");
         check(base.equals(boot.findModule("java.base").orElseThrow()), "repeat lookup equal");
         // configuration() is never null for real resolved modules
         check(base.configuration() != null && sql.configuration() != null,

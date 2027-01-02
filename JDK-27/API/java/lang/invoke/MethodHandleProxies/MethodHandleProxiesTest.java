@@ -230,7 +230,7 @@ public class MethodHandleProxiesTest {
         check(p2.equals(p2), "proxy equals itself");
         check(!p2.equals(MethodHandleProxies.asInterfaceInstance(ObjFn.class, greeter)),
               "same-handle proxies are distinct");
-        check(p2.hashCode() == p2.hashCode(), "hashCode stable");
+        check(p2.hashCode() == System.identityHashCode(p2), "wrapper hashCode is identity hashCode");
         check(p2.toString() != null && p2.toString().length() > 0, "toString non-empty");
         check(!java.lang.reflect.Proxy.isProxyClass(p2.getClass()),
               "JDK-27 wrapper is not a Proxy (hidden class)");

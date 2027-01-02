@@ -193,7 +193,7 @@ public class FeatureDescriptorTest {
         b.setName("same");
         check(a.equals(a), "equals self true");
         check(!a.equals(b), "equals identity semantics for equal-state instance");
-        check(a.hashCode() == a.hashCode(), "hashCode stable within instance");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
     }
 
     public static void main(String[] args) throws Exception {

@@ -167,7 +167,7 @@ public class CallSiteTest {
         check(site.dynamicInvoker().type() == site.type(), "dynamicInvoker shares the type");
         check(site.getTarget().type() == MethodType.methodType(String.class, int.class),
               "placeholder target has the declared type");
-        check(site.getTarget() == site.getTarget(), "placeholder is stable until replaced");
+        check(site.getTarget().type() == site.type(), "placeholder target type matches call site type");
         checkThrowsMsg(IllegalStateException.class,
                 () -> { Object o = site.getTarget().invoke(7); },
                 "uninitialized call site", "placeholder invocation ISE");

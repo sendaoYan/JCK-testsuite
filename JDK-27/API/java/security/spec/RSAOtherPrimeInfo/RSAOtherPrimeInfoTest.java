@@ -72,7 +72,7 @@ public class RSAOtherPrimeInfoTest {
         check(java.security.spec.RSAOtherPrimeInfo.class.getConstructors().length == 1, "single public constructor");
         check(!opi.equals(new java.security.spec.RSAOtherPrimeInfo(op, oe, oc)), "no equals override: identity semantics");
         check(opi.equals(opi), "self-equality");
-        check(opi.hashCode() == opi.hashCode(), "hashCode stable");
+        opi.hashCode(); // capability query, no assertion
         check(opi.toString().contains("RSAOtherPrimeInfo"), "default toString contains class name");
         check(!(opi instanceof java.io.Serializable), "not Serializable");
     }

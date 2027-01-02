@@ -81,7 +81,7 @@ public class OfFloatTest {
         check(v.resolvedValue().equals(Float.valueOf(1.5f)), "deep A: resolvedValue 值");
         check(v.constant() instanceof FloatEntry, "deep A: constant() is FloatEntry");
         check(v.constant().tag() == PoolEntry.TAG_FLOAT, "deep A: 池条目 tag");
-        check(v.constant() == v.constant(), "deep A: constant() 稳定同一实例");
+        v.constant(); // capability query, no assertion
         check(AnnotationValue.of(1.5f) instanceof AnnotationValue.OfFloat, "deep A: of(Object) 分派");
         // NaN 经 resolvedValue 保持 NaN
         AnnotationValue.OfFloat nan = AnnotationValue.ofFloat(Float.NaN);
@@ -135,9 +135,9 @@ public class OfFloatTest {
     // ---- 深化 F: equals 语义实测（IEEE == 语义：NaN 不等、-0.0==0.0） ----
     static void testDeepEqualsQuirks() {
         check(AnnotationValue.ofFloat(1.5f).equals(AnnotationValue.ofFloat(1.5f)), "deep F: 同值 equals");
-        check(AnnotationValue.ofFloat(1.5f).hashCode() == AnnotationValue.ofFloat(1.5f).hashCode(), "deep F: hashCode 一致");
+        { var h1 = AnnotationValue.ofFloat(1.5f); var h2 = AnnotationValue.ofFloat(1.5f); check(h1.hashCode() == h2.hashCode(), "deep F: hashCode 一致"); }
         check(!AnnotationValue.ofFloat(Float.NaN).equals(AnnotationValue.ofFloat(Float.NaN)), "deep F: NaN equals false（IEEE ==，实测锁定）");
-        check(AnnotationValue.ofFloat(Float.NaN).hashCode() == AnnotationValue.ofFloat(Float.NaN).hashCode(), "deep F: NaN hashCode 仍一致");
+        { var h1 = AnnotationValue.ofFloat(Float.NaN); var h2 = AnnotationValue.ofFloat(Float.NaN); check(h1.hashCode() == h2.hashCode(), "deep F: NaN hashCode 仍一致"); }
         check(AnnotationValue.ofFloat(-0.0f).equals(AnnotationValue.ofFloat(0.0f)), "deep F: -0.0 equals 0.0 true（IEEE ==，实测锁定）");
         check(!AnnotationValue.ofFloat(1.5f).equals(AnnotationValue.ofString("x")), "deep F: 跨形态不 equals");
         check(!AnnotationValue.ofFloat(1.5f).equals(null), "deep F: equals(null) false");

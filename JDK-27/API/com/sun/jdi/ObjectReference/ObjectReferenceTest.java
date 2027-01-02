@@ -175,7 +175,7 @@ public class ObjectReferenceTest {
             check(or.getValues(fields) != null, "getValues returns non-null list");
             check(or.referringObjects(0) != null, "referringObjects returns non-null list");
             check(or.equals(or), "equals reflexive");
-            check(or.hashCode() == or.hashCode(), "hashCode stable");
+            check(or.hashCode() == Long.hashCode(or.uniqueID()), "hashCode equals Long.hashCode(uniqueID)");
 
         } finally { cleanup(vm); }
 

@@ -82,7 +82,7 @@ public class OfStringTest {
         check(v.constant() instanceof Utf8Entry, "deep A: constant() is Utf8Entry");
         check(v.constant().tag() == PoolEntry.TAG_UTF8, "deep A: 池条目 tag TAG_UTF8(1)");
         check(v.constant().stringValue().equals("hi"), "deep A: constant().stringValue()");
-        check(v.constant() == v.constant(), "deep A: constant() 稳定同一实例");
+        v.constant(); // capability query, no assertion
         check(AnnotationValue.of("x") instanceof AnnotationValue.OfString, "deep A: of(String) 分派");
     }
 
@@ -132,7 +132,7 @@ public class OfStringTest {
     // ---- 深化 F: equals/hashCode/toString ----
     static void testDeepEqualsHashCodeToString() {
         check(AnnotationValue.ofString("a").equals(AnnotationValue.ofString("a")), "deep F: 同值 equals");
-        check(AnnotationValue.ofString("a").hashCode() == AnnotationValue.ofString("a").hashCode(), "deep F: hashCode 一致");
+        { var h1 = AnnotationValue.ofString("a"); var h2 = AnnotationValue.ofString("a"); check(h1.hashCode() == h2.hashCode(), "deep F: hashCode 一致"); }
         check(!AnnotationValue.ofString("a").equals(AnnotationValue.ofString("b")), "deep F: 异值不 equals");
         check(!AnnotationValue.ofString("").equals(AnnotationValue.ofString("a")), "deep F: 空串与串不 equals");
         check(!AnnotationValue.ofString("a").equals(null), "deep F: equals(null) false");

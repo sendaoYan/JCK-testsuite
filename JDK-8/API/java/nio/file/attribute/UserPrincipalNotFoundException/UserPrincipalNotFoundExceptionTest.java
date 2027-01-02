@@ -80,7 +80,7 @@ public class UserPrincipalNotFoundExceptionTest {
         // identity equality (exception not a value type)
         check(!e.equals(new UserPrincipalNotFoundException("alice")), "not equal to same-name twin");
         check(e.equals(e), "equal to self");
-        check(e.hashCode() == e.hashCode(), "hashCode stable");
+        check(e.hashCode() == System.identityHashCode(e), "hashCode is identity hashCode");
         // cause management inherited from Throwable
         RuntimeException cause = new RuntimeException("why");
         check(e.initCause(cause) == e, "initCause returns this");

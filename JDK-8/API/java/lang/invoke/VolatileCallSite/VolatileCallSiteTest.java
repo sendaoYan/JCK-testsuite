@@ -139,7 +139,8 @@ public class VolatileCallSiteTest {
         check(site.type() == MethodType.methodType(int.class), "type ctor exact");
         check(site.getTarget().type() == MethodType.methodType(int.class),
               "placeholder type matches");
-        check(site.getTarget() == site.getTarget(), "placeholder stable until replaced");
+        check(site.getTarget() != null && site.getTarget().type() == site.type(),
+              "placeholder target is non-null and has the site type");
         checkThrowsMsg(IllegalStateException.class,
               () -> { int v = (int) site.getTarget().invoke(); },
               "uninitialized call site", "placeholder invoke ISE");

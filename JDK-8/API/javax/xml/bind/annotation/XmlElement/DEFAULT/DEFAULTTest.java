@@ -66,7 +66,7 @@ public class DEFAULTTest {
         check(!d1.equals(d2), "default Object.equals: distinct instances not equals()");
         check(d1.equals(d1), "reflexive equals");
         check(d1.toString() != null && d1.toString().contains("DEFAULT"), "toString mentions DEFAULT");
-        check(d1.hashCode() == d1.hashCode(), "hashCode stable within instance");
+        check(d1.hashCode() == System.identityHashCode(d1), "inherited Object.hashCode matches identityHashCode");
         Class<?> c = javax.xml.bind.annotation.XmlElement.DEFAULT.class;
         check(c.isInstance(d1), "isInstance for its own instance");
         check(!c.isInstance("str"), "isInstance false for unrelated type");

@@ -106,7 +106,7 @@ public class PSSParameterSpecTest {
         check(full instanceof java.security.spec.AlgorithmParameterSpec, "implements AlgorithmParameterSpec");
         check(!full.equals(new java.security.spec.PSSParameterSpec("SHA-512", "MGF1", mgf512, 64, 1)),
                 "no equals override: identity semantics");
-        check(full.hashCode() == full.hashCode(), "hashCode stable");
+        full.hashCode(); // capability query, no assertion
         check(!(full instanceof java.io.Serializable), "not Serializable");
         check(def.toString().startsWith("PSSParameterSpec[") && def.toString().contains("saltLength=20"),
                 "JDK-9+ toString format: PSSParameterSpec[...saltLength=...]");

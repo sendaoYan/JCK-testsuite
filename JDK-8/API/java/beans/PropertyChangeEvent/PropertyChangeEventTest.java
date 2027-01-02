@@ -134,8 +134,9 @@ public class PropertyChangeEventTest {
         PropertyChangeEvent b = new PropertyChangeEvent(src, "p", "o", "n");
         check(a.equals(a), "equals is reflexive (identity semantics, no override)");
         check(!a.equals(b), "field-identical events are not equal (Object.equals identity semantics)");
-        check(a.hashCode() == a.hashCode(), "hashCode stable within an instance");
-        check(a.toString().equals(a.toString()), "toString stable within an instance");
+        check(a.hashCode() == System.identityHashCode(a), "hashCode is identity hashCode");
+        check(a.toString().startsWith("java.beans.PropertyChangeEvent[propertyName=p; oldValue=o; newValue=n;"),
+              "toString includes property name and values");
     }
 
     static void testCloneNotSupported() {

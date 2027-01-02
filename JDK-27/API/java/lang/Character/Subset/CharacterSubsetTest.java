@@ -43,7 +43,7 @@ public class CharacterSubsetTest {
         check(s.equals(s), "equals is reflexive");
         Character.Subset s2 = new Character.Subset("test") {};
         check(!s.equals(s2), "equals is identity-based (distinct anonymous subclasses differ)");
-        check(s.hashCode() == s.hashCode(), "hashCode stable");
+        check(s.hashCode() == System.identityHashCode(s), "Subset hashCode is identity hashCode");
         Character.Subset latin = Character.UnicodeBlock.BASIC_LATIN;
         check(latin instanceof Character.Subset, "UnicodeBlock is a Subset");
         check("BASIC_LATIN".equals(latin.toString()), "UnicodeBlock toString is the constant name");

@@ -126,7 +126,7 @@ public class URLStreamHandlerProviderTest {
         check(h1 != null && h2 != null, "both dummy handlers non-null");
         check(h1 != h2, "fresh handler instance per call (no provider-side caching contract)");
         check(h1 instanceof URLStreamHandler, "handler type");
-        check(h1.hashCode() == h1.hashCode(), "handler hashCode stable");
+        check(h1.hashCode() == System.identityHashCode(h1), "handler hashCode is identity hashCode");
         check(h1.toString() != null, "handler toString non-null");
         check(provider.asked.size() == 7, "counter reached seven queries");
 

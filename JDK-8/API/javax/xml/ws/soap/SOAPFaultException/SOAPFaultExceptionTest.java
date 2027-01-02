@@ -120,7 +120,7 @@ public class SOAPFaultExceptionTest {
             new QName("urn:t", "MyCode"), "reason-text", Locale.ROOT);
         SOAPFaultException e1 = new SOAPFaultException(f1);
         check(e1.getFault() == f1, "fault identity preserved");
-        check(e1.getFault() == e1.getFault(), "getFault stable (same instance)");
+        check(e1.getFault() == f1, "getFault returns the constructor fault instance");
         check("reason-text".equals(e1.getFault().getFaultString()), "fault reason round-trip");
         check(e1.getFault().getFaultCodeAsQName().getLocalPart().equals("MyCode"),
               "fault code local part round-trip");

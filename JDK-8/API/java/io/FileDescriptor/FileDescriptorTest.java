@@ -96,9 +96,9 @@ public class FileDescriptorTest {
               "toString format java.io.FileDescriptor@<hash>: " + FileDescriptor.out);
         FileDescriptor bare = new FileDescriptor();
         check(bare.toString().startsWith("java.io.FileDescriptor@"), "bare toString format");
-        check(bare.hashCode() == bare.hashCode(), "hashCode stable within an instance");
-        check(FileDescriptor.in.hashCode() == FileDescriptor.in.hashCode(),
-              "hashCode stable for static fds");
+        check(bare.hashCode() == System.identityHashCode(bare), "bare hashCode is identity hashCode");
+        check(FileDescriptor.in.hashCode() == System.identityHashCode(FileDescriptor.in),
+              "static fd hashCode is identity hashCode");
     }
 
     /** bare 构造器 + sync 精确消息（JDK-8 实测 "sync failed"）。 */

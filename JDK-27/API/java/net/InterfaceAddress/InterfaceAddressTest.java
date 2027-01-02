@@ -50,7 +50,7 @@ public class InterfaceAddressTest {
             if (bc != null) check(bc instanceof Inet4Address, "broadcast is ipv4 when present");
 
             check(ia.equals(ia), "reflexive equals");
-            check(ia.hashCode() == ia.hashCode(), "stable hashCode");
+            check(ia.hashCode() == a.hashCode() + (bc != null ? bc.hashCode() : 0) + plen, "hashCode matches address + broadcast + prefix");
             check(ia.toString() != null && !ia.toString().isEmpty(), "toString non-empty");
         }
 

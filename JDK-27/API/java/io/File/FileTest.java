@@ -232,7 +232,7 @@ public class FileTest {
     // ---- 10. case sensitivity (Linux) + compare/hash contracts ----
     static void testCaseAndCompare() {
         check(new File("A").equals(new File("A")), "equals reflexive");
-        check(new File("x/y").hashCode() == new File("x/y").hashCode(), "hashCode stable across instances");
+        File fx1 = new File("x/y"), fx2 = new File("x/y"); check(fx1.hashCode() == fx2.hashCode(), "equal Files share hashCode");
         check(!new File("x").equals("x"), "equals non-File is false");
         check(new File("x/y").compareTo(new File("x/y")) == 0, "compareTo equal paths is 0");
         check(new File("a").compareTo(new File("ab")) < 0, "a < ab");

@@ -342,7 +342,8 @@ public class CookieManagerTest {
         CookieHandler asHandler = cm7;
         check(asHandler.get(u, new HashMap<String, List<String>>()).get("Cookie").contains("stable=2"),
             "polymorphic get via CookieHandler reference");
-        check(cm7.getCookieStore() == cm7.getCookieStore(), "getCookieStore stable identity");
+        CookieStore cs = cm7.getCookieStore();
+        check(cs != null && cm7.getCookieStore() == cs, "getCookieStore returns the installed store");
         // same-path multi-cookie header keeps insertion order (sort is stable for equal paths)
         CookieManager cm8 = new CookieManager(null, CookiePolicy.ACCEPT_ALL);
         cm8.put(u, headers("Set-Cookie", "zz=9; Domain=example.com; Path=/",

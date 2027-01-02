@@ -71,7 +71,7 @@ public class RSAMultiPrimePrivateCrtKeySpecTest {
                 "extends RSAPrivateKeySpec, hence KeySpec");
         check(!mp.equals(new java.security.spec.RSAMultiPrimePrivateCrtKeySpec(m, e, d, pp, qq, dp, dq, c,
                 new java.security.spec.RSAOtherPrimeInfo[]{o1, o2})), "no equals override: identity semantics");
-        check(mp.hashCode() == mp.hashCode(), "hashCode stable");
+        check(mp.hashCode() == System.identityHashCode(mp), "inherited Object.hashCode matches identityHashCode");
         check(!(mp instanceof java.io.Serializable), "not Serializable");
         System.out.println("PASS (" + passed + " assertions)");
     }

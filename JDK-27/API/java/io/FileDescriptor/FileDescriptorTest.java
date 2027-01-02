@@ -119,7 +119,7 @@ public class FileDescriptorTest {
               "toString format java.io.FileDescriptor@<hash>: " + FileDescriptor.out);
         FileDescriptor bare = new FileDescriptor();
         check(bare.toString().startsWith("java.io.FileDescriptor@"), "bare toString format");
-        check(bare.hashCode() == bare.hashCode(), "hashCode stable within an instance");
+        check(bare.hashCode() == System.identityHashCode(bare), "hashCode is identity hashCode");
         check(FileDescriptor.in.hashCode() == FileDescriptor.in.hashCode(),
               "hashCode stable for static fds");
     }

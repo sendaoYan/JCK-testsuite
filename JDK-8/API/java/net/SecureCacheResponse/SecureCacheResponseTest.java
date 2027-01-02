@@ -176,7 +176,7 @@ public class SecureCacheResponseTest {
             public InputStream getBody() { return new ByteArrayInputStream(new byte[0]); }
         };
         check(r.equals(r), "identity equals");
-        check(r.hashCode() == r.hashCode(), "hashCode stable");
+        check(r.hashCode() == System.identityHashCode(r), "hashCode is identity hashCode");
         check(r.toString() != null, "toString non-null");
     }
 
