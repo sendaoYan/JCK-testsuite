@@ -30,14 +30,27 @@ public class LabeledStatementScope {
         }
         check(s == 1, "labeled break breaks the outer loop");
 
-        // The same label identifier may be reused in sibling blocks.
+        // The same label identifier may be reused in sibling blocks; each
+        // labeled break exits only its own block and execution continues.
+        StringBuilder log = new StringBuilder();
         {
-            again: { break again; }
+            again: {
+                log.append('a');
+                if (log.length() > 0) break again;
+                log.append('X');
+            }
+            log.append('b');
         }
         {
-            again: { break again; }
+            again: {
+                log.append('c');
+                if (log.length() > 0) break again;
+                log.append('Y');
+            }
+            log.append('d');
         }
-        check(true, "same label reused in sibling scopes");
+        check("abcd".equals(log.toString()),
+                "same label reused in sibling scopes; each break exits only its own block");
 
         System.out.println("PASS (" + passed + " assertions)");
     }

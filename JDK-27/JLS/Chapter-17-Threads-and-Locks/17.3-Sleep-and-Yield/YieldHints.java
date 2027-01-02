@@ -1,7 +1,7 @@
 /*
  * @test
- * @summary JLS 17.3: Thread.yield is only a scheduling hint; it returns normally
- *          and has no synchronization semantics.
+ * @summary JLS 17.3: Thread.yield is only a scheduling hint; it always returns
+ *          normally and the calling thread continues executing.
  * @run main YieldHints
  */
 

@@ -25,7 +25,7 @@ public class AddOverloadNotUsed {
         javac(d, "C.java");
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("float"), "output contains float");
+        check(out.equals("exit=0\nfloat\n"), "output is exactly float");
         check(!out.contains("int"), "output does not contain int");
         System.out.println("PASS (" + passed + " assertions)");
         } finally {

@@ -1,7 +1,8 @@
 /*
  * @test
- * @summary JLS 14.3 (Java SE 8): a local class may be declared in a block and may
- *          access final or effectively final local variables of the enclosing scope.
+ * @summary JLS 14.3 / 8.1.3 (Java SE 8): a local class may be declared in a block
+ *          and may access final or effectively final local variables of the
+ *          enclosing scope.
  * @run main LocalClassTest
  */
 

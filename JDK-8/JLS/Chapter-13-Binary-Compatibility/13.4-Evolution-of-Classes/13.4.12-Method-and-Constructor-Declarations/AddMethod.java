@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 13.4.12: adding a method or constructor to a class does not break pre-existing binaries.
+ * @summary JLS 13.4.12: adding a method or constructor to a class does not break pre-existing binaries that use existing members; adding a constructor suppresses the implicit default constructor and effectively deletes it, causing NoSuchMethodError for a pre-existing binary that invokes it; deleting a method from a subclass does not break a pre-existing binary when a matching method is declared in a superclass.
  * @modules jdk.compiler
  * @run main AddMethod
  */
@@ -16,19 +16,47 @@ public class AddMethod {
     static void check(boolean cond, String msg) { if (!cond) throw new AssertionError(msg); passed++; }
 
     public static void main(String[] args) throws Exception {
-        Path d = Files.createTempDirectory("jls13412-am");
+        Path d1 = Files.createTempDirectory("jls13412-am-add");
+        Path d2 = Files.createTempDirectory("jls13412-am-ctor");
+        Path d3 = Files.createTempDirectory("jls13412-am-super");
         try {
-        write(d, "C.java", "class C { }");
-        write(d, "Client.java", "public class Client { public static void main(String[] a){ new C(); System.out.println(\"ok\"); } }");
-        javac(d, "C.java", "Client.java");
-        write(d, "C.java", "class C { int m(){ return 1; } }");
-        javac(d, "C.java");
-        String out = run(d, javaBin(), "-cp", ".", "Client");
-        check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("ok"), "output contains ok");
-        System.out.println("PASS (" + passed + " assertions)");
+            // Adding a method: pre-existing Client calls existing C.m().
+            write(d1, "C.java", "class C { int m(){ return 1; } }");
+            write(d1, "Client.java", "public class Client { public static void main(String[] a){ System.out.println(new C().m()); } }");
+            javac(d1, "C.java", "Client.java");
+            write(d1, "C.java", "class C { int m(){ return 1; } int m(int x){ return 2; } int added(){ return 3; } }");
+            javac(d1, "C.java");
+            String out = run(d1, javaBin(), "-cp", ".", "Client");
+            check(out.startsWith("exit=0"), "old client exits normally after method added");
+            check(out.contains("\n1\n"), "pre-existing client still invokes original m()");
+
+            // Adding a constructor suppresses the implicit default constructor:
+            // pre-existing Client invoking new C() gets NoSuchMethodError.
+            write(d2, "C.java", "class C { }");
+            write(d2, "Client.java", "public class Client { public static void main(String[] a){ new C(); System.out.println(\"ok\"); } }");
+            javac(d2, "C.java", "Client.java");
+            write(d2, "C.java", "class C { C(int x) { } }");
+            javac(d2, "C.java");
+            out = run(d2, javaBin(), "-cp", ".", "Client");
+            check(out.contains("NoSuchMethodError"), "removed implicit default constructor yields NoSuchMethodError");
+            check(out.contains("<init>()V"), "NoSuchMethodError names the default constructor");
+
+            // Deleting a method from Sub while Hyper declares a matching method:
+            // pre-existing Client still resolves to Hyper.m().
+            write(d3, "Hyper.java", "class Hyper { int m(){ return 1; } }");
+            write(d3, "Sub.java", "class Sub extends Hyper { int m(){ return 2; } }");
+            write(d3, "Client.java", "public class Client { public static void main(String[] a){ System.out.println(new Sub().m()); } }");
+            javac(d3, "Hyper.java", "Sub.java", "Client.java");
+            write(d3, "Sub.java", "class Sub extends Hyper { }");
+            javac(d3, "Sub.java");
+            out = run(d3, javaBin(), "-cp", ".", "Client");
+            check(out.startsWith("exit=0"), "old client exits normally after Sub.m() deleted");
+            check(out.contains("\n1\n"), "old client resolves to inherited Hyper.m()");
+            System.out.println("PASS (" + passed + " assertions)");
         } finally {
-            deleteRecursively(d);
+            deleteRecursively(d1);
+            deleteRecursively(d2);
+            deleteRecursively(d3);
         }
     }
 

@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 16.1.6 (Java SE 8): the boolean operators &, | and ^ always
+ * @summary JLS 16.1.7 (Java SE 8): the boolean operators &, | and ^ always
  *          evaluate both operands, so a variable assigned in the right operand is
  *          definitely assigned after the expression.
  * @run main BitwiseLogicalDA

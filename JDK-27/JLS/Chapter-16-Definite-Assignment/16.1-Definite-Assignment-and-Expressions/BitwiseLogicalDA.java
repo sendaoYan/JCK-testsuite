@@ -1,8 +1,9 @@
 /*
  * @test
- * @summary JLS 16.1.6: the boolean operators &, | and ^ (unlike the short-circuit
- *          && and ||) always evaluate both operands, so a variable assigned in
- *          the right operand is definitely assigned after the expression.
+ * @summary JLS 16.1.7 / 16.1.10: the boolean operators &, | and ^ (unlike the
+ *          short-circuit && and ||) always evaluate both operands, so a
+ *          variable assigned in the right operand is definitely assigned after
+ *          the expression.
  * @run main BitwiseLogicalDA
  */
 

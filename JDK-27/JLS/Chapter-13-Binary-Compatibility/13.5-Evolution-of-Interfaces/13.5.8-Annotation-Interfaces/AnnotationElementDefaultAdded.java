@@ -26,7 +26,7 @@ public class AnnotationElementDefaultAdded {
         javac(d, "A.java");
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("x"), "output contains x");
+        check(out.equals("exit=0\nx\n"), "output is exactly x");
         System.out.println("PASS (" + passed + " assertions)");
         } finally {
             deleteRecursively(d);

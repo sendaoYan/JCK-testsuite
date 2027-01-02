@@ -1,7 +1,8 @@
 /*
  * @test
  * @summary JLS 15.9.5 (Java SE 8): an anonymous class is an expression that
- *          instantiates a subclass and can capture effectively final locals.
+ *          instantiates a subclass; it is implicitly final, is an inner class
+ *          (not a member class), and can capture effectively final locals.
  * @run main AnonymousClassTest
  */
 
@@ -14,7 +15,13 @@ public class AnonymousClassTest {
             public int get() { return x; }
         };
         if (g.get() != 10) throw new AssertionError("anonymous class captures local");
-        if (!(g instanceof G)) throw new AssertionError("anonymous class implements interface");
+        Class<?> anon = g.getClass();
+        if (!anon.isAnonymousClass()) throw new AssertionError("instance is an anonymous class");
+        if (anon.isMemberClass()) throw new AssertionError("anonymous class is not a member class");
+        if (anon.getEnclosingClass() != AnonymousClassTest.class)
+            throw new AssertionError("anonymous class is enclosed by the declaring class");
+        if (java.lang.reflect.Modifier.isAbstract(anon.getModifiers()))
+            throw new AssertionError("anonymous class is never abstract");
         System.out.println("PASS");
     }
 }

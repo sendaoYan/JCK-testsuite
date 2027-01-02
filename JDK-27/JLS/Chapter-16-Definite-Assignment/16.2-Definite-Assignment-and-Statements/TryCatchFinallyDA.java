@@ -14,8 +14,10 @@ public class TryCatchFinallyDA {
     }
 
     public static void main(String[] args) {
+        boolean finallyRuns = false;
         int x;
-        try { x = 1; } catch (RuntimeException e) { x = 2; } finally { check(true, "finally runs"); }
+        try { x = 1; } catch (RuntimeException e) { x = 2; } finally { finallyRuns = true; }
+        check(finallyRuns, "finally block runs");
         check(x == 1, "x assigned in try and catch");
 
         int y;

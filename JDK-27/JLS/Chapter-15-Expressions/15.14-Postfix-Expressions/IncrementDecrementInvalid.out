@@ -1,0 +1,4 @@
+IncrementDecrementInvalid.java:13:9: compiler.err.cant.assign.val.to.var: final, f
+IncrementDecrementInvalid.java:15:10: compiler.err.operator.cant.be.applied: ++, java.lang.String
+IncrementDecrementInvalid.java:17:11: compiler.err.unexpected.type: kindname.variable, kindname.value
+3 errors

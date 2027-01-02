@@ -4,13 +4,15 @@
  *          the surrounding language rules the basic lambda tests leave to the
  *          official combination matrix — overload resolution (void- vs
  *          value-compatible bodies, arity), effective-final capture (local,
- *          this, per-iteration copies), nesting (outer parameter captured by
+ *          this, enhanced-for per-iteration copies), nesting (outer parameter captured by
  *          an inner lambda), generic target types / type-variable inference,
  *          method & constructor & array references, and functional interfaces
  *          with default methods plus intersection-type cast targets.
  * @run main LambdaCombinationTest
  */
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.function.Function;
 import java.util.function.IntBinaryOperator;
@@ -90,13 +92,17 @@ public class LambdaCombinationTest {
         check(inst.selfCapture().get() == inst, "lambda captures this");
         check(inst.fieldCapture().get() == 9, "lambda captures an instance field");
 
-        // Each loop iteration gets its own final copy, all captured correctly.
-        int sum = 0;
-        for (int i = 0; i < 4; i++) {
-            final int v = i;
-            sum += ((IntSupplier) () -> v).getAsInt();
+        // JLS 15.27.2: each enhanced-for iteration gets its own effectively
+        // final variable, so every lambda captures a distinct value.
+        List<IntSupplier> suppliers = new ArrayList<>();
+        for (int v : new int[]{0, 1, 2, 3}) {
+            suppliers.add(() -> v);
         }
-        check(sum == 6, "per-iteration final copies are captured distinctly");
+        int sum = 0;
+        for (IntSupplier supplier : suppliers) {
+            sum += supplier.getAsInt();
+        }
+        check(sum == 6, "enhanced-for per-iteration copies are captured distinctly");
     }
 
     static void testNesting() {

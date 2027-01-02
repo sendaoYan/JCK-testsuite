@@ -25,7 +25,7 @@ public class ConstantValueInlined {
         javac(d, "C.java");
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("1:old"), "output contains 1:old");
+        check(out.equals("exit=0\n1:old\n"), "output is exactly 1:old");
         System.out.println("PASS (" + passed + " assertions)");
         } finally {
             deleteRecursively(d);

@@ -1,0 +1,3 @@
+UnreachableWhileFalseAndForEverFail.java:12:23: compiler.err.unreachable.stmt
+UnreachableWhileFalseAndForEverFail.java:21:13: compiler.err.unreachable.stmt
+2 errors

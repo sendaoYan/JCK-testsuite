@@ -1,7 +1,7 @@
 /*
  * @test
- * @summary JLS 16.3 / 8.4.1: a formal parameter is definitely assigned before the
- *          method body; a final parameter may not be assigned a second time.
+ * @summary JLS 8.4.1 / 4.12.4: a final formal parameter may not be assigned a
+ *          second time (definite unassignment of a final variable).
  * @compile/fail/ref=FinalParameterReassignFail.out -XDrawDiagnostics -J-Duser.language=en -J-Duser.country=US FinalParameterReassignFail.java
  */
 

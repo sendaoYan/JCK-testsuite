@@ -25,7 +25,7 @@ public class AddFieldAndDeletePrivate {
         javac(d, "C.java");
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("5"), "output contains 5");
+        check(out.equals("exit=0\n5\n"), "output is exactly 5");
         System.out.println("PASS (" + passed + " assertions)");
         } finally {
             deleteRecursively(d);

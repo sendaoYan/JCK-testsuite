@@ -8,6 +8,7 @@
 
 class IncompatibleAssignment {
     void m() {
-        byte b = 200;   // error: incompatible types: possible lossy conversion from int to byte
+        byte b;
+        b = 200;   // error: incompatible types: possible lossy conversion from int to byte
     }
 }

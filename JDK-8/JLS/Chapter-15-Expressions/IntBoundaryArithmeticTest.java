@@ -21,6 +21,7 @@ public class IntBoundaryArithmeticTest {
     static int ushr(int a, int b) { return a >>> b; }
     static long lshl(long a, int b) { return a << b; }
     static long lushr(long a, int b) { return a >>> b; }
+    static long ldiv(long a, long b) { return a / b; }
 
     public static void main(String[] args) {
         // ---- 15.17.1 multiplicative: overflow wraps ----
@@ -48,13 +49,13 @@ public class IntBoundaryArithmeticTest {
         if (div(Integer.MIN_VALUE, 1) != Integer.MIN_VALUE)
             throw new AssertionError("MIN_VALUE/1");
 
-        // ---- 15.17.3 additive: overflow wraps ----
+        // ---- 15.18.2 additive: overflow wraps ----
         if (add(Integer.MAX_VALUE, 1) != Integer.MIN_VALUE)
             throw new AssertionError("MAX_VALUE+1 wrap");
         if (sub(Integer.MIN_VALUE, 1) != Integer.MAX_VALUE)
             throw new AssertionError("MIN_VALUE-1 wrap");
 
-        // ---- 15.18/15.19 shifts: distance masked ----
+        // ---- 15.19 shifts: distance masked ----
         if (shl(1, 31) != Integer.MIN_VALUE) throw new AssertionError("1<<31");
         if (shl(1, 32) != 1)                 throw new AssertionError("1<<32 masks to 0");
         if (shl(1, 33) != 2)                 throw new AssertionError("1<<33 masks to 1");
@@ -66,8 +67,8 @@ public class IntBoundaryArithmeticTest {
         if (lshl(1L, 64) != 1L)             throw new AssertionError("1L<<64 masks to 0");
         if (lushr(-1L, 1) != Long.MAX_VALUE) throw new AssertionError("-1L>>>1");
 
-        expectArithmeticException("MIN_VALUE(64) / 0", new Runnable() { public void run() { long z = Long.MIN_VALUE / 0L; } });
-        if (Long.MIN_VALUE / -1L != Long.MIN_VALUE)
+        expectArithmeticException("MIN_VALUE(64) / 0", new Runnable() { public void run() { ldiv(Long.MIN_VALUE, 0L); } });
+        if (ldiv(Long.MIN_VALUE, -1L) != Long.MIN_VALUE)
             throw new AssertionError("Long.MIN_VALUE/-1 wraps to MIN_VALUE");
 
         System.out.println("PASS");

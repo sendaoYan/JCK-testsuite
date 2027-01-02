@@ -1,0 +1,2 @@
+ConditionalTypePolyTargetFail.java:18:32: compiler.err.prob.found.req: (compiler.misc.incompatible.type.in.conditional: (compiler.misc.inconvertible.types: ConditionalTypePolyTargetFail.Cat, ConditionalTypePolyTargetFail.Dog))
+1 error

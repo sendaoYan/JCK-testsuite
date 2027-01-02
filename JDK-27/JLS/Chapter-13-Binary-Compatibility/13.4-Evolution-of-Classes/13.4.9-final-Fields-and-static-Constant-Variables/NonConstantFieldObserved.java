@@ -25,7 +25,7 @@ public class NonConstantFieldObserved {
         javac(d, "C.java");
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("2"), "output contains 2");
+        check(out.equals("exit=0\n2\n"), "output is exactly 2");
         System.out.println("PASS (" + passed + " assertions)");
         } finally {
             deleteRecursively(d);

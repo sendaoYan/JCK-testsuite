@@ -1,6 +1,10 @@
 /*
  * @test
- * @summary JLS 13.4.12: adding a method or constructor to a class does not break pre-existing binaries.
+ * @summary JLS 13.4.12: adding a method to a class will not break compatibility
+ *          with pre-existing binaries, even where the class could no longer be
+ *          recompiled because an invocation previously referenced a method of a
+ *          superclass with an incompatible type; the pre-existing binary keeps
+ *          referencing the superclass method.
  * @modules jdk.compiler
  * @run main AddMethod
  */
@@ -8,6 +12,10 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.lang.classfile.ClassFile;
+import java.lang.classfile.ClassModel;
+import java.lang.constant.ConstantDescs;
+import java.lang.constant.MethodTypeDesc;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -18,15 +26,45 @@ public class AddMethod {
     public static void main(String[] args) throws Exception {
         Path d = Files.createTempDirectory("jls13412-am");
         try {
-        write(d, "C.java", "class C { }");
-        write(d, "Client.java", "public class Client { public static void main(String[] a){ new C(); System.out.println(\"ok\"); } }");
-        javac(d, "C.java", "Client.java");
-        write(d, "C.java", "class C { int m(){ return 1; } }");
-        javac(d, "C.java");
-        String out = run(d, javaBin(), "-cp", ".", "Client");
-        check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("ok"), "output contains ok");
-        System.out.println("PASS (" + passed + " assertions)");
+            write(d, "A.java", "class A { int m(){ return 1; } }");
+            write(d, "C.java", "class C extends A { }");
+            write(d, "Client.java",
+                    "public class Client { public static void main(String[] a){ System.out.println(new C().m()); } }");
+            javac(d, "A.java", "C.java", "Client.java");
+
+            String before = run(d, javaBin(), "-cp", ".", "Client");
+            check(before.equals("exit=0\n1\n"), "pre-existing binary prints 1: " + before);
+
+            // New C declares String m(), which is not compatible with A's int m():
+            // the source for C can no longer be compiled.
+            write(d, "C.java", "class C extends A { String m(){ return \"x\"; } }");
+            javacFail(d, "C.java");
+
+            // Simulate the binary of the changed C (as if produced by an older
+            // compiler) by adding the incompatible method to the existing class.
+            ClassFile cf = ClassFile.of();
+            ClassModel cm = cf.parse(Files.readAllBytes(d.resolve("C.class")));
+            byte[] patched = cf.build(cm.thisClass().asSymbol(), cb -> {
+                cb.withVersion(cm.majorVersion(), cm.minorVersion());
+                cb.withFlags(cm.flags().flagsMask());
+                cm.superclass().ifPresent(cb::withSuperclass);
+                cb.withInterfaces(cm.interfaces());
+                for (var f : cm.fields()) cb.with(f);
+                for (var m : cm.methods()) cb.with(m);
+                cb.withMethod("m", MethodTypeDesc.of(ConstantDescs.CD_String),
+                        ClassFile.ACC_PUBLIC,
+                        mb -> mb.withCode(code -> code.ldc("x").areturn()));
+            });
+            boolean declaresIncompatible = cf.parse(patched).methods().stream()
+                    .anyMatch(mm -> mm.methodName().stringValue().equals("m")
+                            && mm.methodType().stringValue().equals("()Ljava/lang/String;"));
+            check(declaresIncompatible, "patched C declares String m()");
+            Files.write(d.resolve("C.class"), patched);
+
+            String after = run(d, javaBin(), "-cp", ".", "Client");
+            check(after.equals("exit=0\n1\n"),
+                    "old Client still invokes A.m() and prints 1: " + after);
+            System.out.println("PASS (" + passed + " assertions)");
         } finally {
             deleteRecursively(d);
         }
@@ -51,19 +89,19 @@ public class AddMethod {
         String out = run(d, c);
         if (!out.startsWith("exit=0")) throw new AssertionError("javac failed:\n" + out);
     }
+    static void javacFail(Path d, String... files) throws Exception {
+        String[] c = new String[files.length + 5];
+        c[0] = javacBin(); c[1] = "-cp"; c[2] = "."; c[3] = "-d"; c[4] = ".";
+        System.arraycopy(files, 0, c, 5, files.length);
+        String out = run(d, c);
+        if (out.startsWith("exit=0"))
+            throw new AssertionError("javac unexpectedly succeeded:\n" + out);
+    }
     static String run(Path d, String... cmd) throws Exception {
-        // Keep stdout separate from stderr: the launcher writes
-        // "Picked up JAVA_TOOL_OPTIONS: ..." (and other JVM notices) to
-        // stderr, which would otherwise satisfy loose contains("1"/"2"/"5")
-        // assertions and make them tautological. Assert on stdout only, and
-        // drop JAVA_TOOL_OPTIONS/_JAVA_OPTIONS so child behaviour is the same
-        // on every host regardless of the caller's environment.
         ProcessBuilder pb = new ProcessBuilder(cmd).directory(d.toFile());
         pb.environment().remove("JAVA_TOOL_OPTIONS");
         pb.environment().remove("_JAVA_OPTIONS");
         Process p = pb.start();
-        // Drain stdout and stderr concurrently so neither pipe can fill up and
-        // deadlock the child; then wait with a hard bound and kill on timeout.
         final java.io.InputStream outIn = p.getInputStream();
         final java.io.InputStream errIn = p.getErrorStream();
         final StringBuilder outBuf = new StringBuilder();
@@ -103,7 +141,6 @@ public class AddMethod {
         }
         return sb.toString();
     }
-
     static void deleteRecursively(Path p) {
         if (p == null || !Files.exists(p)) return;
         try (java.util.stream.Stream<Path> s = Files.walk(p)) {

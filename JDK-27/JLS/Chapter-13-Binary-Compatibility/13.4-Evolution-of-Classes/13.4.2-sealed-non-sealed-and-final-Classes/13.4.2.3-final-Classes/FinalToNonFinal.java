@@ -25,7 +25,7 @@ public class FinalToNonFinal {
         javac(d, "C.java");
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("ok"), "output contains ok");
+        check(out.equals("exit=0\nok\n"), "output is exactly ok");
         System.out.println("PASS (" + passed + " assertions)");
         } finally {
             deleteRecursively(d);

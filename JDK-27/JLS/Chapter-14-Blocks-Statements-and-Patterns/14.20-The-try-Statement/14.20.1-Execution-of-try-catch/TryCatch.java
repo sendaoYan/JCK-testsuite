@@ -13,8 +13,9 @@ import java.io.IOException;
 public class TryCatch {
     static void blow() throws Exception { throw new IOException("io"); }
 
-    static void reflective() throws ReflectiveOperationException {
-        throw new ClassNotFoundException();
+    static void reflective(int which) throws ReflectiveOperationException {
+        if (which == 0) throw new ClassNotFoundException();
+        throw new IllegalAccessException();
     }
 
     public static void main(String[] args) throws Exception {
@@ -31,12 +32,20 @@ public class TryCatch {
         if (!"io".equals(which))
             throw new AssertionError("first matching catch: " + which);
 
-        try {
-            reflective();
-        } catch (ClassNotFoundException | IllegalAccessException e) {
-            ReflectiveOperationException roe = e;   // lub of the alternatives
-            if (!(roe instanceof ClassNotFoundException))
-                throw new AssertionError("multi-catch lub type");
+        for (int kind = 0; kind < 2; kind++) {
+            boolean caught = false;
+            try {
+                reflective(kind);
+            } catch (ClassNotFoundException | IllegalAccessException e) {
+                ReflectiveOperationException roe = e;   // compile-time: lub of the alternatives
+                Class<?> expected = kind == 0
+                        ? ClassNotFoundException.class : IllegalAccessException.class;
+                if (roe.getClass() != expected)
+                    throw new AssertionError("multi-catch caught wrong type: " + roe);
+                caught = true;
+            }
+            if (!caught)
+                throw new AssertionError("multi-catch did not catch case " + kind);
         }
 
         System.out.println("PASS");

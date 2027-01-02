@@ -20,6 +20,10 @@ public class ConditionalTypeUnification {
 
     static boolean cond(boolean v) { return v; }
 
+    static class Animal { String sound() { return "animal"; } }
+    static class Dog extends Animal { String sound() { return "woof"; } }
+    static class Cat extends Animal { String sound() { return "meow"; } }
+
     public static void main(String[] args) {
         check((cond(true) ? 1 : 2) == 1, "int/int -> int");
         short bs = cond(true) ? (byte) 1 : (short) 2;
@@ -36,11 +40,21 @@ public class ConditionalTypeUnification {
         Object r = cond(true) ? "a" : "b";
         check(r.equals("a"), "String/String in Object target context (poly)");
 
-        // JLS 15.25.3: in an assignment context a reference conditional
-        // expression is a poly expression whose type is the target type; each
-        // operand is checked for compatibility with Number, not combined by lub.
+        // JLS 15.25.2 / Table 15.25-A: Integer and Double are both numeric
+        // operands, so this is a numeric conditional expression of type double
+        // (binary numeric promotion), not a reference poly expression. The
+        // result is boxed to Double when assigned to Number.
         Number n = cond(true) ? Integer.valueOf(1) : Double.valueOf(2.0);
-        check(n.intValue() == 1, "Integer/Double in Number target context (poly)");
+        check(n instanceof Double,
+              "Integer/Double numeric conditional has type double (boxed to Double)");
+        check(n.doubleValue() == 1.0, "Integer/Double numeric conditional value");
+
+        // JLS 15.25.3: a standalone reference conditional expression has type
+        // lub(Dog, Cat) = Animal; the member sound() is callable on that type.
+        Dog dog = new Dog();
+        Cat cat = new Cat();
+        check((cond(true) ? dog : cat).sound().equals("woof"),
+              "standalone reference conditional type is lub(Dog, Cat) = Animal");
 
         Integer boxed = cond(true) ? 1 : Integer.valueOf(2);
         check(boxed == 1, "int/Integer -> int (unboxing)");

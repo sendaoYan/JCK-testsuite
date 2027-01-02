@@ -11,7 +11,7 @@ public class RelationalEqualityTest {
         if (!(1 < 2) || !(2 <= 2) || !(3 > 2) || !(2 >= 2)) throw new AssertionError("numeric relational");
         if (!("a" == "a")) throw new AssertionError("string literal identity");
         if (new Object() == new Object()) throw new AssertionError("distinct objects differ");
-        if (!new String("x").equals("x")) throw new AssertionError("equals vs ==");
+        if (new String("x") == "x") throw new AssertionError("same content, distinct objects differ by ==");
         if (!(new Object() instanceof Object)) throw new AssertionError("instanceof");
         if (!("s" instanceof String)) throw new AssertionError("instanceof String");
         if (!(new int[1] instanceof Object)) throw new AssertionError("instanceof array");

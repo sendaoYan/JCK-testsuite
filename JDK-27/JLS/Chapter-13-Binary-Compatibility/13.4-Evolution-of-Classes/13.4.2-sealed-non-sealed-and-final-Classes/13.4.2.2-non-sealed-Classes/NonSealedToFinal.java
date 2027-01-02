@@ -1,6 +1,9 @@
 /*
  * @test
- * @summary JLS 13.4.2.2: changing a non-sealed direct subclass to final breaks a deeper pre-existing subclass that extends it, throwing IncompatibleClassChangeError.
+ * @summary JLS 13.4.2.2: changing a class declared sealed to be declared
+ *          non-sealed does not break compatibility with pre-existing binaries;
+ *          likewise changing a class declared final to be declared non-sealed
+ *          does not break compatibility with pre-existing binaries.
  * @modules jdk.compiler
  * @run main NonSealedToFinal
  */
@@ -16,18 +19,44 @@ public class NonSealedToFinal {
     static void check(boolean cond, String msg) { if (!cond) throw new AssertionError(msg); passed++; }
 
     public static void main(String[] args) throws Exception {
-        Path d = Files.createTempDirectory("jls13422-nsf");
+        Path d = Files.createTempDirectory("jls13422-ns");
         try {
-        write(d, "C.java", "public sealed class C permits Sub { }");
-        write(d, "Sub.java", "public non-sealed class Sub extends C { }");
-        write(d, "Deep.java", "public class Deep extends Sub { }");
-        write(d, "Client.java", "public class Client { public static void main(String[] a){ new Deep(); System.out.println(\"ok\"); } }");
-        javac(d, "C.java", "Sub.java", "Deep.java", "Client.java");
-        write(d, "Sub.java", "public final class Sub extends C { }");
-        javac(d, "Sub.java");
-        String out = run(d, javaBin(), "-cp", ".", "Client");
-        check(out.contains("IncompatibleClassChangeError"), "output contains IncompatibleClassChangeError");
-        System.out.println("PASS (" + passed + " assertions)");
+            // Rule 1: sealed -> non-sealed does not break pre-existing binaries.
+            Path s1 = Files.createDirectories(d.resolve("sealed_to_nonsealed"));
+            write(s1, "S.java", "public sealed class S permits Sub { }");
+            write(s1, "Sub.java", "public sealed class Sub extends S permits Deep { }");
+            write(s1, "Deep.java", "public final class Deep extends Sub { }");
+            write(s1, "Client.java",
+                    "public class Client { public static void main(String[] a){ new Deep(); System.out.println(\"ok\"); } }");
+            javac(s1, "S.java", "Sub.java", "Deep.java", "Client.java");
+            write(s1, "Sub.java", "public non-sealed class Sub extends S { }");
+            javac(s1, "Sub.java");
+            String out1 = run(s1, javaBin(), "-cp", ".", "Client");
+            check(out1.equals("exit=0\nok\n"),
+                    "sealed->non-sealed: pre-existing Client still runs: " + out1);
+
+            // Rule 2: final -> non-sealed does not break pre-existing binaries,
+            // and new subclasses may now extend the class.
+            Path s2 = Files.createDirectories(d.resolve("final_to_nonsealed"));
+            write(s2, "S.java", "public sealed class S permits F { }");
+            write(s2, "F.java", "public final class F extends S { }");
+            write(s2, "Client.java",
+                    "public class Client { public static void main(String[] a){ new F(); System.out.println(\"ok\"); } }");
+            javac(s2, "S.java", "F.java", "Client.java");
+            write(s2, "F.java", "public non-sealed class F extends S { }");
+            javac(s2, "F.java");
+            String out2 = run(s2, javaBin(), "-cp", ".", "Client");
+            check(out2.equals("exit=0\nok\n"),
+                    "final->non-sealed: pre-existing Client still runs: " + out2);
+            write(s2, "G.java", "public class G extends F { }");
+            write(s2, "UseG.java",
+                    "public class UseG { public static void main(String[] a){ new G(); System.out.println(\"gok\"); } }");
+            javac(s2, "G.java", "UseG.java");
+            String out3 = run(s2, javaBin(), "-cp", ".", "UseG");
+            check(out3.equals("exit=0\ngok\n"),
+                    "final->non-sealed: new subclass G extends F compiles and runs: " + out3);
+
+            System.out.println("PASS (" + passed + " assertions)");
         } finally {
             deleteRecursively(d);
         }
@@ -53,18 +82,10 @@ public class NonSealedToFinal {
         if (!out.startsWith("exit=0")) throw new AssertionError("javac failed:\n" + out);
     }
     static String run(Path d, String... cmd) throws Exception {
-        // Keep stdout separate from stderr: the launcher writes
-        // "Picked up JAVA_TOOL_OPTIONS: ..." (and other JVM notices) to
-        // stderr, which would otherwise satisfy loose contains("1"/"2"/"5")
-        // assertions and make them tautological. Assert on stdout only, and
-        // drop JAVA_TOOL_OPTIONS/_JAVA_OPTIONS so child behaviour is the same
-        // on every host regardless of the caller's environment.
         ProcessBuilder pb = new ProcessBuilder(cmd).directory(d.toFile());
         pb.environment().remove("JAVA_TOOL_OPTIONS");
         pb.environment().remove("_JAVA_OPTIONS");
         Process p = pb.start();
-        // Drain stdout and stderr concurrently so neither pipe can fill up and
-        // deadlock the child; then wait with a hard bound and kill on timeout.
         final java.io.InputStream outIn = p.getInputStream();
         final java.io.InputStream errIn = p.getErrorStream();
         final StringBuilder outBuf = new StringBuilder();
@@ -104,7 +125,6 @@ public class NonSealedToFinal {
         }
         return sb.toString();
     }
-
     static void deleteRecursively(Path p) {
         if (p == null || !Files.exists(p)) return;
         try (java.util.stream.Stream<Path> s = Files.walk(p)) {

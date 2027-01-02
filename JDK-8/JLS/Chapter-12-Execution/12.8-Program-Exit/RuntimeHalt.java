@@ -1,7 +1,8 @@
 /*
  * @test
- * @summary JLS 12.8 (Java SE 8): Runtime.halt terminates the program without
- *          starting shutdown hooks (unlike System.exit).
+ * @summary java.lang.Runtime.halt API contract (related to JLS 12.8, which only
+ *          covers Runtime.exit / System.exit): Runtime.halt terminates the
+ *          program without starting shutdown hooks (unlike System.exit).
  * @compile RuntimeHalt.java HaltChild.java
  * @run main RuntimeHalt
  */

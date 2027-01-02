@@ -25,7 +25,7 @@ public class VarargsChange {
         javac(d, "C.java");
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("6"), "output contains 6");
+        check(out.equals("exit=0\n6\n"), "output is exactly 6");
         System.out.println("PASS (" + passed + " assertions)");
         } finally {
             deleteRecursively(d);

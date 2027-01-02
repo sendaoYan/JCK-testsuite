@@ -10,7 +10,6 @@ class SwitchDominatedLabelFail {
         switch (o) {
             case Object obj -> { }   // unconditional
             case String s -> { }     // error: dominated by Object obj
-            default -> { }
         }
     }
 }

@@ -1,0 +1,5 @@
+LocalClassModifiersFail.java:11:9: compiler.err.illegal.start.of.expr
+LocalClassModifiersFail.java:15:9: compiler.err.illegal.start.of.expr
+LocalClassModifiersFail.java:19:9: compiler.err.illegal.start.of.expr
+LocalClassModifiersFail.java:23:9: compiler.err.illegal.start.of.expr
+4 errors

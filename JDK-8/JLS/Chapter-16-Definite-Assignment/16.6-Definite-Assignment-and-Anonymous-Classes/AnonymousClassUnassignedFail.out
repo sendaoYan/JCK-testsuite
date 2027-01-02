@@ -1,0 +1,2 @@
+AnonymousClassUnassignedFail.java:14:52: compiler.err.var.might.not.have.been.initialized: x
+1 error

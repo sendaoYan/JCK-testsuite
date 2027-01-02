@@ -25,7 +25,7 @@ public class RenameParameter {
         javac(d, "C.java");
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("7"), "output contains 7");
+        check(out.equals("exit=0\n7\n"), "output is exactly 7");
         System.out.println("PASS (" + passed + " assertions)");
         } finally {
             deleteRecursively(d);

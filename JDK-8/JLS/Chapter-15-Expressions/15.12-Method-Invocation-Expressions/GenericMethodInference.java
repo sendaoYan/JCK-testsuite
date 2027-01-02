@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 15.12.2.8 (with 18) (Java SE 8): the type arguments of a generic
+ * @summary JLS 15.12.2.6 / 18.5.1 (Java SE 8): the type arguments of a generic
  *          method invocation are inferred from the argument types and the
  *          invocation target type; explicit type arguments override inference.
  * @run main GenericMethodInference

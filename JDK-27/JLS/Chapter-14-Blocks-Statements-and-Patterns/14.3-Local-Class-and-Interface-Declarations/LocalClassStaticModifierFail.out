@@ -1,3 +1,3 @@
-LocalClassStaticModifierFail.java:10:9: compiler.err.illegal.start.of.expr
-LocalClassStaticModifierFail.java:12:1: compiler.err.class.method.or.field.expected
+LocalClassStaticModifierFail.java:12:9: compiler.err.illegal.start.of.expr
+LocalClassStaticModifierFail.java:14:1: compiler.err.class.method.or.field.expected
 2 errors

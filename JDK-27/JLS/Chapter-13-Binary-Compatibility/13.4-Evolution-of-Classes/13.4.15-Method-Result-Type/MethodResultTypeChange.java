@@ -34,8 +34,13 @@ public class MethodResultTypeChange {
         }
     }
 
-    static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
-    static String javacBin() { return System.getProperty("java.home") + "/bin/javac"; }
+    static String jdkHome() {
+        String h = System.getProperty("java.home");
+        java.io.File f = new java.io.File(h);
+        return "jre".equals(f.getName()) ? f.getParent() : h;
+    }
+    static String javaBin() { return jdkHome() + "/bin/java"; }
+    static String javacBin() { return jdkHome() + "/bin/javac"; }
 
     static void write(Path dir, String name, String content) throws IOException {
         Path p = dir.resolve(name);

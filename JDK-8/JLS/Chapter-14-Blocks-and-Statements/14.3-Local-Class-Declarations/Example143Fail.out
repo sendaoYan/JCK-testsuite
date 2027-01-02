@@ -1,0 +1,4 @@
+Example143Fail.java:15:9: compiler.err.cyclic.inheritance: Cyclic
+Example143Fail.java:20:17: compiler.err.already.defined: kindname.class, Local, kindname.method, foo()
+Example143Fail.java:22:13: compiler.err.already.defined: kindname.class, Local, kindname.method, foo()
+3 errors

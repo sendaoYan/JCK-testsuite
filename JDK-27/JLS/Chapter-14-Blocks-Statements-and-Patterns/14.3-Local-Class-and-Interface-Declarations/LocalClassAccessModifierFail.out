@@ -1,3 +1,3 @@
-LocalClassAccessModifierFail.java:10:9: compiler.err.illegal.start.of.expr
-LocalClassAccessModifierFail.java:12:1: compiler.err.class.method.or.field.expected
+LocalClassAccessModifierFail.java:13:9: compiler.err.illegal.start.of.expr
+LocalClassAccessModifierFail.java:15:1: compiler.err.class.method.or.field.expected
 2 errors

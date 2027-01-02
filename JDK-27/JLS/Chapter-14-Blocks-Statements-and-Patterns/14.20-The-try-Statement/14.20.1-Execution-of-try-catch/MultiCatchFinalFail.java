@@ -8,8 +8,13 @@
 import java.io.FileNotFoundException;
 
 class MultiCatchFinalFail {
+    // Declares both alternatives so the catch clause is reachable: the only
+    // diagnostic is the assignment to the implicitly final parameter.
+    void mayThrow() throws FileNotFoundException, IllegalAccessException { }
+
     void m() {
         try {
+            mayThrow();
         } catch (FileNotFoundException | IllegalAccessException e) {
             e = new FileNotFoundException();   // error: implicitly final
         }

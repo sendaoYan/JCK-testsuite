@@ -1,7 +1,11 @@
 /*
  * @test
- * @summary JLS 13.5.7: deleting a method from an interface breaks compatibility
- *          with a pre-existing binary that invokes it, throwing NoSuchMethodError.
+ * @summary JLS 13.5.7 (Example 13.5.7-1): adding a default method to an
+ *          interface is a binary-compatible change: a pre-existing binary links
+ *          without error. However, an invocation throws
+ *          IncompatibleClassChangeError when its qualifying interface is a
+ *          subinterface of two interfaces that each declare a default method
+ *          with the same signature and neither is a subinterface of the other.
  * @modules jdk.compiler
  * @run main InterfaceMethodChange
  */
@@ -13,57 +17,63 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class InterfaceMethodChange {
+    static int passed;
+    static void check(boolean cond, String msg) { if (!cond) throw new AssertionError(msg); passed++; }
+
     public static void main(String[] args) throws Exception {
-        Path dir = Files.createTempDirectory("jls1357");
+        Path d = Files.createTempDirectory("jls1357");
         try {
-        write(dir, "I.java", "public interface I { void m(); }");
-        write(dir, "C.java", "public class C implements I { public void m() {} }");
-        write(dir, "Client.java",
-                "public class Client { public static void main(String[] a) { I i = new C(); i.m(); } }");
-        javac(dir, "I.java", "C.java", "Client.java");
+            write(d, "Painter.java",
+                    "interface Painter { default void draw() { System.out.println(\"Here's a picture...\"); } }");
+            write(d, "Cowboy.java", "interface Cowboy {}");
+            write(d, "CowboyArtist.java",
+                    "public class CowboyArtist implements Cowboy, Painter {"
+                    + " public static void main(String... args) { new CowboyArtist().draw(); } }");
+            javac(d, "Painter.java", "Cowboy.java", "CowboyArtist.java");
 
-        write(dir, "I.java", "public interface I {}");
-        javac(dir, "I.java");
+            String before = run(d, javaBin(), "-cp", ".", "CowboyArtist");
+            check(before.equals("exit=0\nHere's a picture...\n"),
+                    "pre-existing binary before the change: " + before);
 
-        String out = run(dir, javaBin(), "-cp", ".", "Client");
-        if (!out.contains("NoSuchMethodError"))
-            throw new AssertionError("expected NoSuchMethodError, got:\n" + out);
-        System.out.println("PASS");
+            // Add a conflicting default method to Cowboy; recompile only Cowboy.
+            write(d, "Cowboy.java",
+                    "interface Cowboy { default void draw() { System.out.println(\"Bang!\"); } }");
+            javac(d, "Cowboy.java");
+
+            String after = run(d, javaBin(), "-cp", ".", "CowboyArtist");
+            check(!after.startsWith("exit=0"), "invocation must fail after default clash: " + after);
+            check(after.contains("IncompatibleClassChangeError"),
+                    "output contains IncompatibleClassChangeError: " + after);
+            System.out.println("PASS (" + passed + " assertions)");
         } finally {
-            deleteRecursively(dir);
+            deleteRecursively(d);
         }
     }
 
-    static String javaBin() { return System.getProperty("java.home") + "/bin/java"; }
-    static String javacBin() { return System.getProperty("java.home") + "/bin/javac"; }
-
-    static void write(Path dir, String name, String content) throws IOException {
-        Path p = dir.resolve(name);
-        if (p.getParent() != null) Files.createDirectories(p.getParent());
-        Files.writeString(p, content);
+    static String jdkHome() {
+        String h = System.getProperty("java.home");
+        java.io.File f = new java.io.File(h);
+        return "jre".equals(f.getName()) ? f.getParent() : h;
     }
-
-    static void javac(Path dir, String... files) throws Exception {
-        String[] cmd = new String[files.length + 5];
-        cmd[0] = javacBin();
-        cmd[1] = "-cp"; cmd[2] = ".";
-        cmd[3] = "-d";  cmd[4] = ".";
-        System.arraycopy(files, 0, cmd, 5, files.length);
-        String out = run(dir, cmd);
+    static String javaBin() { return jdkHome() + "/bin/java"; }
+    static String javacBin() { return jdkHome() + "/bin/javac"; }
+    static void write(Path d, String name, String content) throws IOException {
+        Path p = d.resolve(name);
+        if (p.getParent() != null) Files.createDirectories(p.getParent());
+        Files.write(p, content.getBytes("UTF-8"));
+    }
+    static void javac(Path d, String... files) throws Exception {
+        String[] c = new String[files.length + 5];
+        c[0] = javacBin(); c[1] = "-cp"; c[2] = "."; c[3] = "-d"; c[4] = ".";
+        System.arraycopy(files, 0, c, 5, files.length);
+        String out = run(d, c);
         if (!out.startsWith("exit=0")) throw new AssertionError("javac failed:\n" + out);
     }
-
-    static String run(Path dir, String... cmd) throws Exception {
-        // Keep stdout separate from stderr: launcher notices such as
-        // "Picked up JAVA_TOOL_OPTIONS: ..." go to stderr and would otherwise
-        // satisfy loose contains("1"/"2"/"5") assertions. Assert stdout only,
-        // and drop JAVA_TOOL_OPTIONS/_JAVA_OPTIONS for deterministic output.
-        ProcessBuilder pb = new ProcessBuilder(cmd).directory(dir.toFile());
+    static String run(Path d, String... cmd) throws Exception {
+        ProcessBuilder pb = new ProcessBuilder(cmd).directory(d.toFile());
         pb.environment().remove("JAVA_TOOL_OPTIONS");
         pb.environment().remove("_JAVA_OPTIONS");
         Process p = pb.start();
-        // Drain stdout and stderr concurrently so neither pipe can fill up and
-        // deadlock the child; then wait with a hard bound and kill on timeout.
         final java.io.InputStream outIn = p.getInputStream();
         final java.io.InputStream errIn = p.getErrorStream();
         final StringBuilder outBuf = new StringBuilder();
@@ -103,7 +113,6 @@ public class InterfaceMethodChange {
         }
         return sb.toString();
     }
-
     static void deleteRecursively(Path p) {
         if (p == null || !Files.exists(p)) return;
         try (java.util.stream.Stream<Path> s = Files.walk(p)) {

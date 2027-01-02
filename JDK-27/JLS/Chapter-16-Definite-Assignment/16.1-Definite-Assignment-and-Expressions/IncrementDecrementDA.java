@@ -1,7 +1,9 @@
 /*
  * @test
- * @summary JLS 16.1.9: the prefix and postfix increment/decrement operators
- *          definitely assign their operand.
+ * @summary JLS 15.14.2 / 15.14.3 / 15.15.1 / 15.15.2: postfix and prefix
+ *          increment/decrement return the old or new value while updating the
+ *          variable (the definite-assignment rule for ++/-- is JLS 16.1.9 and
+ *          is covered by IncrementDecrementUnassignedFail).
  * @run main IncrementDecrementDA
  */
 

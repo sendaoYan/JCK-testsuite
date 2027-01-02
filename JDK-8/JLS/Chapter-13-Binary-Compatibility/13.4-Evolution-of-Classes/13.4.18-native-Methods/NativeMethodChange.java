@@ -1,6 +1,6 @@
 /*
  * @test
- * @summary JLS 13.4.18: adding or removing the native modifier of a method does not break pre-existing binaries.
+ * @summary JLS 13.4.18: adding or removing the native modifier of a method does not break pre-existing binaries. Removing native lets a pre-existing binary that invokes the method run normally; adding native links the pre-existing binary and fails only at invocation time with UnsatisfiedLinkError.
  * @modules jdk.compiler
  * @run main NativeMethodChange
  */
@@ -16,19 +16,36 @@ public class NativeMethodChange {
     static void check(boolean cond, String msg) { if (!cond) throw new AssertionError(msg); passed++; }
 
     public static void main(String[] args) throws Exception {
-        Path d = Files.createTempDirectory("jls13418-nmc");
+        Path d1 = Files.createTempDirectory("jls13418-nmc-del");
+        Path d2 = Files.createTempDirectory("jls13418-nmc-add");
         try {
-        write(d, "C.java", "class C { native int m(); }");
-        write(d, "Client.java", "public class Client { public static void main(String[] a){ new C(); System.out.println(\"ok\"); } }");
-        javac(d, "C.java", "Client.java");
-        write(d, "C.java", "class C { int m(){ return 1; } }");
-        javac(d, "C.java");
-        String out = run(d, javaBin(), "-cp", ".", "Client");
-        check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("ok"), "output contains ok");
-        System.out.println("PASS (" + passed + " assertions)");
+            // Deleting the native modifier: pre-existing Client invokes C.m().
+            write(d1, "C.java", "class C { native int m(); }");
+            write(d1, "Client.java", "public class Client { public static void main(String[] a){ C c = new C(); System.out.println(\"created\"); System.out.println(c.m()); } }");
+            javac(d1, "C.java", "Client.java");
+            write(d1, "C.java", "class C { int m(){ return 1; } }");
+            javac(d1, "C.java");
+            String out = run(d1, javaBin(), "-cp", ".", "Client");
+            check(out.startsWith("exit=0"), "client exits normally after native removed");
+            check(out.contains("\ncreated\n"), "client ran after native removed");
+            check(out.contains("\n1\n"), "pre-existing client invoked m() and got 1");
+
+            // Adding the native modifier: pre-existing Client invokes C.m();
+            // linking succeeds, invocation throws UnsatisfiedLinkError.
+            write(d2, "C.java", "class C { int m(){ return 1; } }");
+            write(d2, "Client.java", "public class Client { public static void main(String[] a){ C c = new C(); System.out.println(\"created\"); System.out.println(c.m()); } }");
+            javac(d2, "C.java", "Client.java");
+            write(d2, "C.java", "class C { native int m(); }");
+            javac(d2, "C.java");
+            out = run(d2, javaBin(), "-cp", ".", "Client");
+            check(out.contains("\ncreated\n"), "client linked and instantiated C after native added");
+            check(out.contains("UnsatisfiedLinkError"), "invoking new native method throws UnsatisfiedLinkError");
+            check(!out.contains("NoSuchMethodError"), "no NoSuchMethodError");
+            check(!out.contains("IncompatibleClassChangeError"), "no IncompatibleClassChangeError");
+            System.out.println("PASS (" + passed + " assertions)");
         } finally {
-            deleteRecursively(d);
+            deleteRecursively(d1);
+            deleteRecursively(d2);
         }
     }
 

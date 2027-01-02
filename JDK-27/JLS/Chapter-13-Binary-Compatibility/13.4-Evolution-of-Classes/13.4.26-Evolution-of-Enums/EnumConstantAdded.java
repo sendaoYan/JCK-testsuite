@@ -25,7 +25,7 @@ public class EnumConstantAdded {
         javac(d, "E.java");
         String out = run(d, javaBin(), "-cp", ".", "Client");
         check(out.startsWith("exit=0"), "client exits normally");
-        check(out.contains("A"), "output contains A");
+        check(out.equals("exit=0\nA\n"), "output is exactly A");
         System.out.println("PASS (" + passed + " assertions)");
         } finally {
             deleteRecursively(d);
