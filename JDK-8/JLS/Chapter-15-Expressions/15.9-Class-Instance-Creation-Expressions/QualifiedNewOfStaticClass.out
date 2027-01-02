@@ -1,0 +1,2 @@
+QualifiedNewOfStaticClass.java:11:16: compiler.err.qualified.new.of.static.class: QualifiedNewOfStaticClass.B
+1 error
