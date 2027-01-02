@@ -1,0 +1,2 @@
+IfNonBooleanConditionFail.java:10:13: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: int, boolean)
+1 error

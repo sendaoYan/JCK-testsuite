@@ -1,0 +1,2 @@
+LambdaGenericFunctionType.java:13:12: compiler.err.prob.found.req: (compiler.misc.invalid.generic.lambda.target: <T>()T, kindname.interface, LambdaGenericFunctionType.GF)
+1 error

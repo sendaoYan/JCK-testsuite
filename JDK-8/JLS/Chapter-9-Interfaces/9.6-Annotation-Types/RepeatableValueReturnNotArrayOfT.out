@@ -1,0 +1,2 @@
+RepeatableValueReturnNotArrayOfT.java:15:1: compiler.err.invalid.repeatable.annotation.value.return: Foos, Other[], Foo[]
+1 error

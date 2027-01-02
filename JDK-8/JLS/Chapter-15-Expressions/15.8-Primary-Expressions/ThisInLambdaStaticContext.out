@@ -1,0 +1,2 @@
+ThisInLambdaStaticContext.java:12:47: compiler.err.non-static.cant.be.ref: kindname.variable, this
+1 error

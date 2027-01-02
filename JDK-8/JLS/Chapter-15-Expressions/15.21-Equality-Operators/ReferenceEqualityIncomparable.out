@@ -1,0 +1,2 @@
+ReferenceEqualityIncomparable.java:11:30: compiler.err.incomparable.types: java.lang.String, java.lang.Integer
+1 error

@@ -1,0 +1,2 @@
+InterfaceMemberTypeAmbiguous.java:17:5: compiler.err.ref.ambiguous: C, kindname.class, A.C, A, kindname.class, B.C, B
+1 error

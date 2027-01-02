@@ -1,0 +1,2 @@
+AnnotationElementOwnTypeIndirect.java:9:10: compiler.err.cyclic.annotation.element
+1 error

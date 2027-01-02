@@ -1,0 +1,2 @@
+ExpressionStatementNotStatementFail.java:13:11: compiler.err.not.stmt
+1 error

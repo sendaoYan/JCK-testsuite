@@ -1,0 +1,2 @@
+InterfaceStaticMethodNotInheritedBySubinterface.java:15:10: compiler.err.cant.resolve.location.args: kindname.method, m, , , (compiler.misc.location: kindname.interface, B, null)
+1 error

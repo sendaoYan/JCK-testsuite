@@ -1,0 +1,2 @@
+ArrayDimensionDouble.java:11:23: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: double, int)
+1 error

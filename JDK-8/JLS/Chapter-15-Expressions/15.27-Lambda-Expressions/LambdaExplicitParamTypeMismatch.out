@@ -1,0 +1,2 @@
+LambdaExplicitParamTypeMismatch.java:12:35: compiler.err.prob.found.req: (compiler.misc.incompatible.arg.types.in.lambda)
+1 error

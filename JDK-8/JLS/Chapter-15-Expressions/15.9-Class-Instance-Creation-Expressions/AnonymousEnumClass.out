@@ -1,0 +1,3 @@
+AnonymousEnumClass.java:16:16: compiler.err.enum.cant.be.instantiated
+AnonymousEnumClass.java:16:40: compiler.err.enum.types.not.extensible
+2 errors

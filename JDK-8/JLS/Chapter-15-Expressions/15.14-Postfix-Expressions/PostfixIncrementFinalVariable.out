@@ -1,0 +1,2 @@
+PostfixIncrementFinalVariable.java:12:9: compiler.err.cant.assign.val.to.final.var: f
+1 error

@@ -1,0 +1,3 @@
+ReturnInInitializerFail.java:12:9: compiler.err.ret.outside.meth
+ReturnInInitializerFail.java:15:9: compiler.err.ret.outside.meth
+2 errors

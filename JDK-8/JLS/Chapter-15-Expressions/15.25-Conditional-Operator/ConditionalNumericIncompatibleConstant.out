@@ -1,0 +1,2 @@
+ConditionalNumericIncompatibleConstant.java:14:27: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: int, byte)
+1 error

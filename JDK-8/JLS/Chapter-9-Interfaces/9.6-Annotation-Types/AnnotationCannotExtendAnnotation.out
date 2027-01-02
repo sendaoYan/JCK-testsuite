@@ -1,0 +1,2 @@
+AnnotationCannotExtendAnnotation.java:10:22: compiler.err.cant.extend.intf.annotation
+1 error

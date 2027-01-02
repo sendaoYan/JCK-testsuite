@@ -1,0 +1,2 @@
+InaccessibleApplicableMethod.java:19:16: compiler.err.report.access: two(int), private, Doubler
+1 error

@@ -1,0 +1,2 @@
+ComplementaryBoundsFail.java:15:9: compiler.err.cant.apply.symbol: kindname.method, f, T, java.lang.String, kindname.class, ComplementaryBoundsFail, (compiler.misc.incompatible.upper.lower.bounds: T, java.lang.Number, java.lang.String)
+1 error

@@ -1,0 +1,2 @@
+VoidFunctionTypeValueBlockFail.java:12:37: compiler.err.prob.found.req: (compiler.misc.incompatible.ret.type.in.lambda: (compiler.misc.unexpected.ret.val))
+1 error

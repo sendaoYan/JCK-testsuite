@@ -1,0 +1,2 @@
+AnnotationSameSimpleNameAsEnclosing.java:10:6: compiler.err.already.defined: kindname.interface, Outer, kindname.package, compiler.misc.unnamed.package
+1 error

@@ -1,0 +1,2 @@
+LambdaParamCountTooFewFail.java:15:51: compiler.err.prob.found.req: (compiler.misc.incompatible.arg.types.in.lambda)
+1 error

@@ -1,0 +1,2 @@
+CatchRelatedAlternativesFail.java:15:32: compiler.err.multicatch.types.must.be.disjoint: java.io.FileNotFoundException, java.io.IOException
+1 error

@@ -1,0 +1,2 @@
+UnaryComplementBoolean.java:9:26: compiler.err.operator.cant.be.applied: ~, boolean, null
+1 error

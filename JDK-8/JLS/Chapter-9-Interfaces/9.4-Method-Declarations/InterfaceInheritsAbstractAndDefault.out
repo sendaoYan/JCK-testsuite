@@ -1,0 +1,2 @@
+InterfaceInheritsAbstractAndDefault.java:16:1: compiler.err.types.incompatible.abstract.default: kindname.interface, C, m, , A, B
+1 error

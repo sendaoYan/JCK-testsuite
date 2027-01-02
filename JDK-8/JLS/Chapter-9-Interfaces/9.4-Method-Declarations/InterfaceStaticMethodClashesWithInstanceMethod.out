@@ -1,0 +1,2 @@
+InterfaceStaticMethodClashesWithInstanceMethod.java:14:17: compiler.err.override.static: (compiler.misc.clashes.with: m(), B, m(), A)
+1 error

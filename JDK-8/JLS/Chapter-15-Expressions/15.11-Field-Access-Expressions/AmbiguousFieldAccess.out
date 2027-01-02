@@ -1,0 +1,2 @@
+AmbiguousFieldAccess.java:15:17: compiler.err.ref.ambiguous: x, kindname.variable, x, AmbiguousFieldAccess.A, kindname.variable, x, AmbiguousFieldAccess.B
+1 error

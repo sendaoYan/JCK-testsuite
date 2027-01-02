@@ -1,0 +1,2 @@
+RepeatableContainerElementNonDefault.java:14:1: compiler.err.invalid.repeatable.annotation.elem.nondefault: Foos, other()
+1 error

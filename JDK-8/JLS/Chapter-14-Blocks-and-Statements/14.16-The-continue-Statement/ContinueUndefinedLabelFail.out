@@ -1,0 +1,2 @@
+ContinueUndefinedLabelFail.java:13:13: compiler.err.undef.label: nope
+1 error

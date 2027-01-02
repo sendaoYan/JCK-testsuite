@@ -1,0 +1,2 @@
+InterfaceExtendsInaccessibleInterface.java:9:25: compiler.err.not.def.public.cant.access: p1.PkgIface, p1
+1 error

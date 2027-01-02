@@ -1,0 +1,2 @@
+InterfaceSuperRedundantSubtype.java:20:18: compiler.err.illegal.default.super.call: I3, (compiler.misc.redundant.supertype: I3, J3)
+1 error

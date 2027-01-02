@@ -1,0 +1,2 @@
+InterfaceFieldInitializerSuper.java:10:13: compiler.err.cant.resolve.location: kindname.variable, super, , , (compiler.misc.location: kindname.interface, InterfaceFieldInitializerSuper, null)
+1 error

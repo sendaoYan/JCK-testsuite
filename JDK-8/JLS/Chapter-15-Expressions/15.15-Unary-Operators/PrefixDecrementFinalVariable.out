@@ -1,0 +1,2 @@
+PrefixDecrementFinalVariable.java:11:11: compiler.err.cant.assign.val.to.final.var: f
+1 error

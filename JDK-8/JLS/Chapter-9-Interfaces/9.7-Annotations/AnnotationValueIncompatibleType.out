@@ -1,0 +1,2 @@
+AnnotationValueIncompatibleType.java:12:8: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, int)
+1 error

@@ -1,0 +1,2 @@
+RepeatableContainerTargetIncompatible.java:18:1: compiler.err.invalid.repeatable.annotation.incompatible.target: Foos, Foo
+1 error

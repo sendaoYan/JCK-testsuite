@@ -1,0 +1,2 @@
+WildcardTargetTypeFunctionObjectParamFail.java:15:48: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.function.Function<java.lang.Object,java.lang.String>, java.util.function.Function<? extends java.lang.Number,java.lang.String>)
+1 error

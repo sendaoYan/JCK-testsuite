@@ -1,0 +1,2 @@
+ThrowCheckedUndeclaredFail.java:14:9: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+1 error

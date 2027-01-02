@@ -1,0 +1,2 @@
+ClassLiteralInaccessibleType.java:14:36: compiler.err.report.access: ClassLiteralHolder.Hidden, private, ClassLiteralHolder
+1 error

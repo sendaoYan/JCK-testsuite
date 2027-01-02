@@ -1,0 +1,2 @@
+MethodReferenceRawTypeArgs.java:12:48: compiler.err.invalid.mref: kindname.constructor, (compiler.misc.mref.infer.and.explicit.params)
+1 error

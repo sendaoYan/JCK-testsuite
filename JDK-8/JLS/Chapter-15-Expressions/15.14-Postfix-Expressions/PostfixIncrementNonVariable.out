@@ -1,0 +1,2 @@
+PostfixIncrementNonVariable.java:10:17: compiler.err.unexpected.type: kindname.variable, kindname.value
+1 error

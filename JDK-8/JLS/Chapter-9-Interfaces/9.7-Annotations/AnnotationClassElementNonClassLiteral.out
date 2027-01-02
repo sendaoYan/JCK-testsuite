@@ -1,0 +1,2 @@
+AnnotationClassElementNonClassLiteral.java:11:8: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.lang.String, java.lang.Class<?>)
+1 error

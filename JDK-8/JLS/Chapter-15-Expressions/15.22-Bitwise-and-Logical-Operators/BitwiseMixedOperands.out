@@ -1,0 +1,2 @@
+BitwiseMixedOperands.java:10:24: compiler.err.operator.cant.be.applied.1: &, int, boolean
+1 error

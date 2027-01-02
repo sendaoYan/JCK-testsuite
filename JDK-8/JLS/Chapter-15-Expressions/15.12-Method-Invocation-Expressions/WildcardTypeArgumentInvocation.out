@@ -1,0 +1,6 @@
+WildcardTypeArgumentInvocation.java:10:39: compiler.err.illegal.start.of.type
+WildcardTypeArgumentInvocation.java:10:40: compiler.err.expected: token.identifier
+WildcardTypeArgumentInvocation.java:10:41: compiler.err.illegal.start.of.expr
+WildcardTypeArgumentInvocation.java:10:50: compiler.err.illegal.start.of.expr
+WildcardTypeArgumentInvocation.java:10:51: compiler.err.expected: ';'
+5 errors

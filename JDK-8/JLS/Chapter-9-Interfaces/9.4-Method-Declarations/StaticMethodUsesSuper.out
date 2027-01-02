@@ -1,0 +1,2 @@
+StaticMethodUsesSuper.java:11:9: compiler.err.cant.resolve.location: kindname.variable, super, , , (compiler.misc.location: kindname.interface, StaticMethodUsesSuper, null)
+1 error

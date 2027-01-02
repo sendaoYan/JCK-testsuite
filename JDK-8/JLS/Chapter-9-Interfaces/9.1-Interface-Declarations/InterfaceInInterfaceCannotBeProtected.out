@@ -1,0 +1,2 @@
+InterfaceInInterfaceCannotBeProtected.java:10:15: compiler.err.illegal.combination.of.modifiers: public, protected
+1 error

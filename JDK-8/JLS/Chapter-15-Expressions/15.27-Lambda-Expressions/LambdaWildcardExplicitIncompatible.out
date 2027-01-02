@@ -1,0 +1,2 @@
+LambdaWildcardExplicitIncompatible.java:15:53: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: java.util.function.Function<java.lang.Number,java.lang.Integer>, java.util.function.Function<? super java.lang.String,? extends java.lang.Integer>)
+1 error

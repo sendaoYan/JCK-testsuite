@@ -1,0 +1,2 @@
+UnreachableAfterNonCompletingSwitchFail.java:20:13: compiler.err.unreachable.stmt
+1 error

@@ -1,0 +1,2 @@
+InterfaceMethodAbstractDefaultConflict.java:10:27: compiler.err.illegal.combination.of.modifiers: abstract, default
+1 error

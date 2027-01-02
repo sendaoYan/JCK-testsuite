@@ -1,0 +1,2 @@
+InterfaceInInterfaceCannotBePrivate.java:10:13: compiler.err.illegal.combination.of.modifiers: public, private
+1 error

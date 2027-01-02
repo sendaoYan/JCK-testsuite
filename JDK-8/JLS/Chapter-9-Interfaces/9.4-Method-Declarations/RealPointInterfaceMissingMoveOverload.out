@@ -1,0 +1,2 @@
+RealPointInterfaceMissingMoveOverload.java:18:1: compiler.err.does.not.override.abstract: Impl, move(double,double), RealPointInterface
+1 error

@@ -1,0 +1,2 @@
+MethodReferenceAbstractClassCtor.java:14:34: compiler.err.abstract.cant.be.instantiated: MrAbstractBase
+1 error

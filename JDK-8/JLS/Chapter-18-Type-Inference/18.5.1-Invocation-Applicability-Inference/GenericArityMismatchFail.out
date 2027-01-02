@@ -1,0 +1,2 @@
+GenericArityMismatchFail.java:13:9: compiler.err.cant.apply.symbol: kindname.method, g, T,T, int, kindname.class, GenericArityMismatchFail, (compiler.misc.infer.arg.length.mismatch: T)
+1 error

@@ -1,0 +1,2 @@
+UnaryMinusString.java:10:22: compiler.err.operator.cant.be.applied: ---, java.lang.String, null
+1 error

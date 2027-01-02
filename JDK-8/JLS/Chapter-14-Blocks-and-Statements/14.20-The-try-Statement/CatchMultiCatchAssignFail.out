@@ -1,0 +1,2 @@
+CatchMultiCatchAssignFail.java:14:13: compiler.err.multicatch.parameter.may.not.be.assigned: e
+1 error

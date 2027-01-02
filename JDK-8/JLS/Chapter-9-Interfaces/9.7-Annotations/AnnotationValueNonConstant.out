@@ -1,0 +1,2 @@
+AnnotationValueNonConstant.java:14:12: compiler.err.attribute.value.must.be.constant
+1 error

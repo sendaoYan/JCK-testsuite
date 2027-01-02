@@ -1,0 +1,2 @@
+InterfaceExtendsWildcard.java:10:45: compiler.err.type.found.req: ?, (compiler.misc.type.req.exact)
+1 error

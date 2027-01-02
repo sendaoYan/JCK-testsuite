@@ -1,0 +1,2 @@
+SynchronizedPrimitiveExpressionFail.java:10:9: compiler.err.type.found.req: int, (compiler.misc.type.req.ref)
+1 error

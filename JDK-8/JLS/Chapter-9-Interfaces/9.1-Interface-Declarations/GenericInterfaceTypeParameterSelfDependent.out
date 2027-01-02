@@ -1,0 +1,2 @@
+GenericInterfaceTypeParameterSelfDependent.java:9:54: compiler.err.cyclic.inheritance: T
+1 error

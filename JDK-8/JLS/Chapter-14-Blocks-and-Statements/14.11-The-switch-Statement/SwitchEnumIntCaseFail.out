@@ -1,0 +1,2 @@
+SwitchEnumIntCaseFail.java:14:18: compiler.err.enum.label.must.be.unqualified.enum
+1 error

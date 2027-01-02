@@ -1,0 +1,2 @@
+AnnotationElementIdentifierNotElement.java:12:10: compiler.err.cant.resolve.location.args: kindname.method, foo, , , (compiler.misc.location: kindname.annotation, A, null)
+1 error

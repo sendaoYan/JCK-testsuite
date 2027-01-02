@@ -1,0 +1,2 @@
+SwitchBooleanSelectorFail.java:11:16: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: boolean, int)
+1 error

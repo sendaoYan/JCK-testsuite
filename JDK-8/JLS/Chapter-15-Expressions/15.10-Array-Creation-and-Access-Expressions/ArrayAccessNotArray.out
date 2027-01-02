@@ -1,0 +1,2 @@
+ArrayAccessNotArray.java:11:17: compiler.err.array.req.but.found: int
+1 error

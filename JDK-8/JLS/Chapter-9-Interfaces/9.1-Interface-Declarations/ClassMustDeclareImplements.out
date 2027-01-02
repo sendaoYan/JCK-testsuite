@@ -1,0 +1,2 @@
+ClassMustDeclareImplements.java:18:14: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: Tuna, Fish)
+1 error

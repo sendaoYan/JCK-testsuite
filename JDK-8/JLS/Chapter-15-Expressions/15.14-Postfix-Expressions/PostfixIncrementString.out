@@ -1,0 +1,2 @@
+PostfixIncrementString.java:12:10: compiler.err.operator.cant.be.applied: ++, java.lang.String, null
+1 error

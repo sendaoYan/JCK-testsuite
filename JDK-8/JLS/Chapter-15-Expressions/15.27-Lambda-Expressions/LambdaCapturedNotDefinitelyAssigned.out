@@ -1,0 +1,2 @@
+LambdaCapturedNotDefinitelyAssigned.java:18:23: compiler.err.var.might.not.have.been.initialized: y
+1 error

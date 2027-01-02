@@ -1,0 +1,2 @@
+ResolutionLubIncompatibleFail.java:16:24: compiler.err.prob.found.req: (compiler.misc.incompatible.upper.lower.bounds: T, java.lang.Number,java.lang.Object, java.lang.String,java.lang.Integer)
+1 error

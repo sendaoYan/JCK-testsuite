@@ -1,0 +1,2 @@
+RepeatableContainerNotInherited.java:12:1: compiler.err.invalid.repeatable.annotation.not.inherited: Foos, Foo
+1 error

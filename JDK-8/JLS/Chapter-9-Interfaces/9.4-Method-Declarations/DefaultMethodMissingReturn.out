@@ -1,0 +1,2 @@
+DefaultMethodMissingReturn.java:11:5: compiler.err.missing.ret.stmt
+1 error

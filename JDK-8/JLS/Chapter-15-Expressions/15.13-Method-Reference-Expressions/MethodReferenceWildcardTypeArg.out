@@ -1,0 +1,4 @@
+MethodReferenceWildcardTypeArg.java:13:51: compiler.err.illegal.start.of.type
+MethodReferenceWildcardTypeArg.java:13:52: compiler.err.expected: token.identifier
+MethodReferenceWildcardTypeArg.java:13:53: compiler.err.expected: ';'
+3 errors

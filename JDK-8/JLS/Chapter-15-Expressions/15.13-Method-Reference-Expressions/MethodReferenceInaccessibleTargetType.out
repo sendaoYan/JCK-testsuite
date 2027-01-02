@@ -1,0 +1,2 @@
+MethodReferenceInaccessibleTargetType.java:18:24: compiler.err.report.access: MrefHost.Hidden, private, MrefHost
+1 error

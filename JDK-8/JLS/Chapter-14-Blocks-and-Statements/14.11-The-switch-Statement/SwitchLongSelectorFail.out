@@ -1,0 +1,2 @@
+SwitchLongSelectorFail.java:11:16: compiler.err.prob.found.req: (compiler.misc.possible.loss.of.precision: long, int)
+1 error

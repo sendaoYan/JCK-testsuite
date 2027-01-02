@@ -1,0 +1,2 @@
+WildcardTypeArgumentBeforeParen.java:10:39: compiler.err.type.found.req: ? extends java.lang.String, (compiler.misc.type.req.exact)
+1 error

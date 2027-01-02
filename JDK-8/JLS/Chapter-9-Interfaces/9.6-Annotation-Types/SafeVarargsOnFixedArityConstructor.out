@@ -1,0 +1,2 @@
+SafeVarargsOnFixedArityConstructor.java:9:18: compiler.err.varargs.invalid.trustme.anno: java.lang.SafeVarargs, (compiler.misc.varargs.trustme.on.non.varargs.meth: SafeVarargsOnFixedArityConstructor(int))
+1 error

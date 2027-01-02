@@ -1,0 +1,2 @@
+InterfaceMethodIncompatibleReturnWithObject.java:10:10: compiler.err.override.incompatible.ret: (compiler.misc.cant.override: hashCode(), InterfaceMethodIncompatibleReturnWithObject, hashCode(), java.lang.Object), long, int
+1 error

@@ -1,0 +1,2 @@
+InterfaceInheritsIncompatibleReturnTypes.java:16:1: compiler.err.types.incompatible.diff.ret: Y, X, m()
+1 error

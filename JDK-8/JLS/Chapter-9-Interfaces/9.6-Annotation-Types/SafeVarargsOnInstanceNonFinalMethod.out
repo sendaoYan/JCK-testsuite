@@ -1,0 +1,2 @@
+SafeVarargsOnInstanceNonFinalMethod.java:12:23: compiler.err.varargs.invalid.trustme.anno: java.lang.SafeVarargs, (compiler.misc.varargs.trustme.on.virtual.varargs: m(java.util.List<java.lang.String>...))
+1 error

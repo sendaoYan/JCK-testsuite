@@ -1,0 +1,2 @@
+TypeNameInvocationOfInstanceMethod.java:13:43: compiler.err.non-static.cant.be.ref: kindname.method, m()
+1 error

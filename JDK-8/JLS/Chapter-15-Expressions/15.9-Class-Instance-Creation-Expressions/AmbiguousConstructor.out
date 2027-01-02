@@ -1,0 +1,2 @@
+AmbiguousConstructor.java:15:16: compiler.err.ref.ambiguous: AmbiguousCtor, kindname.constructor, AmbiguousCtor(int,long), AmbiguousCtor, kindname.constructor, AmbiguousCtor(long,int), AmbiguousCtor
+1 error

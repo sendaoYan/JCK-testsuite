@@ -1,0 +1,3 @@
+AnonymousNonStaticInnerNoEnclosingInstance.java:16:16: compiler.err.encl.class.required: AnonymousOuter.Inner
+AnonymousNonStaticInnerNoEnclosingInstance.java:16:43: compiler.err.encl.class.required: AnonymousOuter.Inner
+2 errors

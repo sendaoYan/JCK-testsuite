@@ -1,0 +1,2 @@
+UnaryNotInt.java:10:26: compiler.err.operator.cant.be.applied: !, int, null
+1 error

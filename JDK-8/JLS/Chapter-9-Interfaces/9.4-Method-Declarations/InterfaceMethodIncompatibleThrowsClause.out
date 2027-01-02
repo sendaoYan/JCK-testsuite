@@ -1,0 +1,2 @@
+InterfaceMethodIncompatibleThrowsClause.java:15:10: compiler.err.override.meth.doesnt.throw: (compiler.misc.clashes.with: m(), B, m(), A), java.lang.Exception
+1 error

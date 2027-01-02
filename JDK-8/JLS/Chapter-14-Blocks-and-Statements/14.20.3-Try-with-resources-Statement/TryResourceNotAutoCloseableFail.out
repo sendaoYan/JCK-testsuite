@@ -1,0 +1,2 @@
+TryResourceNotAutoCloseableFail.java:11:21: compiler.err.prob.found.req: (compiler.misc.try.not.applicable.to.type: (compiler.misc.inconvertible.types: java.lang.Object, java.lang.AutoCloseable))
+1 error

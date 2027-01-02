@@ -1,0 +1,2 @@
+ConditionalBoxedNumericNotReference.java:18:27: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: double, java.lang.Integer)
+1 error

@@ -1,0 +1,2 @@
+MethodReferenceStaticOnParameterizedType.java:16:29: compiler.err.invalid.mref: kindname.method, (compiler.misc.static.mref.with.targs)
+1 error

@@ -1,0 +1,2 @@
+UnaryPlusNull.java:10:22: compiler.err.operator.cant.be.applied: +++, compiler.misc.type.null, null
+1 error

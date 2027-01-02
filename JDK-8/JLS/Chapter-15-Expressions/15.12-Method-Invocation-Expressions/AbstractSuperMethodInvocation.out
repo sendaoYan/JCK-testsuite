@@ -1,0 +1,2 @@
+AbstractSuperMethodInvocation.java:19:14: compiler.err.abstract.cant.be.accessed.directly: kindname.method, m(), AbstractBase
+1 error

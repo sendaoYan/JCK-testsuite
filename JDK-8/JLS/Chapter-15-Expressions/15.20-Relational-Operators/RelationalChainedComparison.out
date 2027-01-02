@@ -1,0 +1,2 @@
+RelationalChainedComparison.java:11:32: compiler.err.operator.cant.be.applied.1: <, boolean, int
+1 error

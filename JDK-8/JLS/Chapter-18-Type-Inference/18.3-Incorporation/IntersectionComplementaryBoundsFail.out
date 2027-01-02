@@ -1,0 +1,2 @@
+IntersectionComplementaryBoundsFail.java:14:9: compiler.err.cant.apply.symbol: kindname.method, f, T, java.lang.String, kindname.class, IntersectionComplementaryBoundsFail, (compiler.misc.incompatible.upper.lower.bounds: T, java.lang.Number,java.lang.Comparable<T>, java.lang.String)
+1 error

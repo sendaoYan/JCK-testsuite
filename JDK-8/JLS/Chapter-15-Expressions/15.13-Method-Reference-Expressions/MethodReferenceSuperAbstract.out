@@ -1,0 +1,2 @@
+MethodReferenceSuperAbstract.java:17:22: compiler.err.abstract.cant.be.accessed.directly: kindname.method, m(), MrSuperAbstractBase
+1 error

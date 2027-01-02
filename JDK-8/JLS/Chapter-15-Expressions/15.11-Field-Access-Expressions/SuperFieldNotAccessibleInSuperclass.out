@@ -1,0 +1,2 @@
+SuperFieldNotAccessibleInSuperclass.java:16:21: compiler.err.report.access: f, private, SuperPrivateBase
+1 error

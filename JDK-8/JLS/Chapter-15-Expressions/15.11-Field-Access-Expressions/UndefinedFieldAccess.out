@@ -1,0 +1,2 @@
+UndefinedFieldAccess.java:15:17: compiler.err.cant.resolve.location: kindname.variable, nosuch, , , (compiler.misc.location.1: kindname.variable, h, FieldHolder)
+1 error

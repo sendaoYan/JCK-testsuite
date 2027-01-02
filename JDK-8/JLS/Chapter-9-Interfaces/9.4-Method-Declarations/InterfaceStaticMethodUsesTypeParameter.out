@@ -1,0 +1,2 @@
+InterfaceStaticMethodUsesTypeParameter.java:10:19: compiler.err.non-static.cant.be.ref: kindname.type.variable, T
+1 error

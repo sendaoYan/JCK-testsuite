@@ -1,0 +1,2 @@
+ReturnLambdaVoidFail.java:13:39: compiler.err.prob.found.req: (compiler.misc.incompatible.ret.type.in.lambda: (compiler.misc.inconvertible.types: int, java.lang.Void))
+1 error

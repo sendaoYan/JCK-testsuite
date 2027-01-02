@@ -1,0 +1,2 @@
+MethodReferenceSuperInStaticContext.java:14:25: compiler.err.non-static.cant.be.ref: kindname.variable, super
+1 error

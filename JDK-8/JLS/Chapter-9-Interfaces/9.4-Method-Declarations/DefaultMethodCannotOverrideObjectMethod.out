@@ -1,0 +1,2 @@
+DefaultMethodCannotOverrideObjectMethod.java:10:20: compiler.err.default.overrides.object.member: toString, kindname.interface, DefaultMethodCannotOverrideObjectMethod
+1 error

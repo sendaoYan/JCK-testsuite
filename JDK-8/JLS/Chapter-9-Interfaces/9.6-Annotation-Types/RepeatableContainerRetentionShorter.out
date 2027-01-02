@@ -1,0 +1,2 @@
+RepeatableContainerRetentionShorter.java:16:1: compiler.err.invalid.repeatable.annotation.retention: Foos, SOURCE, Foo, RUNTIME
+1 error

@@ -1,0 +1,18 @@
+super public class Sub
+    extends Hyper
+    version 52:0
+{
+    public Method "<init>":"()V"
+        stack 1 locals 1
+    {
+        aload_0;
+        invokespecial Method Hyper."<init>":"()V";
+        return;
+    }
+    private Method m:"()I"
+        stack 1 locals 1
+    {
+        iconst_2;
+        ireturn;
+    }
+}

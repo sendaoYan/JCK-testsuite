@@ -1,0 +1,2 @@
+InterfaceMethodIncompatibleThrowsWithObject.java:12:12: compiler.err.override.meth.doesnt.throw: (compiler.misc.cant.override: toString(), InterfaceMethodIncompatibleThrowsWithObject, toString(), java.lang.Object), java.io.IOException
+1 error

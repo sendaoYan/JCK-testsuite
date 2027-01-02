@@ -1,0 +1,2 @@
+CheckedExceptionLambdaUnreportedFail.java:22:13: compiler.err.unreported.exception.need.to.catch.or.throw: java.io.IOException
+1 error

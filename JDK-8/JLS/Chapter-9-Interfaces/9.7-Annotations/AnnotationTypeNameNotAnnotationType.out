@@ -1,0 +1,2 @@
+AnnotationTypeNameNotAnnotationType.java:10:2: compiler.err.prob.found.req: (compiler.misc.inconvertible.types: B, java.lang.annotation.Annotation)
+1 error
