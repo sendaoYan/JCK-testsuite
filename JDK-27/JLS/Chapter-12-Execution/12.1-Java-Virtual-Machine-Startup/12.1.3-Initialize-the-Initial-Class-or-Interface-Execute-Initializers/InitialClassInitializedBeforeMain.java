@@ -14,10 +14,15 @@ public class InitialClassInitializedBeforeMain {
     public static void main(String[] args) throws Exception {
         String javaHome = System.getProperty("java.home");
         String classPath = System.getProperty("java.class.path");
-        Process p = new ProcessBuilder(
+        ProcessBuilder pb = new ProcessBuilder(
                 javaHome + "/bin/java", "-cp", classPath, "Init")
-                .redirectErrorStream(true)
-                .start();
+                .redirectErrorStream(true);
+        // The sweep harness may run with JAVA_TOOL_OPTIONS set (e.g. Windows
+        // -Xmx512m); drop it so the launcher's "Picked up ..." notice does not
+        // pollute the child's stdout and break the exact-output assertion.
+        pb.environment().remove("JAVA_TOOL_OPTIONS");
+        pb.environment().remove("_JAVA_OPTIONS");
+        Process p = pb.start();
         if (!p.waitFor(30, TimeUnit.SECONDS)) {
             p.destroyForcibly();
             p.waitFor(10, TimeUnit.SECONDS);

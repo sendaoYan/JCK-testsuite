@@ -44,7 +44,7 @@ public class ModuleExportAddedSplitPackageMayPreventStartup {
             // Before m1x exports p, only m2x exports package p to cx, so the
             // layer resolves and the program starts normally.
             String before = runInChildLayer(d);
-            check(before.equals("C\n"), "before: program starts and prints C: " + before);
+            check(before.equals("C" + System.lineSeparator()), "before: program starts and prints C: " + before);
 
             // Change m1x to also export package p; recompile only m1x.
             write(d, "m1x/module-info.java", "module m1x { exports p; }");
