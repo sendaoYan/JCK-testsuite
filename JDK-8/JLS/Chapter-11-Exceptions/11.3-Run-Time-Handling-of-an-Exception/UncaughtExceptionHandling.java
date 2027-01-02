@@ -67,7 +67,11 @@ public class UncaughtExceptionHandling {
 
         // (c) Uncaught exception in main of a child process: exit status 1 and stack trace.
         String javaHome = System.getProperty("java.home");
-        File javaExe = new File(new File(javaHome, "bin"), "java");
+        // On Windows the launcher is java.exe; the bare "java" name is only used
+        // on Unix.  Use the OS-appropriate executable name so the child process
+        // launcher is found on every platform.
+        String exe = System.getProperty("os.name").toLowerCase().contains("win") ? "java.exe" : "java";
+        File javaExe = new File(new File(javaHome, "bin"), exe);
         check(javaExe.isFile(), "java executable exists: " + javaExe);
         String cp = System.getProperty("java.class.path");
         URL loc = UncaughtExceptionHandling.class.getProtectionDomain().getCodeSource().getLocation();

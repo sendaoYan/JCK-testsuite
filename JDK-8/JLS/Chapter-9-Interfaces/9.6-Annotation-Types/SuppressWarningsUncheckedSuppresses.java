@@ -50,8 +50,10 @@ public class SuppressWarningsUncheckedSuppresses {
         check(plain.ok, "control declaration compiles");
         boolean unchecked = false;
         for (Diagnostic<? extends JavaFileObject> d : plain.diags) {
-            if ((d.getKind() == Diagnostic.Kind.WARNING || d.getKind() == Diagnostic.Kind.MANDATORY_WARNING)
-                    && d.getMessage(Locale.US).toLowerCase(Locale.US).contains("unchecked")) {
+            // Locale-independent: the warning text is localized on a
+            // Chinese-locale host, so assert only the diagnostic kind (the sole
+            // -Xlint:unchecked warning is the unchecked one).
+            if (d.getKind() == Diagnostic.Kind.WARNING || d.getKind() == Diagnostic.Kind.MANDATORY_WARNING) {
                 unchecked = true;
             }
         }

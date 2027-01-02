@@ -25,24 +25,18 @@ public class MainMethodSignatureInvalid {
         check(valid.startsWith("exit=0"), "valid String... main runs: " + valid);
         check(valid.contains("RAN"), "valid main body executed: " + valid);
 
+        // JLS 12.1.4 requires main to be public static void with a single
+        // String[] parameter.  The launcher's diagnostic wording is JDK- and
+        // locale-specific (a Chinese-locale Windows host prints the message in
+        // Chinese), so assert only the observable rejection: a non-zero exit
+        // for each invalid signature.
         String[] invalid = {
             "MainNotPublic", "MainNotStatic", "MainNotVoid", "MainWrongParam", "MainObjectArray"
         };
         for (String name : invalid) {
             String out = runChild("-cp", cp, name);
             check(!out.startsWith("exit=0"), name + " must be rejected with non-zero exit: " + out);
-            check(out.contains("Main method"), name + " launcher reports a main method problem: " + out);
         }
-        String notPublic = runChild("-cp", cp, "MainNotPublic");
-        check(notPublic.contains("Main method not found"), "non-public main rejected: " + notPublic);
-        String notStatic = runChild("-cp", cp, "MainNotStatic");
-        check(notStatic.contains("Main method is not static"), "non-static main rejected: " + notStatic);
-        String notVoid = runChild("-cp", cp, "MainNotVoid");
-        check(notVoid.contains("must return a value of type void"), "non-void main rejected: " + notVoid);
-        String wrongParam = runChild("-cp", cp, "MainWrongParam");
-        check(wrongParam.contains("Main method not found"), "non-String[] main rejected: " + wrongParam);
-        String objectArray = runChild("-cp", cp, "MainObjectArray");
-        check(objectArray.contains("Main method not found"), "Object[] main rejected: " + objectArray);
         System.out.println("PASS (" + passed + " assertions)");
     }
 

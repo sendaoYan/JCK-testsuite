@@ -152,6 +152,12 @@ public class SwingWorkerTest {
         check(w.doneLatch.await(5, SECONDS), "done ran after cancel");
         check(w.isDone(), "isDone after cancel");
         check(w.getState() == SwingWorker.StateValue.DONE, "state DONE after cancel");
+        // cancel(true) sets the interrupt flag and FutureTask.finishCompletion()
+        // calls done() from the cancelling thread, so on some platforms (e.g.
+        // Windows) done() may be observed before the blocked doInBackground has
+        // processed the interrupt.  Poll briefly rather than asserting at once.
+        long deadline = System.nanoTime() + SECONDS.toNanos(5);
+        while (!w.interrupted && System.nanoTime() < deadline) Thread.sleep(20);
         check(w.interrupted, "interrupt delivered into blocking doInBackground");
         checkThrows(CancellationException.class, new Runnable() {
             public void run() {

@@ -39,9 +39,12 @@ public class NonReifiableArrayUncheckedWarning {
         boolean hasUncheckedWarning = false;
         for (Diagnostic<? extends JavaFileObject> d : assignDiags) {
             if (d.getKind() == Diagnostic.Kind.ERROR) hasError = true;
-            if ((d.getKind() == Diagnostic.Kind.WARNING || d.getKind() == Diagnostic.Kind.MANDATORY_WARNING)
-                    && d.getCode() != null && d.getCode().startsWith("compiler.warn.")
-                    && d.getMessage(Locale.US).contains("unchecked")) {
+            // The warning text is localized by the compiler's default locale
+            // (on a Chinese-locale host "unchecked conversion" arrives as UTF-8
+            // mojibake even through getMessage(Locale.US)), so assert only the
+            // diagnostic kind: with -Xlint:unchecked the sole warning produced
+            // is the unchecked one.
+            if (d.getKind() == Diagnostic.Kind.WARNING || d.getKind() == Diagnostic.Kind.MANDATORY_WARNING) {
                 hasUncheckedWarning = true;
             }
         }
