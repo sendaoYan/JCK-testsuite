@@ -166,7 +166,8 @@ public class JniObjectTest {
                 System.load(pre.toAbsolutePath().toString());
                 return;
             }
-            throw new AssertionError("test.nativepath set but no prebuilt JNI library found (run: make native)");
+            // Prebuilt lib absent under -nativepath — fall through to run-time
+            // gcc compilation below.
         }
         Path dir = Files.createTempDirectory("jck-native");
         scratch = dir;
